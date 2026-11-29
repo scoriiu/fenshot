@@ -508,7 +508,7 @@ export default function App({ lang }: { lang: string }) {
                   data-umami-event="analyze-kibitzo"
                   href={`https://kibitzo.com/coach/position?fen=${encodeURIComponent(fen ?? "")}${result?.flipped ? "&pov=black" : ""}&utm_source=fenshot&utm_medium=web&utm_campaign=analyze`}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener"
                 >
                   {t("analyzeKibitzo")}
                 </a>
@@ -520,7 +520,7 @@ export default function App({ lang }: { lang: string }) {
 
       <footer className="footer">
         {t("footerBefore")}{" "}
-        <a href="https://kibitzo.com/?utm_source=fenshot&utm_medium=web&utm_campaign=footer" target="_blank" rel="noreferrer">
+        <a href="https://kibitzo.com/?utm_source=fenshot&utm_medium=web&utm_campaign=footer" target="_blank" rel="noopener">
           kibitzo.com
         </a>
         {" · "}
