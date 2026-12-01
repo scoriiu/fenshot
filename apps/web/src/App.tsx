@@ -79,9 +79,9 @@ const CASTLING = [
   { side: "black", king: "bk", rights: ["k", "q"] },
 ] as const;
 
-/** One anonymous count of something a visitor did (Umami, no cookie). Never the position or the image. */
+/** One anonymous count of something a visitor did (OpenPanel through kibitzo.com, no cookie). Never the position or the image. */
 function count(event: string, data?: Record<string, string | number | boolean>): void {
-  (window as unknown as { umami?: { track(name: string, data?: object): void } }).umami?.track(event, data);
+  (window as unknown as { fenshotTrack?: (name: string, data?: object) => void }).fenshotTrack?.(event, data);
 }
 
 export default function App({ lang }: { lang: string }) {
@@ -357,8 +357,8 @@ export default function App({ lang }: { lang: string }) {
                   href={STORES[name]}
                   target="_blank"
                   rel="noreferrer"
-                  data-umami-event="store-click"
-                  data-umami-event-store={name.toLowerCase()}
+                  data-track="store-click"
+                  data-track-store={name.toLowerCase()}
                 >
                   <BrowserIcon name={name} />
                   {name === browser ? t("addTo", { browser: name }) : name}
@@ -500,12 +500,12 @@ export default function App({ lang }: { lang: string }) {
                   </svg>
                   {t("scanAnother")}
                 </button>
-                <a className="btn" href={`https://lichess.org/analysis/standard/${lichessFen}`} target="_blank" rel="noreferrer" data-umami-event="analyze-lichess">
+                <a className="btn" href={`https://lichess.org/analysis/standard/${lichessFen}`} target="_blank" rel="noreferrer" data-track="analyze-lichess">
                   {t("analyzeLichess")}
                 </a>
                 <a
                   className="btn btn-primary"
-                  data-umami-event="analyze-kibitzo"
+                  data-track="analyze-kibitzo"
                   href={`https://kibitzo.com/coach/position?fen=${encodeURIComponent(fen ?? "")}${result?.flipped ? "&pov=black" : ""}&utm_source=fenshot&utm_medium=web&utm_campaign=analyze`}
                   target="_blank"
                   rel="noopener"
@@ -526,7 +526,7 @@ export default function App({ lang }: { lang: string }) {
         {" · "}
         <span className="contact">
           {t("suggestions")}{" "}
-          <a href="mailto:contact@kibitzo.com?subject=fenshot" data-umami-event="contact" dir="ltr">
+          <a href="mailto:contact@kibitzo.com?subject=fenshot" data-track="contact" dir="ltr">
             contact@kibitzo.com
           </a>
         </span>

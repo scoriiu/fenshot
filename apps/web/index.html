@@ -55,7 +55,7 @@
         ]
       }
     </script>
-    <script defer src="https://analytics.kibitzo.com/script.js" data-website-id="e8886b74-e0de-4a09-9dbb-d3b3f1e1fd53" data-errors="true"></script>
+    <script>(function(){var R="https://kibitzo.com/api/op/fenshot";function s(n,p){try{var b=JSON.stringify({name:n,properties:p||{}});if(navigator.sendBeacon&&navigator.sendBeacon(R,new Blob([b],{type:"text/plain"})))return;fetch(R,{method:"POST",body:b,mode:"cors",keepalive:true,headers:{"content-type":"text/plain"}}).catch(function(){})}catch(e){}}window.fenshotTrack=s;s("screen_view",{__path:location.pathname+location.search,__referrer:document.referrer,__title:document.title.slice(0,120)});document.addEventListener("click",function(e){var el=e.target&&e.target.closest&&e.target.closest("[data-track]");if(!el)return;var p={};for(var k in el.dataset){if(k.indexOf("track")===0&&k!=="track")p[k.charAt(5).toLowerCase()+k.slice(6)]=el.dataset[k]}s(el.dataset.track,p)},true)})();</script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",

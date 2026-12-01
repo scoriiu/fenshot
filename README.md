@@ -10,7 +10,7 @@ A free, offline, open-source alternative to chessvision.ai: chess screenshot to 
 
 Paste any chessboard screenshot, a chess.com game, a Lichess puzzle, a diagram from a chess book, a position from a reddit thread, and get the position as a FEN, entirely in your browser. No account, no upload, nothing leaves the page.
 
-The recognition itself runs 100% client-side. The fenshot.com website uses self-hosted, cookieless [Umami](https://umami.is) for anonymous page-view counts (no personal data, no third parties, and never your images or positions). The browser extension contains no analytics at all.
+The recognition itself runs 100% client-side. The fenshot.com website uses self-hosted, cookieless [OpenPanel](https://openpanel.dev) for anonymous page-view counts (no personal data, no third parties, and never your images or positions). The browser extension contains no analytics at all.
 
 **[Try it live →](https://fenshot.com/)**
 
