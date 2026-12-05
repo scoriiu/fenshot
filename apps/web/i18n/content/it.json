@@ -266,5 +266,16 @@
   "68e26dcd7f": "Se scansioni posizioni spesso, l'<a href=\"/extension/\">estensione fenshot per il browser</a> legge la scacchiera direttamente dalla pagina con un clic, senza screenshot: video, articoli, studi e partite intere quando la pagina mostra le mosse.",
   "107d8b5e3a": "<a href=\"/best-move-from-chess-screenshot/\">Mossa migliore da uno screenshot di scacchi</a>: scansiona la posizione, poi chiedi al motore",
   "572804c6f2": "Basta un pezzo sulla casella sbagliata e la mossa migliore è un'altra. Per questo fenshot ti mostra prima di tutto la scacchiera che ha letto, ti avvisa quando non è sicuro di una casella e ti lascia correggerla subito: sposta un pezzo, togline uno, aggiungine uno.",
-  "515408b57b": "Uno scanner che sbaglia in silenzio è peggio di nessuno scanner. fenshot ti dice quando una lettura è dubbia, e la scacchiera che mostra è un editor: sposta un pezzo, togline uno o aggiungine uno, proprio accanto alla tua immagine. Quanto spesso legge giusto, misurato su immagini reali e con i punti deboli indicati per nome, lo trovi nella <a href=\"/accuracy/\">pagina sulla precisione</a>."
+  "515408b57b": "Uno scanner che sbaglia in silenzio è peggio di nessuno scanner. fenshot ti dice quando una lettura è dubbia, e la scacchiera che mostra è un editor: sposta un pezzo, togline uno o aggiungine uno, proprio accanto alla tua immagine. Quanto spesso legge giusto, misurato su immagini reali e con i punti deboli indicati per nome, lo trovi nella <a href=\"/accuracy/\">pagina sulla precisione</a>.",
+  "ab3fe575ff": "Lettore PDF di scacchi: gioca ogni diagramma del tuo libro | fenshot",
+  "4cd0555f29": "Leggi libri di scacchi nel browser. fenshot trova ogni diagramma del PDF; un clic e lo giochi accanto alla pagina. Gratis, open source, nulla viene caricato.",
+  "bc9f671e10": "fenshot: leggi un libro di scacchi, gioca ogni diagramma",
+  "5cad0e2674": "Apri un PDF di scacchi: ogni diagramma viene trovato, e un clic lo mette su una scacchiera accanto alla pagina. Nel tuo browser, gratis e open source.",
+  "b706b65e5d": "Un libro di scacchi da giocare",
+  "5b9842b97b": "Apri un libro di scacchi in PDF e leggilo qui. fenshot trova i diagrammi su ogni pagina; cliccane uno e la posizione si apre su una scacchiera accanto alla pagina, con le mosse legali, e Stockfish quando vuoi. Gioca le mosse di cui scrive l'autore, ritirale e continua a leggere.",
+  "994d23b0df": "I tuoi libri restano sul tuo dispositivo",
+  "34e2a06c64": "Il libro viene letto nel tuo browser e conservato su questo dispositivo, così si riapre alla pagina in cui ti eri fermato. Non viene mai caricato. Puoi rinominare o rimuovere un libro in qualsiasi momento.",
+  "3f262ade16": "Quali libri funzionano",
+  "1a509c16e6": "I libri creati come PDF digitali si leggono meglio. Le scansioni di vecchi libri stampati sono più difficili: quando un diagramma non si riesce a leggere con certezza, disegna un riquadro attorno, oppure imposta la posizione a mano accanto alla pagina.",
+  "0ae1c4855c": "<a href=\"/\" style=\"color:#f59e0b\">Leggi invece una posizione da uno screenshot</a>"
 }

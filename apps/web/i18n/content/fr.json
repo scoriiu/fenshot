@@ -266,5 +266,16 @@
   "68e26dcd7f": "Si vous scannez souvent des positions, l'<a href=\"/extension/\">extension de navigateur fenshot</a> lit l'échiquier directement sur la page en un clic, sans capture d'écran : vidéos, articles, études, et des parties entières quand la page affiche les coups.",
   "107d8b5e3a": "<a href=\"/best-move-from-chess-screenshot/\">Meilleur coup à partir d'une capture d'écran d'échecs</a> : scannez la position, puis interrogez le moteur",
   "572804c6f2": "Une seule pièce sur la mauvaise case, et le meilleur coup n'est plus le même. fenshot vous montre donc avant tout l'échiquier qu'il a lu, vous prévient quand il a un doute sur une case, et vous laisse corriger sur-le-champ : déplacez une pièce, retirez-en une, ajoutez-en une.",
-  "515408b57b": "Un scanner qui se trompe en silence est pire que pas de scanner du tout. fenshot vous prévient quand une lecture est douteuse, et l'échiquier qu'il affiche est un éditeur : déplacez une pièce, retirez-en une ou ajoutez-en une, juste à côté de votre image. La fréquence à laquelle il a raison, mesurée sur de vraies images et avec les points faibles nommés, se trouve sur la <a href=\"/accuracy/\">page de précision</a>."
+  "515408b57b": "Un scanner qui se trompe en silence est pire que pas de scanner du tout. fenshot vous prévient quand une lecture est douteuse, et l'échiquier qu'il affiche est un éditeur : déplacez une pièce, retirez-en une ou ajoutez-en une, juste à côté de votre image. La fréquence à laquelle il a raison, mesurée sur de vraies images et avec les points faibles nommés, se trouve sur la <a href=\"/accuracy/\">page de précision</a>.",
+  "ab3fe575ff": "Lecteur PDF d'échecs : jouez chaque diagramme de votre livre | fenshot",
+  "4cd0555f29": "Lisez un livre d'échecs dans le navigateur. fenshot trouve chaque diagramme du PDF ; un clic et vous le jouez à côté de la page. Gratuit, open source, sans envoi.",
+  "bc9f671e10": "fenshot : lisez un livre d'échecs, jouez chaque diagramme",
+  "5cad0e2674": "Ouvrez un PDF d'échecs : chaque diagramme est trouvé, et un clic le place sur un échiquier à côté de la page. Dans votre navigateur, gratuit et open source.",
+  "b706b65e5d": "Un livre d'échecs qui se joue",
+  "5b9842b97b": "Ouvrez un livre d'échecs en PDF et lisez-le ici. fenshot trouve les diagrammes de chaque page ; cliquez sur l'un d'eux et la position s'ouvre sur un échiquier à côté de la page, avec les coups légaux, et Stockfish quand vous le souhaitez. Jouez les coups commentés par l'auteur, reprenez-les, puis continuez votre lecture.",
+  "994d23b0df": "Vos livres restent sur votre appareil",
+  "34e2a06c64": "Le livre est lu dans votre navigateur et conservé sur cet appareil, il se rouvre donc à la page où vous vous êtes arrêté. Il n'est jamais envoyé. Vous pouvez renommer ou retirer un livre à tout moment.",
+  "3f262ade16": "Quels livres fonctionnent",
+  "1a509c16e6": "Les livres conçus comme PDF numériques se lisent le mieux. Les scans de vieux livres imprimés sont plus difficiles : quand un diagramme ne peut pas être lu avec certitude, tracez un cadre autour, ou composez la position à la main à côté de la page.",
+  "0ae1c4855c": "<a href=\"/\" style=\"color:#f59e0b\">Lire plutôt une position depuis une capture d'écran</a>"
 }

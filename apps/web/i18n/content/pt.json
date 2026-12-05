@@ -266,5 +266,16 @@
   "68e26dcd7f": "Se você escaneia posições com frequência, a <a href=\"/extension/\">extensão fenshot para navegador</a> lê o tabuleiro direto da página com um clique, sem print: vídeos, artigos, estudos e partidas inteiras quando a página mostra os lances.",
   "107d8b5e3a": "<a href=\"/best-move-from-chess-screenshot/\">Melhor lance a partir de um print de xadrez</a>: escaneie a posição e depois pergunte à engine",
   "572804c6f2": "Uma peça na casa errada e o melhor lance já é outro. Por isso o fenshot mostra, antes de tudo, o tabuleiro que ele leu, avisa quando não tem certeza sobre uma casa e deixa você corrigir na hora: mova uma peça, tire uma, adicione uma.",
-  "515408b57b": "Um scanner que erra em silêncio é pior do que não ter scanner. O fenshot avisa quando uma leitura é duvidosa, e o tabuleiro que ele mostra é um editor: mova uma peça, tire uma ou adicione uma, bem ao lado da sua imagem. A frequência com que ele acerta, medida em imagens reais e com os pontos fracos apontados, está na <a href=\"/accuracy/\">página de precisão</a>."
+  "515408b57b": "Um scanner que erra em silêncio é pior do que não ter scanner. O fenshot avisa quando uma leitura é duvidosa, e o tabuleiro que ele mostra é um editor: mova uma peça, tire uma ou adicione uma, bem ao lado da sua imagem. A frequência com que ele acerta, medida em imagens reais e com os pontos fracos apontados, está na <a href=\"/accuracy/\">página de precisão</a>.",
+  "ab3fe575ff": "Leitor de PDF de xadrez: jogue cada diagrama do seu livro | fenshot",
+  "4cd0555f29": "Leia livros de xadrez no navegador. O fenshot encontra cada diagrama do PDF; clique e jogue ao lado da página. Grátis, de código aberto, nada é enviado.",
+  "bc9f671e10": "fenshot: leia um livro de xadrez, jogue cada diagrama",
+  "5cad0e2674": "Abra um PDF de xadrez: todos os diagramas são encontrados, e um clique põe cada um num tabuleiro ao lado da página. Roda no seu navegador, grátis e de código aberto.",
+  "b706b65e5d": "Um livro de xadrez que você pode jogar",
+  "5b9842b97b": "Abra um livro de xadrez em PDF e leia aqui. O fenshot encontra os diagramas de cada página; clique num e a posição abre num tabuleiro ao lado da página, com lances legais, e o Stockfish quando você quiser. Jogue os lances que o autor comenta, volte atrás e continue lendo.",
+  "994d23b0df": "Seus livros ficam no seu dispositivo",
+  "34e2a06c64": "O livro é lido dentro do seu navegador e guardado neste dispositivo, então ele abre de novo na página onde você parou. Ele nunca é enviado. Você pode renomear ou remover um livro a qualquer momento.",
+  "3f262ade16": "Quais livros funcionam",
+  "1a509c16e6": "Livros criados como PDF digital são lidos melhor. Escaneamentos de livros impressos antigos são mais difíceis: quando um diagrama não pode ser lido com segurança, desenhe um retângulo em volta dele ou monte a posição à mão ao lado da página.",
+  "0ae1c4855c": "<a href=\"/\" style=\"color:#f59e0b\">Ou leia uma posição a partir de um print</a>"
 }

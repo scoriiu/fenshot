@@ -5,7 +5,7 @@ This repo holds the open-source fenshot projects (MIT):
 | Path | What |
 |------|------|
 | `packages/fenshot` | The recognizer: chess screenshot in, FEN out (npm `@scoriiu/fenshot`) |
-| `apps/web` | fenshot.com, in 16 languages |
+| `apps/web` | fenshot.com, in 16 languages: the scanner (`/`) and the chess-book reader (`/read/`, `src/read/`) |
 | `apps/extension` | The browser extension (Chrome, Firefox, Edge) |
 | `tools/benchmark` | The public accuracy benchmark behind fenshot.com/accuracy/ |
 
@@ -24,6 +24,23 @@ This repo holds the open-source fenshot projects (MIT):
   false claims about competitors or about features fenshot does not have.
 - **A push to `main` deploys fenshot.com** (GitHub Pages). Work locally until
   the change is meant to go live.
+- **The book reader (`/read/`) keeps a book on the reader's device and nowhere
+  else** (IndexedDB, `src/read/store.ts`): never upload a book, a page or a
+  position, and count only that something happened (`fenshotTrack`), never
+  what. It shows a read only when the model is sure enough (`readable` and
+  `SURE` in `src/read/find.ts`): on a print the model does not know it
+  answers with scattered pieces, and the reader is offered an empty board to
+  set up by hand instead. The engine is off until the reader turns it on (in
+  a book of exercises its arrow is the answer). The whole book is searched
+  in the background, and a page is asked a cheap question first (does
+  anything on it look like a board, `boardOn`) before the model reads it:
+  never loop the model over a page of text. A diagram is shown from White's
+  side unless the page's coordinates say otherwise (no guess from the
+  pawns), and Black is to move when a caption says so or a filled mark
+  stands beside the board. Check a change of the finder on a book of mates
+  in one: every diagram must have a mate for the side given the move. `scripts/sync-pdfjs.mjs`
+  copies pdf.js's decoders into `public/pdfjs/`: without them a scanned book
+  draws as blank pages. `npm run smoke -w web` also opens a book.
 - **The chessboard is not in this repo.** Lightsquare, our own board, lives at
   `github.com/kibitzo/lightsquare` (local clone `~/git/lightsquare`). Never
   copy it in here: one home per project.

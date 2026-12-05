@@ -1,0 +1,102 @@
+import { useEffect, useState } from "react";
+import { useT } from "../i18n";
+import { chaptersOf, type Doc } from "./pdf";
+
+/**
+ * The bar over an open book: back to the library, the book's name, its contents, its diagrams (how many, which
+ * one is open, the one before and the next), the page, and the size of the pages.
+ */
+const Icon = ({ d, width = 2 }: { d: string; width?: number }) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={d} /></svg>
+);
+
+function Contents({ doc, onPage }: { doc: Doc; onPage(n: number): void }) {
+  const t = useT();
+  const [chapters, setChapters] = useState<{ title: string; page: number; depth: number }[]>([]);
+  const [open, setOpen] = useState(false);
+  useEffect(() => { void chaptersOf(doc).then(setChapters); }, [doc]);
+  useEffect(() => {
+    if (!open) return;
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, [open]);
+  if (!chapters.length) return null;
+  return (
+    <div className="rd-contents">
+      <button type="button" className="rd-chip" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={t("readContents")} data-testid="read-contents-open">
+        <Icon d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" />
+        <span>{t("readContents")}</span>
+      </button>
+      {open && (
+        <ul className="rd-contents-list" data-testid="read-contents">
+          {chapters.map((c, i) => (
+            <li key={i}><button type="button" style={{ paddingInlineStart: 12 + c.depth * 14 }} onClick={() => { onPage(c.page); setOpen(false); }}><span>{c.title}</span><span className="rd-contents-page">{c.page}</span></button></li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+export interface DiagramNavProps {
+  /** How many diagrams were found so far, and which of them is open (0-based, -1 for none). */
+  total: number;
+  index: number;
+  /** Pages searched, of the book's pages: the count is still growing while they differ. */
+  searched: number;
+  pages: number;
+  onStep(step: -1 | 1): void;
+}
+
+function DiagramNav({ total, index, searched, pages, onStep }: DiagramNavProps) {
+  const t = useT();
+  const finding = searched < pages;
+  const about = finding ? t("readFinding", { done: searched, pages }) : t("readDiagrams", { n: total });
+  return (
+    <div className={`rd-nav ${finding ? "finding" : ""}`} title={about} data-testid="read-nav">
+      <button type="button" className="rd-icon" onClick={() => onStep(-1)} disabled={!total || index === 0} aria-label={t("readDiagramPrev")} data-testid="read-nav-prev"><Icon d="M15 6l-6 6 6 6" /></button>
+      <span className="rd-nav-count" aria-label={about} data-testid="read-nav-count">
+        <svg viewBox="0 0 24 24" aria-hidden><rect x="3.5" y="3.5" width="17" height="17" rx="2.5" fill="none" stroke="currentColor" strokeWidth="1.8" /><path d="M3.5 3.5h8.5v8.5H3.5zM12 12h8.5v8.5H12z" fill="currentColor" opacity="0.55" /></svg>
+        {index >= 0 ? <><b>{index + 1}</b><i>/ {total}</i></> : <b>{total}</b>}
+      </span>
+      <button type="button" className="rd-icon" onClick={() => onStep(1)} disabled={!total || index === total - 1} aria-label={t("readDiagramNext")} data-testid="read-nav-next"><Icon d="M9 6l6 6-6 6" /></button>
+      {finding && <span className="rd-nav-progress" aria-hidden><span style={{ width: `${(searched / pages) * 100}%` }} /></span>}
+    </div>
+  );
+}
+
+export function ReaderBar({ doc, name, page, nav, select, zoom, onLibrary, onPage }: {
+  doc: Doc; name: string; page: number; nav: DiagramNavProps;
+  /** The reader draws a box around a diagram that was not found. */
+  select: { on: boolean; toggle(): void };
+  /** The size of the pages in percent; a step of 0 is back to 100%. */
+  zoom: { percent: number; by(step: number): void; canOut: boolean; canIn: boolean };
+  onLibrary(): void; onPage(n: number): void;
+}) {
+  const t = useT();
+  return (
+    <header className="rd-bar">
+      <button type="button" className="rd-back" onClick={onLibrary} data-testid="read-library">
+        <Icon d="M15 6l-6 6 6 6" />
+        <span>{t("readLibrary")}</span>
+      </button>
+      <span className="rd-title" title={name}>{name}</span>
+      <Contents doc={doc} onPage={onPage} />
+      <DiagramNav {...nav} />
+      <button type="button" className={`rd-chip rd-select ${select.on ? "on" : ""}`} onClick={select.toggle} aria-pressed={select.on} title={t("readSelectTitle")} data-testid="read-select">
+        <Icon d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M12 9v6M9 12h6" />
+        <span>{select.on ? t("readCancel") : t("readSelect")}</span>
+      </button>
+      <label className="rd-pagebox" title={t("readGoToPage")}>
+        <input type="number" min={1} max={doc.numPages} value={page} aria-label={t("readGoToPage")} onChange={(e) => onPage(Number(e.target.value))} data-testid="read-page" />
+        <span>/ {doc.numPages}</span>
+      </label>
+      <div className="rd-zoom">
+        <button type="button" className="rd-icon" onClick={() => zoom.by(-1)} disabled={!zoom.canOut} aria-label={t("readZoomOut")} title={t("readZoomOut")} data-testid="read-zoom-out"><Icon d="M5 12h14" width={2.2} /></button>
+        <button type="button" className="rd-zoom-now" onClick={() => zoom.by(0)} disabled={zoom.percent === 100} title={t("readZoomReset")} aria-label={t("readZoomReset")} data-testid="read-zoom">{zoom.percent}%</button>
+        <button type="button" className="rd-icon" onClick={() => zoom.by(1)} disabled={!zoom.canIn} aria-label={t("readZoomIn")} title={t("readZoomIn")} data-testid="read-zoom-in"><Icon d="M12 5v14M5 12h14" width={2.2} /></button>
+      </div>
+    </header>
+  );
+}

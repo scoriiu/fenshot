@@ -4,6 +4,7 @@ dist/
 .DS_Store
 .tmp/
 apps/web/src/ort/
+apps/web/public/pdfjs/
 apps/extension/src/ort/
 apps/extension/*.zip
 apps/extension/dist-chromium/

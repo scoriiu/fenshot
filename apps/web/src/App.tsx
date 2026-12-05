@@ -8,7 +8,8 @@ import {
   type BoardScanResult,
 } from "@scoriiu/fenshot";
 import { BLACK, Board, SpareRow, WHITE, type BoardHandle, type Tool } from "./Board";
-import { useT } from "./i18n";
+import { homeOf, useT } from "./i18n";
+import { handOver } from "./read/store";
 import { LanguagePicker } from "./LanguagePicker";
 // src/ort/ is synced from onnxruntime-web by scripts/sync-ort.mjs
 // (predev/prebuild); ?url makes Vite emit the files as hashed assets.
@@ -185,10 +186,14 @@ export default function App({ lang }: { lang: string }) {
     (e: React.DragEvent) => {
       e.preventDefault();
       setDragging(false);
-      const file = Array.from(e.dataTransfer.files).find((f) => f.type.startsWith("image/"));
+      const files = Array.from(e.dataTransfer.files);
+      // A book goes to the reader, which opens it on arrival.
+      const book = files.find((f) => f.type === "application/pdf" || /\.pdf$/i.test(f.name));
+      if (book) return void handOver(book).then(() => location.assign(`${homeOf(lang)}read/#incoming`));
+      const file = files.find((f) => f.type.startsWith("image/"));
       if (file) void scan(file);
     },
-    [scan],
+    [scan, lang],
   );
 
   const result = phase.kind === "result" ? phase : null;
@@ -308,6 +313,9 @@ export default function App({ lang }: { lang: string }) {
               >
                 {t("setUpPosition")}
               </button>
+              <a className="setup-link read-link" href={`${homeOf(lang)}read/`} onClick={(e) => e.stopPropagation()} data-track="read-link">
+                {t("readLink")}
+              </a>
             </>
           )}
           <input

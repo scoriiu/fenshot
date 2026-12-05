@@ -5,29 +5,13 @@
 // fails on any request that fails, a board without pieces, an editor that
 // does not edit, a page that grew wider than the screen, or a missing position. The start screen alone does
 // not catch these: the board and its piece set load only with a result.
-import { createServer } from "node:http";
-import { readFile, stat } from "node:fs/promises";
-import { extname, join, normalize } from "node:path";
 import { chromium } from "playwright";
+import { serveDist } from "./smoke-lib.mjs";
 
-const DIST = new URL("../dist/", import.meta.url).pathname;
 const IMAGE = new URL("../../extension/tests/e2e/fixtures/lichess-endgame-black.png", import.meta.url).pathname;
 const PAGES = ["/", "/de/", "/ru/", "/ar/", "/zh/"];
-const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".json": "application/json", ".wasm": "application/wasm", ".png": "image/png", ".jpg": "image/jpeg", ".onnx": "application/octet-stream" };
 
-const server = createServer(async (req, res) => {
-  let path = normalize(decodeURIComponent(req.url.split("?")[0]));
-  if (path.endsWith("/")) path += "index.html";
-  const file = join(DIST, path);
-  try {
-    if (!file.startsWith(DIST) || !(await stat(file)).isFile()) throw new Error("missing");
-    res.writeHead(200, { "content-type": MIME[extname(file)] ?? "application/octet-stream" }).end(await readFile(file));
-  } catch {
-    res.writeHead(404, { "content-type": "text/html" }).end("<style>body{background:#f1f1f1}li{display:table-cell}</style>not found");
-  }
-});
-await new Promise((r) => server.listen(0, "127.0.0.1", r));
-const origin = `http://127.0.0.1:${server.address().port}`;
+const { origin, close } = await serveDist();
 
 const browser = await chromium.launch();
 const problems = [];
@@ -98,7 +82,7 @@ for (const [path, screen] of [...PAGES.map((p) => [p, PHONE]), ["/de/", DESKTOP]
   await page.close();
 }
 await browser.close();
-server.close();
+close();
 if (problems.length) {
   console.error("\n" + problems.join("\n"));
   process.exit(1);

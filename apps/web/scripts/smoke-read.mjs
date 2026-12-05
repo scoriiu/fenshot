@@ -1,0 +1,86 @@
+// After a build: the book reader works (fenshot.com/read/).
+//   npm run build && node scripts/smoke-read.mjs
+// Makes a two-page PDF with one diagram, opens it in the reader in English
+// and in a language page, at phone and desktop size, and fails when the
+// diagram is not found by itself, its board has no pieces, a move cannot be
+// played, the book is not in the library after a reload, a request fails or
+// the page grew wider than the screen.
+import { readFileSync, mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { chromium } from "playwright";
+import { serveDist } from "./smoke-lib.mjs";
+
+const IMAGE = new URL("../../extension/tests/e2e/fixtures/lichess-endgame-black.png", import.meta.url).pathname;
+const PHONE = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true };
+const DESKTOP = { viewport: { width: 1280, height: 900 } };
+
+const { origin, close } = await serveDist();
+const browser = await chromium.launch();
+
+/** A book of two pages: words, and on the second a diagram with words under it. */
+async function makeBook() {
+  const page = await browser.newPage();
+  const picture = `data:image/png;base64,${readFileSync(IMAGE).toString("base64")}`;
+  await page.setContent(`<body style="font:16px Georgia;margin:60px"><h1>A book for the smoke check</h1><p>Its first page has only words.</p>
+    <div style="break-before:page"><p>Its second page has a diagram.</p><img src="${picture}" style="display:block;width:46%;margin:24px auto" /><p style="text-align:center">Black to move</p></div></body>`);
+  const file = join(mkdtempSync(join(tmpdir(), "fenshot-smoke-")), "smoke-book.pdf");
+  await page.pdf({ path: file, format: "A4" });
+  await page.close();
+  return file;
+}
+
+async function check(path, screen, book) {
+  const page = await (await browser.newContext(screen)).newPage();
+  const failed = [];
+  page.on("response", (r) => { if (r.status() >= 400) failed.push(`${r.status()} ${r.url().replace(origin, "")}`); });
+  page.on("pageerror", (e) => failed.push(`error ${e.message}`));
+  const step = async (what, run) => { if (!failed.length) await run().catch(() => failed.push(what)); };
+  await page.goto(origin + path);
+  await step("the book did not open", async () => {
+    await page.setInputFiles("input[type=file]", book);
+    await page.getByTestId("reader").waitFor({ timeout: 30000 });
+    await page.getByTestId("read-page").fill("2");
+  });
+  const diagram = page.getByTestId("read-diagram").first();
+  await step("the diagram was not found", () => diagram.waitFor({ timeout: 30000 }));
+  await step("the diagram did not open a board", async () => {
+    await diagram.click();
+    await page.locator('[data-testid="read-board"] .ls-piece').first().waitFor({ timeout: 10000 });
+  });
+  await step("the words under the diagram did not set the side to move", async () => {
+    if (!(await page.getByTestId("read-fen").textContent()).includes(" b ")) throw new Error("white");
+  });
+  await step("a move could not be played", async () => {
+    const before = await page.getByTestId("read-fen").textContent();
+    const king = await page.locator('[data-testid="read-board"] .ls-bk').boundingBox();
+    await page.mouse.click(king.x + king.width / 2, king.y + king.height / 2);
+    const to = await page.locator('[data-testid="read-board"] .ls-mark-dot').first().boundingBox();
+    await page.mouse.click(to.x + to.width / 2, to.y + to.height / 2);
+    await page.waitForTimeout(400);
+    if ((await page.getByTestId("read-fen").textContent()) === before) throw new Error("same");
+  });
+  const seen = await page.evaluate(() => {
+    const piece = document.querySelector('[data-testid="read-board"] .ls-piece');
+    return { width: innerWidth, scrollWidth: document.documentElement.scrollWidth, pieceSet: !!piece && getComputedStyle(piece).backgroundImage.includes("kibitzo") };
+  });
+  if (!failed.length && !seen.pieceSet) failed.push("the board has no piece set");
+  if (seen.scrollWidth > seen.width) failed.push(`the page is wider than the screen (${seen.scrollWidth} on ${seen.width})`);
+  await step("the book was not kept in the library", async () => {
+    await page.goto(origin + path);
+    await page.getByTestId("read-book").waitFor({ timeout: 10000 });
+  });
+  console.log(`${path.padEnd(10)} ${String(screen.viewport.width).padEnd(5)} ${failed.length ? "FAIL" : "ok"}`);
+  await page.close();
+  return failed.map((f) => `${path} (${screen.viewport.width}): ${f}`);
+}
+
+const book = await makeBook();
+const problems = [];
+for (const [path, screen] of [["/read/", DESKTOP], ["/read/", PHONE], ["/de/read/", PHONE], ["/ar/read/", DESKTOP]]) problems.push(...(await check(path, screen, book)));
+await browser.close();
+close();
+if (problems.length) {
+  console.error("\n" + problems.join("\n"));
+  process.exit(1);
+}

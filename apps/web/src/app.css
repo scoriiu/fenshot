@@ -387,6 +387,10 @@ body {
   color: var(--accent);
 }
 
+.read-link {
+  margin-top: -14px;
+}
+
 .noboard {
   color: var(--rose);
   font-size: 14px;

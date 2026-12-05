@@ -23,6 +23,8 @@ const pages = ["/"];
 for (const d of readdirSync(DIST, { withFileTypes: true })) {
   if (d.isDirectory() && !codes.includes(d.name) && existsSync(join(DIST, d.name, "index.html"))) pages.push(`/${d.name}/`);
 }
+/** Pages that are a React app with its own language picker: the scanner and the book reader. */
+const APP_PAGES = ["/", "/read/"];
 const urlOf = (code, page) => (code === "en" ? page : `/${code}${page}`);
 const fileOf = (code, page) => join(DIST, urlOf(code, page), "index.html");
 
@@ -66,6 +68,9 @@ function isPagePath(href) {
 }
 
 const missing = new Map();
+/** Pages whose translations are still being written: their language versions fall back to English instead of
+ *  stopping the build. Empty this list when they land (the book reader shipped in English first, 2026-12-05). */
+const PROVISIONAL = ["/read/"];
 
 /** Structured data names the page it describes: its own URL and language
  *  (AI search and rich results attribute facts per URL). The English
@@ -89,7 +94,7 @@ function render(code, page, englishHtml) {
   if (dict) {
     walk(root, ({ key, text, apply }) => {
       if (dict[key]) apply(dict[key]);
-      else missing.set(`${code} ${key}`, text);
+      else if (!PROVISIONAL.includes(page)) missing.set(`${code} ${key}`, text);
     });
   } else {
     walk(root, () => {});
@@ -117,16 +122,17 @@ function render(code, page, englishHtml) {
   }
   const body = root.querySelector("body");
   body.querySelector(".fs-lang")?.remove();
-  if (page === "/") {
-    // The home page is the React app, which renders its own picker; it
-    // learns its language here. Assets are ./-relative (vite base "./"),
-    // which breaks one directory down, so they become root-relative.
+  if (APP_PAGES.includes(page)) {
+    // A React app renders its own picker; it learns its language here.
+    // Its assets are relative (vite base "./": "./" on the home page,
+    // "../" on /read/), which breaks one directory down, so they become
+    // root-relative.
     head.insertAdjacentHTML("afterbegin", `<script>window.__FENSHOT_LANG__=${JSON.stringify(code)}</script>`);
   } else {
     body.insertAdjacentHTML("afterbegin", picker(code, page));
   }
   let out = root.toString();
-  if (code !== "en" && page === "/") out = out.replace(/(src|href)="\.\//g, '$1="/');
+  if (code !== "en" && APP_PAGES.includes(page)) out = out.replace(/(src|href)="\.\.?\//g, '$1="/');
   return out;
 }
 

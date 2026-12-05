@@ -1,4 +1,4 @@
-import { createContext, useContext } from "react";
+import { createContext, useCallback, useContext } from "react";
 import en from "../i18n/ui/en.json";
 import locales from "../i18n/locales.json";
 
@@ -30,8 +30,11 @@ export const StringsContext = createContext<Strings>(en);
 
 export function useT() {
   const s = useContext(StringsContext);
-  return (key: keyof Strings, vars?: Record<string, string | number>) =>
-    s[key].replace(/\{(\w+)\}/g, (m, v: string) => (vars && v in vars ? String(vars[v]) : m));
+  return useCallback(
+    (key: keyof Strings, vars?: Record<string, string | number>) =>
+      s[key].replace(/\{(\w+)\}/g, (m, v: string) => (vars && v in vars ? String(vars[v]) : m)),
+    [s],
+  );
 }
 
 /** Home URL of a language: / for English, /<code>/ otherwise. */

@@ -266,5 +266,16 @@
   "68e26dcd7f": "Wenn du oft Stellungen scannst, liest die <a href=\"/extension/\">fenshot Browser-Erweiterung</a> das Brett mit einem Klick direkt von der Seite, ganz ohne Screenshot: Videos, Artikel, Studien und ganze Partien, wenn die Seite die Züge zeigt.",
   "107d8b5e3a": "<a href=\"/best-move-from-chess-screenshot/\">Bester Zug aus einem Schach-Screenshot</a>: Stellung scannen, dann die Engine fragen",
   "572804c6f2": "Eine Figur auf dem falschen Feld, und der beste Zug ist ein anderer. Deshalb zeigt dir fenshot zuerst das Brett, das es gelesen hat, warnt dich, wenn es sich bei einem Feld nicht sicher ist, und lässt dich den Fehler gleich an Ort und Stelle beheben: eine Figur verschieben, eine wegnehmen, eine hinzufügen.",
-  "515408b57b": "Ein Scanner, der stillschweigend falsch liegt, ist schlimmer als gar kein Scanner. fenshot sagt dir, wenn eine Erkennung unsicher ist, und das Brett, das es anzeigt, ist ein Editor: eine Figur verschieben, eine wegnehmen oder eine hinzufügen, direkt neben deinem Bild. Wie oft es richtig liegt, gemessen an echten Bildern und mit klar benannten Schwachstellen, steht auf der <a href=\"/accuracy/\">Seite zur Genauigkeit</a>."
+  "515408b57b": "Ein Scanner, der stillschweigend falsch liegt, ist schlimmer als gar kein Scanner. fenshot sagt dir, wenn eine Erkennung unsicher ist, und das Brett, das es anzeigt, ist ein Editor: eine Figur verschieben, eine wegnehmen oder eine hinzufügen, direkt neben deinem Bild. Wie oft es richtig liegt, gemessen an echten Bildern und mit klar benannten Schwachstellen, steht auf der <a href=\"/accuracy/\">Seite zur Genauigkeit</a>.",
+  "ab3fe575ff": "Schach-PDF-Reader: jedes Diagramm deines Buchs spielen | fenshot",
+  "4cd0555f29": "Lies Schachbücher im Browser. fenshot findet jedes Diagramm im PDF; ein Klick, und du spielst es neben der Seite. Kostenlos, Open Source, ohne Upload.",
+  "bc9f671e10": "fenshot: Schachbuch lesen, jedes Diagramm spielen",
+  "5cad0e2674": "Öffne ein Schach-PDF: Jedes Diagramm wird gefunden, und ein Klick stellt es auf ein Brett neben der Seite. Läuft im Browser, kostenlos und Open Source.",
+  "b706b65e5d": "Ein Schachbuch, das du spielen kannst",
+  "5b9842b97b": "Öffne ein Schachbuch als PDF und lies es hier. fenshot findet die Diagramme auf jeder Seite; klick eins an, und die Stellung öffnet sich auf einem Brett neben der Seite, mit legalen Zügen und Stockfish, wenn du willst. Spiel die Züge, über die der Autor schreibt, nimm sie zurück und lies weiter.",
+  "994d23b0df": "Deine Bücher bleiben auf deinem Gerät",
+  "34e2a06c64": "Das Buch wird in deinem Browser gelesen und auf diesem Gerät gespeichert, so öffnet es sich wieder auf der Seite, auf der du aufgehört hast. Es wird nie hochgeladen. Du kannst ein Buch jederzeit umbenennen oder entfernen.",
+  "3f262ade16": "Welche Bücher funktionieren",
+  "1a509c16e6": "Bücher, die als digitale PDFs erstellt wurden, lassen sich am besten lesen. Scans alter gedruckter Bücher sind schwieriger: Wenn ein Diagramm nicht sicher gelesen werden kann, zieh einen Rahmen darum oder bau die Stellung neben der Seite von Hand auf.",
+  "0ae1c4855c": "<a href=\"/\" style=\"color:#f59e0b\">Stattdessen eine Stellung aus einem Screenshot lesen</a>"
 }

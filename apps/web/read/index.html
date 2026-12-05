@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chess PDF reader: play every diagram of your book | fenshot</title>
+    <meta
+      name="description"
+      content="Read a chess book in your browser. fenshot finds every diagram in the PDF; click one and play it on a board beside the page. Free, open source, and your book is never uploaded."
+    />
+    <link rel="canonical" href="https://fenshot.com/read/" />
+    <link rel="icon" href="../favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="fenshot" />
+    <meta property="og:title" content="fenshot: read a chess book, play every diagram" />
+    <meta
+      property="og:description"
+      content="Open a chess PDF: every diagram is found, and a click puts it on a board beside the page. Runs in your browser, free and open source."
+    />
+    <meta property="og:url" content="https://fenshot.com/read/" />
+    <meta property="og:image" content="https://fenshot.com/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>(function(){var R="https://kibitzo.com/api/op/fenshot";function s(n,p){try{var b=JSON.stringify({name:n,properties:p||{}});if(navigator.sendBeacon&&navigator.sendBeacon(R,new Blob([b],{type:"text/plain"})))return;fetch(R,{method:"POST",body:b,mode:"cors",keepalive:true,headers:{"content-type":"text/plain"}}).catch(function(){})}catch(e){}}window.fenshotTrack=s;s("screen_view",{__path:location.pathname+location.search,__referrer:document.referrer,__title:document.title.slice(0,120)});document.addEventListener("click",function(e){var el=e.target&&e.target.closest&&e.target.closest("[data-track]");if(!el)return;var p={};for(var k in el.dataset){if(k.indexOf("track")===0&&k!=="track")p[k.charAt(5).toLowerCase()+k.slice(6)]=el.dataset[k]}s(el.dataset.track,p)},true)})();</script>
+  </head>
+  <body>
+    <div id="root" style="min-height:100vh"></div>
+
+    <section id="seo-content" style="max-width:720px;margin:0 auto;padding:48px 20px 64px;color:#cbd5e1;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.65;font-size:16px">
+      <h2 style="color:#f8fafc;font-size:22px;margin:0 0 12px">A chess book you can play</h2>
+      <p>Open a chess book as a PDF and read it here. fenshot finds the diagrams on every page; click one and the position opens on a board beside the page, with legal moves, and Stockfish when you want it. Play the moves the author writes about, take them back, and go on reading.</p>
+      <h2 style="color:#f8fafc;font-size:22px;margin:32px 0 12px">Your books stay on your device</h2>
+      <p>The book is read inside your browser and kept on this device, so it opens again on the page where you stopped. It is never uploaded. You can rename a book or remove it at any time.</p>
+      <h2 style="color:#f8fafc;font-size:22px;margin:32px 0 12px">Which books work</h2>
+      <p>Books made as digital PDFs read best. Scans of old printed books are harder: when a diagram cannot be read surely, draw a box around it, or set the position up by hand beside the page.</p>
+      <p><a href="/" style="color:#f59e0b">Read a position from a screenshot instead</a></p>
+    </section>
+
+    <script type="module" src="/src/read/main.tsx"></script>
+  </body>
+</html>

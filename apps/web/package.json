@@ -4,20 +4,21 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "predev": "node scripts/sync-ort.mjs",
+    "predev": "node scripts/sync-ort.mjs && node scripts/sync-pdfjs.mjs",
     "dev": "vite",
-    "prebuild": "node scripts/sync-ort.mjs",
+    "prebuild": "node scripts/sync-ort.mjs && node scripts/sync-pdfjs.mjs",
     "build": "tsc -p tsconfig.json --noEmit && vite build && node scripts/i18n-build.mjs",
     "preview": "vite preview",
     "i18n:extract": "node scripts/i18n-extract.mjs",
     "i18n:check": "node scripts/i18n-check.mjs",
-    "smoke": "node scripts/smoke.mjs"
+    "smoke": "node scripts/smoke.mjs && node scripts/smoke-read.mjs"
   },
   "dependencies": {
     "@kibitzo/lightsquare": "0.1.8",
     "@scoriiu/fenshot": "^0.1.0",
     "chess.js": "^1.0.0",
     "onnxruntime-web": "1.26.0",
+    "pdfjs-dist": "6.5.438",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },

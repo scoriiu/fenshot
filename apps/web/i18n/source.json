@@ -1942,5 +1942,82 @@
     "pages": [
       "/photo-of-chess-board-to-fen/"
     ]
+  },
+  "ab3fe575ff": {
+    "text": "Chess PDF reader: play every diagram of your book | fenshot",
+    "kind": "title",
+    "pages": [
+      "/read/"
+    ]
+  },
+  "4cd0555f29": {
+    "text": "Read a chess book in your browser. fenshot finds every diagram in the PDF; click one and play it on a board beside the page. Free, open source, and your book is never uploaded.",
+    "kind": "description",
+    "pages": [
+      "/read/"
+    ]
+  },
+  "bc9f671e10": {
+    "text": "fenshot: read a chess book, play every diagram",
+    "kind": "meta",
+    "pages": [
+      "/read/"
+    ]
+  },
+  "5cad0e2674": {
+    "text": "Open a chess PDF: every diagram is found, and a click puts it on a board beside the page. Runs in your browser, free and open source.",
+    "kind": "meta",
+    "pages": [
+      "/read/"
+    ]
+  },
+  "b706b65e5d": {
+    "text": "A chess book you can play",
+    "kind": "text",
+    "pages": [
+      "/read/"
+    ]
+  },
+  "5b9842b97b": {
+    "text": "Open a chess book as a PDF and read it here. fenshot finds the diagrams on every page; click one and the position opens on a board beside the page, with legal moves, and Stockfish when you want it. Play the moves the author writes about, take them back, and go on reading.",
+    "kind": "text",
+    "pages": [
+      "/read/"
+    ]
+  },
+  "994d23b0df": {
+    "text": "Your books stay on your device",
+    "kind": "text",
+    "pages": [
+      "/read/"
+    ]
+  },
+  "34e2a06c64": {
+    "text": "The book is read inside your browser and kept on this device, so it opens again on the page where you stopped. It is never uploaded. You can rename a book or remove it at any time.",
+    "kind": "text",
+    "pages": [
+      "/read/"
+    ]
+  },
+  "3f262ade16": {
+    "text": "Which books work",
+    "kind": "text",
+    "pages": [
+      "/read/"
+    ]
+  },
+  "1a509c16e6": {
+    "text": "Books made as digital PDFs read best. Scans of old printed books are harder: when a diagram cannot be read surely, draw a box around it, or set the position up by hand beside the page.",
+    "kind": "text",
+    "pages": [
+      "/read/"
+    ]
+  },
+  "0ae1c4855c": {
+    "text": "<a href=\"/\" style=\"color:#f59e0b\">Read a position from a screenshot instead</a>",
+    "kind": "text",
+    "pages": [
+      "/read/"
+    ]
   }
 }

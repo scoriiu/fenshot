@@ -8,7 +8,9 @@ import { parseHtml, walk } from "./i18n-lib.mjs";
 const WEB = new URL("..", import.meta.url).pathname;
 
 export function englishPages() {
-  const pages = [{ path: "/", file: join(WEB, "index.html") }];
+  // The two React apps keep their English page beside their script (index.html, read/index.html); the rest are
+  // static pages in public/.
+  const pages = [{ path: "/", file: join(WEB, "index.html") }, { path: "/read/", file: join(WEB, "read", "index.html") }];
   for (const d of readdirSync(join(WEB, "public"), { withFileTypes: true })) {
     const f = join(WEB, "public", d.name, "index.html");
     if (d.isDirectory() && existsSync(f)) pages.push({ path: `/${d.name}/`, file: f });
