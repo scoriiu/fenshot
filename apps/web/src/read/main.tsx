@@ -1,8 +1,8 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { createRecognizer } from "@scoriiu/fenshot";
-import { BookReader, type ReaderHost } from "@scoriiu/fenshot/reader";
-import "@scoriiu/fenshot/reader.css";
+import { BookReader, type ReaderHost } from "@kibitzo/chess-book-reader";
+import "@kibitzo/chess-book-reader/reader.css";
 import workerSrc from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 import ortMjsUrl from "../ort/ort-wasm-simd-threaded.mjs?url";
 import ortWasmUrl from "../ort/ort-wasm-simd-threaded.wasm?url";
@@ -14,7 +14,7 @@ import { BoardPanel } from "./BoardPanel";
 import "../app.css";
 import "./read.css";
 
-/** fenshot.com/read: the reader (@scoriiu/fenshot/reader) with fenshot's header, words, board and counting. */
+/** fenshot.com/read: the reader (@kibitzo/chess-book-reader) with fenshot's header, words, board and counting. */
 const lang = currentLang();
 const fill = (s: string, vars?: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (m, v: string) => (vars && v in vars ? String(vars[v]) : m));
 

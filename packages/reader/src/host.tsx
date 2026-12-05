@@ -1,5 +1,5 @@
 import { createContext, useContext, type ComponentType, type ReactNode } from "react";
-import type { Recognizer } from "../recognize";
+import type { Recognizer } from "@scoriiu/fenshot";
 import type { Diagram } from "./store";
 
 /**

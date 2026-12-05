@@ -9,7 +9,7 @@
     "skipLibCheck": true,
     "noEmit": true,
     "isolatedModules": true,
-    "paths": { "@scoriiu/fenshot/reader": ["../../packages/fenshot/src/reader/index.ts"] }
+    "paths": { "@kibitzo/chess-book-reader": ["../../packages/reader/src/index.ts"] }
   },
   "include": ["src"]
 }

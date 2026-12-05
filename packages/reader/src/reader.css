@@ -1,4 +1,4 @@
-/* @scoriiu/fenshot/reader: the library and the book reader. The site sets the look through the --fsr-* variables
+/* @kibitzo/chess-book-reader: the library and the book reader. The site sets the look through the --fsr-* variables
    (the defaults are fenshot.com's) and places the reader with --fsr-inset (fixed, the whole window by default).
    The board beside the page is the site's own (ReaderHost.BoardPanel): its styles are the site's too. */
 :where(.fsr-library, .rd) {

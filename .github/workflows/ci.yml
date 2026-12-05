@@ -17,6 +17,7 @@ jobs:
       - run: npm ci
       - run: npm run build -w @scoriiu/fenshot
       - run: npm test -w @scoriiu/fenshot
+      - run: npm run build -w @kibitzo/chess-book-reader
       - run: npm run build -w web
       - run: npm run build -w extension
       - run: npm test -w extension

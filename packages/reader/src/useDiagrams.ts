@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from "react";
-import { flipPlacement } from "../fen";
+import { flipPlacement } from "@scoriiu/fenshot";
 import { useReaderHost } from "./host";
 import { FINDER, findDiagrams, readAt, readBox } from "./find";
 import type { Box, Point } from "./PageView";
