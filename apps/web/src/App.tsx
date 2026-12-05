@@ -9,7 +9,7 @@ import {
 } from "@scoriiu/fenshot";
 import { BLACK, Board, SpareRow, WHITE, type BoardHandle, type Tool } from "./Board";
 import { homeOf, useT } from "./i18n";
-import { handOver } from "@scoriiu/fenshot-reader";
+import { handOver } from "@scoriiu/fenshot/reader";
 import { LanguagePicker } from "./LanguagePicker";
 import { DemoVideo, NewBadge, readerIsNew } from "./Demo";
 // src/ort/ is synced from onnxruntime-web by scripts/sync-ort.mjs

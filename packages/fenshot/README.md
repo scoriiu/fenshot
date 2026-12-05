@@ -87,6 +87,29 @@ Compose a full analyzable FEN from a bare placement. Castling rights are inferre
 
 `findChessboardCorners`, `snapCorners`, `extractTiles`, `rgbaToGray`, `probsToPlacement`, `flipPlacement` are all exported for custom pipelines (e.g. Node with a raster library instead of canvas).
 
+## A chess-book reader, for React
+
+`@scoriiu/fenshot/reader` opens a chess book (PDF) in the browser, finds and reads every diagram in it, and puts
+the one the reader clicks on a board beside the page. The book stays on the device (IndexedDB). It runs
+[fenshot.com/read](https://fenshot.com/read/) and [kibitzo.com/read](https://kibitzo.com/read); each site gives
+its own words and board through `ReaderHost`. It needs `react` and `pdfjs-dist` (optional peers: the recognizer
+alone does not).
+
+```tsx
+import { createRecognizer } from "@scoriiu/fenshot";
+import { BookReader, englishWords, type ReaderHost } from "@scoriiu/fenshot/reader";
+import "@scoriiu/fenshot/reader.css";
+
+const host: ReaderHost = {
+  recognizer: createRecognizer({ modelUrl, wasmPaths }),
+  pdf: { workerSrc: "/pdfjs/pdf.worker.min.mjs", assets: "/pdfjs/" }, // pdfjs-dist's worker and its wasm/, cmaps/, standard_fonts/, iccs/
+  t: englishWords,
+  BoardPanel: MyBoard, // ({ picked: { page, diagram }, onClose }) => your board
+};
+
+<BookReader host={host} />;
+```
+
 ## How it works, and why it reads book diagrams
 
 1. **Detection** is a TypeScript port of `chessboard_finder.py` from [Elucidation/tensorflow_chessbot](https://github.com/Elucidation/tensorflow_chessbot) (MIT): board edges produce evenly spaced gradient peaks; find the 7-line arithmetic sequence, pick the sub-grid that best matches an ideal checkerboard. One measured deviation: the reference's scale-dependent noise pre-gate is removed, it rejected page-wide screenshots whose board spans a small part of the frame, and against our fixture corpus it rejected nothing the sequence search did not already reject.

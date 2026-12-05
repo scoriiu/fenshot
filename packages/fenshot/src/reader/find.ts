@@ -7,7 +7,9 @@
  * Measured 2026-12-05 on a modern typeset book (41 pages): a board found on 37, every one read with all squares
  * at 75% or more. An old scanned printing reads far worse; such a read opens in the editor to be checked.
  */
-import { boardness, findBlurredBoardCandidates, findChessboardCorners, rgbaToGray, snapCorners, type BoardCorners, type GrayImage, type Recognizer } from "@scoriiu/fenshot";
+import { boardness, findBlurredBoardCandidates, findChessboardCorners, snapCorners, type BoardCorners, type GrayImage } from "../detect";
+import type { Recognizer } from "../recognize";
+import { rgbaToGray } from "../tiles";
 import type { Diagram } from "./store";
 
 type Rect = [x: number, y: number, w: number, h: number];

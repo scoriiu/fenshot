@@ -4,8 +4,7 @@ This repo holds the open-source fenshot projects (MIT):
 
 | Path | What |
 |------|------|
-| `packages/fenshot` | The recognizer: chess screenshot in, FEN out (npm `@scoriiu/fenshot`) |
-| `packages/reader` | The chess-book reader (npm `@scoriiu/fenshot-reader`): library, pages, diagram search; the board beside the page is the site's own. Used by fenshot.com/read and kibitzo.com/read |
+| `packages/fenshot` | The recognizer: chess screenshot in, FEN out (npm `@scoriiu/fenshot`), and the chess-book reader for React (`@scoriiu/fenshot/reader`, `src/reader/`): library, pages, diagram search; the board beside the page is the site's own. Used by fenshot.com/read and kibitzo.com/read |
 | `apps/web` | fenshot.com, in 16 languages: the scanner (`/`) and the chess-book reader (`/read/`: the package with fenshot's header, words and board, `src/read/`) |
 | `apps/extension` | The browser extension (Chrome, Firefox, Edge) |
 | `tools/benchmark` | The public accuracy benchmark behind fenshot.com/accuracy/ |
@@ -25,14 +24,14 @@ This repo holds the open-source fenshot projects (MIT):
   false claims about competitors or about features fenshot does not have.
 - **A push to `main` deploys fenshot.com** (GitHub Pages). Work locally until
   the change is meant to go live.
-- **The book reader (`packages/reader`, served at `/read/` and on kibitzo.com/read) is ONE implementation:**
+- **The book reader (`packages/fenshot/src/reader`, served at `/read/` and on kibitzo.com/read) is ONE implementation:**
   never copy it into a site; a site gives its words, board and look through `ReaderHost`. fenshot.com builds
-  it from source (vite alias); Kibitzo takes the published version (`reader-v*` tags, release-reader.yml).
+  it from source (vite alias); Kibitzo takes the published `@scoriiu/fenshot` (a `v*` tag publishes it, release.yml).
   It keeps a book on the reader's device and nowhere
-  else** (IndexedDB, `packages/reader/src/store.ts`): never upload a book, a page or a
+  else** (IndexedDB, `packages/fenshot/src/reader/store.ts`): never upload a book, a page or a
   position, and count only that something happened (`fenshotTrack`), never
   what. It shows a read only when the model is sure enough (`readable` and
-  `SURE` in `packages/reader/src/find.ts`): on a print the model does not know it
+  `SURE` in `packages/fenshot/src/reader/find.ts`): on a print the model does not know it
   answers with scattered pieces, and the reader is offered an empty board to
   set up by hand instead. The engine is off until the reader turns it on (in
   a book of exercises its arrow is the answer). The whole book is searched

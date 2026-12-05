@@ -10,7 +10,7 @@ import "@kibitzo/lightsquare/pieces/kibitzo.css";
 import { BLACK, Board, SpareRow, WHITE, type BoardHandle, type Tool } from "../Board";
 import { useT } from "../i18n";
 import { scoreText, watch, type Thought } from "./engine";
-import type { BoardPanelProps } from "@scoriiu/fenshot-reader";
+import type { BoardPanelProps } from "@scoriiu/fenshot/reader";
 
 /**
  * A diagram of the book as a board to play on: legal moves only, a move taken back, the diagram again, the board

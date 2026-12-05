@@ -1,7 +1,7 @@
 {
   "name": "@scoriiu/fenshot",
-  "version": "0.1.6",
-  "description": "Screenshot in, FEN out. Chessboard recognition in the browser: detects the board in any screenshot or book diagram and reads the position with a CNN tile classifier.",
+  "version": "0.1.7",
+  "description": "Screenshot in, FEN out. Chessboard recognition in the browser: detects the board in any screenshot or book diagram and reads the position with a CNN tile classifier. With a chess-book reader for React (@scoriiu/fenshot/reader).",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -10,15 +10,22 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./reader": {
+      "types": "./dist/reader/index.d.ts",
+      "import": "./dist/reader/index.js"
+    },
+    "./reader.css": "./dist/reader/reader.css",
     "./model/chess-tiles-v2.onnx": "./model/chess-tiles-v2.onnx"
   },
   "files": [
     "dist",
     "model"
   ],
-  "sideEffects": false,
+  "sideEffects": [
+    "*.css"
+  ],
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "tsc -p tsconfig.build.json && cp src/reader/reader.css dist/reader/reader.css",
     "test": "vitest run",
     "prepublishOnly": "npm run build && npm run test"
   },
@@ -26,14 +33,18 @@
     "access": "public"
   },
   "peerDependencies": {
-    "onnxruntime-web": ">=1.17.0"
+    "onnxruntime-web": ">=1.17.0",
+    "pdfjs-dist": ">=5",
+    "react": ">=18"
   },
   "devDependencies": {
     "@types/pngjs": "^6.0.5",
     "onnxruntime-web": "1.26.0",
     "pngjs": "^7.0.0",
     "typescript": "^5.6.0",
-    "vitest": "^3.0.0"
+    "vitest": "^3.0.0",
+    "@types/react": "^19.0.0",
+    "pdfjs-dist": "6.5.438"
   },
   "keywords": [
     "chess",
@@ -43,7 +54,10 @@
     "chessboard",
     "recognition",
     "onnx",
-    "lichess"
+    "lichess",
+    "pdf",
+    "chess book",
+    "react"
   ],
   "author": "Kibitzo (https://kibitzo.com)",
   "license": "MIT",
@@ -54,5 +68,13 @@
   "homepage": "https://github.com/scoriiu/fenshot#readme",
   "bugs": {
     "url": "https://github.com/scoriiu/fenshot/issues"
+  },
+  "peerDependenciesMeta": {
+    "pdfjs-dist": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    }
   }
 }
