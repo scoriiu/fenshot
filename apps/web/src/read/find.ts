@@ -14,9 +14,9 @@ type Rect = [x: number, y: number, w: number, h: number];
 /** A read worth showing as a diagram without being asked: every square at least this sure. */
 export const SURE = 0.6;
 /** Raised when the finder finds more than it did: pages it searched before are then searched again. */
-export const FINDER = 4;
+export const FINDER = 5;
 /** A page of exercises holds six or eight diagrams, sometimes twelve. Each look finds one. */
-const MAX_LOOKS = 16;
+const MAX_LOOKS = 24;
 
 /**
  * A read worth opening at all. On a print the model does not know (an old scan with hatched squares) it answers
@@ -160,48 +160,112 @@ function greysOf(page: HTMLCanvasElement, scratch: HTMLCanvasElement): { greys: 
  * 74). A page of text costs about 150 ms this way; asking the model about it cost 400 ms, and three to eight
  * seconds when it was asked again and again.
  */
-function boardOn(page: HTMLCanvasElement, scratch: HTMLCanvasElement): BoardCorners | null {
+function boardOn(page: HTMLCanvasElement, scratch: HTMLCanvasElement, pageW = page.width): BoardCorners | null {
   const seen = greysOf(page, scratch);
   if (!seen) return null;
   const { greys, k } = seen;
   const raw = findChessboardCorners(greys);
   let best: BoardCorners | null = null, score = BOARDLIKE;
   for (const c of [...(raw ? [raw, snapCorners(greys, raw)] : []), ...findBlurredBoardCandidates(greys, [])]) {
-    if (!plausible(c.x0 / k, c.y0 / k, c.x1 / k, c.y1 / k, page.width)) continue;
+    if (!plausible(c.x0 / k, c.y0 / k, c.x1 / k, c.y1 / k, pageW)) continue;
     const b = boardness(greys, c);
     if (b >= score) { best = c; score = b; }
   }
   return best && { x0: best.x0 / k, y0: best.y0 / k, x1: best.x1 / k, y1: best.y1 / k };
 }
 
+type Box = { x0: number; y0: number; x1: number; y1: number };
+
+/**
+ * One look at a region of the page (the whole page, or a window of it): is a board there, and if so what does the
+ * model read. Answers the box to cover before the next look (null when nothing board-like is left) and the
+ * diagram when it read surely. Boxes are in the page's pixels.
+ */
+async function lookIn(recognizer: Recognizer, page: HTMLCanvasElement, [x, y, w, h]: Rect, scratch: HTMLCanvasElement, crop: HTMLCanvasElement): Promise<{ cover: Box; diagram: Diagram | null } | null> {
+  const whole = x === 0 && y === 0 && w === page.width && h === page.height;
+  const region = whole ? page : crop;
+  if (!whole) {
+    crop.width = w;
+    crop.height = h;
+    crop.getContext("2d")?.drawImage(page, x, y, w, h, 0, 0, w, h);
+  }
+  const box = boardOn(region, scratch, page.width);
+  if (!box) return null;
+  const bitmap = await createImageBitmap(region);
+  const r = await recognizer.recognize(bitmap);
+  bitmap.close();
+  const shift = (b: Box): Box => ({ x0: b.x0 + x, y0: b.y0 + y, x1: b.x1 + x, y1: b.y1 + y });
+  const read = r && shift(inPixels(r, w));
+  if (!r || !read || !plausible(read.x0, read.y0, read.x1, read.y1, page.width) || r.minConfidence < SURE) return { cover: shift(box), diagram: null };
+  const { width: pw, height: ph } = page;
+  const d: Diagram = { x0: read.x0 / pw, y0: read.y0 / ph, x1: read.x1 / pw, y1: read.y1 / ph, placement: r.placement, flipped: false, min: r.minConfidence, mean: r.meanConfidence };
+  if (blackMarked(page, read.x0, read.y0, read.x1, read.y1)) d.turn = "b";
+  return { cover: read, diagram: d };
+}
+
+/**
+ * Where more diagrams are likely, from those already found: a book sets its diagrams in rows and columns, all of
+ * one size, so every crossing of a found column with a found row that holds no diagram yet is a place to look.
+ * A page with one diagram, or with all of its grid found, gives none: the common case costs nothing.
+ */
+function gapsIn(found: Diagram[], w: number, h: number): Rect[] {
+  if (found.length < 2) return [];
+  const side = found.map((d) => (d.x1 - d.x0) * w).sort((a, b) => a - b)[found.length >> 1], near = side * 0.25;
+  const lines = (values: number[]) => values.sort((a, b) => a - b).filter((v, i, all) => i === 0 || v - all[i - 1] > near);
+  const out: Rect[] = [];
+  for (const top of lines(found.map((d) => d.y0 * h))) {
+    for (const left of lines(found.map((d) => d.x0 * w))) {
+      if (found.some((d) => Math.abs(d.x0 * w - left) <= near && Math.abs(d.y0 * h - top) <= near)) continue;
+      const room = side * 0.18, x = Math.max(0, Math.round(left - room)), y = Math.max(0, Math.round(top - room));
+      out.push([x, y, Math.min(w - x, Math.round(side + 2 * room)), Math.min(h - y, Math.round(side + 2 * room))]);
+    }
+  }
+  return out;
+}
+
 /**
  * Every diagram of a page that reads surely, told one by one as it is found (`onFound`). A look asks first whether
- * anything on the page looks like a board (boardOn); only then the model reads it. What was looked at is covered,
- * and the page is looked at again. The page's canvas is drawn over: pass a copy.
+ * anything looks like a board (boardOn); only then the model reads. What was looked at is covered and the page is
+ * looked at again. On a page of several diagrams the look at the whole page can stop seeing the rest once some are
+ * covered (measured 2026-12-05: 2 of a page's 4, a book of exercises in two columns), so the places where the
+ * found ones leave a gap in their rows and columns are then looked at one by one (gapsIn). Looking at every part
+ * of every such page instead found the same diagrams and took four times as long (325 s against 83 s on a book
+ * of 187 pages). The page's canvas is drawn over: pass a copy.
  */
 export async function findDiagrams(recognizer: Recognizer, page: HTMLCanvasElement, onFound?: (d: Diagram) => void): Promise<Diagram[]> {
   const { width: w, height: h } = page;
   const pen = page.getContext("2d");
-  const scratch = document.createElement("canvas");
+  if (!pen) return [];
+  const scratch = document.createElement("canvas"), crop = document.createElement("canvas");
   const found: Diagram[] = [];
-  for (let look = 0; pen && look < MAX_LOOKS; look++) {
-    let box = boardOn(page, scratch);
-    if (!box) break;
-    const bitmap = await createImageBitmap(page);
-    const r = await recognizer.recognize(bitmap);
-    bitmap.close();
-    const read = r && inPixels(r, w);
-    if (r && read && plausible(read.x0, read.y0, read.x1, read.y1, w) && r.minConfidence >= SURE) {
-      const d: Diagram = { x0: read.x0 / w, y0: read.y0 / h, x1: read.x1 / w, y1: read.y1 / h, placement: r.placement, flipped: false, min: r.minConfidence, mean: r.meanConfidence };
-      if (blackMarked(page, read.x0, read.y0, read.x1, read.y1)) d.turn = "b";
-      found.push(d);
-      onFound?.(d);
-      box = read;
+  let looks = 0;
+  const search = async (rect: Rect, tries: number) => {
+    for (let i = 0; i < tries && looks < MAX_LOOKS; i++, looks++) {
+      const seen = await lookIn(recognizer, page, rect, scratch, crop);
+      if (!seen) return;
+      const d = seen.diagram;
+      if (d && !found.some((f) => overlap(f, d) > 0.5)) {
+        found.push(d);
+        onFound?.(d);
+      }
+      // Cover what was read, or the board that could not be, and look again for another.
+      const { cover } = seen, pad = (cover.x1 - cover.x0) * 0.05;
+      pen.fillStyle = "#fff";
+      pen.fillRect(cover.x0 - pad, cover.y0 - pad, cover.x1 - cover.x0 + 2 * pad, cover.y1 - cover.y0 + 2 * pad);
     }
-    // Cover what was read, or the board that could not be, and look again for another.
-    const pad = (box.x1 - box.x0) * 0.05;
-    pen.fillStyle = "#fff";
-    pen.fillRect(box.x0 - pad, box.y0 - pad, box.x1 - box.x0 + 2 * pad, box.y1 - box.y0 + 2 * pad);
+  };
+  await search([0, 0, w, h], MAX_LOOKS);
+  // A gap that is filled can open another (a third row found through its second column), so ask again, a few times.
+  for (let round = 0; round < 3; round++) {
+    const before = found.length;
+    for (const rect of gapsIn(found, w, h)) await search(rect, 1);
+    if (found.length === before) break;
   }
   return found.sort((a, b) => a.y0 - b.y0 || a.x0 - b.x0);
+}
+
+/** How much of the smaller of two diagrams the other covers, 0..1. */
+function overlap(a: Box, b: Box): number {
+  const x = Math.max(0, Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0)), y = Math.max(0, Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0));
+  return (x * y) / Math.min((a.x1 - a.x0) * (a.y1 - a.y0), (b.x1 - b.x0) * (b.y1 - b.y0));
 }

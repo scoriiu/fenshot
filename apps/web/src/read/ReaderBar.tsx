@@ -55,12 +55,13 @@ function DiagramNav({ total, index, searched, pages, onStep }: DiagramNavProps) 
   const about = finding ? t("readFinding", { done: searched, pages }) : t("readDiagrams", { n: total });
   return (
     <div className={`rd-nav ${finding ? "finding" : ""}`} title={about} data-testid="read-nav">
-      <button type="button" className="rd-icon" onClick={() => onStep(-1)} disabled={!total || index === 0} aria-label={t("readDiagramPrev")} data-testid="read-nav-prev"><Icon d="M15 6l-6 6 6 6" /></button>
-      <span className="rd-nav-count" aria-label={about} data-testid="read-nav-count">
+      <button type="button" className="rd-icon" onClick={() => onStep(-1)} disabled={!total} aria-label={t("readDiagramPrev")} data-testid="read-nav-prev"><Icon d="M15 6l-6 6 6 6" /></button>
+      {/* As wide as "22 / 22" from the start: the arrows do not move while the reader steps through. */}
+      <span className="rd-nav-count" style={{ minWidth: `calc(${String(total).length * 2 + 3.4}ch + 21px)` }} aria-label={about} data-testid="read-nav-count">
         <svg viewBox="0 0 24 24" aria-hidden><rect x="3.5" y="3.5" width="17" height="17" rx="2.5" fill="none" stroke="currentColor" strokeWidth="1.8" /><path d="M3.5 3.5h8.5v8.5H3.5zM12 12h8.5v8.5H12z" fill="currentColor" opacity="0.55" /></svg>
         {index >= 0 ? <><b>{index + 1}</b><i>/ {total}</i></> : <b>{total}</b>}
       </span>
-      <button type="button" className="rd-icon" onClick={() => onStep(1)} disabled={!total || index === total - 1} aria-label={t("readDiagramNext")} data-testid="read-nav-next"><Icon d="M9 6l6 6-6 6" /></button>
+      <button type="button" className="rd-icon" onClick={() => onStep(1)} disabled={!total} aria-label={t("readDiagramNext")} data-testid="read-nav-next"><Icon d="M9 6l6 6-6 6" /></button>
       {finding && <span className="rd-nav-progress" aria-hidden><span style={{ width: `${(searched / pages) * 100}%` }} /></span>}
     </div>
   );

@@ -462,6 +462,7 @@ body.reading #seo-content {
   align-items: center;
   gap: 6px;
   min-width: 44px;
+  box-sizing: content-box;
   justify-content: center;
   padding: 0 4px;
   color: #f1f5f9;

@@ -20,10 +20,11 @@ const EMPTY = "8/8/8/8/8/8/8/8";
 
 /** The diagram to go to from where the reader is: from the open one, else from the page he is reading. */
 function stepFrom(all: Spot[], index: number, page: number, step: -1 | 1): Spot | undefined {
-  if (index >= 0) return all[index + step];
-  if (step > 0) return all.find((s) => s.page >= page);
+  // Round the book: before the first is the last, after the last the first.
+  if (index >= 0) return all[(index + step + all.length) % all.length];
+  if (step > 0) return all.find((s) => s.page >= page) ?? all[0];
   const before = all.filter((s) => s.page <= page);
-  return before.filter((s) => s.page < page).at(-1) ?? before.at(-1);
+  return before.filter((s) => s.page < page).at(-1) ?? before.at(-1) ?? all.at(-1);
 }
 
 export function Reader({ book, doc, onLibrary, onProgress }: { book: Book; doc: Doc; onLibrary(): void; onProgress(page: number): void }) {
