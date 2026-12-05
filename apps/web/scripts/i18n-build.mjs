@@ -69,8 +69,8 @@ function isPagePath(href) {
 
 const missing = new Map();
 /** Pages whose translations are still being written: their language versions fall back to English instead of
- *  stopping the build. Empty this list when they land (the book reader shipped in English first, 2026-12-05). */
-const PROVISIONAL = ["/read/"];
+ *  stopping the build. Keep it empty; a page goes here only for the hours until its translations land. */
+const PROVISIONAL = [];
 
 /** Structured data names the page it describes: its own URL and language
  *  (AI search and rich results attribute facts per URL). The English

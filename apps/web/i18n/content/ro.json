@@ -266,5 +266,16 @@
   "68e26dcd7f": "Dacă scanezi des poziții, <a href=\"/extension/\">extensia de browser fenshot</a> citește tabla direct de pe pagină dintr-un clic, fără captură de ecran: videoclipuri, articole, studii și partide întregi acolo unde pagina arată mutările.",
   "107d8b5e3a": "<a href=\"/best-move-from-chess-screenshot/\">Cea mai bună mutare dintr-o captură de ecran de șah</a>: scanează poziția, apoi întreabă motorul",
   "572804c6f2": "O singură piesă pe câmpul greșit și cea mai bună mutare este alta. De aceea fenshot îți arată mai întâi tabla pe care a citit-o, te avertizează când nu e sigur de un câmp și te lasă s-o corectezi pe loc: muți o piesă, scoți una, adaugi una.",
-  "515408b57b": "Un scaner care greșește în tăcere e mai rău decât niciun scaner. fenshot îți spune când o citire e îndoielnică, iar tabla pe care o arată este un editor: muți o piesă, scoți una sau adaugi una, chiar lângă imaginea ta. Cât de des are dreptate, măsurat pe imagini reale și cu punctele slabe numite, găsești pe <a href=\"/accuracy/\">pagina de precizie</a>."
+  "515408b57b": "Un scaner care greșește în tăcere e mai rău decât niciun scaner. fenshot îți spune când o citire e îndoielnică, iar tabla pe care o arată este un editor: muți o piesă, scoți una sau adaugi una, chiar lângă imaginea ta. Cât de des are dreptate, măsurat pe imagini reale și cu punctele slabe numite, găsești pe <a href=\"/accuracy/\">pagina de precizie</a>.",
+  "ab3fe575ff": "Cititor PDF de șah: joacă fiecare diagramă din carte | fenshot",
+  "4cd0555f29": "Citește o carte de șah în browser. fenshot găsește fiecare diagramă din PDF; un clic și o joci lângă pagină. Gratuit, open source, cartea nu e încărcată niciodată.",
+  "bc9f671e10": "fenshot: citește o carte de șah, joacă fiecare diagramă",
+  "5cad0e2674": "Deschide un PDF de șah: fiecare diagramă e găsită, iar un clic o pune pe o tablă lângă pagină. Rulează în browser, gratuit și open source.",
+  "b706b65e5d": "O carte de șah pe care o poți juca",
+  "5b9842b97b": "Deschide o carte de șah în format PDF și citește-o aici. fenshot găsește diagramele de pe fiecare pagină; dai clic pe una și poziția se deschide pe o tablă lângă pagină, cu mutări legale și cu Stockfish când ai nevoie de el. Joacă mutările despre care scrie autorul, ia-le înapoi și citește mai departe.",
+  "994d23b0df": "Cărțile tale rămân pe dispozitivul tău",
+  "34e2a06c64": "Cartea e citită în browser și păstrată pe acest dispozitiv, așa că se redeschide la pagina unde te-ai oprit. Nu este încărcată niciodată. Poți redenumi sau șterge o carte oricând.",
+  "3f262ade16": "Ce cărți merg",
+  "1a509c16e6": "Cel mai bine se citesc cărțile făcute ca PDF-uri digitale. Scanările cărților tipărite vechi sunt mai grele: când o diagramă nu poate fi citită cu siguranță, desenează un chenar în jurul ei sau așază poziția de mână lângă pagină.",
+  "0ae1c4855c": "<a href=\"/\" style=\"color:#f59e0b\">Sau citește o poziție dintr-o captură de ecran</a>"
 }

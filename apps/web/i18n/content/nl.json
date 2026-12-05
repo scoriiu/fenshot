@@ -266,5 +266,16 @@
   "68e26dcd7f": "Scan je vaak stellingen, dan leest de <a href=\"/extension/\">fenshot-browserextensie</a> het bord met één klik rechtstreeks van de pagina, zonder screenshot: video's, artikelen, studies, en hele partijen als de pagina de zetten toont.",
   "107d8b5e3a": "<a href=\"/best-move-from-chess-screenshot/\">Beste zet uit een schaakscreenshot</a>: scan de stelling en vraag het de engine",
   "572804c6f2": "Eén stuk op het verkeerde veld en de beste zet is een andere zet. Daarom laat fenshot je eerst het bord zien dat het gelezen heeft, waarschuwt het als het over een veld twijfelt, en laat het je de fout ter plekke herstellen: verplaats een stuk, haal er een weg, zet er een bij.",
-  "515408b57b": "Een scanner die ongemerkt fout zit, is erger dan geen scanner. fenshot zegt het als een herkenning twijfelachtig is, en het bord dat het toont is een editor: verplaats een stuk, haal er een weg of zet er een bij, direct naast je afbeelding. Hoe vaak het goed zit, gemeten op echte afbeeldingen en met de zwakke plekken bij naam genoemd, staat op de <a href=\"/accuracy/\">nauwkeurigheidspagina</a>."
+  "515408b57b": "Een scanner die ongemerkt fout zit, is erger dan geen scanner. fenshot zegt het als een herkenning twijfelachtig is, en het bord dat het toont is een editor: verplaats een stuk, haal er een weg of zet er een bij, direct naast je afbeelding. Hoe vaak het goed zit, gemeten op echte afbeeldingen en met de zwakke plekken bij naam genoemd, staat op de <a href=\"/accuracy/\">nauwkeurigheidspagina</a>.",
+  "ab3fe575ff": "Schaak-PDF-lezer: speel elk diagram uit je boek | fenshot",
+  "4cd0555f29": "Lees een schaakboek in je browser. fenshot vindt elk diagram in de PDF; klik en speel het op een bord naast de pagina. Gratis, open source, je boek wordt nooit geüpload.",
+  "bc9f671e10": "fenshot: lees een schaakboek, speel elk diagram",
+  "5cad0e2674": "Open een schaak-PDF: elk diagram wordt gevonden, en één klik zet het op een bord naast de pagina. Draait in je browser, gratis en open source.",
+  "b706b65e5d": "Een schaakboek dat je kunt spelen",
+  "5b9842b97b": "Open een schaakboek als PDF en lees het hier. fenshot vindt de diagrammen op elke pagina; klik er een aan en de stelling opent op een bord naast de pagina, met legale zetten, en Stockfish als je die wilt. Speel de zetten waar de auteur over schrijft, neem ze terug en lees verder.",
+  "994d23b0df": "Je boeken blijven op je apparaat",
+  "34e2a06c64": "Het boek wordt in je browser gelezen en op dit apparaat bewaard, dus het opent weer op de pagina waar je gebleven was. Het wordt nooit geüpload. Je kunt een boek op elk moment een andere naam geven of verwijderen.",
+  "3f262ade16": "Welke boeken werken",
+  "1a509c16e6": "Boeken die als digitale PDF gemaakt zijn, lezen het best. Scans van oude gedrukte boeken zijn lastiger: als een diagram niet zeker gelezen kan worden, trek je er een kader omheen of zet je de stelling zelf op naast de pagina.",
+  "0ae1c4855c": "<a href=\"/\" style=\"color:#f59e0b\">Lees liever een stelling uit een screenshot</a>"
 }

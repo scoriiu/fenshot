@@ -266,5 +266,16 @@
   "68e26dcd7f": "Jeśli często skanujesz pozycje, <a href=\"/extension/\">rozszerzenie przeglądarki fenshot</a> odczyta szachownicę prosto ze strony jednym kliknięciem, bez zrzutu ekranu: filmy, artykuły, studia, a także całe partie tam, gdzie strona pokazuje ruchy.",
   "107d8b5e3a": "<a href=\"/best-move-from-chess-screenshot/\">Najlepszy ruch ze zrzutu ekranu szachowego</a>: zeskanuj pozycję, a potem zapytaj silnik",
   "572804c6f2": "Jedna bierka na złym polu i najlepszy ruch jest już innym ruchem. Dlatego fenshot najpierw pokazuje ci szachownicę, którą odczytał, ostrzega, gdy nie jest pewny jakiegoś pola, i pozwala poprawić ją od razu na miejscu: przesuń bierkę, zdejmij którąś, dodaj nową.",
-  "515408b57b": "Skaner, który myli się po cichu, jest gorszy niż brak skanera. fenshot mówi ci, gdy odczyt jest wątpliwy, a szachownica, którą pokazuje, jest edytorem: przesuń bierkę, zdejmij którąś albo dodaj nową, tuż obok twojego obrazu. Jak często ma rację, zmierzone na prawdziwych obrazach i z nazwanymi słabymi punktami, znajdziesz na <a href=\"/accuracy/\">stronie o dokładności</a>."
+  "515408b57b": "Skaner, który myli się po cichu, jest gorszy niż brak skanera. fenshot mówi ci, gdy odczyt jest wątpliwy, a szachownica, którą pokazuje, jest edytorem: przesuń bierkę, zdejmij którąś albo dodaj nową, tuż obok twojego obrazu. Jak często ma rację, zmierzone na prawdziwych obrazach i z nazwanymi słabymi punktami, znajdziesz na <a href=\"/accuracy/\">stronie o dokładności</a>.",
+  "ab3fe575ff": "Czytnik szachowych PDF: rozegraj każdy diagram z książki | fenshot",
+  "4cd0555f29": "Czytaj książkę szachową w przeglądarce. fenshot znajduje każdy diagram w PDF; kliknij i graj na szachownicy obok strony. Za darmo, open source, książka nie jest wysyłana.",
+  "bc9f671e10": "fenshot: czytaj książkę szachową, rozgrywaj każdy diagram",
+  "5cad0e2674": "Otwórz szachowy PDF: każdy diagram zostaje znaleziony, a jedno kliknięcie stawia go na szachownicy obok strony. Działa w przeglądarce, za darmo i open source.",
+  "b706b65e5d": "Książka szachowa, w którą możesz zagrać",
+  "5b9842b97b": "Otwórz książkę szachową w PDF i czytaj ją tutaj. fenshot znajduje diagramy na każdej stronie; kliknij jeden, a pozycja otworzy się na szachownicy obok strony, z legalnymi ruchami i z silnikiem Stockfish, kiedy go potrzebujesz. Zagraj ruchy, o których pisze autor, cofnij je i czytaj dalej.",
+  "994d23b0df": "Twoje książki zostają na twoim urządzeniu",
+  "34e2a06c64": "Książka jest odczytywana w przeglądarce i przechowywana na tym urządzeniu, więc otwiera się znów na stronie, na której przerwano czytanie. Nigdy nie jest wysyłana. W każdej chwili możesz zmienić nazwę książki albo ją usunąć.",
+  "3f262ade16": "Które książki działają",
+  "1a509c16e6": "Najlepiej czytają się książki wydane jako cyfrowe pliki PDF. Skany starych drukowanych książek są trudniejsze: gdy diagramu nie da się pewnie odczytać, zaznacz go ramką albo ustaw pozycję ręcznie obok strony.",
+  "0ae1c4855c": "<a href=\"/\" style=\"color:#f59e0b\">Albo odczytaj pozycję ze zrzutu ekranu</a>"
 }

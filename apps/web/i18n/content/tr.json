@@ -266,5 +266,16 @@
   "68e26dcd7f": "Sık sık pozisyon tarıyorsanız <a href=\"/extension/\">fenshot tarayıcı eklentisi</a> tahtayı ekran görüntüsü almadan, tek tıkla doğrudan sayfadan okur: videolar, makaleler, çalışmalar ve sayfanın hamleleri gösterdiği yerlerde oyunların tamamı.",
   "107d8b5e3a": "<a href=\"/best-move-from-chess-screenshot/\">Satranç ekran görüntüsünden en iyi hamle</a>: pozisyonu tarayın, sonra motora sorun",
   "572804c6f2": "Tek bir taş yanlış karede olsun, en iyi hamle başka bir hamle olur. Bu yüzden fenshot her şeyden önce okuduğu tahtayı size gösterir, bir kareden emin olmadığında uyarır ve hatayı hemen orada düzeltmenize izin verir: bir taşı hareket ettirin, birini kaldırın, bir tane ekleyin.",
-  "515408b57b": "Sessizce yanılan bir tarama aracı, hiç olmamasından daha kötüdür. fenshot bir okuma şüpheli olduğunda bunu size söyler, gösterdiği tahta da bir editördür: bir taşı hareket ettirin, birini kaldırın ya da bir tane ekleyin, hemen görselinizin yanında. Ne sıklıkla doğru okuduğu gerçek görsellerle ölçüldü, zayıf noktaları da adıyla belirtildi: hepsi <a href=\"/accuracy/\">doğruluk sayfasında</a>."
+  "515408b57b": "Sessizce yanılan bir tarama aracı, hiç olmamasından daha kötüdür. fenshot bir okuma şüpheli olduğunda bunu size söyler, gösterdiği tahta da bir editördür: bir taşı hareket ettirin, birini kaldırın ya da bir tane ekleyin, hemen görselinizin yanında. Ne sıklıkla doğru okuduğu gerçek görsellerle ölçüldü, zayıf noktaları da adıyla belirtildi: hepsi <a href=\"/accuracy/\">doğruluk sayfasında</a>.",
+  "ab3fe575ff": "Satranç PDF okuyucu: kitabınızdaki her diyagramı oynayın | fenshot",
+  "4cd0555f29": "Satranç kitabınızı tarayıcıda okuyun. fenshot PDF'teki her diyagramı bulur; tıklayın ve sayfanın yanındaki tahtada oynayın. Ücretsiz, açık kaynak, kitabınız yüklenmez.",
+  "bc9f671e10": "fenshot: satranç kitabı okuyun, her diyagramı oynayın",
+  "5cad0e2674": "Bir satranç PDF'i açın: her diyagram bulunur ve tek tık onu sayfanın yanındaki bir tahtaya koyar. Tarayıcınızda çalışır, ücretsiz ve açık kaynak.",
+  "b706b65e5d": "Oynayabileceğiniz bir satranç kitabı",
+  "5b9842b97b": "Bir satranç kitabını PDF olarak açın ve burada okuyun. fenshot her sayfadaki diyagramları bulur; birine tıklayın, pozisyon sayfanın yanındaki bir tahtada açılır; kurallara uygun hamleler ve istediğinizde Stockfish de orada. Yazarın anlattığı hamleleri oynayın, geri alın ve okumaya devam edin.",
+  "994d23b0df": "Kitaplarınız cihazınızda kalır",
+  "34e2a06c64": "Kitap tarayıcınızın içinde okunur ve bu cihazda saklanır, böylece kaldığınız sayfada yeniden açılır. Asla yüklenmez. Bir kitabı istediğiniz zaman yeniden adlandırabilir ya da kaldırabilirsiniz.",
+  "3f262ade16": "Hangi kitaplar çalışır",
+  "1a509c16e6": "En iyi sonucu dijital olarak hazırlanmış PDF kitaplar verir. Eski basılı kitapların taramaları daha zordur: bir diyagram güvenle okunamadığında çevresine bir çerçeve çizin ya da pozisyonu sayfanın yanında elle kurun.",
+  "0ae1c4855c": "<a href=\"/\" style=\"color:#f59e0b\">Ya da pozisyonu bir ekran görüntüsünden okuyun</a>"
 }

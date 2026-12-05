@@ -266,5 +266,16 @@
   "68e26dcd7f": "Nếu bạn thường xuyên quét thế cờ, <a href=\"/extension/\">tiện ích trình duyệt fenshot</a> đọc bàn cờ trực tiếp trên trang chỉ với một cú nhấp, không cần chụp màn hình: video, bài viết, nghiên cứu, và cả ván đấu khi trang hiển thị các nước đi.",
   "107d8b5e3a": "<a href=\"/best-move-from-chess-screenshot/\">Nước đi tốt nhất từ ảnh chụp màn hình cờ vua</a>: quét thế cờ, rồi hỏi engine",
   "572804c6f2": "Chỉ một quân nằm sai ô là nước đi tốt nhất đã thành một nước khác. Vì vậy fenshot cho bạn xem bàn cờ nó đọc được trước tiên, cảnh báo khi không chắc về một ô, và để bạn sửa ngay tại chỗ: di chuyển một quân, bỏ bớt một quân, thêm một quân.",
-  "515408b57b": "Một trình quét âm thầm đọc sai còn tệ hơn không có trình quét. fenshot báo cho bạn khi kết quả đọc đáng ngờ, và bàn cờ nó hiển thị chính là một trình chỉnh sửa: di chuyển một quân, bỏ bớt một quân hoặc thêm một quân, ngay cạnh ảnh của bạn. Tần suất đọc đúng, đo trên ảnh thật và nêu rõ các điểm yếu, có ở <a href=\"/accuracy/\">trang độ chính xác</a>."
+  "515408b57b": "Một trình quét âm thầm đọc sai còn tệ hơn không có trình quét. fenshot báo cho bạn khi kết quả đọc đáng ngờ, và bàn cờ nó hiển thị chính là một trình chỉnh sửa: di chuyển một quân, bỏ bớt một quân hoặc thêm một quân, ngay cạnh ảnh của bạn. Tần suất đọc đúng, đo trên ảnh thật và nêu rõ các điểm yếu, có ở <a href=\"/accuracy/\">trang độ chính xác</a>.",
+  "ab3fe575ff": "Trình đọc PDF cờ vua: chơi mọi sơ đồ trong sách | fenshot",
+  "4cd0555f29": "Đọc sách cờ vua trong trình duyệt. fenshot tìm mọi sơ đồ trong PDF; nhấp vào một sơ đồ để chơi trên bàn cờ cạnh trang. Miễn phí, mã nguồn mở, sách không bị tải lên.",
+  "bc9f671e10": "fenshot: đọc sách cờ vua, chơi mọi sơ đồ",
+  "5cad0e2674": "Mở PDF cờ vua: mọi sơ đồ đều được tìm thấy, một cú nhấp đặt sơ đồ lên bàn cờ cạnh trang. Chạy trong trình duyệt, miễn phí, mã nguồn mở.",
+  "b706b65e5d": "Cuốn sách cờ vua bạn chơi được",
+  "5b9842b97b": "Mở sách cờ vua dạng PDF và đọc ngay tại đây. fenshot tìm các sơ đồ trên mọi trang; nhấp vào một sơ đồ, thế cờ sẽ mở trên bàn cờ cạnh trang sách, với nước đi hợp lệ và Stockfish khi bạn cần. Hãy đi các nước mà tác giả phân tích, đi lại, rồi đọc tiếp.",
+  "994d23b0df": "Sách của bạn ở lại trên thiết bị của bạn",
+  "34e2a06c64": "Sách được đọc ngay trong trình duyệt và lưu trên thiết bị này, nên lần sau sẽ mở lại đúng trang bạn đã dừng. Sách không bao giờ bị tải lên. Bạn có thể đổi tên hoặc xóa sách bất cứ lúc nào.",
+  "3f262ade16": "Sách nào đọc tốt",
+  "1a509c16e6": "Sách làm sẵn ở dạng PDF kỹ thuật số đọc tốt nhất. Bản quét sách in cũ khó hơn: khi một sơ đồ không đọc được chắc chắn, hãy vẽ khung quanh nó, hoặc tự xếp thế cờ bằng tay cạnh trang sách.",
+  "0ae1c4855c": "<a href=\"/\" style=\"color:#f59e0b\">Hoặc đọc thế cờ từ ảnh chụp màn hình</a>"
 }

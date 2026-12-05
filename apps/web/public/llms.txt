@@ -40,6 +40,7 @@
 
 - [Web app](https://fenshot.com/): paste or drop a chess image, get the FEN and a board
 - [Browser extension](https://fenshot.com/extension/): Chrome, Firefox and Edge
+- [Chess book reader](https://fenshot.com/read/): open a chess book as a PDF in the browser; every diagram is found and can be played on a board beside the page, with Stockfish on request. The book stays on the device.
 - [Accuracy benchmark](https://fenshot.com/accuracy/): open, reproducible results on real chess.com, Lichess and Reddit images
 - [Best move from a chess screenshot](https://fenshot.com/best-move-from-chess-screenshot/): scan the position, then one click opens it with a free Stockfish engine on Kibitzo or Lichess
 - [Chess board scanner](https://fenshot.com/chess-board-scanner/): analyze any chess position from a picture
