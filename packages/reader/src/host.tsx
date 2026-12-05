@@ -1,0 +1,103 @@
+import { createContext, useContext, type ComponentType, type ReactNode } from "react";
+import type { Recognizer } from "@scoriiu/fenshot";
+import type { Diagram } from "./store";
+
+/**
+ * What a site gives the reader: the recognizer it already serves, where pdf.js's files are, its words, where to
+ * count what readers do, and the board beside the page. fenshot.com and kibitzo.com each give their own; the
+ * reader itself (finding diagrams, the pages, the library) is this one package, so the two can never drift.
+ */
+export interface Picked {
+  page: number;
+  diagram: Diagram;
+  /** Nothing could be read where the reader pointed: an empty board to set up, the book beside it. */
+  byHand?: boolean;
+}
+
+export interface BoardPanelProps {
+  picked: Picked;
+  onClose(): void;
+}
+
+export interface ReaderHost {
+  recognizer: Recognizer;
+  /** pdf.js: its worker, and a base address holding wasm/, cmaps/, standard_fonts/ and iccs/ (scripts/sync-pdfjs.mjs). */
+  pdf: { workerSrc: string; assets: string };
+  t(key: ReaderKey, vars?: Record<string, string | number>): string;
+  /** One anonymous count of something a reader did. Never the book, a page or a position. */
+  track?(event: string, data?: Record<string, string | number | boolean>): void;
+  /** The board beside the page, inside the reader's side panel (a bottom sheet on a phone). */
+  BoardPanel: ComponentType<BoardPanelProps>;
+  /** Over the library: the site's own header. */
+  header?: ReactNode;
+  /** Under the place to drop a book, while the library is empty (a demo film, say). */
+  emptyLibrary?: ReactNode;
+}
+
+export const READER_EN = {
+  "readWhy1": "Every diagram, counted",
+  "readWhy1Sub": "fenshot goes through the whole book as you read. The bar says how many diagrams it holds, and its arrows take you from one to the next.",
+  "readWhy2": "Play it, or play Boris",
+  "readWhy2Sub": "A click puts a diagram on a board next to the page: legal moves, Stockfish if you ask for it, and a game against Kibitzo's coach from that position.",
+  "readWhy3": "Your PDF stays with you",
+  "readWhy3Sub": "The book is read by your browser and kept on this computer, never uploaded. It opens again on the page where you left it.",
+  "readAddBook": "Add a book",
+  "readByHand": "Set it up by hand",
+  "readCancel": "Cancel",
+  "readCantOpen": "This PDF could not be opened.",
+  "readChoose": "Open a PDF",
+  "readContents": "Contents",
+  "readDiagramNext": "Next diagram",
+  "readDiagramPrev": "Previous diagram",
+  "readDiagrams": "{n} diagrams in this book",
+  "readDiagramsShort": "{n} diagrams",
+  "readDropSub": "or drop it anywhere on this page",
+  "readDropTitle": "Open a chess book",
+  "readFinding": "Finding the diagrams: {done} of {pages} pages",
+  "readGoToPage": "Go to page",
+  "readHint": "Double-click a diagram",
+  "readHintSub": "It opens here as a board you can play on. The arrows at the top go from one diagram to the next.",
+  "readLibrary": "Library",
+  "readMore": "More",
+  "readNoDiagram": "No diagram could be read there.",
+  "readNotPdf": "That file is not a PDF.",
+  "readOpen": "Open",
+  "readOpenAt": "Open at page {page}",
+  "readOpening": "Opening your book…",
+  "readPageOf": "Page {page} of {pages}",
+  "readPrivate": "Read inside your browser. Your book is never uploaded.",
+  "readRemove": "Remove",
+  "readRemoveAsk": "Remove this book from this device?",
+  "readRename": "Rename",
+  "readResize": "Resize the board",
+  "readSelect": "Select diagram",
+  "readSelectHint": "Drag a box around the diagram.",
+  "readSelectTitle": "Draw a box around a diagram that was not found",
+  "readShelf": "On this device",
+  "readShelfCount": "{n} books",
+  "readShelfOne": "1 book",
+  "readZoomIn": "Larger",
+  "readZoomOut": "Smaller",
+  "readZoomReset": "Back to 100%"
+} as const;
+export type ReaderKey = keyof typeof READER_EN;
+
+/** English words with {placeholders} filled, for a site with no translations of its own. */
+export function englishWords(key: ReaderKey, vars?: Record<string, string | number>): string {
+  return READER_EN[key].replace(/\{(\w+)\}/g, (m, v: string) => (vars && v in vars ? String(vars[v]) : m));
+}
+
+const HostContext = createContext<ReaderHost | null>(null);
+export const ReaderHostProvider = HostContext.Provider;
+export function useReaderHost(): ReaderHost {
+  const host = useContext(HostContext);
+  if (!host) throw new Error("the reader needs a ReaderHostProvider");
+  return host;
+}
+/** The site's words, as `t`. */
+export const useT = () => useReaderHost().t;
+/** `track`, safe to call when the site counts nothing. */
+export function useTrack() {
+  const { track } = useReaderHost();
+  return (event: string, data?: Record<string, string | number | boolean>) => track?.(event, data);
+}

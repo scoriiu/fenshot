@@ -1,8 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from "react";
-import { createRecognizer, flipPlacement } from "@scoriiu/fenshot";
-import ortMjsUrl from "../ort/ort-wasm-simd-threaded.mjs?url";
-import ortWasmUrl from "../ort/ort-wasm-simd-threaded.wasm?url";
-import modelUrl from "../../../../packages/fenshot/model/chess-tiles-v2.onnx?url";
+import { flipPlacement } from "@scoriiu/fenshot";
+import { useReaderHost } from "./host";
 import { FINDER, findDiagrams, readAt, readBox } from "./find";
 import type { Box, Point } from "./PageView";
 import { drawPage, sideBelow, turnNear, type Doc } from "./pdf";
@@ -14,7 +12,6 @@ import { allDiagrams, diagramsOf, saveDiagrams, type Diagram } from "./store";
  * What is found is kept (store.ts), so a book opened again has its diagrams at once. A double-click reads the
  * diagram under it, for one the search missed. One read runs at a time: the search and a double-click take turns.
  */
-const recognizer = createRecognizer({ modelUrl, wasmPaths: { mjs: ortMjsUrl, wasm: ortWasmUrl } });
 /** How wide a page is drawn for reading its diagrams: a board of a quarter page then has squares of about 50 px. */
 const READ_WIDTH = 1700, FIND_WIDTH = 1300;
 /** The reader has stopped scrolling when the pages have been still this long. */
@@ -49,6 +46,7 @@ async function withTurn(doc: Doc, n: number, d: Diagram): Promise<Diagram> {
 
 export function useDiagrams(doc: Doc, bookId: string, page: number, pane: RefObject<HTMLDivElement | null>) {
   const pages = doc.numPages;
+  const { recognizer } = useReaderHost();
   const [found, setFound] = useState<Map<number, Diagram[]>>(new Map());
   /** How many pages have been searched. */
   const [searched, setSearched] = useState(0);
@@ -60,7 +58,7 @@ export function useDiagrams(doc: Doc, bookId: string, page: number, pane: RefObj
     line.current = next.catch(() => {});
     return next;
   }, []);
-  useEffect(() => { recognizer.warmUp(); }, []);
+  useEffect(() => { recognizer.warmUp(); }, [recognizer]);
 
   /** Add diagrams to a page's, each once. */
   const show = useCallback((n: number, list: Diagram[]) => {
@@ -87,7 +85,7 @@ export function useDiagrams(doc: Doc, bookId: string, page: number, pane: RefObj
       show(n, list);
     } catch { /* a page that cannot be read has no diagrams */ }
     done(n);
-  }, [doc, bookId, show, done]);
+  }, [doc, bookId, show, done, recognizer]);
 
   // First the page being read and the next one.
   useEffect(() => {

@@ -1,17 +1,46 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { currentLang, loadStrings, StringsContext } from "../i18n";
-import ReadApp from "./ReadApp";
+import { createRecognizer } from "@scoriiu/fenshot";
+import { BookReader, type ReaderHost } from "@scoriiu/fenshot-reader";
+import "@scoriiu/fenshot-reader/reader.css";
+import workerSrc from "pdfjs-dist/build/pdf.worker.min.mjs?url";
+import ortMjsUrl from "../ort/ort-wasm-simd-threaded.mjs?url";
+import ortWasmUrl from "../ort/ort-wasm-simd-threaded.wasm?url";
+import modelUrl from "../../../../packages/fenshot/model/chess-tiles-v2.onnx?url";
+import { DemoVideo } from "../Demo";
+import { currentLang, homeOf, loadStrings, StringsContext, type Strings } from "../i18n";
+import { LanguagePicker } from "../LanguagePicker";
+import { BoardPanel } from "./BoardPanel";
 import "../app.css";
 import "./read.css";
 
+/** fenshot.com/read: the reader (@scoriiu/fenshot-reader) with fenshot's header, words, board and counting. */
 const lang = currentLang();
+const fill = (s: string, vars?: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (m, v: string) => (vars && v in vars ? String(vars[v]) : m));
 
-void loadStrings(lang).then((strings) => {
+void loadStrings(lang).then((strings: Strings) => {
+  const host: ReaderHost = {
+    recognizer: createRecognizer({ modelUrl, wasmPaths: { mjs: ortMjsUrl, wasm: ortWasmUrl } }),
+    pdf: { workerSrc, assets: "/pdfjs/" },
+    t: (key, vars) => fill(strings[key], vars),
+    track: (event, data) => (window as unknown as { fenshotTrack?: (name: string, data?: object) => void }).fenshotTrack?.(event, data),
+    BoardPanel,
+    header: (
+      <header className="header">
+        <h1 className="brand"><a href={homeOf(lang)}><span className="brand-accent">fen</span>shot</a></h1>
+        <p className="tagline">{strings.readTagline}</p>
+        <div className="header-end">
+          <LanguagePicker current={lang} path="read/" />
+          <a className="gh-link" href="https://github.com/scoriiu/fenshot" target="_blank" rel="noreferrer">{strings.github}</a>
+        </div>
+      </header>
+    ),
+    emptyLibrary: <DemoVideo src="/read/reader-demo.mp4" poster="/read/reader-demo-poster.jpg" seenKey="fenshot-reader-demo-seen" ratio="1748 / 1080" />,
+  };
   createRoot(document.getElementById("root")!).render(
     <StrictMode>
       <StringsContext.Provider value={strings}>
-        <ReadApp lang={lang} />
+        <div className="page lib-page-host"><BookReader host={host} /></div>
       </StringsContext.Provider>
     </StrictMode>,
   );

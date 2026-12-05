@@ -8,7 +8,8 @@
     "strict": true,
     "skipLibCheck": true,
     "noEmit": true,
-    "isolatedModules": true
+    "isolatedModules": true,
+    "paths": { "@scoriiu/fenshot-reader": ["../../packages/reader/src/index.ts"] }
   },
   "include": ["src"]
 }

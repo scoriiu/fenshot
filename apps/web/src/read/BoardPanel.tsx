@@ -10,7 +10,7 @@ import "@kibitzo/lightsquare/pieces/kibitzo.css";
 import { BLACK, Board, SpareRow, WHITE, type BoardHandle, type Tool } from "../Board";
 import { useT } from "../i18n";
 import { scoreText, watch, type Thought } from "./engine";
-import type { Diagram } from "./store";
+import type { BoardPanelProps } from "@scoriiu/fenshot-reader";
 
 /**
  * A diagram of the book as a board to play on: legal moves only, a move taken back, the diagram again, the board
@@ -18,12 +18,6 @@ import type { Diagram } from "./store";
  * engine's arrow is the answer). A read that is not sure, or simply wrong, is fixed in the editor of fenshot's
  * result screen (the same board with its palette). From here the position goes on to Kibitzo: its analysis, or a game against Boris.
  */
-export interface Picked {
-  page: number;
-  diagram: Diagram;
-  /** Nothing could be read where the reader pointed: an empty board to set up, the book beside it. */
-  byHand?: boolean;
-}
 
 const ENGINE_KEY = "fenshot-read-engine";
 
@@ -136,7 +130,7 @@ function EngineRow({ on, thought, line, onToggle }: { on: boolean; thought: Thou
   );
 }
 
-export function BoardPanel({ picked, onClose }: { picked: Picked; onClose(): void }) {
+export function BoardPanel({ picked, onClose }: BoardPanelProps) {
   const t = useT();
   const [placement, setPlacement] = useState(picked.diagram.placement);
   const [flipped, setFlipped] = useState(picked.diagram.flipped);
@@ -199,7 +193,7 @@ export function BoardPanel({ picked, onClose }: { picked: Picked; onClose(): voi
   const onward = (blackBelow: boolean) => `https://kibitzo.com/coach/position?fen=${encodeURIComponent(fen)}${blackBelow ? "&pov=black" : ""}&utm_source=fenshot&utm_medium=web&utm_campaign=read`;
 
   return (
-    <aside className="rd-side" data-testid="read-board-panel">
+    <>
       <div className="rd-side-head">
         <span className="rd-side-from">{t("readFromPage", { page: picked.page })}</span>
         {state && !fixing && <span className="rd-side-state" data-testid="read-state">{state}</span>}
@@ -258,6 +252,6 @@ export function BoardPanel({ picked, onClose }: { picked: Picked; onClose(): voi
         <a className={`btn ${legal ? "" : "rd-off"}`} href={onward(flipped)} target="_blank" rel="noopener" data-track="read-kibitzo">{t("analyzeKibitzo")}</a>
         <a className={`btn btn-primary ${legal ? "" : "rd-off"}`} href={`${onward(fen.split(" ")[1] === "b")}&vs=1`} target="_blank" rel="noopener" data-track="read-boris">{t("readPlayBoris")}</a>
       </div>
-    </aside>
+    </>
   );
 }

@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { DemoVideo } from "../Demo";
-import { useT } from "../i18n";
+import { useReaderHost, useT } from "./host";
 import { fileNameOf, sizeText, type Book } from "./store";
 
 /**
@@ -84,7 +83,7 @@ function BookRow({ book, diagrams, onOpen, onRename, onRemove }: { book: Book; d
         <div className="lib-progress" role="progressbar" aria-valuenow={share} aria-valuemin={0} aria-valuemax={100}><span style={{ width: `${share}%` }} /></div>
       </div>
       <time className="lib-when" dateTime={new Date(book.opened).toISOString()} title={new Date(book.opened).toLocaleString()} data-testid="read-book-when">{openedOn(book.opened)}</time>
-      <button type="button" className="btn btn-primary btn-quiet lib-open" onClick={onOpen} data-testid="read-continue">
+      <button type="button" className="rd-btn rd-btn-primary rd-btn-quiet lib-open" onClick={onOpen} data-testid="read-continue">
         {book.page > 1 ? t("readOpenAt", { page: book.page }) : t("readOpen")}
       </button>
       <RowMenu onRename={() => { setName(book.name); setNaming(true); }} onRemove={() => { if (window.confirm(t("readRemoveAsk"))) onRemove(); }} />
@@ -97,6 +96,7 @@ export function Library({ books, counts, busy, error, onFile, onOpen, onRename, 
   onFile(file: File): void; onOpen(book: Book): void; onRename(book: Book, name: string): void; onRemove(book: Book): void;
 }) {
   const t = useT();
+  const { emptyLibrary } = useReaderHost();
   const input = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
   const points = [
@@ -107,7 +107,7 @@ export function Library({ books, counts, busy, error, onFile, onOpen, onRename, 
   return (
     <main className="lib">
       <div
-        className={`dropzone lib-drop ${over ? "dropzone-active" : ""} ${busy ? "dropzone-busy" : ""}`}
+        className={`rd-drop lib-drop ${over ? "rd-drop-active" : ""} ${busy ? "rd-drop-busy" : ""}`}
         onDragOver={(e) => { e.preventDefault(); setOver(true); }}
         onDragLeave={() => setOver(false)}
         onDrop={(e) => { e.preventDefault(); setOver(false); const f = e.dataTransfer.files[0]; if (f) onFile(f); }}
@@ -115,23 +115,23 @@ export function Library({ books, counts, busy, error, onFile, onOpen, onRename, 
         data-testid="read-drop"
       >
         {busy ? (
-          <div className="scan-status"><div className="spinner" />{t("readOpening")}</div>
+          <div className="rd-status"><div className="rd-spinner" />{t("readOpening")}</div>
         ) : (
           <>
-            <div className="drop-title">{books.length ? t("readAddBook") : t("readDropTitle")}</div>
-            <button type="button" className="btn btn-primary lib-choose" onClick={(e) => { e.stopPropagation(); input.current?.click(); }} data-testid="read-choose">
+            <div className="rd-drop-title">{books.length ? t("readAddBook") : t("readDropTitle")}</div>
+            <button type="button" className="rd-btn rd-btn-primary lib-choose" onClick={(e) => { e.stopPropagation(); input.current?.click(); }} data-testid="read-choose">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z" /><path d="M14 3v5h5M12 18v-6M9 15l3-3 3 3" /></svg>
               {t("readChoose")}
             </button>
-            <div className="drop-sub">{t("readDropSub")}</div>
-            <div className="drop-hint">{t("readPrivate")}</div>
-            {error && <div className="noboard">{error}</div>}
+            <div className="rd-drop-sub">{t("readDropSub")}</div>
+            <div className="rd-drop-hint">{t("readPrivate")}</div>
+            {error && <div className="rd-error">{error}</div>}
           </>
         )}
         <input ref={input} type="file" accept="application/pdf,.pdf" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) onFile(f); e.target.value = ""; }} />
       </div>
 
-      {books.length === 0 && <DemoVideo src="/read/reader-demo.mp4" poster="/read/reader-demo-poster.jpg" seenKey="fenshot-reader-demo-seen" ratio="1748 / 1080" />}
+      {books.length === 0 && emptyLibrary}
 
       {books.length > 0 && (
         <section className="lib-section">

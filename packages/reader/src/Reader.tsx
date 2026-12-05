@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useT } from "../i18n";
-import { BoardPanel, type Picked } from "./BoardPanel";
+import { useReaderHost, useT, useTrack, type Picked } from "./host";
 import { PageView, type Box, type Point } from "./PageView";
 import type { Doc } from "./pdf";
 import { ReaderBar } from "./ReaderBar";
@@ -14,8 +13,6 @@ import { usePages } from "./usePages";
  * a board beside the pages for the diagram the reader opened: with a click on it, with the bar's "next diagram",
  * or with a double-click where the search found none.
  */
-const count = (event: string, data?: Record<string, string | number | boolean>) =>
-  (window as unknown as { fenshotTrack?: (name: string, data?: object) => void }).fenshotTrack?.(event, data);
 const EMPTY = "8/8/8/8/8/8/8/8";
 
 /** The diagram to go to from where the reader is: from the open one, else from the page he is reading. */
@@ -29,6 +26,8 @@ function stepFrom(all: Spot[], index: number, page: number, step: -1 | 1): Spot 
 
 export function Reader({ book, doc, onLibrary, onProgress }: { book: Book; doc: Doc; onLibrary(): void; onProgress(page: number): void }) {
   const t = useT();
+  const count = useTrack();
+  const { BoardPanel } = useReaderHost();
   const view = usePages(doc, book.page);
   const { page, goToDiagram } = view;
   const { found, all, searched, readPoint, readIn } = useDiagrams(doc, book.id, page, view.pane);
@@ -113,7 +112,9 @@ export function Reader({ book, doc, onLibrary, onProgress }: { book: Book; doc: 
           ))}
         </div>
         <SideGrip width={sideW} label={t("readResize")} onWidth={setSideW} />
-        {picked ? <BoardPanel picked={picked} onClose={() => setPicked(null)} /> : (
+        {picked ? (
+          <aside className="rd-side" data-testid="read-board-panel"><BoardPanel picked={picked} onClose={() => setPicked(null)} /></aside>
+        ) : (
           <aside className="rd-side rd-side-empty">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden><rect x="3.5" y="3.5" width="17" height="17" rx="2" /><path d="M3.5 12h17M12 3.5v17" /></svg>
             <p className="rd-hint">{t("readHint")}</p>
@@ -125,7 +126,7 @@ export function Reader({ book, doc, onLibrary, onProgress }: { book: Book; doc: 
       {unread && (
         <div className="rd-toast" role="status" data-testid="read-toast">
           <span>{t("readNoDiagram")}</span>
-          <button type="button" className="btn btn-quiet" onClick={byHand} data-testid="read-byhand">{t("readByHand")}</button>
+          <button type="button" className="rd-btn rd-btn-quiet" onClick={byHand} data-testid="read-byhand">{t("readByHand")}</button>
         </div>
       )}
     </div>

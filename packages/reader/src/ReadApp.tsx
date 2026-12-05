@@ -1,20 +1,24 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { homeOf, useT } from "../i18n";
-import { LanguagePicker } from "../LanguagePicker";
+import { ReaderHostProvider, useReaderHost, useT, useTrack, type ReaderHost } from "./host";
 import { Library } from "./Library";
 import { addBook, diagramCounts, fileOf, listBooks, removeBook, saveBook, takeIncoming, type Book } from "./store";
-import { coverOf, openPdf, type Doc } from "./pdf";
+import { configurePdf, coverOf, openPdf, type Doc } from "./pdf";
 import { Reader } from "./Reader";
 
 /**
- * fenshot.com/read/: a chess book read in the browser (founder 2026-12-05). The library, or a book open; a PDF
- * dropped anywhere on the page opens it. The address keeps the open book (#<id>), so a reload stays in it.
+ * A chess book read in the browser (founder 2026-12-05): the library, or a book open; a PDF dropped anywhere on
+ * the page opens it. The address keeps the open book (#<id>), so a reload stays in it. The site around it is the
+ * host's (ReaderHost): fenshot.com/read and kibitzo.com/read are this same reader.
  */
-const count = (event: string, data?: Record<string, string | number | boolean>) =>
-  (window as unknown as { fenshotTrack?: (name: string, data?: object) => void }).fenshotTrack?.(event, data);
+export function BookReader({ host }: { host: ReaderHost }) {
+  configurePdf(host.pdf);
+  return <ReaderHostProvider value={host}><ReadApp /></ReaderHostProvider>;
+}
 
-export default function ReadApp({ lang }: { lang: string }) {
+function ReadApp() {
   const t = useT();
+  const count = useTrack();
+  const { header } = useReaderHost();
   const [books, setBooks] = useState<Book[]>([]);
   const [open, setOpen] = useState<{ book: Book; doc: Doc } | null>(null);
   const [busy, setBusy] = useState(false);
@@ -107,15 +111,8 @@ export default function ReadApp({ lang }: { lang: string }) {
 
   if (open) return <Reader key={open.book.id} book={open.book} doc={open.doc} onLibrary={toLibrary} onProgress={progress} />;
   return (
-    <div className="page lib-page">
-      <header className="header">
-        <h1 className="brand"><a href={homeOf(lang)}><span className="brand-accent">fen</span>shot</a></h1>
-        <p className="tagline">{t("readTagline")}</p>
-        <div className="header-end">
-          <LanguagePicker current={lang} path="read/" />
-          <a className="gh-link" href="https://github.com/scoriiu/fenshot" target="_blank" rel="noreferrer">{t("github")}</a>
-        </div>
-      </header>
+    <div className="fsr-library">
+      {header}
       <Library books={books} counts={counts} busy={busy} error={error} onFile={(f) => void openFile(f)} onOpen={(b) => void openBook(b)}
         onRename={(b, name) => void saveBook({ ...b, name, renamed: true }).then(refresh)} onRemove={(b) => void removeBook(b.id).then(refresh)} />
     </div>

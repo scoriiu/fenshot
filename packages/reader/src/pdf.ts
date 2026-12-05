@@ -3,25 +3,28 @@
  * a width in pixels. Everything happens in the browser; no part of a book leaves the device.
  */
 import type { PDFDocumentProxy, RenderTask } from "pdfjs-dist";
-import workerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 
 export type Doc = PDFDocumentProxy;
 let lib: Promise<typeof import("pdfjs-dist")> | null = null;
 
 function pdfjs() {
   lib ??= import("pdfjs-dist").then((m) => {
-    m.GlobalWorkerOptions.workerSrc = workerUrl;
+    m.GlobalWorkerOptions.workerSrc = config.workerSrc;
     return m;
   });
   return lib;
 }
 
-/** What pdf.js fetches as a book needs it (scripts/sync-pdfjs.mjs puts them in public/pdfjs). */
-const FETCHED = { wasmUrl: "/pdfjs/wasm/", cMapUrl: "/pdfjs/cmaps/", cMapPacked: true, standardFontDataUrl: "/pdfjs/standard_fonts/", iccUrl: "/pdfjs/iccs/" };
+/** Where pdf.js's worker and the files it fetches as a book needs them are (the site says: ReaderHost.pdf). */
+let config = { workerSrc: "", assets: "/pdfjs/" };
+export function configurePdf(next: { workerSrc: string; assets: string }): void {
+  config = { ...next, assets: next.assets.endsWith("/") ? next.assets : `${next.assets}/` };
+}
+const fetched = () => ({ wasmUrl: `${config.assets}wasm/`, cMapUrl: `${config.assets}cmaps/`, cMapPacked: true, standardFontDataUrl: `${config.assets}standard_fonts/`, iccUrl: `${config.assets}iccs/` });
 
 export async function openPdf(file: Blob): Promise<Doc> {
   const { getDocument } = await pdfjs();
-  return getDocument({ data: await file.arrayBuffer(), ...FETCHED }).promise;
+  return getDocument({ data: await file.arrayBuffer(), ...fetched() }).promise;
 }
 
 /** A page's height over its width. */
