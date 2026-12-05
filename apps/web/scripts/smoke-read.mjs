@@ -2,7 +2,7 @@
 //   npm run build && node scripts/smoke-read.mjs
 // Makes a two-page PDF with one diagram, opens it in the reader in English
 // and in a language page, at phone and desktop size, and fails when the
-// diagram is not found by itself, its board has no pieces, a move cannot be
+// diagram is not found by itself, the search is not in a worker, its board has no pieces, a move cannot be
 // played, the book is not in the library after a reload, a request fails or
 // the page grew wider than the screen.
 import { readFileSync, mkdtempSync } from "node:fs";
@@ -44,6 +44,10 @@ async function check(path, screen, book) {
   });
   const diagram = page.getByTestId("read-diagram").first();
   await step("the diagram was not found", () => diagram.waitFor({ timeout: 30000 }));
+  // The search must stay off the page's thread: on it, a big book made the page freeze 170 times (2026-12-05).
+  await step("the search for diagrams does not run in a worker", async () => {
+    if (!page.workers().some((w) => w.url().includes("search.worker"))) throw new Error("no worker");
+  });
   await step("the diagram did not open a board", async () => {
     await diagram.click();
     await page.locator('[data-testid="read-board"] .ls-piece').first().waitFor({ timeout: 10000 });

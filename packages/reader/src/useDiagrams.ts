@@ -1,21 +1,30 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { flipPlacement } from "@scoriiu/fenshot";
-import { useReaderHost } from "./host";
-import { FINDER, findDiagrams, readAt, readBox } from "./find";
-import type { Box, Point } from "./PageView";
-import { drawPage, sideBelow, turnNear, type Doc } from "./pdf";
+import { useReaderHost, useTrack } from "./host";
+import type { Point } from "./PageView";
+import { drawPage, sideBelow, turnNear, wordsOf, type Doc, type Word } from "./pdf";
+import { FINDER, type Box } from "./protocol";
+import { openSearch, type Search } from "./search";
 import { allDiagrams, diagramsOf, saveDiagrams, type Diagram } from "./store";
 
 /**
- * The diagrams of a book. Every page is searched once, in the background: the page being read and the next one
- * first, then the rest of the book from there on, one page at a time and only while the reader is not scrolling.
- * What is found is kept (store.ts), so a book opened again has its diagrams at once. A double-click reads the
- * diagram under it, for one the search missed. One read runs at a time: the search and a double-click take turns.
+ * The diagrams of a book. Every page is searched once and what is found is kept (store.ts), so a book opened
+ * again has its diagrams at once. The search itself runs in a worker (worker.ts): this thread only draws a page
+ * into a picture and hands it over, so the reader's scrolling is never held up.
+ *
+ * The order (founder 2026-12-05: "where we are on the page is priority"): what the reader asks for himself (a
+ * double-click, a box) goes first; then the page he is on and its neighbours, at once, also while he scrolls;
+ * then the rest of the book from there on, only while the pages are still. The order is decided again after
+ * every page, so a jump to another chapter is served next. On a phone the rest is the next 20 pages, not the
+ * whole book (a search of 190 pages keeps one core busy for a minute and a half).
  */
 /** How wide a page is drawn for reading its diagrams: a board of a quarter page then has squares of about 50 px. */
 const READ_WIDTH = 1700, FIND_WIDTH = 1300;
 /** The reader has stopped scrolling when the pages have been still this long. */
 const STILL_MS = 400;
+const PHONE_AHEAD = 20, PHONE_BEHIND = 2;
+/** This many pages in a row that could not be searched: the search is not working (the worker, the model), and stops. */
+const GIVE_UP = 5;
 
 /** A diagram and the page it is on. */
 export interface Spot { page: number; diagram: Diagram }
@@ -24,12 +33,10 @@ export interface Spot { page: number; diagram: Diagram }
 export const same = (a: Diagram, b: Diagram) => Math.abs(a.x0 - b.x0) < 0.03 && Math.abs(a.y0 - b.y0) < 0.03;
 /** The order they are read in: row by row, each row from the left. */
 const inReadingOrder = (a: Diagram, b: Diagram) => (Math.abs(a.y0 - b.y0) > (a.y1 - a.y0) / 2 ? a.y0 - b.y0 : a.x0 - b.x0);
-const pause = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-async function canvasOf(doc: Doc, n: number, width: number): Promise<HTMLCanvasElement> {
-  const canvas = document.createElement("canvas");
+async function pictureOf(doc: Doc, n: number, width: number, canvas: HTMLCanvasElement): Promise<ImageBitmap> {
   await (await drawPage(doc, n, width, canvas)).promise;
-  return canvas;
+  return createImageBitmap(canvas);
 }
 
 /**
@@ -38,27 +45,42 @@ async function canvasOf(doc: Doc, n: number, width: number): Promise<HTMLCanvasE
  * otherwise: the scanner's guess from where the pawns stand is wrong for an endgame with pawns far up the board
  * (3 of 44 diagrams in a book of exercises, measured 2026-12-05), so it is not asked here.
  */
-async function withTurn(doc: Doc, n: number, d: Diagram): Promise<Diagram> {
-  const [turn, below] = await Promise.all([turnNear(doc, n, d).catch(() => null), sideBelow(doc, n, d).catch(() => null)]);
+function withWords(words: Word[], d: Diagram): Diagram {
+  const turn = turnNear(words, d);
   const told = turn ? { ...d, turn } : d;
-  return below === "black" && !told.flipped ? { ...told, placement: flipPlacement(told.placement), flipped: true } : told;
+  return sideBelow(words, d) === "black" && !told.flipped ? { ...told, placement: flipPlacement(told.placement), flipped: true } : told;
+}
+
+/**
+ * The page to search next: the one being read, the one after it, then on to the end of the book (or of the
+ * window), then back from the one before. Null when all of them are done.
+ */
+export function nextPage(now: number, pages: number, seen: ReadonlySet<number>, ahead = Infinity, behind = Infinity): number | null {
+  const last = Math.min(pages, now + ahead), first = Math.max(1, now - behind);
+  for (let n = now; n <= last; n++) if (!seen.has(n)) return n;
+  for (let n = now - 1; n >= first; n--) if (!seen.has(n)) return n;
+  return null;
 }
 
 export function useDiagrams(doc: Doc, bookId: string, page: number, pane: RefObject<HTMLDivElement | null>) {
   const pages = doc.numPages;
-  const { recognizer } = useReaderHost();
+  const { searchWorker, recognition } = useReaderHost();
+  const count = useTrack();
   const [found, setFound] = useState<Map<number, Diagram[]>>(new Map());
-  /** How many pages have been searched. */
+  /** How many pages have been searched, and whether a search is going on or waiting. */
   const [searched, setSearched] = useState(0);
+  const [busy, setBusy] = useState(true);
+  const search = useRef<Search | null>(null);
   const seen = useRef(new Set<number>());
   const full = useRef(new Set<number>());
-  const line = useRef<Promise<unknown>>(Promise.resolve());
-  const inTurn = useCallback(<T,>(job: () => Promise<T>): Promise<T> => {
-    const next = line.current.then(job, job);
-    line.current = next.catch(() => {});
-    return next;
-  }, []);
-  useEffect(() => { recognizer.warmUp(); }, [recognizer]);
+  /** What the reader asked for himself, ahead of everything else. */
+  const asks = useRef<(() => Promise<void>)[]>([]);
+  const wake = useRef<() => void>(() => {});
+  /** The one sheet pages are drawn on for the search: one at a time, each handed over as a picture. */
+  const sheet = useRef<HTMLCanvasElement>(null as unknown as HTMLCanvasElement);
+  sheet.current ??= document.createElement("canvas");
+  const now = useRef(page);
+  useEffect(() => { now.current = page; wake.current(); }, [page]);
 
   /** Add diagrams to a page's, each once. */
   const show = useCallback((n: number, list: Diagram[]) => {
@@ -67,88 +89,102 @@ export function useDiagrams(doc: Doc, bookId: string, page: number, pane: RefObj
       return fresh.length ? new Map(old).set(n, [...known, ...fresh]) : old;
     });
   }, []);
-  const done = useCallback((n: number) => { full.current.add(n); setSearched(full.current.size); }, []);
 
-  /** Search a page, unless it was searched before by this finder. */
-  const search = useCallback(async (n: number) => {
-    try {
-      const kept = await diagramsOf(bookId, n);
-      let list = kept?.list ?? [];
-      if (!kept?.full || kept.finder !== FINDER) {
-        // Each diagram shows as soon as it is found: a page of six is not kept waiting for the sixth.
-        const told: Promise<Diagram>[] = [];
-        await findDiagrams(recognizer, await canvasOf(doc, n, FIND_WIDTH), (d) => told.push(withTurn(doc, n, d).then((known) => { show(n, [known]); return known; })));
-        const searchedNow = await Promise.all(told);
-        list = [...searchedNow, ...list.filter((d) => !searchedNow.some((k) => same(k, d)))];
-        void saveDiagrams(bookId, n, { full: true, finder: FINDER, list });
-      }
-      show(n, list);
-    } catch { /* a page that cannot be read has no diagrams */ }
-    done(n);
-  }, [doc, bookId, show, done, recognizer]);
-
-  // First the page being read and the next one.
   useEffect(() => {
-    let gone = false;
-    const id = setTimeout(() => {
-      for (const n of [page, page + 1]) {
-        if (n > pages || seen.current.has(n)) continue;
-        seen.current.add(n);
-        void inTurn(async () => { if (gone) seen.current.delete(n); else await search(n); });
-      }
-    }, 280);
-    return () => { gone = true; clearTimeout(id); };
-  }, [page, pages, inTurn, search]);
-
-  // Then the whole book, from the page it was opened on: what was kept at once, the rest page by page.
-  const from = useRef(page);
-  useEffect(() => {
-    let gone = false, moved = 0;
+    const s = openSearch(searchWorker(), recognition);
+    search.current = s;
+    let gone = false, moved = 0, worked = false, total = 0, failed = 0;
     const el = pane.current;
     const onScroll = () => { moved = performance.now(); };
     el?.addEventListener("scroll", onScroll, { passive: true });
+    const phone = window.matchMedia("(pointer: coarse) and (max-width: 900px)").matches;
+    const [ahead, behind] = phone ? [PHONE_AHEAD, PHONE_BEHIND] : [Infinity, Infinity];
+    /** Wait, at most `ms`: a new page under the reader, or something he asks for, ends the wait. */
+    const rest = (ms: number) => new Promise<void>((done) => {
+      const id = setTimeout(done, ms);
+      wake.current = () => { clearTimeout(id); done(); };
+    });
+    const finished = (n: number, list: Diagram[]) => {
+      full.current.add(n);
+      total += list.length;
+      setSearched(full.current.size);
+      if (worked && full.current.size === pages) count("read-searched", { pages, diagrams: total });
+    };
+    /** Search a page, unless it was searched before by this finder. */
+    const searchPage = async (n: number) => {
+      let list: Diagram[] = [];
+      try {
+        const kept = await diagramsOf(bookId, n);
+        list = kept?.list ?? [];
+        if (!kept?.full || kept.finder !== FINDER) {
+          worked = true;
+          const [picture, words] = await Promise.all([pictureOf(doc, n, FIND_WIDTH, sheet.current), wordsOf(doc, n).catch(() => [])]);
+          // Each diagram shows as soon as it is found: a page of six is not kept waiting for the sixth.
+          const searchedNow = (await s.page(picture, (d) => { if (!gone) show(n, [withWords(words, d)]); })).map((d) => withWords(words, d));
+          list = [...searchedNow, ...list.filter((d) => !searchedNow.some((k) => same(k, d)))];
+          void saveDiagrams(bookId, n, { full: true, finder: FINDER, list });
+        }
+        if (!gone) show(n, list);
+        failed = 0;
+      } catch { failed++; /* a page that cannot be read has no diagrams */ }
+      if (!gone) finished(n, list);
+    };
     void (async () => {
+      // What was kept from before, at once.
       const kept = await allDiagrams(bookId).catch(() => new Map());
       if (gone) return;
       for (const [n, known] of kept) {
         if (!known.full || known.finder !== FINDER || n > pages) continue;
         seen.current.add(n);
         show(n, known.list);
-        done(n);
+        finished(n, known.list);
       }
-      for (let i = 0; i < pages && !gone; i++) {
-        const n = ((from.current - 1 + i) % pages) + 1;
-        while (!gone && (document.hidden || performance.now() - moved < STILL_MS)) await pause(200);
-        if (gone || seen.current.has(n)) continue;
+      while (!gone) {
+        const ask = asks.current.shift();
+        if (ask) { await ask(); continue; }
+        if (s.stopped || failed >= GIVE_UP) { count("read-fail", { why: "search" }); setBusy(false); return; }
+        const n = nextPage(now.current, pages, seen.current, ahead, behind);
+        if (n === null) { setBusy(false); await rest(60_000); continue; }
+        setBusy(true);
+        const here = Math.abs(n - now.current) <= 1;
+        if (!here && (document.hidden || performance.now() - moved < STILL_MS)) { await rest(200); continue; }
         seen.current.add(n);
-        await inTurn(() => search(n));
-        await pause(40);
+        await searchPage(n);
       }
     })();
-    return () => { gone = true; el?.removeEventListener("scroll", onScroll); };
-  }, [bookId, pages, pane, inTurn, search, show, done]);
+    return () => { gone = true; wake.current(); el?.removeEventListener("scroll", onScroll); s.close(); search.current = null; };
+  }, [doc, bookId, pages, pane, searchWorker, recognition, show, count]);
 
-  /** A diagram the reader pointed at joins its page's, in place of one found there before. */
-  const keep = useCallback(async (n: number, read: Diagram | null) => {
-    if (!read) return null;
-    const diagram = await withTurn(doc, n, read);
-    setFound((old) => {
-      const list = [...(old.get(n) ?? []).filter((d) => !same(d, diagram)), diagram];
-      void saveDiagrams(bookId, n, { full: full.current.has(n), finder: FINDER, list });
-      return new Map(old).set(n, list);
+  /** Something the reader asks for himself: done before the next page of the background search. */
+  const asked = useCallback((n: number, read: (s: Search, picture: ImageBitmap) => Promise<Diagram | null>) => new Promise<Diagram | null>((done, fail) => {
+    asks.current.push(async () => {
+      const s = search.current;
+      if (!s) { done(null); return; }
+      try {
+        const [picture, words] = await Promise.all([pictureOf(doc, n, READ_WIDTH, sheet.current), wordsOf(doc, n).catch(() => [])]);
+        const got = await read(s, picture);
+        const diagram = got && withWords(words, got);
+        if (diagram) {
+          // It joins its page's diagrams, in place of one found there before.
+          setFound((old) => {
+            const list = [...(old.get(n) ?? []).filter((d) => !same(d, diagram)), diagram];
+            void saveDiagrams(bookId, n, { full: full.current.has(n), finder: FINDER, list });
+            return new Map(old).set(n, list);
+          });
+        }
+        done(diagram);
+      } catch (err) { fail(err instanceof Error ? err : new Error(String(err))); }
     });
-    return diagram;
-  }, [doc, bookId]);
+    wake.current();
+  }), [doc, bookId]);
   /** The diagram at a point of a page, read now; null when none can be read there. */
-  const readPoint = useCallback((p: Point) => inTurn(async () =>
-    keep(p.page, await readAt(recognizer, await canvasOf(doc, p.page, READ_WIDTH), p.fx, p.fy))), [doc, inTurn, keep]);
+  const readPoint = useCallback((p: Point) => asked(p.page, (s, picture) => s.at(picture, p.fx, p.fy)), [asked]);
   /** The diagram in a box the reader drew on a page; null when it cannot be read. */
-  const readIn = useCallback((n: number, box: Box) => inTurn(async () =>
-    keep(n, await readBox(recognizer, await canvasOf(doc, n, READ_WIDTH), box))), [doc, inTurn, keep]);
+  const readIn = useCallback((n: number, box: Box) => asked(n, (s, picture) => s.box(picture, box)), [asked]);
 
   /** Every diagram found so far, in the order of the book. */
   const all = useMemo<Spot[]>(() => [...found.keys()].sort((a, b) => a - b)
     .flatMap((n) => [...(found.get(n) ?? [])].sort(inReadingOrder).map((diagram) => ({ page: n, diagram }))), [found]);
 
-  return { found, all, searched, readPoint, readIn };
+  return { found, all, searched, busy, readPoint, readIn };
 }

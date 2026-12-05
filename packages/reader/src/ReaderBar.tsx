@@ -46,13 +46,15 @@ export interface DiagramNavProps {
   /** Pages searched, of the book's pages: the count is still growing while they differ. */
   searched: number;
   pages: number;
+  /** A search is going on or waiting (on a phone the book is searched some pages ahead of the reader, not whole). */
+  busy: boolean;
   onStep(step: -1 | 1): void;
 }
 
-function DiagramNav({ total, index, searched, pages, onStep }: DiagramNavProps) {
+function DiagramNav({ total, index, searched, pages, busy, onStep }: DiagramNavProps) {
   const t = useT();
-  const finding = searched < pages;
-  const about = finding ? t("readFinding", { done: searched, pages }) : t("readDiagrams", { n: total });
+  const finding = busy && searched < pages;
+  const about = searched < pages ? t("readFinding", { done: searched, pages }) : t("readDiagrams", { n: total });
   return (
     <div className={`rd-nav ${finding ? "finding" : ""}`} title={about} data-testid="read-nav">
       <button type="button" className="rd-icon" onClick={() => onStep(-1)} disabled={!total} aria-label={t("readDiagramPrev")} data-testid="read-nav-prev"><Icon d="M15 6l-6 6 6 6" /></button>

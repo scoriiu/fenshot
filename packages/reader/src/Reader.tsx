@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useReaderHost, useT, useTrack, type Picked } from "./host";
-import { PageView, type Box, type Point } from "./PageView";
+import { PageView, type Point } from "./PageView";
+import type { Box } from "./protocol";
 import type { Doc } from "./pdf";
 import { ReaderBar } from "./ReaderBar";
 import { SideGrip, storedSide } from "./SideGrip";
@@ -30,7 +31,7 @@ export function Reader({ book, doc, onLibrary, onProgress }: { book: Book; doc: 
   const { BoardPanel } = useReaderHost();
   const view = usePages(doc, book.page);
   const { page, goToDiagram } = view;
-  const { found, all, searched, readPoint, readIn } = useDiagrams(doc, book.id, page, view.pane);
+  const { found, all, searched, busy: searching, readPoint, readIn } = useDiagrams(doc, book.id, page, view.pane);
   /** The reader is drawing a box around a diagram that was not found. */
   const [selecting, setSelecting] = useState(false);
   const [sideW, setSideW] = useState(storedSide);
@@ -102,7 +103,7 @@ export function Reader({ book, doc, onLibrary, onProgress }: { book: Book; doc: 
   return (
     <div className={`rd ${picked ? "rd-has-board" : ""}`} style={{ "--rd-side": `${sideW}px` } as React.CSSProperties} data-testid="reader">
       <ReaderBar doc={doc} name={book.name} page={page} onLibrary={onLibrary} onPage={view.goTo}
-        nav={{ total: all.length, index, searched, pages: view.pages, onStep: step }} select={{ on: selecting, toggle: () => setSelecting(!selecting) }}
+        nav={{ total: all.length, index, searched, pages: view.pages, busy: searching, onStep: step }} select={{ on: selecting, toggle: () => setSelecting(!selecting) }}
         zoom={{ percent: view.zoom, by: zoomBy, canOut: view.canZoomOut, canIn: view.canZoomIn }} />
       <div className="rd-body">
         <div className={`rd-pages ${selecting ? "rd-selecting" : ""}`} ref={view.pane} tabIndex={0} data-testid="read-pages">

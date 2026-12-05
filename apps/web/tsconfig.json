@@ -9,7 +9,7 @@
     "skipLibCheck": true,
     "noEmit": true,
     "isolatedModules": true,
-    "paths": { "@kibitzo/chess-book-reader": ["../../packages/reader/src/index.ts"] }
+    "paths": { "@kibitzo/chess-book-reader": ["../../packages/reader/src/index.ts"], "@kibitzo/chess-book-reader/worker": ["../../packages/reader/src/worker.ts"] }
   },
   "include": ["src"]
 }

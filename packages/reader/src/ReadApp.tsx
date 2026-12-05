@@ -40,16 +40,18 @@ function ReadApp() {
       const now = { ...book, pages: doc.numPages, page: Math.min(book.page, doc.numPages), opened: Date.now() };
       await saveBook(now);
       history.replaceState(null, "", `#${encodeURIComponent(book.id)}`);
+      count("read-reopen", { pages: doc.numPages, page: now.page });
       setOpen({ book: now, doc });
     } catch {
+      count("read-fail", { why: "cant-reopen" });
       setError(t("readCantOpen"));
     } finally {
       setBusy(false);
     }
-  }, [t]);
+  }, [t, count]);
 
   const openFile = useCallback(async (file: File) => {
-    if (file.type !== "application/pdf" && !/\.pdf$/i.test(file.name)) { setError(t("readNotPdf")); return; }
+    if (file.type !== "application/pdf" && !/\.pdf$/i.test(file.name)) { count("read-fail", { why: "not-pdf" }); setError(t("readNotPdf")); return; }
     setBusy(true);
     setError(null);
     try {
@@ -59,11 +61,12 @@ function ReadApp() {
       history.replaceState(null, "", `#${encodeURIComponent(book.id)}`);
       setOpen({ book: { ...book, opened: Date.now() }, doc });
     } catch {
+      count("read-fail", { why: "cant-open" });
       setError(t("readCantOpen"));
     } finally {
       setBusy(false);
     }
-  }, [t]);
+  }, [t, count]);
 
   // Once, on arrival: the library, and the book the address names.
   const arrived = useRef(false);

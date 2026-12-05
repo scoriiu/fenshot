@@ -1,9 +1,9 @@
-import { createContext, useContext, type ComponentType, type ReactNode } from "react";
-import type { Recognizer } from "@scoriiu/fenshot";
+import { createContext, useCallback, useContext, type ComponentType, type ReactNode } from "react";
+import type { Recognition } from "./protocol";
 import type { Diagram } from "./store";
 
 /**
- * What a site gives the reader: the recognizer it already serves, where pdf.js's files are, its words, where to
+ * What a site gives the reader: where the model and pdf.js's files are, the search worker, its words, where to
  * count what readers do, and the board beside the page. fenshot.com and kibitzo.com each give their own; the
  * reader itself (finding diagrams, the pages, the library) is this one package, so the two can never drift.
  */
@@ -20,7 +20,14 @@ export interface BoardPanelProps {
 }
 
 export interface ReaderHost {
-  recognizer: Recognizer;
+  /** Where the tile model (@scoriiu/fenshot's chess-tiles-v2.onnx) and onnxruntime-web's wasm files are served. */
+  recognition: Recognition;
+  /**
+   * Start the search worker. The site has a file of one line, `import "@kibitzo/chess-book-reader/worker"`, and
+   * answers here with `new Worker(new URL("./that-file", import.meta.url), { type: "module" })`, so its own
+   * bundler builds the worker. Called once for a book that is opened; the reader ends it.
+   */
+  searchWorker(): Worker;
   /** pdf.js: its worker, and a base address holding wasm/, cmaps/, standard_fonts/ and iccs/ (scripts/sync-pdfjs.mjs). */
   pdf: { workerSrc: string; assets: string };
   t(key: ReaderKey, vars?: Record<string, string | number>): string;
@@ -96,8 +103,8 @@ export function useReaderHost(): ReaderHost {
 }
 /** The site's words, as `t`. */
 export const useT = () => useReaderHost().t;
-/** `track`, safe to call when the site counts nothing. */
+/** `track`, safe to call when the site counts nothing. The same function from one render to the next. */
 export function useTrack() {
   const { track } = useReaderHost();
-  return (event: string, data?: Record<string, string | number | boolean>) => track?.(event, data);
+  return useCallback((event: string, data?: Record<string, string | number | boolean>) => track?.(event, data), [track]);
 }

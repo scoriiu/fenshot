@@ -11,9 +11,12 @@ export default defineConfig({
   resolve: {
     alias: [
       { find: "@kibitzo/chess-book-reader/reader.css", replacement: page("../../packages/reader/src/reader.css") },
+      { find: "@kibitzo/chess-book-reader/worker", replacement: page("../../packages/reader/src/worker.ts") },
       { find: "@kibitzo/chess-book-reader", replacement: page("../../packages/reader/src/index.ts") },
     ],
   },
   base: "./",
+  // The search worker loads onnxruntime-web with a dynamic import: it must be built as a module.
+  worker: { format: "es" },
   build: { rollupOptions: { input: { main: page("./index.html"), read: page("./read/index.html") } } },
 });

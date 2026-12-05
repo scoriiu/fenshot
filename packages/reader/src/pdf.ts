@@ -67,23 +67,34 @@ const caption = (words: string) => new RegExp(`(${words})[\\s.!:]*$`);
 const BLACK_MOVES = caption("black to (move|play)|black'?s move|schwarz am zug|schwarz zieht|trait aux noirs|les noirs jouent|juegan (las )?negras|negras juegan|mueven (las )?negras|negrul (muta|la mutare)|mut[aă] negrul|il nero muove|muove il nero|tocca al nero|zwart aan zet|pretas jogam|jogam as pretas|ход ч[её]рных|ч[её]рные начинают");
 const WHITE_MOVES = caption("white to (move|play)|white'?s move|wei(ss|ß) am zug|wei(ss|ß) zieht|trait aux blancs|les blancs jouent|juegan (las )?blancas|blancas juegan|mueven (las )?blancas|albul (muta|la mutare)|mut[aă] albul|il bianco muove|muove il bianco|tocca al bianco|wit aan zet|brancas jogam|jogam as brancas|ход белых|белые начинают");
 
+/** A piece of a page's text and where it starts, in fractions of the page. */
+export interface Word { text: string; fx: number; fy: number }
+
+/** A page's text, read once for all of its diagrams. Empty for a scan. */
+export async function wordsOf(doc: Doc, n: number): Promise<Word[]> {
+  const page = await doc.getPage(n);
+  const view = page.getViewport({ scale: 1 });
+  const out: Word[] = [];
+  for (const item of (await page.getTextContent()).items) {
+    if (!("str" in item) || !item.str.trim()) continue;
+    const [x, y] = view.convertToViewportPoint(item.transform[4], item.transform[5]);
+    out.push({ text: item.str, fx: x / view.width, fy: y / view.height });
+  }
+  return out;
+}
+
 /**
  * Who is to move in a diagram, when the book says so in the words beside it ("Black to play"): the nearest such
  * words under the board, or over it. Null when the page has no text (a scan) or says nothing.
  * `box` is the diagram in fractions of the page.
  */
-export async function turnNear(doc: Doc, n: number, box: { x0: number; y0: number; x1: number; y1: number }): Promise<"w" | "b" | null> {
-  const page = await doc.getPage(n);
-  const view = page.getViewport({ scale: 1 });
+export function turnNear(words: Word[], box: { x0: number; y0: number; x1: number; y1: number }): "w" | "b" | null {
   const side = box.x1 - box.x0, height = box.y1 - box.y0;
   const near: { gap: number; text: string }[] = [];
-  for (const item of (await page.getTextContent()).items) {
-    if (!("str" in item) || !item.str.trim()) continue;
-    const [x, y] = view.convertToViewportPoint(item.transform[4], item.transform[5]);
-    const fx = x / view.width, fy = y / view.height;
+  for (const { text, fx, fy } of words) {
     if (fx < box.x0 - side * 0.6 || fx > box.x1 + side * 0.2) continue;
     const gap = fy > box.y1 ? fy - box.y1 : fy < box.y0 ? (box.y0 - fy) * 1.5 : null;
-    if (gap !== null && gap < height * 0.7) near.push({ gap, text: item.str });
+    if (gap !== null && gap < height * 0.7) near.push({ gap, text });
   }
   near.sort((a, b) => a.gap - b.gap);
   for (const { text } of near) {
@@ -111,17 +122,12 @@ export async function coverOf(doc: Doc): Promise<string | undefined> {
  * null when the page says nothing (the coordinates are part of a picture, or there are none).
  * `box` is the diagram in fractions of the page.
  */
-export async function sideBelow(doc: Doc, n: number, box: { x0: number; y0: number; x1: number; y1: number }): Promise<"white" | "black" | null> {
-  const page = await doc.getPage(n);
-  const view = page.getViewport({ scale: 1 });
+export function sideBelow(words: Word[], box: { x0: number; y0: number; x1: number; y1: number }): "white" | "black" | null {
   const side = box.x1 - box.x0, height = box.y1 - box.y0;
   const at = new Map<string, { fx: number; fy: number }>();
-  for (const item of (await page.getTextContent()).items) {
-    if (!("str" in item)) continue;
-    const mark = item.str.trim().toLowerCase();
+  for (const { text, fx, fy } of words) {
+    const mark = text.trim().toLowerCase();
     if (!/^[a-h1-8]$/.test(mark)) continue;
-    const [x, y] = view.convertToViewportPoint(item.transform[4], item.transform[5]);
-    const fx = x / view.width, fy = y / view.height;
     const beside = fy > box.y0 - height * 0.05 && fy < box.y1 + height * 0.1 && (Math.abs(fx - box.x0) < side * 0.18 || Math.abs(fx - box.x1) < side * 0.18);
     const under = fx > box.x0 - side * 0.05 && fx < box.x1 + side * 0.05 && (Math.abs(fy - box.y1) < height * 0.18 || Math.abs(fy - box.y0) < height * 0.18);
     if (/[1-8]/.test(mark) ? beside : under) at.set(mark, { fx, fy });

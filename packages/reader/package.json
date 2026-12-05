@@ -1,6 +1,6 @@
 {
   "name": "@kibitzo/chess-book-reader",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A chess-book reader for the browser: open a PDF, every diagram is found and read, a click puts it on your board beside the page. React, with the board, words and look given by the site.",
   "type": "module",
   "main": "./dist/index.js",
@@ -10,13 +10,18 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./reader.css": "./dist/reader.css"
+    "./reader.css": "./dist/reader.css",
+    "./worker": {
+      "types": "./dist/worker.d.ts",
+      "import": "./dist/worker.js"
+    }
   },
   "files": [
     "dist"
   ],
   "sideEffects": [
-    "*.css"
+    "*.css",
+    "./dist/worker.js"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json && cp src/reader.css dist/reader.css",
@@ -27,13 +32,15 @@
   },
   "peerDependencies": {
     "@scoriiu/fenshot": ">=0.1.6",
+    "onnxruntime-web": ">=1.17.0",
     "pdfjs-dist": ">=5",
     "react": ">=18"
   },
   "devDependencies": {
     "@types/react": "^19.0.0",
     "pdfjs-dist": "6.5.438",
-    "typescript": "^5.6.0"
+    "typescript": "^5.6.0",
+    "onnxruntime-web": "1.26.0"
   },
   "keywords": [
     "chess",

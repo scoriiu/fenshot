@@ -1,20 +1,29 @@
 /**
- * Diagrams on a page of a book. Two ways in:
+ * Diagrams on a page of a book. Three ways in:
  *  - findDiagrams reads a whole page in the background: the board finder is run, what it found is covered, and it
  *    is run again, so a page with several diagrams gives them all;
  *  - readAt reads the diagram under a double-click, for a diagram the background pass missed: a window around
- *    the click, then wider ones, until a board is found that the click is on.
+ *    the click, then wider ones, until a board is found that the click is on;
+ *  - readBox reads the diagram in a box the reader drew.
  * Measured 2026-12-05 on a modern typeset book (41 pages): a board found on 37, every one read with all squares
  * at 75% or more. An old scanned printing reads far worse; such a read opens in the editor to be checked.
  */
-import { boardness, findBlurredBoardCandidates, findChessboardCorners, rgbaToGray, snapCorners, type BoardCorners, type GrayImage, type Recognizer } from "@scoriiu/fenshot";
+import { boardness, findBlurredBoardCandidates, findChessboardCorners, rgbaToGray, snapCorners, type BoardCorners, type BoardScanResult, type GrayImage } from "@scoriiu/fenshot";
 import type { Diagram } from "./store";
+
+/**
+ * All of this runs in the search worker (worker.ts), off the page's thread, on canvases of its own: nothing here
+ * may touch the document.
+ */
+type Canvas = OffscreenCanvas;
+/** The model, as the worker holds it: what it reads in a picture, with the size of the frame it looked at. */
+export interface Scanner {
+  recognize(source: Canvas): Promise<(BoardScanResult & { frame: { width: number; height: number } }) | null>;
+}
 
 type Rect = [x: number, y: number, w: number, h: number];
 /** A read worth showing as a diagram without being asked: every square at least this sure. */
 export const SURE = 0.6;
-/** Raised when the finder finds more than it did: pages it searched before are then searched again. */
-export const FINDER = 5;
 /** A page of exercises holds six or eight diagrams, sometimes twelve. Each look finds one. */
 const MAX_LOOKS = 24;
 
@@ -34,7 +43,7 @@ const readable = (r: { placement: string; minConfidence: number; meanConfidence:
  * Seen 2026-12-05 in a book of exercises: 18 of its 44 diagrams carry the filled mark, and each of them has a
  * mate in one for Black. The box is the board in the canvas's pixels.
  */
-export function blackMarked(page: HTMLCanvasElement, x0: number, y0: number, x1: number, y1: number): boolean {
+export function blackMarked(page: Canvas, x0: number, y0: number, x1: number, y1: number): boolean {
   const side = x1 - x0, pen = page.getContext("2d", { willReadFrequently: true });
   const left = Math.round(x1 + side * 0.01), width = Math.min(page.width - left, Math.round(side * 0.2));
   if (!pen || width < 6) return false;
@@ -89,15 +98,15 @@ export function windowsAt(pageW: number, pageH: number, cx: number, cy: number):
 }
 
 /** The board's corners in the pixels of what was read: the recognizer answers in its own, smaller frame. */
-function inPixels(r: { corners: { x0: number; y0: number; x1: number; y1: number }; frame?: { width: number } }, width: number) {
-  const k = r.frame ? width / r.frame.width : 1;
+function inPixels(r: { corners: { x0: number; y0: number; x1: number; y1: number }; frame: { width: number } }, width: number) {
+  const k = width / r.frame.width;
   return { x0: r.corners.x0 * k, y0: r.corners.y0 * k, x1: r.corners.x1 * k, y1: r.corners.y1 * k };
 }
 
-async function read(recognizer: Recognizer, source: HTMLCanvasElement, [x, y, w, h]: Rect, pageW: number, pageH: number): Promise<Diagram | null> {
-  const bitmap = await createImageBitmap(source, x, y, w, h);
-  const r = await recognizer.recognize(bitmap);
-  bitmap.close();
+async function read(scanner: Scanner, source: Canvas, [x, y, w, h]: Rect, pageW: number, pageH: number): Promise<Diagram | null> {
+  const part = new OffscreenCanvas(w, h);
+  part.getContext("2d")?.drawImage(source, x, y, w, h, 0, 0, w, h);
+  const r = await scanner.recognize(part);
   if (!r || !readable(r)) return null;
   const { x0, y0, x1, y1 } = inPixels(r, w);
   if (!plausible(x0, y0, x1, y1, pageW)) return null;
@@ -111,11 +120,11 @@ const holds = (d: Diagram, fx: number, fy: number) => {
 };
 
 /** The diagram at a point of the page (fractions), or null when no board is found there. */
-export async function readAt(recognizer: Recognizer, page: HTMLCanvasElement, fx: number, fy: number): Promise<Diagram | null> {
+export async function readAt(scanner: Scanner, page: Canvas, fx: number, fy: number): Promise<Diagram | null> {
   const { width: w, height: h } = page;
   let best: Diagram | null = null;
   for (const rect of windowsAt(w, h, fx * w, fy * h)) {
-    const d = await read(recognizer, page, rect, w, h);
+    const d = await read(scanner, page, rect, w, h);
     if (!d || !holds(d, fx, fy)) continue;
     if (d.min >= SURE) return d;
     if (!best || d.mean > best.mean) best = d;
@@ -127,13 +136,13 @@ export async function readAt(recognizer: Recognizer, page: HTMLCanvasElement, fx
  * The diagram in a box the reader drew on the page (fractions of the page), for one neither the search nor a
  * double-click found: the box with a little room around it, then the box itself. Null when it cannot be read.
  */
-export async function readBox(recognizer: Recognizer, page: HTMLCanvasElement, box: { x0: number; y0: number; x1: number; y1: number }): Promise<Diagram | null> {
+export async function readBox(scanner: Scanner, page: Canvas, box: { x0: number; y0: number; x1: number; y1: number }): Promise<Diagram | null> {
   const { width: w, height: h } = page;
   const x0 = box.x0 * w, y0 = box.y0 * h, bw = (box.x1 - box.x0) * w, bh = (box.y1 - box.y0) * h;
   for (const room of [0.08, 0]) {
     const left = Math.max(0, Math.round(x0 - bw * room)), top = Math.max(0, Math.round(y0 - bh * room));
     const right = Math.min(w, Math.round(x0 + bw * (1 + room))), bottom = Math.min(h, Math.round(y0 + bh * (1 + room)));
-    const d = await read(recognizer, page, [left, top, right - left, bottom - top], w, h);
+    const d = await read(scanner, page, [left, top, right - left, bottom - top], w, h);
     if (d) return d;
   }
   return null;
@@ -143,7 +152,7 @@ export async function readBox(recognizer: Recognizer, page: HTMLCanvasElement, b
 const BOARDLIKE = 0.6;
 
 /** The page in greys, at the size the recognizer looks at, and that size over the page's. */
-function greysOf(page: HTMLCanvasElement, scratch: HTMLCanvasElement): { greys: GrayImage; k: number } | null {
+function greysOf(page: Canvas, scratch: Canvas): { greys: GrayImage; k: number } | null {
   const k = Math.min(1, 1600 / Math.max(page.width, page.height));
   scratch.width = Math.round(page.width * k);
   scratch.height = Math.round(page.height * k);
@@ -160,7 +169,7 @@ function greysOf(page: HTMLCanvasElement, scratch: HTMLCanvasElement): { greys: 
  * 74). A page of text costs about 150 ms this way; asking the model about it cost 400 ms, and three to eight
  * seconds when it was asked again and again.
  */
-function boardOn(page: HTMLCanvasElement, scratch: HTMLCanvasElement, pageW = page.width): BoardCorners | null {
+function boardOn(page: Canvas, scratch: Canvas, pageW = page.width): BoardCorners | null {
   const seen = greysOf(page, scratch);
   if (!seen) return null;
   const { greys, k } = seen;
@@ -181,7 +190,7 @@ type Box = { x0: number; y0: number; x1: number; y1: number };
  * model read. Answers the box to cover before the next look (null when nothing board-like is left) and the
  * diagram when it read surely. Boxes are in the page's pixels.
  */
-async function lookIn(recognizer: Recognizer, page: HTMLCanvasElement, [x, y, w, h]: Rect, scratch: HTMLCanvasElement, crop: HTMLCanvasElement): Promise<{ cover: Box; diagram: Diagram | null } | null> {
+async function lookIn(scanner: Scanner, page: Canvas, [x, y, w, h]: Rect, scratch: Canvas, crop: Canvas): Promise<{ cover: Box; diagram: Diagram | null } | null> {
   const whole = x === 0 && y === 0 && w === page.width && h === page.height;
   const region = whole ? page : crop;
   if (!whole) {
@@ -191,9 +200,7 @@ async function lookIn(recognizer: Recognizer, page: HTMLCanvasElement, [x, y, w,
   }
   const box = boardOn(region, scratch, page.width);
   if (!box) return null;
-  const bitmap = await createImageBitmap(region);
-  const r = await recognizer.recognize(bitmap);
-  bitmap.close();
+  const r = await scanner.recognize(region);
   const shift = (b: Box): Box => ({ x0: b.x0 + x, y0: b.y0 + y, x1: b.x1 + x, y1: b.y1 + y });
   const read = r && shift(inPixels(r, w));
   if (!r || !read || !plausible(read.x0, read.y0, read.x1, read.y1, page.width) || r.minConfidence < SURE) return { cover: shift(box), diagram: null };
@@ -232,16 +239,16 @@ function gapsIn(found: Diagram[], w: number, h: number): Rect[] {
  * of every such page instead found the same diagrams and took four times as long (325 s against 83 s on a book
  * of 187 pages). The page's canvas is drawn over: pass a copy.
  */
-export async function findDiagrams(recognizer: Recognizer, page: HTMLCanvasElement, onFound?: (d: Diagram) => void): Promise<Diagram[]> {
+export async function findDiagrams(scanner: Scanner, page: Canvas, onFound?: (d: Diagram) => void): Promise<Diagram[]> {
   const { width: w, height: h } = page;
   const pen = page.getContext("2d");
   if (!pen) return [];
-  const scratch = document.createElement("canvas"), crop = document.createElement("canvas");
+  const scratch = new OffscreenCanvas(1, 1), crop = new OffscreenCanvas(1, 1);
   const found: Diagram[] = [];
   let looks = 0;
   const search = async (rect: Rect, tries: number) => {
     for (let i = 0; i < tries && looks < MAX_LOOKS; i++, looks++) {
-      const seen = await lookIn(recognizer, page, rect, scratch, crop);
+      const seen = await lookIn(scanner, page, rect, scratch, crop);
       if (!seen) return;
       const d = seen.diagram;
       if (d && !found.some((f) => overlap(f, d) > 0.5)) {

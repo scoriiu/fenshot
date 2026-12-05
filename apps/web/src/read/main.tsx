@@ -1,6 +1,5 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { createRecognizer } from "@scoriiu/fenshot";
 import { BookReader, type ReaderHost } from "@kibitzo/chess-book-reader";
 import "@kibitzo/chess-book-reader/reader.css";
 import workerSrc from "pdfjs-dist/build/pdf.worker.min.mjs?url";
@@ -20,7 +19,8 @@ const fill = (s: string, vars?: Record<string, string | number>) => s.replace(/\
 
 void loadStrings(lang).then((strings: Strings) => {
   const host: ReaderHost = {
-    recognizer: createRecognizer({ modelUrl, wasmPaths: { mjs: ortMjsUrl, wasm: ortWasmUrl } }),
+    recognition: { modelUrl, wasmPaths: { mjs: ortMjsUrl, wasm: ortWasmUrl } },
+    searchWorker: () => new Worker(new URL("./search.worker.ts", import.meta.url), { type: "module" }),
     pdf: { workerSrc, assets: "/pdfjs/" },
     t: (key, vars) => fill(strings[key], vars),
     track: (event, data) => (window as unknown as { fenshotTrack?: (name: string, data?: object) => void }).fenshotTrack?.(event, data),

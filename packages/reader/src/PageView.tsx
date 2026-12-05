@@ -1,11 +1,10 @@
 import { memo, useEffect, useRef, useState } from "react";
 import { drawPage, ratioOf, type Doc } from "./pdf";
+import type { Box } from "./protocol";
 import type { Diagram } from "./store";
 
 /** A point of a page, in fractions of its width and height. */
 export type Point = { page: number; fx: number; fy: number };
-/** A box on a page, in the same fractions. */
-export type Box = { x0: number; y0: number; x1: number; y1: number };
 /** A box smaller than this on screen was a slip of the hand, not a diagram. */
 const BOX_MIN = 28;
 
