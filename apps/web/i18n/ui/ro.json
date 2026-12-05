@@ -100,5 +100,10 @@
   "readWhy3Sub": "Cartea e citită de browserul tău și păstrată pe acest calculator, fără să fie încărcată vreodată. Se redeschide la pagina unde ai rămas.",
   "readDiagramsShort": "Diagrame: {n}",
   "readChoose": "Deschide un PDF",
-  "readMore": "Mai mult"
+  "readMore": "Mai mult",
+  "demoTabExtension": "Extensia de browser",
+  "demoTabReader": "Cititor de cărți",
+  "badgeNew": "Nou",
+  "headerRead": "Citește o carte",
+  "readerNote": "Trage o carte de șah în PDF. Fiecare diagramă este găsită, iar un clic o pune pe o tablă lângă pagină."
 }

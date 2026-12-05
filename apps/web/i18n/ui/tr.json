@@ -100,5 +100,10 @@
   "readWhy3Sub": "Kitap tarayıcınız tarafından okunur ve bu bilgisayarda saklanır, asla yüklenmez. Kaldığınız sayfada yeniden açılır.",
   "readDiagramsShort": "{n} diyagram",
   "readChoose": "PDF aç",
-  "readMore": "Diğer"
+  "readMore": "Diğer",
+  "demoTabExtension": "Tarayıcı eklentisi",
+  "demoTabReader": "Kitap okuyucu",
+  "badgeNew": "Yeni",
+  "headerRead": "Kitap oku",
+  "readerNote": "Bir satranç kitabını PDF olarak bırakın. Her diyagram bulunur ve bir tıkla sayfanın yanındaki tahtaya gelir."
 }

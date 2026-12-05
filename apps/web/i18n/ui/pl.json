@@ -100,5 +100,10 @@
   "readWhy3Sub": "Książkę odczytuje twoja przeglądarka i przechowuje na tym komputerze, nigdy jej nie wysyłając. Otwiera się znów na stronie, na której przerwano czytanie.",
   "readDiagramsShort": "Diagramy: {n}",
   "readChoose": "Otwórz PDF",
-  "readMore": "Więcej"
+  "readMore": "Więcej",
+  "demoTabExtension": "Rozszerzenie przeglądarki",
+  "demoTabReader": "Czytnik książek",
+  "badgeNew": "Nowość",
+  "headerRead": "Czytaj książkę",
+  "readerNote": "Upuść książkę szachową w PDF. Każdy diagram zostanie znaleziony, a jedno kliknięcie ustawi go na szachownicy obok strony."
 }

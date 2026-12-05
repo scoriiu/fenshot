@@ -100,5 +100,10 @@
   "readWhy3Sub": "The book is read by your browser and kept on this computer, never uploaded. It opens again on the page where you left it.",
   "readDiagramsShort": "{n} diagrams",
   "readChoose": "Open a PDF",
-  "readMore": "More"
+  "readMore": "More",
+  "demoTabExtension": "Browser extension",
+  "demoTabReader": "Book reader",
+  "badgeNew": "New",
+  "headerRead": "Read a book",
+  "readerNote": "Drop a chess book as a PDF. Every diagram is found, and a click puts it on a board beside the page."
 }

@@ -100,5 +100,10 @@
   "readWhy3Sub": "El libro lo lee tu navegador y se guarda en este ordenador, nunca se sube. Se vuelve a abrir en la página donde lo dejaste.",
   "readDiagramsShort": "{n} diagramas",
   "readChoose": "Abrir un PDF",
-  "readMore": "Más"
+  "readMore": "Más",
+  "demoTabExtension": "Extensión del navegador",
+  "demoTabReader": "Lector de libros",
+  "badgeNew": "Nuevo",
+  "headerRead": "Leer un libro",
+  "readerNote": "Suelta un libro de ajedrez en PDF. Se encuentran todos los diagramas, y un clic pone cada uno en un tablero junto a la página."
 }

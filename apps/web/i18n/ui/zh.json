@@ -100,5 +100,10 @@
   "readWhy3Sub": "书由你的浏览器读取，保存在这台电脑上，从不上传。再次打开时，会回到你上次读到的那一页。",
   "readDiagramsShort": "{n} 个棋局图",
   "readChoose": "打开 PDF",
-  "readMore": "更多"
+  "readMore": "更多",
+  "demoTabExtension": "浏览器扩展",
+  "demoTabReader": "读棋书",
+  "badgeNew": "新",
+  "headerRead": "读一本书",
+  "readerNote": "拖入一本 PDF 国际象棋书。每个棋局图都会被找到，点一下就摆在页面旁的棋盘上。"
 }

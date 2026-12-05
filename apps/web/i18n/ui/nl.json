@@ -100,5 +100,10 @@
   "readWhy3Sub": "Het boek wordt door je browser gelezen en op deze computer bewaard, nooit geüpload. Het opent weer op de pagina waar je gebleven was.",
   "readDiagramsShort": "{n} diagrammen",
   "readChoose": "PDF openen",
-  "readMore": "Meer"
+  "readMore": "Meer",
+  "demoTabExtension": "Browserextensie",
+  "demoTabReader": "Boeklezer",
+  "badgeNew": "Nieuw",
+  "headerRead": "Boek lezen",
+  "readerNote": "Sleep een schaakboek als PDF hierheen. Elk diagram wordt gevonden, en één klik zet het op een bord naast de pagina."
 }

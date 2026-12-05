@@ -100,5 +100,10 @@
   "readWhy3Sub": "Sách được trình duyệt của bạn đọc và lưu trên máy tính này, không bao giờ bị tải lên. Lần sau sách mở lại đúng trang bạn đã dừng.",
   "readDiagramsShort": "{n} sơ đồ",
   "readChoose": "Mở tệp PDF",
-  "readMore": "Thêm"
+  "readMore": "Thêm",
+  "demoTabExtension": "Tiện ích trình duyệt",
+  "demoTabReader": "Đọc sách",
+  "badgeNew": "Mới",
+  "headerRead": "Đọc sách",
+  "readerNote": "Thả một cuốn sách cờ vua dạng PDF. Mọi sơ đồ đều được tìm thấy, và một cú nhấp đặt nó lên bàn cờ cạnh trang sách."
 }

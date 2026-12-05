@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { DemoVideo } from "../Demo";
 import { useT } from "../i18n";
 import { fileNameOf, sizeText, type Book } from "./store";
 
@@ -129,6 +130,8 @@ export function Library({ books, counts, busy, error, onFile, onOpen, onRename, 
         )}
         <input ref={input} type="file" accept="application/pdf,.pdf" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) onFile(f); e.target.value = ""; }} />
       </div>
+
+      {books.length === 0 && <DemoVideo src="/read/reader-demo.mp4" poster="/read/reader-demo-poster.jpg" seenKey="fenshot-reader-demo-seen" ratio="1748 / 1080" />}
 
       {books.length > 0 && (
         <section className="lib-section">

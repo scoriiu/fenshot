@@ -100,5 +100,10 @@
   "readWhy3Sub": "O livro é lido pelo seu navegador e guardado neste computador, nunca enviado. Ele abre de novo na página onde você parou.",
   "readDiagramsShort": "{n} diagramas",
   "readChoose": "Abrir um PDF",
-  "readMore": "Mais"
+  "readMore": "Mais",
+  "demoTabExtension": "Extensão do navegador",
+  "demoTabReader": "Leitor de livros",
+  "badgeNew": "Novo",
+  "headerRead": "Ler um livro",
+  "readerNote": "Arraste um livro de xadrez em PDF. Todos os diagramas são encontrados, e um clique põe cada um num tabuleiro ao lado da página."
 }

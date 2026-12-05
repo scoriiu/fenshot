@@ -100,5 +100,10 @@
   "readWhy3Sub": "Il libro viene letto dal tuo browser e conservato su questo computer, mai caricato. Si riapre alla pagina in cui l'hai lasciato.",
   "readDiagramsShort": "{n} diagrammi",
   "readChoose": "Apri un PDF",
-  "readMore": "Altro"
+  "readMore": "Altro",
+  "demoTabExtension": "Estensione del browser",
+  "demoTabReader": "Lettore di libri",
+  "badgeNew": "Novità",
+  "headerRead": "Leggi un libro",
+  "readerNote": "Trascina un libro di scacchi in PDF. Ogni diagramma viene trovato, e un clic lo mette su una scacchiera accanto alla pagina."
 }

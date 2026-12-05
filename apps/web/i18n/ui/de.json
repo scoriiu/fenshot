@@ -100,5 +100,10 @@
   "readWhy3Sub": "Das Buch wird von deinem Browser gelesen und auf diesem Computer gespeichert, nie hochgeladen. Es öffnet sich wieder auf der Seite, auf der du aufgehört hast.",
   "readDiagramsShort": "{n} Diagramme",
   "readChoose": "PDF öffnen",
-  "readMore": "Mehr"
+  "readMore": "Mehr",
+  "demoTabExtension": "Browser-Erweiterung",
+  "demoTabReader": "Buchleser",
+  "badgeNew": "Neu",
+  "headerRead": "Buch lesen",
+  "readerNote": "Zieh ein Schachbuch als PDF hierher. Jedes Diagramm wird gefunden, ein Klick stellt es auf ein Brett neben der Seite."
 }

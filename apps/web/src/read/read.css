@@ -21,6 +21,11 @@
   min-height: 240px;
 }
 
+.lib > .demo-media {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
 .lib-choose {
   display: inline-flex;
   align-items: center;

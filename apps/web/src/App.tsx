@@ -11,6 +11,7 @@ import { BLACK, Board, SpareRow, WHITE, type BoardHandle, type Tool } from "./Bo
 import { homeOf, useT } from "./i18n";
 import { handOver } from "./read/store";
 import { LanguagePicker } from "./LanguagePicker";
+import { DemoVideo, NewBadge, readerIsNew } from "./Demo";
 // src/ort/ is synced from onnxruntime-web by scripts/sync-ort.mjs
 // (predev/prebuild); ?url makes Vite emit the files as hashed assets.
 import ortMjsUrl from "./ort/ort-wasm-simd-threaded.mjs?url";
@@ -94,20 +95,8 @@ export default function App({ lang }: { lang: string }) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
   const browser = useMemo(detectBrowser, []);
-  const demoVideoRef = useRef<HTMLVideoElement>(null);
-  // Autoplay the demo only until it has been watched once. Recurring
-  // users open this page as a tool; a video bursting into motion on
-  // every visit is noise (founder call 2026-08-24). Returning visits
-  // get the still poster with a play button — a smart default instead
-  // of a settings checkbox nobody would find.
-  const demoSeen = useMemo(() => {
-    try { return localStorage.getItem("fenshot-demo-seen") === "1"; } catch { return false; }
-  }, []);
-  const [demoEnded, setDemoEnded] = useState(demoSeen);
-  const [demoCycle, setDemoCycle] = useState(0);
-  const markDemoSeen = () => {
-    try { localStorage.setItem("fenshot-demo-seen", "1"); } catch { /* ok */ }
-  };
+  /** Which film the panel beside the scanner shows: the book reader while it is new, then the extension. */
+  const [demo, setDemo] = useState<"reader" | "extension">(() => (readerIsNew() ? "reader" : "extension"));
 
   const recognizer = useMemo(
     () =>
@@ -263,6 +252,9 @@ export default function App({ lang }: { lang: string }) {
         </h1>
         <p className="tagline">{t("tagline")}</p>
         <div className="header-end">
+          <a className="header-read" href={`${homeOf(lang)}read/`} data-track="header-read" data-testid="header-read">
+            {t("headerRead")}{readerIsNew() && <NewBadge />}
+          </a>
           <LanguagePicker current={lang} />
           <a className="gh-link" href="https://github.com/scoriiu/fenshot" target="_blank" rel="noreferrer">
             {t("github")}
@@ -313,7 +305,8 @@ export default function App({ lang }: { lang: string }) {
               >
                 {t("setUpPosition")}
               </button>
-              <a className="setup-link read-link" href={`${homeOf(lang)}read/`} onClick={(e) => e.stopPropagation()} data-track="read-link">
+              <a className="read-link" href={`${homeOf(lang)}read/`} onClick={(e) => e.stopPropagation()} data-track="read-link" data-testid="read-link">
+                {readerIsNew() && <NewBadge />}
                 {t("readLink")}
               </a>
             </>
@@ -330,31 +323,33 @@ export default function App({ lang }: { lang: string }) {
             }}
           />
         </div>
-        <aside className="ext-panel" aria-label={t("extensionPanel")}>
-          <div className="demo-media">
-            <video
-              ref={demoVideoRef}
-              src="/fenshot-demo.mp4"
-              poster="/fenshot-demo-poster.jpg"
-              autoPlay={!demoSeen}
-              muted
-              playsInline
-              onEnded={() => { setDemoEnded(true); markDemoSeen(); }}
-            />
-            {!demoEnded && <div key={demoCycle} className="demo-scanline" aria-hidden />}
-            {demoEnded && (
-              <button
-                className="demo-replay"
-                onClick={() => {
-                  setDemoCycle((c) => c + 1);
-                  setDemoEnded(false);
-                  void demoVideoRef.current?.play();
-                }}
-              >
-                ▶ {demoSeen ? t("playDemo") : t("replayDemo")}
-              </button>
-            )}
+        <aside className="ext-panel" aria-label={demo === "reader" ? t("demoTabReader") : t("extensionPanel")}>
+          <div className="demo-tabs" role="tablist">
+            <button type="button" role="tab" aria-selected={demo === "reader"} className={demo === "reader" ? "on" : ""} onClick={() => setDemo("reader")} data-track="demo-tab" data-track-tab="reader" data-testid="demo-tab-reader">
+              {t("demoTabReader")}{readerIsNew() && <NewBadge />}
+            </button>
+            <button type="button" role="tab" aria-selected={demo === "extension"} className={demo === "extension" ? "on" : ""} onClick={() => setDemo("extension")} data-track="demo-tab" data-track-tab="extension" data-testid="demo-tab-extension">
+              {t("demoTabExtension")}
+            </button>
           </div>
+          {demo === "reader" ? (
+            <>
+              <DemoVideo key="reader" src="/read/reader-demo.mp4" poster="/read/reader-demo-poster.jpg" seenKey="fenshot-reader-demo-seen" ratio="1748 / 1080" />
+              <div className="ext-panel-body">
+                <p className="ext-panel-note">{t("readerNote")}</p>
+                <div className="ext-panel-buttons">
+                  <a className="install-btn primary" href={`${homeOf(lang)}read/`} data-track="read-panel" data-testid="demo-reader-open">{t("readDropTitle")}</a>
+                </div>
+                <div className="ext-panel-meta">
+                  <span>{t("metaFree")}</span>
+                  <span>{t("metaOpenSource")}</span>
+                  <span>{t("metaNothingUploaded")}</span>
+                </div>
+              </div>
+            </>
+          ) : (
+            <>
+          <DemoVideo key="extension" src="/fenshot-demo.mp4" poster="/fenshot-demo-poster.jpg" seenKey="fenshot-demo-seen" ratio="1748 / 1080" />
           <div className="ext-panel-body">
             <p className="ext-panel-note">{t("extensionNote")}</p>
             <div className="ext-panel-buttons">
@@ -380,6 +375,8 @@ export default function App({ lang }: { lang: string }) {
               <span>{t("metaNothingUploaded")}</span>
             </div>
           </div>
+            </>
+          )}
         </aside>
         </main>
       )}

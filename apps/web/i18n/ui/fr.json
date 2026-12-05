@@ -100,5 +100,10 @@
   "readWhy3Sub": "Le livre est lu par votre navigateur et conservé sur cet ordinateur, jamais envoyé. Il se rouvre à la page où vous l'avez laissé.",
   "readDiagramsShort": "{n} diagrammes",
   "readChoose": "Ouvrir un PDF",
-  "readMore": "Plus"
+  "readMore": "Plus",
+  "demoTabExtension": "Extension de navigateur",
+  "demoTabReader": "Lecteur de livres",
+  "badgeNew": "Nouveau",
+  "headerRead": "Lire un livre",
+  "readerNote": "Déposez un livre d'échecs en PDF. Chaque diagramme est trouvé, et un clic le place sur un échiquier à côté de la page."
 }
