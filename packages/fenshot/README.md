@@ -92,8 +92,8 @@ Compose a full analyzable FEN from a bare placement. Castling rights are inferre
 `@scoriiu/fenshot/reader` opens a chess book (PDF) in the browser, finds and reads every diagram in it, and puts
 the one the reader clicks on a board beside the page. The book stays on the device (IndexedDB). It runs
 [fenshot.com/read](https://fenshot.com/read/) and [kibitzo.com/read](https://kibitzo.com/read); each site gives
-its own words and board through `ReaderHost`. It needs `react` and `pdfjs-dist` (optional peers: the recognizer
-alone does not).
+its own words and board through `ReaderHost`. It needs `react` (18 or later) and `pdfjs-dist` (5 or later)
+in your project; the recognizer alone needs neither, and installing this package never asks for them.
 
 ```tsx
 import { createRecognizer } from "@scoriiu/fenshot";

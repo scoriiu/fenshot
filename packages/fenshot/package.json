@@ -1,6 +1,6 @@
 {
   "name": "@scoriiu/fenshot",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "description": "Screenshot in, FEN out. Chessboard recognition in the browser: detects the board in any screenshot or book diagram and reads the position with a CNN tile classifier. With a chess-book reader for React (@scoriiu/fenshot/reader).",
   "type": "module",
   "main": "./dist/index.js",
@@ -33,9 +33,7 @@
     "access": "public"
   },
   "peerDependencies": {
-    "onnxruntime-web": ">=1.17.0",
-    "pdfjs-dist": ">=5",
-    "react": ">=18"
+    "onnxruntime-web": ">=1.17.0"
   },
   "devDependencies": {
     "@types/pngjs": "^6.0.5",
@@ -68,13 +66,5 @@
   "homepage": "https://github.com/scoriiu/fenshot#readme",
   "bugs": {
     "url": "https://github.com/scoriiu/fenshot/issues"
-  },
-  "peerDependenciesMeta": {
-    "pdfjs-dist": {
-      "optional": true
-    },
-    "react": {
-      "optional": true
-    }
   }
 }
