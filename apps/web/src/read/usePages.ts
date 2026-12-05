@@ -112,6 +112,8 @@ export function usePages(doc: Doc, startPage: number) {
     const sheet = window.matchMedia("(max-width: 900px)").matches;
     const want = sheet ? view.top + 12 + ((d.y1 - d.y0) * r.height) / 2 : view.top + el.clientHeight / 2;
     el.scrollTop += r.top + ((d.y0 + d.y1) / 2) * r.height - want;
+    // Zoomed in, the page is wider than its room: bring the diagram to the middle sideways too.
+    if (el.scrollWidth > el.clientWidth) el.scrollLeft += r.left + ((d.x0 + d.x1) / 2) * r.width - (view.left + el.clientWidth / 2);
   }, []);
   /** A step larger or smaller; no step is back to 100%. */
   const zoomBy = useCallback((step: number) => {
