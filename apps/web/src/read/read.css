@@ -33,9 +33,11 @@
   font-size: 13.5px;
 }
 
-/* As wide as its side, but never so tall that the buttons under it leave the screen. */
+/* As wide as its side: widening the side (its edge is dragged) makes the board bigger. Its height is capped only
+   so that the row of moves under it stays on the screen; the rest of the side scrolls. */
 .rd-board {
-  width: min(100%, max(240px, calc(100dvh - 400px)));
+  position: relative;
+  width: calc(min(100%, max(240px, calc(100dvh - 190px))) * var(--rd-board-scale, 1));
   margin-inline: auto;
   aspect-ratio: 1 / 1;
 }
@@ -190,5 +192,160 @@
 
   .rd-controls .btn {
     margin-inline-start: auto;
+  }
+}
+
+/* Checkmate on the board (MateMarks.tsx): Kibitzo's marks, the same sizes, colours and timing. */
+.rd-board .rd-play {
+  position: relative;
+  width: 100%;
+  width: round(down, 100%, 8px);
+}
+.fs-marks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+.fs-square {
+  position: absolute;
+  width: 12.5%;
+  height: 12.5%;
+  container-type: inline-size;
+}
+.fs-mated {
+  background-image: radial-gradient(circle, rgba(159, 18, 18, 0.7) 0%, rgba(159, 18, 18, 0.45) 40%, rgba(159, 18, 18, 0.1) 68%, rgba(159, 18, 18, 0) 80%);
+  animation: fsMatedImpact 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+.fs-badge {
+  position: absolute;
+  width: 40%;
+  height: 40%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  color: #fff;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-weight: 800;
+  font-size: 24cqw;
+  line-height: 1;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.3);
+  animation: fsBadge 0.75s ease-out 0.2s both;
+}
+.fs-mated-badge {
+  background: #be123c;
+  opacity: 0.85;
+}
+.fs-won-badge {
+  background: #047857;
+  opacity: 0.92;
+}
+.fs-won-badge svg {
+  width: 64%;
+  height: 64%;
+}
+@media (max-width: 1023px) {
+  .fs-badge {
+    width: 52%;
+    height: 52%;
+    font-size: 31.5cqw;
+  }
+}
+.fs-sparks {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+}
+.fs-spark {
+  position: absolute;
+  left: -2.5cqw;
+  top: -2.5cqw;
+  width: 5cqw;
+  height: 5cqw;
+  border-radius: 9999px;
+  opacity: 0;
+  animation: fsSpark 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.48s forwards;
+}
+.fs-mate-spark-0 { background: #fb7185; }
+.fs-mate-spark-1 { background: #fda4af; }
+.fs-mate-spark-2 { background: #fff; }
+.fs-won-spark-0 { background: #6ee7b7; }
+.fs-won-spark-1 { background: #fde68a; }
+.fs-won-spark-2 { background: #fff; }
+@keyframes fsMatedImpact {
+  0% { opacity: 0; transform: scale(1.6); }
+  55% { opacity: 1; transform: scale(0.94); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes fsBadge {
+  0% { transform: translate(-50%, -160%) scale(0.3) rotate(-30deg); }
+  40% { transform: translate(-50%, -50%) scale(1.28) rotate(14deg); }
+  58% { transform: translate(-50%, -50%) scale(0.88) rotate(-9deg); }
+  74% { transform: translate(-50%, -50%) scale(1.08) rotate(5deg); }
+  88% { transform: translate(-50%, -50%) scale(0.97) rotate(-2deg); }
+  100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+}
+@keyframes fsSpark {
+  0% { opacity: 1; transform: rotate(var(--a)) translateY(0) scale(1); }
+  70% { opacity: 0.9; }
+  100% { opacity: 0; transform: rotate(var(--a)) translateY(-34cqw) scale(0.3); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fs-mated,
+  .fs-badge {
+    animation: none;
+  }
+  .fs-sparks {
+    display: none;
+  }
+}
+
+/* The board's corner grip (BoardPanel Corner), Kibitzo's .board-resize-handle: just outside the bottom right
+   corner, so it covers no square and no coordinate; slate at rest, amber under the pointer. */
+.rd-corner {
+  position: absolute;
+  right: -14px;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 16px;
+  color: rgb(100 116 139);
+  opacity: 0.75;
+  cursor: nwse-resize;
+  touch-action: none;
+  transition: opacity 150ms ease, color 150ms ease, transform 150ms ease;
+}
+.rd-corner::before {
+  content: "";
+  position: absolute;
+  inset: -12px -2px 0 -6px;
+}
+.rd-corner svg {
+  width: 12px;
+  height: 12px;
+}
+.rd-corner:hover,
+.rd-corner:focus-visible,
+.rd-sizing .rd-corner {
+  opacity: 1;
+  color: rgb(251 191 36);
+  transform: scale(1.2);
+  outline: none;
+}
+.rd-sizing,
+.rd-sizing * {
+  cursor: nwse-resize !important;
+  user-select: none;
+}
+@media (max-width: 900px) {
+  .rd-corner {
+    display: none;
   }
 }

@@ -10,6 +10,8 @@ import "@kibitzo/lightsquare/pieces/kibitzo.css";
 import { BLACK, Board, SpareRow, WHITE, type BoardHandle, type Tool } from "../Board";
 import { useT } from "../i18n";
 import { scoreText, watch, type Thought } from "./engine";
+import { MateMarks } from "./MateMarks";
+import { playMoveSound, warmSounds } from "./sounds";
 import type { BoardPanelProps } from "@kibitzo/chess-book-reader";
 
 /**
@@ -83,12 +85,16 @@ function PlayBoard({ game, flipped, best, onPlay }: { game: Chess; flipped: bool
   // Once for a board: a ref that changed with every render would add the arrows' layer again each time.
   const attach = useCallback((b: LsBoard | null) => {
     board.current = b;
-    arrows.current = b ? b.use(shapes({})) : null;
+    // The reader draws his own arrows and circles: right-drag, right-click (Alt blue, Shift yellow).
+    arrows.current = b ? b.use(shapes({ draw: true })) : null;
     picker.current = b ? b.use(promotion()) : null;
   }, []);
   useEffect(() => {
     arrows.current?.set({ arrows: best ? [{ from: best.slice(0, 2), to: best.slice(2, 4), name: "green" }] : [] });
   }, [best]);
+  // A drawing belongs to the position it was drawn on: a move, a takeback or another diagram clears it.
+  const fen = game.fen();
+  useEffect(() => { arrows.current?.clear(); }, [fen]);
   const move = async (from: string, to: string) => {
     const arrives = game.moves({ verbose: true }).some((m) => m.from === from && m.to === to && m.promotion);
     if (!arrives) return onPlay(from, to);
@@ -130,6 +136,57 @@ function EngineRow({ on, thought, line, onToggle }: { on: boolean; thought: Thou
   );
 }
 
+const SCALE_KEY = "fenshot-read-board", SCALE_MIN = 0.55;
+const clampScale = (x: number) => Math.min(1, Math.max(SCALE_MIN, Math.round(x * 100) / 100));
+function storedScale(): number {
+  try { const x = Number(localStorage.getItem(SCALE_KEY)); return x > 0 ? clampScale(x) : 1; } catch { return 1; }
+}
+
+/**
+ * The grip at the board's bottom right corner, as on Kibitzo's boards (its BoardResizeHandle; founder 2026-12-06:
+ * "resize only the board, not the whole container"): the board from SCALE_MIN of the width it fits up to that
+ * width, the side around it unchanged. While dragged only a CSS variable on the board changes; the size is kept
+ * on this device when it is let go. Double-click for the full size, arrow keys for steps of 5%.
+ */
+function Corner({ scale, onScale, label }: { scale: number; onScale(scale: number): void; label: string }) {
+  const press = (down: React.PointerEvent<HTMLDivElement>) => {
+    if (down.button > 0) return;
+    down.preventDefault();
+    const grip = down.currentTarget, frame = grip.closest<HTMLElement>(".rd-board");
+    if (!frame) return;
+    grip.setPointerCapture(down.pointerId);
+    const x0 = down.clientX, y0 = down.clientY, start = frame.getBoundingClientRect().width, full = start / scale;
+    let next = scale;
+    frame.classList.add("rd-sizing");
+    const move = (e: PointerEvent) => {
+      next = clampScale((start + ((e.clientX - x0) + (e.clientY - y0)) / 2) / full);
+      frame.style.setProperty("--rd-board-scale", String(next));
+    };
+    const up = () => {
+      grip.removeEventListener("pointermove", move);
+      grip.removeEventListener("pointerup", up);
+      grip.removeEventListener("pointercancel", up);
+      frame.classList.remove("rd-sizing");
+      onScale(next);
+    };
+    grip.addEventListener("pointermove", move);
+    grip.addEventListener("pointerup", up);
+    grip.addEventListener("pointercancel", up);
+  };
+  const key = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const step = e.key === "ArrowUp" || e.key === "ArrowRight" ? 0.05 : e.key === "ArrowDown" || e.key === "ArrowLeft" ? -0.05 : 0;
+    if (!step) return;
+    e.preventDefault();
+    onScale(clampScale(scale + step));
+  };
+  return (
+    <div role="slider" tabIndex={0} aria-label={label} title={label} aria-valuemin={Math.round(SCALE_MIN * 100)} aria-valuemax={100} aria-valuenow={Math.round(scale * 100)}
+      className="rd-corner" onPointerDown={press} onKeyDown={key} onDoubleClick={() => onScale(1)} data-testid="read-corner">
+      <svg viewBox="0 0 12 12" aria-hidden><path d="M11 4 4 11M11 8 8 11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>
+    </div>
+  );
+}
+
 export function BoardPanel({ picked, onClose }: BoardPanelProps) {
   const t = useT();
   const [placement, setPlacement] = useState(picked.diagram.placement);
@@ -141,6 +198,12 @@ export function BoardPanel({ picked, onClose }: BoardPanelProps) {
   const [copied, setCopied] = useState(false);
   const [engine, setEngine] = useState(() => { try { return localStorage.getItem(ENGINE_KEY) === "1"; } catch { return false; } });
   const editor = useRef<BoardHandle>(null);
+  const [scale, setScale] = useState(storedScale);
+  const keepScale = (x: number) => {
+    try { localStorage.setItem(SCALE_KEY, String(x)); } catch { /* a private window: the size lasts the visit */ }
+    setScale(x);
+  };
+  useEffect(warmSounds, []);
 
   // Another diagram of the book: its own position, nothing kept from the last.
   useEffect(() => {
@@ -162,7 +225,8 @@ export function BoardPanel({ picked, onClose }: BoardPanelProps) {
   const play = (from: string, to: string, piece?: string) => {
     if (!game) return;
     try {
-      const made = new Chess(game.fen()).move({ from, to, promotion: piece });
+      const next = new Chess(game.fen()), made = next.move({ from, to, promotion: piece });
+      playMoveSound(made, next.isCheckmate());
       setMoves([...moves, made.san]);
       if (moves.length === 0) count("read-move");
     } catch { /* not a move: the board is set back by its position */ }
@@ -205,12 +269,16 @@ export function BoardPanel({ picked, onClose }: BoardPanelProps) {
       {(unsure || !legal) && !fixing && <div className="warning rd-warning">{legal ? t("readCheck") : t("notLegal")}</div>}
 
       {fixing && <SpareRow pieces={flipped ? WHITE : BLACK} tool={tool} labels={spareLabels(flipped ? "white" : "black")} onPick={setTool} onCarry={carry} />}
-      <div className="rd-board board-frame" data-testid="read-board">
+      <div className="rd-board board-frame" style={{ "--rd-board-scale": scale } as React.CSSProperties} data-testid="read-board">
         {fixing || !game ? (
           <Board ref={editor} placement={placement} flipped={flipped} tool={fixing ? tool : "move"} onEdit={edit} />
         ) : (
-          <PlayBoard game={game} flipped={flipped} best={thought?.line[0] ?? null} onPlay={play} />
+          <div className="rd-play">
+            <PlayBoard game={game} flipped={flipped} best={thought?.line[0] ?? null} onPlay={play} />
+            <MateMarks game={game} flipped={flipped} />
+          </div>
         )}
+        <Corner scale={scale} onScale={keepScale} label={t("readResize")} />
       </div>
       {fixing && <SpareRow pieces={flipped ? BLACK : WHITE} tool={tool} labels={spareLabels(flipped ? "black" : "white")} onPick={setTool} onCarry={carry} />}
 
