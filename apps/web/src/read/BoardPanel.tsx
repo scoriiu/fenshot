@@ -11,6 +11,7 @@ import { BLACK, Board, SpareRow, WHITE, type BoardHandle, type Tool } from "../B
 import { useT } from "../i18n";
 import { scoreText, watch, type Thought } from "./engine";
 import { MateMarks } from "./MateMarks";
+import { MoveBand } from "./MoveBand";
 import { playMoveSound, warmSounds } from "./sounds";
 import type { BoardPanelProps } from "@kibitzo/chess-book-reader";
 
@@ -47,14 +48,6 @@ function targetsOf(game: Chess): Map<Square, Square[]> {
 function kingOf(game: Chess): Square | null {
   for (const row of game.board()) for (const s of row) if (s && s.type === "k" && s.color === game.turn()) return s.square;
   return null;
-}
-
-/** "1. Kd5 Kd3 2. Kc6", from the side that moves first: one label for each move. */
-function moveLabels(moves: string[], blackFirst: boolean): string[] {
-  return moves.map((san, i) => {
-    const ply = i + (blackFirst ? 1 : 0);
-    return ply % 2 === 0 ? `${Math.floor(ply / 2) + 1}. ${san}` : i === 0 ? `1... ${san}` : san;
-  });
 }
 
 /** The engine's line in the book's notation, as far as it can be played. */
@@ -318,18 +311,14 @@ export function BoardPanel({ picked, onClose }: BoardPanelProps) {
       {!fixing && (
         <div className="rd-nav-moves" data-testid="read-moves">
           <div className="rd-step">
-            {([["first", 0, "M18 6v12M15 6l-6 6 6 6", "readToDiagram"], ["prev", ply - 1, "M15 6l-6 6 6 6", "readPrevMove"], ["next", ply + 1, "M9 6l6 6-6 6", "readNextMove"], ["last", moves.length, "M6 6v12M9 6l6 6-6 6", "readLastMove"]] as const).map(([name, to, d, label]) => (
+            {([["first", 0, "M17 18l-6-6 6-6M7 6v12", "readToDiagram"], ["prev", ply - 1, "M15 18l-6-6 6-6", "readPrevMove"], ["next", ply + 1, "M9 18l6-6-6-6", "readNextMove"], ["last", moves.length, "M7 18l6-6-6-6M17 6v12", "readLastMove"]] as const).map(([name, to, d, label]) => (
               <button key={name} type="button" className="rd-step-btn" onClick={() => goTo(to)} disabled={name === "first" || name === "prev" ? ply === 0 : ply >= moves.length}
                 aria-label={t(label)} title={t(label)} data-testid={`read-${name}`}>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={d} /></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={d} /></svg>
               </button>
             ))}
           </div>
-          <div className="rd-move-list" dir="ltr">
-            {moves.length ? moveLabels(moves, turn === "b").map((label, i) => (
-              <button key={i} type="button" className={`rd-move ${i === ply - 1 ? "on" : ""} ${i >= ply ? "after" : ""}`} onClick={() => goTo(i + 1)}>{label}</button>
-            )) : "\u00a0"}
-          </div>
+          <MoveBand moves={moves} ply={ply} blackFirst={turn === "b"} empty={t("readToMove", { side: t(turn === "w" ? "white" : "black") })} onGo={goTo} />
         </div>
       )}
       </div>

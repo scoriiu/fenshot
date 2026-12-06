@@ -50,70 +50,132 @@
   aspect-ratio: 1 / 1;
 }
 
-/* Under the board, as wide as it: first, back, forward, last, then the moves played (each one a step). */
+/* Under the board, as wide as it, as on Kibitzo: its control row (.control-btn: bare buttons that share the
+   width, white at 70%, a light fill under the pointer), then the moves on a band (MoveBand.tsx, its MoveRibbon). */
 .rd-nav-moves {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 2px;
 }
 .rd-step {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
+  display: flex;
+  align-items: center;
+  gap: 1px;
 }
 .rd-step-btn {
+  flex: 1;
   height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--fsr-border, #263242);
-  border-radius: 8px;
-  background: var(--fsr-card, #131a23);
-  color: #e2e8f0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: rgba(255, 255, 255, 0.7);
   cursor: pointer;
-  transition: background 0.12s, border-color 0.12s, color 0.12s;
+  transition: color 0.15s, background-color 0.15s;
 }
 .rd-step-btn svg {
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
 }
-.rd-step-btn:hover:not(:disabled) {
-  border-color: var(--fsr-accent, #f59e0b);
-  color: var(--fsr-accent, #f59e0b);
+.rd-step-btn:hover {
+  color: #fff;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+.rd-step-btn:active {
+  background-color: rgba(255, 255, 255, 0.15);
 }
 .rd-step-btn:disabled {
-  opacity: 0.35;
-  cursor: default;
+  opacity: 0.2;
+  pointer-events: none;
 }
-.rd-move-list {
+.rd-band-wrap {
+  position: relative;
+  width: 100%;
+}
+.rd-band-caret {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  z-index: 1;
+  width: 0;
+  height: 0;
+  transform: translateX(-50%);
+  border-inline: 5px solid transparent;
+  border-top: 5px solid rgba(252, 211, 77, 0.8);
+  pointer-events: none;
+}
+.rd-band {
   display: flex;
-  flex-wrap: wrap;
-  gap: 2px 4px;
-  min-height: 26px;
-  max-height: 88px;
-  overflow-y: auto;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  align-items: center;
+  gap: 6px;
+  height: 48px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 20px, #000 calc(100% - 20px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 20px, #000 calc(100% - 20px), transparent);
+}
+.rd-band::-webkit-scrollbar {
+  display: none;
+}
+.rd-band-empty {
+  justify-content: center;
+  font-size: 12px;
+  color: #475569;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.rd-band-pad {
+  flex: none;
+  width: 50%;
+}
+.rd-band-item {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+.rd-band-num {
+  padding: 0 4px 0 8px;
   font-size: 14px;
-  color: #e2e8f0;
+  font-variant-numeric: tabular-nums;
+  color: #64748b;
 }
-.rd-move {
-  padding: 2px 6px;
+.rd-band-move {
+  position: relative;
+  height: 40px;
+  padding: 0 8px;
   border: 0;
-  border-radius: 5px;
+  border-radius: 6px;
   background: none;
-  color: inherit;
-  font: inherit;
+  color: #cbd5e1;
+  font-size: 14px;
   cursor: pointer;
+  scroll-snap-align: center;
+  transition: transform 0.15s, color 0.15s;
 }
-.rd-move:hover {
-  background: rgba(148, 163, 184, 0.15);
+.rd-band-move:hover {
+  background: rgba(255, 255, 255, 0.05);
 }
-.rd-move.on {
-  background: var(--fsr-accent-soft, rgba(245, 158, 11, 0.18));
-  color: var(--fsr-accent, #f59e0b);
+.rd-band-move.on {
+  color: #fff;
+  font-weight: 600;
+  transform: scale(1.2);
 }
-.rd-move.after {
-  color: #7a8da9;
+.rd-band-move.on::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  inset-inline: 8px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+}
+.rd-fig {
+  font-size: 1.45em;
+  line-height: 1;
 }
 
 .rd-engine {
