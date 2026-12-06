@@ -35,31 +35,85 @@
 
 /* As wide as its side: widening the side (its edge is dragged) makes the board bigger. Its height is capped only
    so that the row of moves under it stays on the screen; the rest of the side scrolls. */
+/* The board and its controls are one box: the corner grip resizes both (--rd-board-scale). As wide as the side
+   at most, and never so tall that the controls under the board leave the screen. */
+.rd-boardbox {
+  width: calc(min(100%, max(240px, calc(100dvh - 240px))) * var(--rd-board-scale, 1));
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
 .rd-board {
   position: relative;
-  width: calc(min(100%, max(240px, calc(100dvh - 190px))) * var(--rd-board-scale, 1));
-  margin-inline: auto;
+  width: 100%;
   aspect-ratio: 1 / 1;
 }
 
-.rd-moves {
+/* Under the board, as wide as it: first, back, forward, last, then the moves played (each one a step). */
+.rd-nav-moves {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.rd-step {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.rd-step-btn {
+  height: 40px;
   display: flex;
   align-items: center;
-  gap: 4px;
-  min-height: 36px;
-}
-
-.rd-move-text {
-  flex: 1;
-  min-width: 0;
+  justify-content: center;
+  border: 1px solid var(--fsr-border, #263242);
+  border-radius: 8px;
+  background: var(--fsr-card, #131a23);
   color: #e2e8f0;
-  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s, color 0.12s;
+}
+.rd-step-btn svg {
+  width: 20px;
+  height: 20px;
+}
+.rd-step-btn:hover:not(:disabled) {
+  border-color: var(--fsr-accent, #f59e0b);
+  color: var(--fsr-accent, #f59e0b);
+}
+.rd-step-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.rd-move-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 4px;
+  min-height: 26px;
+  max-height: 88px;
+  overflow-y: auto;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  direction: rtl;
-  text-align: left;
+  font-size: 14px;
+  color: #e2e8f0;
+}
+.rd-move {
+  padding: 2px 6px;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.rd-move:hover {
+  background: rgba(148, 163, 184, 0.15);
+}
+.rd-move.on {
+  background: var(--fsr-accent-soft, rgba(245, 158, 11, 0.18));
+  color: var(--fsr-accent, #f59e0b);
+}
+.rd-move.after {
+  color: #7a8da9;
 }
 
 .rd-engine {
@@ -177,9 +231,8 @@
 }
 
 @media (max-width: 900px) {
-  .rd-board {
+  .rd-boardbox {
     width: min(100%, 44dvh);
-    margin: 0 auto;
   }
 
   .rd-controls {

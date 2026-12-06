@@ -15,7 +15,7 @@ import { playMoveSound, warmSounds } from "./sounds";
 import type { BoardPanelProps } from "@kibitzo/chess-book-reader";
 
 /**
- * A diagram of the book as a board to play on: legal moves only, a move taken back, the diagram again, the board
+ * A diagram of the book as a board to play on: legal moves only, stepped through back and forth, the board
  * turned, the side to move, and Stockfish when the reader asks for it (off until then: in a book of exercises the
  * engine's arrow is the answer). A read that is not sure, or simply wrong, is fixed in the editor of fenshot's
  * result screen (the same board with its palette). From here the position goes on to Kibitzo: its analysis, or a game against Boris.
@@ -49,12 +49,12 @@ function kingOf(game: Chess): Square | null {
   return null;
 }
 
-/** "1. Kd5 Kd3 2. Kc6", from the side that moves first. */
-function moveText(moves: string[], blackFirst: boolean): string {
+/** "1. Kd5 Kd3 2. Kc6", from the side that moves first: one label for each move. */
+function moveLabels(moves: string[], blackFirst: boolean): string[] {
   return moves.map((san, i) => {
     const ply = i + (blackFirst ? 1 : 0);
-    return ply % 2 === 0 ? `${ply / 2 + 1}. ${san}` : i === 0 ? `1... ${san}` : san;
-  }).join(" ");
+    return ply % 2 === 0 ? `${Math.floor(ply / 2) + 1}. ${san}` : i === 0 ? `1... ${san}` : san;
+  });
 }
 
 /** The engine's line in the book's notation, as far as it can be played. */
@@ -152,7 +152,7 @@ function Corner({ scale, onScale, label }: { scale: number; onScale(scale: numbe
   const press = (down: React.PointerEvent<HTMLDivElement>) => {
     if (down.button > 0) return;
     down.preventDefault();
-    const grip = down.currentTarget, frame = grip.closest<HTMLElement>(".rd-board");
+    const grip = down.currentTarget, frame = grip.closest<HTMLElement>(".rd-boardbox");
     if (!frame) return;
     grip.setPointerCapture(down.pointerId);
     const x0 = down.clientX, y0 = down.clientY, start = frame.getBoundingClientRect().width, full = start / scale;
@@ -193,6 +193,8 @@ export function BoardPanel({ picked, onClose }: BoardPanelProps) {
   const [flipped, setFlipped] = useState(picked.diagram.flipped);
   const [turn, setTurn] = useState<"w" | "b">(picked.diagram.turn ?? "w");
   const [moves, setMoves] = useState<string[]>([]);
+  /** How many of the moves are on the board: the reader steps back and forth through them. */
+  const [ply, setPly] = useState(0);
   const [fixing, setFixing] = useState(picked.byHand === true);
   const [tool, setTool] = useState<Tool>("move");
   const [copied, setCopied] = useState(false);
@@ -211,11 +213,12 @@ export function BoardPanel({ picked, onClose }: BoardPanelProps) {
     setFlipped(picked.diagram.flipped);
     setTurn(picked.diagram.turn ?? "w");
     setMoves([]);
+    setPly(0);
     setFixing(picked.byHand === true);
     setTool("move");
   }, [picked]);
 
-  const game = useMemo(() => gameOf(placement, turn, moves), [placement, turn, moves]);
+  const game = useMemo(() => gameOf(placement, turn, moves.slice(0, ply)), [placement, turn, moves, ply]);
   const legal = useMemo(() => gameOf(placement, turn, []) !== null, [placement, turn]);
   const fen = game?.fen() ?? `${placement} ${turn} - - 0 1`;
   const unsure = picked.diagram.min < 0.7 && placement === picked.diagram.placement;
@@ -227,14 +230,17 @@ export function BoardPanel({ picked, onClose }: BoardPanelProps) {
     try {
       const next = new Chess(game.fen()), made = next.move({ from, to, promotion: piece });
       playMoveSound(made, next.isCheckmate());
-      setMoves([...moves, made.san]);
+      // A move played from an earlier position replaces the moves after it.
+      setMoves([...moves.slice(0, ply), made.san]);
+      setPly(ply + 1);
       if (moves.length === 0) count("read-move");
     } catch { /* not a move: the board is set back by its position */ }
   };
-  const edit = (next: string) => { setPlacement(next); setMoves([]); };
+  const restart = () => { setMoves([]); setPly(0); };
+  const edit = (next: string) => { setPlacement(next); restart(); };
   /** While fixing, the position itself is turned (the book was read upside down); otherwise only the view. */
   const turnBoard = () => {
-    if (fixing) { setPlacement(flipPlacement(placement)); setMoves([]); }
+    if (fixing) { setPlacement(flipPlacement(placement)); restart(); }
     setFlipped(!flipped);
   };
   const copy = async () => {
@@ -247,7 +253,33 @@ export function BoardPanel({ picked, onClose }: BoardPanelProps) {
     if (!engine) count("read-engine");
     setEngine(!engine);
   };
-  const side = (to: "w" | "b") => { setTurn(to); setMoves([]); };
+  const side = (to: "w" | "b") => { setTurn(to); restart(); };
+  /** Step to a move: one forward is heard, as on Kibitzo; a jump is silent. */
+  const goTo = (to: number) => {
+    const n = Math.max(0, Math.min(moves.length, to));
+    if (n === ply) return;
+    if (n === ply + 1) {
+      const before = gameOf(placement, turn, moves.slice(0, ply));
+      if (before) { const made = before.move(moves[ply]); playMoveSound(made, before.isCheckmate()); }
+    }
+    setPly(n);
+  };
+  const stepRef = useRef(goTo);
+  stepRef.current = goTo;
+  // The arrow keys step through the moves while a board is open, not through the book's diagrams (founder
+  // 2026-12-06). Caught before the reader's own keys, which leave a handled key alone.
+  useEffect(() => {
+    if (fixing) return;
+    const key = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.target instanceof HTMLInputElement) return;
+      const to = e.key === "ArrowLeft" ? -1 : e.key === "ArrowRight" ? 1 : e.key === "Home" ? -Infinity : e.key === "End" ? Infinity : 0;
+      if (!to) return;
+      e.preventDefault();
+      stepRef.current(Number.isFinite(to) ? ply + to : to > 0 ? moves.length : 0);
+    };
+    window.addEventListener("keydown", key, true);
+    return () => window.removeEventListener("keydown", key, true);
+  }, [fixing, ply, moves.length]);
   const spareLabels = (color: "white" | "black") => ({ move: t("moveTool"), erase: t("eraseTool"), side: t(color) });
   const carry = (piece: Parameters<BoardHandle["carry"]>[0], e: PointerEvent) => editor.current?.carry(piece, e);
 
@@ -269,7 +301,8 @@ export function BoardPanel({ picked, onClose }: BoardPanelProps) {
       {(unsure || !legal) && !fixing && <div className="warning rd-warning">{legal ? t("readCheck") : t("notLegal")}</div>}
 
       {fixing && <SpareRow pieces={flipped ? WHITE : BLACK} tool={tool} labels={spareLabels(flipped ? "white" : "black")} onPick={setTool} onCarry={carry} />}
-      <div className="rd-board board-frame" style={{ "--rd-board-scale": scale } as React.CSSProperties} data-testid="read-board">
+      <div className="rd-boardbox" style={{ "--rd-board-scale": scale } as React.CSSProperties}>
+      <div className="rd-board board-frame" data-testid="read-board">
         {fixing || !game ? (
           <Board ref={editor} placement={placement} flipped={flipped} tool={fixing ? tool : "move"} onEdit={edit} />
         ) : (
@@ -283,16 +316,23 @@ export function BoardPanel({ picked, onClose }: BoardPanelProps) {
       {fixing && <SpareRow pieces={flipped ? BLACK : WHITE} tool={tool} labels={spareLabels(flipped ? "black" : "white")} onPick={setTool} onCarry={carry} />}
 
       {!fixing && (
-        <div className="rd-moves" data-testid="read-moves">
-          <span className="rd-move-text" dir="ltr">{moves.length ? moveText(moves, turn === "b") : "\u00a0"}</span>
-          <button type="button" className="rd-icon" onClick={() => setMoves(moves.slice(0, -1))} disabled={!moves.length} aria-label={t("readTakeBack")} title={t("readTakeBack")} data-testid="read-takeback">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M9 14 4 9l5-5" /><path d="M4 9h10a6 6 0 0 1 0 12h-3" /></svg>
-          </button>
-          <button type="button" className="rd-icon" onClick={() => setMoves([])} disabled={!moves.length} aria-label={t("readToDiagram")} title={t("readToDiagram")} data-testid="read-reset">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M3 12a9 9 0 1 0 3-6.7" /><path d="M3 4v4h4" /></svg>
-          </button>
+        <div className="rd-nav-moves" data-testid="read-moves">
+          <div className="rd-step">
+            {([["first", 0, "M18 6v12M15 6l-6 6 6 6", "readToDiagram"], ["prev", ply - 1, "M15 6l-6 6 6 6", "readPrevMove"], ["next", ply + 1, "M9 6l6 6-6 6", "readNextMove"], ["last", moves.length, "M6 6v12M9 6l6 6-6 6", "readLastMove"]] as const).map(([name, to, d, label]) => (
+              <button key={name} type="button" className="rd-step-btn" onClick={() => goTo(to)} disabled={name === "first" || name === "prev" ? ply === 0 : ply >= moves.length}
+                aria-label={t(label)} title={t(label)} data-testid={`read-${name}`}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={d} /></svg>
+              </button>
+            ))}
+          </div>
+          <div className="rd-move-list" dir="ltr">
+            {moves.length ? moveLabels(moves, turn === "b").map((label, i) => (
+              <button key={i} type="button" className={`rd-move ${i === ply - 1 ? "on" : ""} ${i >= ply ? "after" : ""}`} onClick={() => goTo(i + 1)}>{label}</button>
+            )) : "\u00a0"}
+          </div>
         </div>
       )}
+      </div>
       {!fixing && legal && <EngineRow on={engine} thought={thought} line={line} onToggle={toggleEngine} />}
 
       <div className="rd-controls">
