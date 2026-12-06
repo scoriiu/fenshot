@@ -50,20 +50,17 @@
   aspect-ratio: 1 / 1;
 }
 
-/* Under the board, as wide as it, as on Kibitzo: its control row (.control-btn: bare buttons that share the
-   width, white at 70%, a light fill under the pointer), then the moves on a band (MoveBand.tsx, its MoveRibbon). */
+/* Under the board, as wide as it, one row as on Kibitzo's /coach: first and back, the moves on a band (MoveBand.tsx,
+   its MoveRibbon), forward and last. The buttons are its .control-btn: bare, white at 70%, a light fill under the
+   pointer. */
 .rd-nav-moves {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.rd-step {
   display: flex;
   align-items: center;
   gap: 1px;
 }
 .rd-step-btn {
-  flex: 1;
+  flex: none;
+  width: 36px;
   height: 40px;
   display: flex;
   align-items: center;
@@ -92,7 +89,8 @@
 }
 .rd-band-wrap {
   position: relative;
-  width: 100%;
+  flex: 1;
+  min-width: 0;
 }
 .rd-band-caret {
   position: absolute;
@@ -122,6 +120,8 @@
   display: none;
 }
 .rd-band-empty {
+  flex: 1;
+  min-width: 0;
   justify-content: center;
   font-size: 12px;
   color: #475569;

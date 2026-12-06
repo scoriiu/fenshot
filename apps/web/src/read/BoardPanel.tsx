@@ -257,6 +257,14 @@ export function BoardPanel({ picked, onClose }: BoardPanelProps) {
     }
     setPly(n);
   };
+  /** First and back before the moves, forward and last after them: one row under the board, as on Kibitzo. */
+  const stepButtons = [["first", 0, "M17 18l-6-6 6-6M7 6v12", "readToDiagram"], ["prev", ply - 1, "M15 18l-6-6 6-6", "readPrevMove"], ["next", ply + 1, "M9 18l6-6-6-6", "readNextMove"], ["last", moves.length, "M7 18l6-6-6-6M17 6v12", "readLastMove"]] as const;
+  const stepButton = ([name, to, d, label]: (typeof stepButtons)[number]) => (
+    <button key={name} type="button" className="rd-step-btn" onClick={() => goTo(to)} disabled={name === "first" || name === "prev" ? ply === 0 : ply >= moves.length}
+      aria-label={t(label)} title={t(label)} data-testid={`read-${name}`}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={d} /></svg>
+    </button>
+  );
   const stepRef = useRef(goTo);
   stepRef.current = goTo;
   // The arrow keys step through the moves while a board is open, not through the book's diagrams (founder
@@ -310,15 +318,9 @@ export function BoardPanel({ picked, onClose }: BoardPanelProps) {
 
       {!fixing && (
         <div className="rd-nav-moves" data-testid="read-moves">
-          <div className="rd-step">
-            {([["first", 0, "M17 18l-6-6 6-6M7 6v12", "readToDiagram"], ["prev", ply - 1, "M15 18l-6-6 6-6", "readPrevMove"], ["next", ply + 1, "M9 18l6-6-6-6", "readNextMove"], ["last", moves.length, "M7 18l6-6-6-6M17 6v12", "readLastMove"]] as const).map(([name, to, d, label]) => (
-              <button key={name} type="button" className="rd-step-btn" onClick={() => goTo(to)} disabled={name === "first" || name === "prev" ? ply === 0 : ply >= moves.length}
-                aria-label={t(label)} title={t(label)} data-testid={`read-${name}`}>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={d} /></svg>
-              </button>
-            ))}
-          </div>
+          {stepButtons.slice(0, 2).map(stepButton)}
           <MoveBand moves={moves} ply={ply} blackFirst={turn === "b"} empty={t("readToMove", { side: t(turn === "w" ? "white" : "black") })} onGo={goTo} />
+          {stepButtons.slice(2).map(stepButton)}
         </div>
       )}
       </div>
