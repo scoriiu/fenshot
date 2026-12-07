@@ -347,17 +347,19 @@ export function BoardPanel({ picked, onClose }: BoardPanelProps) {
       <div className="rd-controls">
         <div className="control-group">
           <span className="control-label">{t("sideToMove")}</span>
-          <div className="toggle">
+          <div className="toggle" role="group" aria-label={t("sideToMove")}>
             <button type="button" className={turn === "w" ? "on" : ""} onClick={() => side("w")} data-testid="read-white">{t("white")}</button>
             <button type="button" className={turn === "b" ? "on" : ""} onClick={() => side("b")} data-testid="read-black">{t("black")}</button>
           </div>
         </div>
+        <div className="rd-controls-end">
         <button type="button" className="rd-icon rd-icon-framed" onClick={turnBoard} aria-label={t("readFlip")} title={t("readFlip")} data-testid="read-flip">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M7 4v16M7 20l-3-3M7 4l3 3M17 20V4M17 4l-3 3M17 20l3-3" /></svg>
         </button>
-        <button type="button" className={`btn btn-quiet ${fixing ? "rd-on" : ""}`} onClick={() => { setFixing(!fixing); setTool("move"); if (!fixing) count("read-fix"); }} data-testid="read-fix">
+        <button type="button" className={`btn btn-quiet ${fixing ? "rd-on" : ""}`} title={fixing ? t("readFixDone") : t("readFix")} onClick={() => { setFixing(!fixing); setTool("move"); if (!fixing) count("read-fix"); }} data-testid="read-fix">
           {fixing ? t("readFixDone") : t("readFix")}
         </button>
+        </div>
       </div>
 
       <div className="fen-row rd-fen">

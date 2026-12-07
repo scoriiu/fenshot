@@ -264,11 +264,66 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* The controls stand in the same two columns as the two ways on to Kibitzo under them (founder 2026-12-07: "align
+   these more beautiful, same button length"): the side to move fills the left column, the flip and the edit the
+   right one, every button 40px high, so each edge of the panel lines up from the engine to the last button. The
+   words "Side to move" are said by the panel's head ("White to move") and kept for a screen reader only. */
 .rd-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 10px;
+  align-items: center;
+}
+.rd-controls .control-group {
+  min-width: 0;
+}
+.rd-controls .control-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.rd-controls .toggle {
+  flex: 1;
+  min-width: 0;
+}
+.rd-controls .toggle button {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  height: 38px;
+}
+.rd-controls-end {
+  display: flex;
+  gap: 10px;
+  min-width: 0;
+}
+.rd-controls-end .rd-icon-framed {
+  flex: none;
+  width: 40px;
+  height: 40px;
+}
+/* A long word ("Stellung bearbeiten", "Изменить позицию" on a phone) goes on two lines inside the same 40px,
+   never cut. */
+.rd-controls-end .btn {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 0 8px;
+  overflow: hidden;
+  white-space: normal;
+  line-height: 1.15;
+  text-align: center;
+}
+.rd-fen .btn,
+.rd-actions .btn {
+  height: 40px;
+}
+.rd-fen .btn {
+  height: auto;
+  min-width: 76px;
 }
 
 .rd-on {
@@ -297,17 +352,7 @@
     width: min(100%, 44dvh);
   }
 
-  .rd-controls {
-    flex-wrap: nowrap;
-  }
 
-  .rd-controls .control-label {
-    display: none;
-  }
-
-  .rd-controls .btn {
-    margin-inline-start: auto;
-  }
 }
 
 /* Checkmate on the board (MateMarks.tsx): Kibitzo's marks, the same sizes, colours and timing. */
