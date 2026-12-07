@@ -3,7 +3,7 @@
 // Makes a two-page PDF with one diagram, opens it in the reader in English
 // and in a language page, at phone and desktop size, and fails when the
 // diagram is not found by itself, the search is not in a worker, its board has no pieces, a move cannot be
-// played, the book is not in the library after a reload, a request fails or
+// played, the engine's bar is missing or misplaced, the book is not in the library after a reload, a request fails or
 // the page grew wider than the screen.
 import { readFileSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -55,6 +55,9 @@ async function check(path, screen, book) {
   await step("the words under the diagram did not set the side to move", async () => {
     if (!(await page.getByTestId("read-fen").textContent()).includes(" b ")) throw new Error("white");
   });
+  await step("black to move did not open the board from Black's side", async () => {
+    if ((await page.getByTestId("read-board").getAttribute("data-orientation")) !== "black") throw new Error("white below");
+  });
   await step("a move could not be played", async () => {
     const before = await page.getByTestId("read-fen").textContent();
     const king = await page.locator('[data-testid="read-board"] .ls-bk').boundingBox();
@@ -63,6 +66,23 @@ async function check(path, screen, book) {
     await page.mouse.click(to.x + to.width / 2, to.y + to.height / 2);
     await page.waitForTimeout(400);
     if ((await page.getByTestId("read-fen").textContent()) === before) throw new Error("same");
+  });
+  // The engine's bar (EvalBar.tsx): beside the board on a computer, as tall as it; a strip above it on a phone.
+  const phone = screen.viewport.width <= 900;
+  await step("the engine's bar did not show with the engine on", async () => {
+    await page.getByTestId("read-engine-switch").click();
+    const shown = page.getByTestId(phone ? "read-eval-strip" : "read-eval-bar");
+    await shown.waitFor({ timeout: 15000 });
+    await page.waitForFunction(() => document.querySelector('[data-testid^="read-eval-"] .rd-eval-label')?.textContent, null, { timeout: 30000 });
+    if (await page.getByTestId(phone ? "read-eval-bar" : "read-eval-strip").isVisible()) throw new Error("both bars");
+    const bar = await shown.boundingBox(), board = await page.getByTestId("read-board").boundingBox();
+    if (phone ? bar.y + bar.height > board.y || Math.abs(bar.width - board.width) > 2 : Math.abs(bar.height - board.height) > 2 || bar.x + bar.width > board.x) throw new Error("misplaced");
+    if (Math.abs(board.width - board.height) > 2) throw new Error("board not square");
+  });
+  await step("the engine's bar stayed with the engine off", async () => {
+    await page.getByTestId("read-engine-switch").click();
+    await page.getByTestId("read-eval-bar").waitFor({ state: "detached", timeout: 5000 });
+    await page.getByTestId("read-eval-strip").waitFor({ state: "detached", timeout: 5000 });
   });
   const seen = await page.evaluate(() => {
     const piece = document.querySelector('[data-testid="read-board"] .ls-piece');

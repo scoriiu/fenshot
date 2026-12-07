@@ -10,6 +10,7 @@ import "@kibitzo/lightsquare/pieces/kibitzo.css";
 import { BLACK, Board, SpareRow, WHITE, type BoardHandle, type Tool } from "../Board";
 import { useT } from "../i18n";
 import { scoreText, watch, type Thought } from "./engine";
+import { EvalBar, type Over } from "./EvalBar";
 import { MateMarks } from "./MateMarks";
 import { MoveBand } from "./MoveBand";
 import { playMoveSound, warmSounds } from "./sounds";
@@ -180,10 +181,18 @@ function Corner({ scale, onScale, label }: { scale: number; onScale(scale: numbe
   );
 }
 
+/**
+ * The board as it opens: from the side to move (founder 2026-12-07: "if black to move turn the board to black's
+ * perspective"), as a puzzle is solved; from Black's side too when the page prints the board that way.
+ */
+function facing(diagram: BoardPanelProps["picked"]["diagram"]): boolean {
+  return diagram.flipped || diagram.turn === "b";
+}
+
 export function BoardPanel({ picked, onClose }: BoardPanelProps) {
   const t = useT();
   const [placement, setPlacement] = useState(picked.diagram.placement);
-  const [flipped, setFlipped] = useState(picked.diagram.flipped);
+  const [flipped, setFlipped] = useState(() => facing(picked.diagram));
   const [turn, setTurn] = useState<"w" | "b">(picked.diagram.turn ?? "w");
   const [moves, setMoves] = useState<string[]>([]);
   /** How many of the moves are on the board: the reader steps back and forth through them. */
@@ -203,7 +212,7 @@ export function BoardPanel({ picked, onClose }: BoardPanelProps) {
   // Another diagram of the book: its own position, nothing kept from the last.
   useEffect(() => {
     setPlacement(picked.diagram.placement);
-    setFlipped(picked.diagram.flipped);
+    setFlipped(facing(picked.diagram));
     setTurn(picked.diagram.turn ?? "w");
     setMoves([]);
     setPly(0);
@@ -217,6 +226,9 @@ export function BoardPanel({ picked, onClose }: BoardPanelProps) {
   const unsure = picked.diagram.min < 0.7 && placement === picked.diagram.placement;
   const thought = useEngine(engine && !fixing, game && !game.isGameOver() ? fen : null);
   const line = useMemo(() => (thought ? lineText(fen, thought.line) : ""), [fen, thought]);
+  // The bar while the engine is on and the board is played on: not while the position is fixed by hand.
+  const bar = engine && !fixing && game !== null;
+  const over: Over = !game ? null : game.isCheckmate() ? (game.turn() === "w" ? "white-mated" : "black-mated") : game.isDraw() ? "draw" : null;
 
   const play = (from: string, to: string, piece?: string) => {
     if (!game) return;
@@ -246,7 +258,9 @@ export function BoardPanel({ picked, onClose }: BoardPanelProps) {
     if (!engine) count("read-engine");
     setEngine(!engine);
   };
-  const side = (to: "w" | "b") => { setTurn(to); restart(); };
+  /** The side to move is at the bottom (founder 2026-12-07): choosing it turns the board too, except while the
+   *  position is fixed by hand, where turning the board turns the position. */
+  const side = (to: "w" | "b") => { setTurn(to); restart(); if (!fixing) setFlipped(to === "b"); };
   /** Step to a move: one forward is heard, as on Kibitzo; a jump is silent. */
   const goTo = (to: number) => {
     const n = Math.max(0, Math.min(moves.length, to));
@@ -303,7 +317,10 @@ export function BoardPanel({ picked, onClose }: BoardPanelProps) {
 
       {fixing && <SpareRow pieces={flipped ? WHITE : BLACK} tool={tool} labels={spareLabels(flipped ? "white" : "black")} onPick={setTool} onCarry={carry} />}
       <div className="rd-boardbox" style={{ "--rd-board-scale": scale } as React.CSSProperties}>
-      <div className="rd-board board-frame" data-testid="read-board">
+      {bar && <EvalBar thought={thought} over={over} flipped={flipped} at="above" />}
+      <div className="rd-board-row">
+      {bar && <EvalBar thought={thought} over={over} flipped={flipped} at="beside" />}
+      <div className="rd-board board-frame" data-testid="read-board" data-orientation={flipped ? "black" : "white"}>
         {fixing || !game ? (
           <Board ref={editor} placement={placement} flipped={flipped} tool={fixing ? tool : "move"} onEdit={edit} />
         ) : (
@@ -313,6 +330,7 @@ export function BoardPanel({ picked, onClose }: BoardPanelProps) {
           </div>
         )}
         <Corner scale={scale} onScale={keepScale} label={t("readResize")} />
+      </div>
       </div>
       {fixing && <SpareRow pieces={flipped ? BLACK : WHITE} tool={tool} labels={spareLabels(flipped ? "black" : "white")} onPick={setTool} onCarry={carry} />}
 

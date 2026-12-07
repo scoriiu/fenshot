@@ -39,10 +39,12 @@ This repo holds the open-source fenshot projects (MIT):
   a book of exercises its arrow is the answer). The whole book is searched
   in the background, and a page is asked a cheap question first (does
   anything on it look like a board, `boardOn`) before the model reads it:
-  never loop the model over a page of text. A diagram is shown from White's
-  side unless the page's coordinates say otherwise (no guess from the
-  pawns), and Black is to move when a caption says so or a filled mark
-  stands beside the board. Check a change of the finder on a book of mates
+  never loop the model over a page of text. A diagram is shown from the side to
+  move: from Black's side when Black is to move (founder 2026-12-07), and
+  also when the page's coordinates say so (no guess from the pawns). Black
+  is to move when a caption says so or a filled mark stands beside the
+  board. With the engine on, its bar stands beside the board (a strip
+  above it on a phone), as on Kibitzo's analysis board (EvalBar.tsx). Check a change of the finder on a book of mates
   in one: every diagram must have a mate for the side given the move. `scripts/sync-pdfjs.mjs`
   copies pdf.js's decoders into `public/pdfjs/`: without them a scanned book
   draws as blank pages. `npm run smoke -w web` also opens a book.
