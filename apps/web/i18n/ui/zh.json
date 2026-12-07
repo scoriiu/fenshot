@@ -108,5 +108,14 @@
   "demoTabReader": "读棋书",
   "badgeNew": "新",
   "headerRead": "读一本书",
-  "readerNote": "拖入一本 PDF 国际象棋书。每个棋局图都会被找到，点一下就摆在页面旁的棋盘上。"
+  "readerNote": "拖入一本 PDF 国际象棋书。每个棋局图都会被找到，点一下就摆在页面旁的棋盘上。",
+  "readSearch": "在书中搜索",
+  "readSearchClose": "关闭搜索",
+  "readSearchCount": "第 {i} 个，共 {n} 个",
+  "readSearchNext": "下一个",
+  "readSearchNone": "本书中没有",
+  "readSearchPlaceholder": "在书中搜索",
+  "readSearchPrev": "上一个",
+  "readSearchReading": "正在读取文字：{done} / {pages} 页",
+  "readSearchScan": "这本书是扫描件：没有可搜索的文字"
 }

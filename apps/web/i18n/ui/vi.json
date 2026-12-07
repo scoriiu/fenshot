@@ -108,5 +108,14 @@
   "demoTabReader": "Đọc sách",
   "badgeNew": "Mới",
   "headerRead": "Đọc sách",
-  "readerNote": "Thả một cuốn sách cờ vua dạng PDF. Mọi sơ đồ đều được tìm thấy, và một cú nhấp đặt nó lên bàn cờ cạnh trang sách."
+  "readerNote": "Thả một cuốn sách cờ vua dạng PDF. Mọi sơ đồ đều được tìm thấy, và một cú nhấp đặt nó lên bàn cờ cạnh trang sách.",
+  "readSearch": "Tìm trong sách",
+  "readSearchClose": "Đóng tìm kiếm",
+  "readSearchCount": "{i} / {n}",
+  "readSearchNext": "Kết quả sau",
+  "readSearchNone": "Không có trong sách này",
+  "readSearchPlaceholder": "Tìm trong sách",
+  "readSearchPrev": "Kết quả trước",
+  "readSearchReading": "Đang đọc chữ: {done} / {pages} trang",
+  "readSearchScan": "Sách này là bản quét: không có chữ để tìm"
 }

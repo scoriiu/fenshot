@@ -108,5 +108,14 @@
   "demoTabReader": "Lector de libros",
   "badgeNew": "Nuevo",
   "headerRead": "Leer un libro",
-  "readerNote": "Suelta un libro de ajedrez en PDF. Se encuentran todos los diagramas, y un clic pone cada uno en un tablero junto a la página."
+  "readerNote": "Suelta un libro de ajedrez en PDF. Se encuentran todos los diagramas, y un clic pone cada uno en un tablero junto a la página.",
+  "readSearch": "Buscar en el libro",
+  "readSearchClose": "Cerrar la búsqueda",
+  "readSearchCount": "{i} de {n}",
+  "readSearchNext": "Siguiente",
+  "readSearchNone": "No está en este libro",
+  "readSearchPlaceholder": "Buscar en el libro",
+  "readSearchPrev": "Anterior",
+  "readSearchReading": "Leyendo el texto: {done} de {pages} páginas",
+  "readSearchScan": "Este libro es un escaneo: no tiene texto para buscar"
 }

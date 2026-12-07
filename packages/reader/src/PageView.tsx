@@ -2,6 +2,7 @@ import { memo, useEffect, useRef, useState } from "react";
 import { drawPage, ratioOf, type Doc } from "./pdf";
 import type { Box } from "./protocol";
 import type { Diagram } from "./store";
+import type { PageHits } from "./BookSearch";
 
 /** A point of a page, in fractions of its width and height. */
 export type Point = { page: number; fx: number; fy: number };
@@ -13,8 +14,10 @@ const BOX_MIN = 28;
  * reader's double-click (or two quick taps) told as a point of the page, and the box he draws around a diagram
  * that was not found (while `selecting`, or with Shift held).
  */
-export const PageView = memo(function PageView({ doc, n, width, ratio0, live, found, picked, busy, selecting, onPoint, onDiagram, onBox, holder }: {
+export const PageView = memo(function PageView({ doc, n, width, ratio0, live, found, picked, busy, selecting, hits, onPoint, onDiagram, onBox, holder }: {
   doc: Doc; n: number; width: number; ratio0: number; live: boolean; found: Diagram[] | undefined; picked: Diagram | null; busy: Point | null; selecting: boolean;
+  /** The words a search found on this page (BookSearch.tsx); the one gone to is `on`. */
+  hits: PageHits[] | undefined;
   onPoint(p: Point): void; onDiagram(n: number, d: Diagram): void; onBox(n: number, box: Box): void; holder(n: number, el: HTMLDivElement | null): void;
 }) {
   const [drawn, setDrawn] = useState<Box | null>(null);
@@ -86,6 +89,7 @@ export const PageView = memo(function PageView({ doc, n, width, ratio0, live, fo
           onClick={(e) => { e.stopPropagation(); onDiagram(n, d); }} onDoubleClick={(e) => e.stopPropagation()} />
       ))}
       {picked && !(found ?? []).includes(picked) && <span className="rd-diagram on" style={box(picked)} />}
+      {(hits ?? []).flatMap((h, i) => h.boxes.map((b, j) => <span key={`${i}-${j}`} className={`rd-hit ${h.on ? "on" : ""}`} style={box(b)} data-testid={h.on ? "read-hit-on" : "read-hit"} />))}
       {drawn && <span className="rd-marquee" style={box(drawn)} />}
       {busy?.page === n && <span className="rd-busy" style={{ left: `${busy.fx * 100}%`, top: `${busy.fy * 100}%` }} />}
       <span className="rd-page-no">{n}</span>

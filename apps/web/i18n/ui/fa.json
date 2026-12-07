@@ -108,5 +108,14 @@
   "demoTabReader": "کتاب‌خوان",
   "badgeNew": "جدید",
   "headerRead": "خواندن کتاب",
-  "readerNote": "یک کتاب شطرنج PDF را اینجا رها کنید. همه دیاگرام‌ها پیدا می‌شوند و با یک کلیک روی صفحه شطرنج کنار صفحه کتاب می‌آیند."
+  "readerNote": "یک کتاب شطرنج PDF را اینجا رها کنید. همه دیاگرام‌ها پیدا می‌شوند و با یک کلیک روی صفحه شطرنج کنار صفحه کتاب می‌آیند.",
+  "readSearch": "جستجو در کتاب",
+  "readSearchClose": "بستن جستجو",
+  "readSearchCount": "{i} از {n}",
+  "readSearchNext": "بعدی",
+  "readSearchNone": "در این کتاب نیست",
+  "readSearchPlaceholder": "جستجو در کتاب",
+  "readSearchPrev": "قبلی",
+  "readSearchReading": "خواندن متن: {done} از {pages} صفحه",
+  "readSearchScan": "این کتاب اسکن است: متنی برای جستجو ندارد"
 }

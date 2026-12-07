@@ -4,6 +4,7 @@ import { PageView, type Point } from "./PageView";
 import type { Box } from "./protocol";
 import type { Doc } from "./pdf";
 import { ReaderBar } from "./ReaderBar";
+import { SearchRow, useBookSearch } from "./BookSearch";
 import { SideGrip, storedSide } from "./SideGrip";
 import type { Book, Diagram } from "./store";
 import { same, useDiagrams, type Spot } from "./useDiagrams";
@@ -85,6 +86,17 @@ export function Reader({ book, doc, onLibrary, onProgress }: { book: Book; doc: 
     count("read-step");
   }, [all, index, page, goToDiagram]);
 
+  const search = useBookSearch(doc, goToDiagram);
+  const { setOpen: openSearch } = search;
+  // Ctrl or ⌘+F searches the book: the browser's own search sees nothing on a page, which is a picture.
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && !e.altKey && e.key.toLowerCase() === "f") { e.preventDefault(); openSearch(true); }
+    };
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, [openSearch]);
+
   const { zoomBy } = view;
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
@@ -104,13 +116,17 @@ export function Reader({ book, doc, onLibrary, onProgress }: { book: Book; doc: 
     <div className={`rd ${picked ? "rd-has-board" : ""}`} style={{ "--rd-side": `${sideW}px` } as React.CSSProperties} data-testid="reader">
       <ReaderBar doc={doc} name={book.name} page={page} onLibrary={onLibrary} onPage={view.goTo}
         nav={{ total: all.length, index, searched, pages: view.pages, busy: searching, onStep: step }} select={{ on: selecting, toggle: () => setSelecting(!selecting) }}
-        zoom={{ percent: view.zoom, by: zoomBy, canOut: view.canZoomOut, canIn: view.canZoomIn }} />
+        zoom={{ percent: view.zoom, by: zoomBy, canOut: view.canZoomOut, canIn: view.canZoomIn }}
+        search={{ on: search.open, toggle: () => (search.open ? search.close() : openSearch(true)) }} />
       <div className="rd-body">
+        <div className="rd-pages-col">
+        <SearchRow search={search} />
         <div className={`rd-pages ${selecting ? "rd-selecting" : ""}`} ref={view.pane} tabIndex={0} data-testid="read-pages">
           {view.laidOut && Array.from({ length: view.pages }, (_, i) => i + 1).map((n) => (
             <PageView key={n} doc={doc} n={n} width={view.width} ratio0={view.ratio0} live={view.near.has(n)} found={found.get(n)}
-              picked={picked?.page === n && !picked.byHand ? picked.diagram : null} busy={busy?.page === n ? busy : null} selecting={selecting} onPoint={onPoint} onDiagram={open} onBox={onBox} holder={view.holder} />
+              picked={picked?.page === n && !picked.byHand ? picked.diagram : null} busy={busy?.page === n ? busy : null} selecting={selecting} hits={search.byPage.get(n)} onPoint={onPoint} onDiagram={open} onBox={onBox} holder={view.holder} />
           ))}
+        </div>
         </div>
         <SideGrip width={sideW} label={t("readResize")} onWidth={setSideW} />
         {picked ? (

@@ -108,5 +108,14 @@
   "demoTabReader": "قارئ الكتب",
   "badgeNew": "جديد",
   "headerRead": "اقرأ كتابًا",
-  "readerNote": "أفلت كتاب شطرنج بصيغة PDF. يُعثر على كل مخطط، وبنقرة واحدة يظهر على رقعة بجانب الصفحة."
+  "readerNote": "أفلت كتاب شطرنج بصيغة PDF. يُعثر على كل مخطط، وبنقرة واحدة يظهر على رقعة بجانب الصفحة.",
+  "readSearch": "ابحث في الكتاب",
+  "readSearchClose": "أغلق البحث",
+  "readSearchCount": "{i} من {n}",
+  "readSearchNext": "التالي",
+  "readSearchNone": "غير موجود في هذا الكتاب",
+  "readSearchPlaceholder": "ابحث في الكتاب",
+  "readSearchPrev": "السابق",
+  "readSearchReading": "قراءة النص: {done} من {pages} صفحة",
+  "readSearchScan": "هذا الكتاب صور ممسوحة: لا نص فيه للبحث"
 }

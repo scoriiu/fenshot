@@ -108,5 +108,14 @@
   "demoTabReader": "Book reader",
   "badgeNew": "New",
   "headerRead": "Read a book",
-  "readerNote": "Drop a chess book as a PDF. Every diagram is found, and a click puts it on a board beside the page."
+  "readerNote": "Drop a chess book as a PDF. Every diagram is found, and a click puts it on a board beside the page.",
+  "readSearch": "Search the book",
+  "readSearchClose": "Close the search",
+  "readSearchCount": "{i} of {n}",
+  "readSearchNext": "Next place",
+  "readSearchNone": "Not in this book",
+  "readSearchPlaceholder": "Search the book",
+  "readSearchPrev": "Previous place",
+  "readSearchReading": "Reading the text: {done} of {pages} pages",
+  "readSearchScan": "This book is a scan: it has no text to search"
 }

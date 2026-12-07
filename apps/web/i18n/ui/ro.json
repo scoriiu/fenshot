@@ -108,5 +108,14 @@
   "demoTabReader": "Cititor de cărți",
   "badgeNew": "Nou",
   "headerRead": "Citește o carte",
-  "readerNote": "Trage o carte de șah în PDF. Fiecare diagramă este găsită, iar un clic o pune pe o tablă lângă pagină."
+  "readerNote": "Trage o carte de șah în PDF. Fiecare diagramă este găsită, iar un clic o pune pe o tablă lângă pagină.",
+  "readSearch": "Caută în carte",
+  "readSearchClose": "Închide căutarea",
+  "readSearchCount": "{i} din {n}",
+  "readSearchNext": "Următorul",
+  "readSearchNone": "Nu apare în carte",
+  "readSearchPlaceholder": "Caută în carte",
+  "readSearchPrev": "Anteriorul",
+  "readSearchReading": "Se citește textul: {done} din {pages} pagini",
+  "readSearchScan": "Cartea este scanată: nu are text de căutat"
 }

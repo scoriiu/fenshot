@@ -108,5 +108,14 @@
   "demoTabReader": "Lettore di libri",
   "badgeNew": "Novità",
   "headerRead": "Leggi un libro",
-  "readerNote": "Trascina un libro di scacchi in PDF. Ogni diagramma viene trovato, e un clic lo mette su una scacchiera accanto alla pagina."
+  "readerNote": "Trascina un libro di scacchi in PDF. Ogni diagramma viene trovato, e un clic lo mette su una scacchiera accanto alla pagina.",
+  "readSearch": "Cerca nel libro",
+  "readSearchClose": "Chiudi la ricerca",
+  "readSearchCount": "{i} di {n}",
+  "readSearchNext": "Successivo",
+  "readSearchNone": "Non è in questo libro",
+  "readSearchPlaceholder": "Cerca nel libro",
+  "readSearchPrev": "Precedente",
+  "readSearchReading": "Lettura del testo: {done} di {pages} pagine",
+  "readSearchScan": "Questo libro è una scansione: non ha testo da cercare"
 }

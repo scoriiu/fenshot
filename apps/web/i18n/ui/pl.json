@@ -108,5 +108,14 @@
   "demoTabReader": "Czytnik książek",
   "badgeNew": "Nowość",
   "headerRead": "Czytaj książkę",
-  "readerNote": "Upuść książkę szachową w PDF. Każdy diagram zostanie znaleziony, a jedno kliknięcie ustawi go na szachownicy obok strony."
+  "readerNote": "Upuść książkę szachową w PDF. Każdy diagram zostanie znaleziony, a jedno kliknięcie ustawi go na szachownicy obok strony.",
+  "readSearch": "Szukaj w książce",
+  "readSearchClose": "Zamknij wyszukiwanie",
+  "readSearchCount": "{i} z {n}",
+  "readSearchNext": "Następne",
+  "readSearchNone": "Nie ma tego w książce",
+  "readSearchPlaceholder": "Szukaj w książce",
+  "readSearchPrev": "Poprzednie",
+  "readSearchReading": "Czytanie tekstu: {done} z {pages} stron",
+  "readSearchScan": "Ta książka to skan: nie ma w niej tekstu do przeszukania"
 }

@@ -3,7 +3,7 @@
 // Makes a two-page PDF with one diagram, opens it in the reader in English
 // and in a language page, at phone and desktop size, and fails when the
 // diagram is not found by itself, the search is not in a worker, its board has no pieces, a move cannot be
-// played, the engine's bar is missing or misplaced, the book is not in the library after a reload, a request fails or
+// played, the book's words cannot be searched, the engine's bar is missing or misplaced, the book is not in the library after a reload, a request fails or
 // the page grew wider than the screen.
 import { readFileSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -35,7 +35,7 @@ async function check(path, screen, book) {
   const failed = [];
   page.on("response", (r) => { if (r.status() >= 400) failed.push(`${r.status()} ${r.url().replace(origin, "")}`); });
   page.on("pageerror", (e) => failed.push(`error ${e.message}`));
-  const step = async (what, run) => { if (!failed.length) await run().catch(() => failed.push(what)); };
+  const step = async (what, run) => { if (!failed.length) await run().catch((e) => failed.push(`${what}: ${String(e.message ?? e).split("\n")[0].slice(0, 140)}`)); };
   await page.goto(origin + path);
   await step("the book did not open", async () => {
     await page.setInputFiles("input[type=file]", book);
@@ -47,6 +47,27 @@ async function check(path, screen, book) {
   // The search must stay off the page's thread: on it, a big book made the page freeze 170 times (2026-12-05).
   await step("the search for diagrams does not run in a worker", async () => {
     if (!page.workers().some((w) => w.url().includes("search.worker"))) throw new Error("no worker");
+  });
+  // Searching the book's words (BookSearch.tsx): the browser's own search sees nothing on a page drawn as a picture.
+  await step("the search of the book did not find its words", async () => {
+    await page.getByTestId("read-pages").click({ position: { x: 5, y: 5 } });
+    await page.keyboard.press("Control+f");
+    const input = page.getByTestId("read-search-input");
+    await input.waitFor({ timeout: 5000 });
+    if (!(await input.evaluate((el) => el === document.activeElement))) throw new Error("not focused");
+    await input.fill("page has");
+    await page.getByTestId("read-search-note").filter({ hasText: /2/ }).waitFor({ timeout: 15000 });
+    if ((await page.getByTestId("read-hit-on").count()) < 1) throw new Error("no mark");
+    const first = await page.getByTestId("read-hit-on").first().evaluate((el) => el.closest("[data-page]").dataset.page);
+    await input.press("Enter");
+    await page.waitForTimeout(300);
+    const second = await page.getByTestId("read-hit-on").first().evaluate((el) => el.closest("[data-page]").dataset.page);
+    if (first === second) throw new Error("Enter did not move on");
+    await input.fill("zzqxw");
+    await page.locator('[data-testid="read-search-note"].none').waitFor({ timeout: 5000 });
+    if (await page.getByTestId("read-hit").count()) throw new Error("marks for nothing");
+    await input.press("Escape");
+    await page.getByTestId("read-search").waitFor({ state: "detached", timeout: 3000 });
   });
   await step("the diagram did not open a board", async () => {
     await diagram.click();

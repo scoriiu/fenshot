@@ -108,5 +108,14 @@
   "demoTabReader": "Leitor de livros",
   "badgeNew": "Novo",
   "headerRead": "Ler um livro",
-  "readerNote": "Arraste um livro de xadrez em PDF. Todos os diagramas são encontrados, e um clique põe cada um num tabuleiro ao lado da página."
+  "readerNote": "Arraste um livro de xadrez em PDF. Todos os diagramas são encontrados, e um clique põe cada um num tabuleiro ao lado da página.",
+  "readSearch": "Pesquisar no livro",
+  "readSearchClose": "Fechar a pesquisa",
+  "readSearchCount": "{i} de {n}",
+  "readSearchNext": "Seguinte",
+  "readSearchNone": "Não está neste livro",
+  "readSearchPlaceholder": "Pesquisar no livro",
+  "readSearchPrev": "Anterior",
+  "readSearchReading": "A ler o texto: {done} de {pages} páginas",
+  "readSearchScan": "Este livro é uma digitalização: não tem texto para pesquisar"
 }

@@ -69,8 +69,10 @@ function DiagramNav({ total, index, searched, pages, busy, onStep }: DiagramNavP
   );
 }
 
-export function ReaderBar({ doc, name, page, nav, select, zoom, onLibrary, onPage }: {
+export function ReaderBar({ doc, name, page, nav, select, zoom, search, onLibrary, onPage }: {
   doc: Doc; name: string; page: number; nav: DiagramNavProps;
+  /** The search of the book's words is open (BookSearch.tsx); the button opens and closes it. */
+  search: { on: boolean; toggle(): void };
   /** The reader draws a box around a diagram that was not found. */
   select: { on: boolean; toggle(): void };
   /** The size of the pages in percent; a step of 0 is back to 100%. */
@@ -90,6 +92,9 @@ export function ReaderBar({ doc, name, page, nav, select, zoom, onLibrary, onPag
       <button type="button" className={`rd-chip rd-select ${select.on ? "on" : ""}`} onClick={select.toggle} aria-pressed={select.on} title={t("readSelectTitle")} data-testid="read-select">
         <Icon d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M12 9v6M9 12h6" />
         <span>{select.on ? t("readCancel") : t("readSelect")}</span>
+      </button>
+      <button type="button" className={`rd-icon rd-search-btn ${search.on ? "on" : ""}`} onClick={search.toggle} aria-pressed={search.on} aria-label={t("readSearch")} title={t("readSearch")} data-testid="read-search-open">
+        <Icon d="M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14zM21 21l-4.35-4.35" />
       </button>
       <label className="rd-pagebox" title={t("readGoToPage")}>
         <input type="number" min={1} max={doc.numPages} value={page} aria-label={t("readGoToPage")} onChange={(e) => onPage(Number(e.target.value))} data-testid="read-page" />

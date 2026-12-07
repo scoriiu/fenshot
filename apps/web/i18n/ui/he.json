@@ -108,5 +108,14 @@
   "demoTabReader": "קורא ספרים",
   "badgeNew": "חדש",
   "headerRead": "קריאת ספר",
-  "readerNote": "גררו לכאן ספר שחמט כקובץ PDF. כל דיאגרמה נמצאת, ולחיצה אחת מעמידה אותה על לוח ליד העמוד."
+  "readerNote": "גררו לכאן ספר שחמט כקובץ PDF. כל דיאגרמה נמצאת, ולחיצה אחת מעמידה אותה על לוח ליד העמוד.",
+  "readSearch": "חיפוש בספר",
+  "readSearchClose": "סגירת החיפוש",
+  "readSearchCount": "{i} מתוך {n}",
+  "readSearchNext": "הבא",
+  "readSearchNone": "לא מופיע בספר",
+  "readSearchPlaceholder": "חיפוש בספר",
+  "readSearchPrev": "הקודם",
+  "readSearchReading": "קורא את הטקסט: {done} מתוך {pages} עמודים",
+  "readSearchScan": "הספר הזה סרוק: אין בו טקסט לחיפוש"
 }

@@ -108,5 +108,14 @@
   "demoTabReader": "Buchleser",
   "badgeNew": "Neu",
   "headerRead": "Buch lesen",
-  "readerNote": "Zieh ein Schachbuch als PDF hierher. Jedes Diagramm wird gefunden, ein Klick stellt es auf ein Brett neben der Seite."
+  "readerNote": "Zieh ein Schachbuch als PDF hierher. Jedes Diagramm wird gefunden, ein Klick stellt es auf ein Brett neben der Seite.",
+  "readSearch": "Im Buch suchen",
+  "readSearchClose": "Suche schließen",
+  "readSearchCount": "{i} von {n}",
+  "readSearchNext": "Nächste Stelle",
+  "readSearchNone": "Nicht in diesem Buch",
+  "readSearchPlaceholder": "Im Buch suchen",
+  "readSearchPrev": "Vorige Stelle",
+  "readSearchReading": "Text wird gelesen: {done} von {pages} Seiten",
+  "readSearchScan": "Dieses Buch ist ein Scan: es hat keinen Text zum Durchsuchen"
 }

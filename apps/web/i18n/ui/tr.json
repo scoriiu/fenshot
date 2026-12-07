@@ -108,5 +108,14 @@
   "demoTabReader": "Kitap okuyucu",
   "badgeNew": "Yeni",
   "headerRead": "Kitap oku",
-  "readerNote": "Bir satranç kitabını PDF olarak bırakın. Her diyagram bulunur ve bir tıkla sayfanın yanındaki tahtaya gelir."
+  "readerNote": "Bir satranç kitabını PDF olarak bırakın. Her diyagram bulunur ve bir tıkla sayfanın yanındaki tahtaya gelir.",
+  "readSearch": "Kitapta ara",
+  "readSearchClose": "Aramayı kapat",
+  "readSearchCount": "{i} / {n}",
+  "readSearchNext": "Sonraki",
+  "readSearchNone": "Bu kitapta yok",
+  "readSearchPlaceholder": "Kitapta ara",
+  "readSearchPrev": "Önceki",
+  "readSearchReading": "Metin okunuyor: {pages} sayfadan {done}",
+  "readSearchScan": "Bu kitap taranmış: aranacak metni yok"
 }

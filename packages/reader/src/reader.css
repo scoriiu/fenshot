@@ -752,8 +752,17 @@ body.reading #seo-content {
   display: flex;
 }
 
+/* The pages and, over them, the search's row (BookSearch.tsx). */
+.rd-pages-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
 .rd-pages {
   flex: 1;
+  min-height: 0;
   min-width: 0;
   overflow: auto;
   display: flex;
@@ -864,6 +873,83 @@ body.reading #seo-content {
 
 .rd-selecting .rd-diagram {
   pointer-events: none;
+}
+
+/* The words a search found: a quiet amber over each, the one gone to stronger, with a ring. Under the diagrams'
+   buttons, which stay clickable. */
+.rd-hit {
+  position: absolute;
+  margin: -1px -2px;
+  padding: 1px 2px;
+  border-radius: 2px;
+  background: rgba(245, 158, 11, 0.28);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.rd-hit.on {
+  background: rgba(245, 158, 11, 0.6);
+  box-shadow: 0 0 0 2px var(--fsr-accent);
+}
+
+.rd-search {
+  flex: none;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px 0 12px;
+  border-bottom: 1px solid var(--fsr-border);
+  background: #0f151d;
+  color: var(--fsr-muted);
+}
+
+.rd-search > svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.rd-search input {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--fsr-border);
+  border-radius: 8px;
+  background: var(--fsr-bg);
+  color: var(--fsr-text);
+  font: inherit;
+  font-size: 16px;
+  outline: none;
+}
+
+.rd-search input:focus {
+  border-color: rgba(245, 158, 11, 0.6);
+  box-shadow: 0 0 0 2px var(--fsr-accent-soft);
+}
+
+.rd-search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.rd-search-note {
+  flex: none;
+  max-width: 45%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.rd-search-note.none {
+  color: var(--fsr-rose);
+}
+
+.rd-search-btn.on {
+  color: var(--fsr-accent);
+  background: var(--fsr-accent-soft);
 }
 
 .rd-marquee {

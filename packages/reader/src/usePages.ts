@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ratioOf, type Doc } from "./pdf";
-import type { Diagram } from "./store";
+import type { Box } from "./protocol";
 
 /**
  * The column of pages: how wide a page is drawn (the room there is, times the zoom), which pages are near the
@@ -104,8 +104,9 @@ export function usePages(doc: Doc, startPage: number) {
     holders.current.get(target)?.scrollIntoView({ block: "start" });
     setPage(target);
   }, [pages]);
-  /** Bring a diagram to the middle of what the reader sees of the page (its top, where a sheet covers the rest). */
-  const goToDiagram = useCallback((n: number, d: Diagram) => {
+  /** Bring a diagram, or the words found by a search, to the middle of what the reader sees of the page (its top,
+   *  where a sheet covers the rest). */
+  const goToDiagram = useCallback((n: number, d: Box) => {
     const el = pane.current, h = holders.current.get(n);
     if (!el || !h) return;
     const r = h.getBoundingClientRect(), view = el.getBoundingClientRect();

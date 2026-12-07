@@ -108,5 +108,14 @@
   "demoTabReader": "Boeklezer",
   "badgeNew": "Nieuw",
   "headerRead": "Boek lezen",
-  "readerNote": "Sleep een schaakboek als PDF hierheen. Elk diagram wordt gevonden, en één klik zet het op een bord naast de pagina."
+  "readerNote": "Sleep een schaakboek als PDF hierheen. Elk diagram wordt gevonden, en één klik zet het op een bord naast de pagina.",
+  "readSearch": "Zoeken in het boek",
+  "readSearchClose": "Zoeken sluiten",
+  "readSearchCount": "{i} van {n}",
+  "readSearchNext": "Volgende",
+  "readSearchNone": "Niet in dit boek",
+  "readSearchPlaceholder": "Zoeken in het boek",
+  "readSearchPrev": "Vorige",
+  "readSearchReading": "Tekst wordt gelezen: {done} van {pages} pagina's",
+  "readSearchScan": "Dit boek is een scan: er is geen tekst om te doorzoeken"
 }

@@ -108,5 +108,14 @@
   "demoTabReader": "Lecteur de livres",
   "badgeNew": "Nouveau",
   "headerRead": "Lire un livre",
-  "readerNote": "Déposez un livre d'échecs en PDF. Chaque diagramme est trouvé, et un clic le place sur un échiquier à côté de la page."
+  "readerNote": "Déposez un livre d'échecs en PDF. Chaque diagramme est trouvé, et un clic le place sur un échiquier à côté de la page.",
+  "readSearch": "Chercher dans le livre",
+  "readSearchClose": "Fermer la recherche",
+  "readSearchCount": "{i} sur {n}",
+  "readSearchNext": "Suivant",
+  "readSearchNone": "Absent de ce livre",
+  "readSearchPlaceholder": "Chercher dans le livre",
+  "readSearchPrev": "Précédent",
+  "readSearchReading": "Lecture du texte : {done} pages sur {pages}",
+  "readSearchScan": "Ce livre est un scan : il n'a pas de texte à chercher"
 }
