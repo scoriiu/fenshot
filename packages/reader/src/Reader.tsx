@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useReaderHost, useT, useTrack, type Picked } from "./host";
 import { PageView, type Point } from "./PageView";
 import type { Box } from "./protocol";
@@ -6,6 +6,7 @@ import type { Doc } from "./pdf";
 import { ReaderBar } from "./ReaderBar";
 import { SearchRow, useBookSearch } from "./BookSearch";
 import { SideGrip, storedSide } from "./SideGrip";
+import { download, exportable, fenListOf, fileNameFor, pgnOf } from "./export";
 import type { Book, Diagram } from "./store";
 import { same, useDiagrams, type Spot } from "./useDiagrams";
 import { usePages } from "./usePages";
@@ -112,10 +113,18 @@ export function Reader({ book, doc, onLibrary, onProgress }: { book: Book; doc: 
     return () => window.removeEventListener("keydown", key);
   }, [zoomBy, step, selecting]);
 
+  const inFile = useMemo(() => exportable(all).length, [all]);
+  const exported = {
+    total: inFile,
+    about: searched < view.pages ? t("readFinding", { done: searched, pages: view.pages }) : t("readDiagramsShort", { n: inFile }),
+    onPgn: () => { download(fileNameFor(book.name, ".pgn"), pgnOf(book.name, all), "application/x-chess-pgn"); count("read-export", { as: "pgn", diagrams: inFile }); },
+    onFens: () => { download(fileNameFor(book.name, " FEN.txt"), fenListOf(all), "text/plain"); count("read-export", { as: "fen", diagrams: inFile }); },
+  };
+
   return (
     <div className={`rd ${picked ? "rd-has-board" : ""}`} style={{ "--rd-side": `${sideW}px` } as React.CSSProperties} data-testid="reader">
       <ReaderBar doc={doc} name={book.name} page={page} onLibrary={onLibrary} onPage={view.goTo}
-        nav={{ total: all.length, index, searched, pages: view.pages, busy: searching, onStep: step }} select={{ on: selecting, toggle: () => setSelecting(!selecting) }}
+        nav={{ total: all.length, index, searched, pages: view.pages, busy: searching, onStep: step }} exported={exported} select={{ on: selecting, toggle: () => setSelecting(!selecting) }}
         zoom={{ percent: view.zoom, by: zoomBy, canOut: view.canZoomOut, canIn: view.canZoomIn }}
         search={{ on: search.open, toggle: () => (search.open ? search.close() : openSearch(true)) }} />
       <div className="rd-body">

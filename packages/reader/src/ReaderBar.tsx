@@ -10,17 +10,23 @@ const Icon = ({ d, width = 2 }: { d: string; width?: number }) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={d} /></svg>
 );
 
+/** Escape closes a list that hangs from the bar. */
+function useEscape(open: boolean, close: () => void) {
+  useEffect(() => {
+    if (!open) return;
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") close(); };
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
+}
+
 function Contents({ doc, onPage }: { doc: Doc; onPage(n: number): void }) {
   const t = useT();
   const [chapters, setChapters] = useState<{ title: string; page: number; depth: number }[]>([]);
   const [open, setOpen] = useState(false);
   useEffect(() => { void chaptersOf(doc).then(setChapters); }, [doc]);
-  useEffect(() => {
-    if (!open) return;
-    const key = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
-    window.addEventListener("keydown", key);
-    return () => window.removeEventListener("keydown", key);
-  }, [open]);
+  useEscape(open, () => setOpen(false));
   if (!chapters.length) return null;
   return (
     <div className="rd-contents">
@@ -33,6 +39,37 @@ function Contents({ doc, onPage }: { doc: Doc; onPage(n: number): void }) {
           {chapters.map((c, i) => (
             <li key={i}><button type="button" style={{ paddingInlineStart: 12 + c.depth * 14 }} onClick={() => { onPage(c.page); setOpen(false); }}><span>{c.title}</span><span className="rd-contents-page">{c.page}</span></button></li>
           ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+/** The book's diagrams as a file (export.ts): every one found so far, as a PGN of positions or a list of FENs. */
+export interface ExportProps {
+  /** How many diagrams a file would hold now. */
+  total: number;
+  /** What the list says of them: how many, or how far the search of the book is. */
+  about: string;
+  onPgn(): void;
+  onFens(): void;
+}
+
+function Export({ total, about, onPgn, onFens }: ExportProps) {
+  const t = useT();
+  const [open, setOpen] = useState(false);
+  useEscape(open, () => setOpen(false));
+  const pick = (make: () => void) => () => { make(); setOpen(false); };
+  return (
+    <div className="rd-contents rd-export">
+      <button type="button" className={`rd-icon ${open ? "on" : ""}`} onClick={() => setOpen(!open)} disabled={!total} aria-expanded={open} aria-label={t("readExport")} title={t("readExport")} data-testid="read-export-open">
+        <Icon d="M12 4v11M7 11l5 5 5-5M5 20h14" />
+      </button>
+      {open && (
+        <ul className="rd-contents-list" data-testid="read-export">
+          <li className="rd-export-about">{about}</li>
+          <li><button type="button" onClick={pick(onPgn)} data-testid="read-export-pgn"><span>{t("readExportPgn")}</span><span className="rd-contents-page">.pgn</span></button></li>
+          <li><button type="button" onClick={pick(onFens)} data-testid="read-export-fen"><span>{t("readExportFen")}</span><span className="rd-contents-page">.txt</span></button></li>
         </ul>
       )}
     </div>
@@ -69,8 +106,8 @@ function DiagramNav({ total, index, searched, pages, busy, onStep }: DiagramNavP
   );
 }
 
-export function ReaderBar({ doc, name, page, nav, select, zoom, search, onLibrary, onPage }: {
-  doc: Doc; name: string; page: number; nav: DiagramNavProps;
+export function ReaderBar({ doc, name, page, nav, exported, select, zoom, search, onLibrary, onPage }: {
+  doc: Doc; name: string; page: number; nav: DiagramNavProps; exported: ExportProps;
   /** The search of the book's words is open (BookSearch.tsx); the button opens and closes it. */
   search: { on: boolean; toggle(): void };
   /** The reader draws a box around a diagram that was not found. */
@@ -96,6 +133,7 @@ export function ReaderBar({ doc, name, page, nav, select, zoom, search, onLibrar
       <button type="button" className={`rd-icon rd-search-btn ${search.on ? "on" : ""}`} onClick={search.toggle} aria-pressed={search.on} aria-label={t("readSearch")} title={t("readSearch")} data-testid="read-search-open">
         <Icon d="M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14zM21 21l-4.35-4.35" />
       </button>
+      <Export {...exported} />
       <label className="rd-pagebox" title={t("readGoToPage")}>
         <input type="number" min={1} max={doc.numPages} value={page} aria-label={t("readGoToPage")} onChange={(e) => onPage(Number(e.target.value))} data-testid="read-page" />
         <span>/ {doc.numPages}</span>

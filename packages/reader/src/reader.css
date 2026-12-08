@@ -947,6 +947,13 @@ body.reading #seo-content {
   color: var(--fsr-rose);
 }
 
+.rd-export-about {
+  padding: 6px 12px 8px;
+  color: var(--fsr-muted);
+  font-size: 12.5px;
+}
+
+.rd-export .rd-icon.on,
 .rd-search-btn.on {
   color: var(--fsr-accent);
   background: var(--fsr-accent-soft);

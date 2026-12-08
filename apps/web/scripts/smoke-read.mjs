@@ -3,7 +3,7 @@
 // Makes a two-page PDF with one diagram, opens it in the reader in English
 // and in a language page, at phone and desktop size, and fails when the
 // diagram is not found by itself, the search is not in a worker, its board has no pieces, a move cannot be
-// played, the book's words cannot be searched, the engine's bar is missing or misplaced, the book is not in the library after a reload, a request fails or
+// played, the book's words cannot be searched, its diagrams cannot be exported as a PGN and a FEN list, the engine's bar is missing or misplaced, the book is not in the library after a reload, a request fails or
 // the page grew wider than the screen.
 import { readFileSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -68,6 +68,21 @@ async function check(path, screen, book) {
     if (await page.getByTestId("read-hit").count()) throw new Error("marks for nothing");
     await input.press("Escape");
     await page.getByTestId("read-search").waitFor({ state: "detached", timeout: 3000 });
+  });
+  // The book's diagrams as a file (export.ts): the one diagram, set up from its FEN, Black to move as the page says.
+  await step("the diagrams were not exported", async () => {
+    const fileFrom = async (testId) => {
+      await page.getByTestId("read-export-open").click();
+      const [got] = await Promise.all([page.waitForEvent("download", { timeout: 5000 }), page.getByTestId(testId).click()]);
+      return { name: got.suggestedFilename(), text: readFileSync(await got.path(), "utf8") };
+    };
+    const pgn = await fileFrom("read-export-pgn");
+    if (pgn.name !== "smoke-book.pgn") throw new Error(`PGN named ${pgn.name}`);
+    const fens = [...pgn.text.matchAll(/\[FEN "([^"]+)"\]/g)].map((m) => m[1]);
+    if (fens.length !== 1 || !/ b - - 0 1$/.test(fens[0]) || !pgn.text.includes('[Site "Page 2"]') || !pgn.text.trimEnd().endsWith("*")) throw new Error(`PGN: ${pgn.text.slice(0, 200)}`);
+    const list = await fileFrom("read-export-fen");
+    if (list.name !== "smoke-book FEN.txt" || list.text !== fens[0] + "\n") throw new Error(`FEN list: ${list.name} ${list.text.slice(0, 120)}`);
+    await page.getByTestId("read-export").waitFor({ state: "detached", timeout: 3000 });
   });
   await step("the diagram did not open a board", async () => {
     await diagram.click();
