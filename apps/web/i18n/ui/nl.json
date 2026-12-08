@@ -57,6 +57,8 @@
   "readCantOpen": "Deze PDF kon niet worden geopend.",
   "readOpening": "Je boek wordt geopend…",
   "readLibrary": "Bibliotheek",
+  "readLocked": "Deze PDF is beveiligd met een wachtwoord en kan hier niet worden gelezen.",
+  "readNoRoom": "Deze browser heeft geen ruimte meer om het boek te bewaren. Verwijder een boek uit je bibliotheek en probeer het opnieuw.",
   "readContents": "Inhoud",
   "readZoomIn": "Groter",
   "readZoomOut": "Kleiner",

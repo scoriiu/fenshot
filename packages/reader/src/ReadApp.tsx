@@ -10,6 +10,26 @@ import { Reader } from "./Reader";
  * the page opens it. The address keeps the open book (#<id>), so a reload stays in it. The site around it is the
  * host's (ReaderHost): fenshot.com/read and kibitzo.com/read are this same reader.
  */
+/**
+ * Why a book could not be opened, counted without the book (founder 2026-12-08: 8 readers in a day could not open
+ * their PDF and the count said only "cant-open"): the step that failed (pdf.js reading the file, or the browser
+ * keeping it) and the error's name, as pdf.js and the browser give it (PasswordException, InvalidPDFException,
+ * QuotaExceededError ...).
+ */
+const staged = (stage: "pdf" | "store", err: unknown) => Object.assign(new Error(stage), { stage, cause: err });
+function failureOf(err: unknown): { stage: string; error: string } {
+  const e = err as { stage?: string; cause?: unknown; name?: string };
+  const cause = (e?.cause ?? err) as { name?: string } | undefined;
+  return { stage: e?.stage ?? "other", error: (cause?.name || "unknown").slice(0, 40) };
+}
+/** What the reader is told: a locked PDF and a full browser are his to fix, so he hears which it is. */
+function messageFor(err: unknown): "readCantOpen" | "readLocked" | "readNoRoom" {
+  const { error } = failureOf(err);
+  if (error === "PasswordException") return "readLocked";
+  if (error === "QuotaExceededError") return "readNoRoom";
+  return "readCantOpen";
+}
+
 export function BookReader({ host }: { host: ReaderHost }) {
   configurePdf(host.pdf);
   return <ReaderHostProvider value={host}><ReadApp /></ReaderHostProvider>;
@@ -42,9 +62,9 @@ function ReadApp() {
       history.replaceState(null, "", `#${encodeURIComponent(book.id)}`);
       count("read-reopen", { pages: doc.numPages, page: now.page });
       setOpen({ book: now, doc });
-    } catch {
-      count("read-fail", { why: "cant-reopen" });
-      setError(t("readCantOpen"));
+    } catch (err) {
+      count("read-fail", { why: "cant-reopen", ...failureOf(err) });
+      setError(t(messageFor(err)));
     } finally {
       setBusy(false);
     }
@@ -55,14 +75,14 @@ function ReadApp() {
     setBusy(true);
     setError(null);
     try {
-      const doc = await openPdf(file);
-      const book = await addBook(file, doc.numPages, { cover: await coverOf(doc) });
+      const doc = await openPdf(file).catch((err) => { throw staged("pdf", err); });
+      const book = await addBook(file, doc.numPages, { cover: await coverOf(doc) }).catch((err) => { throw staged("store", err); });
       count("read-open", { pages: doc.numPages });
       history.replaceState(null, "", `#${encodeURIComponent(book.id)}`);
       setOpen({ book: { ...book, opened: Date.now() }, doc });
-    } catch {
-      count("read-fail", { why: "cant-open" });
-      setError(t("readCantOpen"));
+    } catch (err) {
+      count("read-fail", { why: "cant-open", mb: Math.round(file.size / 1048576), ...failureOf(err) });
+      setError(t(messageFor(err)));
     } finally {
       setBusy(false);
     }

@@ -57,6 +57,8 @@
   "readCantOpen": "Bu PDF açılamadı.",
   "readOpening": "Kitabınız açılıyor…",
   "readLibrary": "Kitaplık",
+  "readLocked": "Bu PDF parolayla korunuyor, bu yüzden burada okunamıyor.",
+  "readNoRoom": "Bu tarayıcıda kitabı saklayacak yer kalmadı. Kitaplığından bir kitap kaldırıp yeniden dene.",
   "readContents": "İçindekiler",
   "readZoomIn": "Büyüt",
   "readZoomOut": "Küçült",

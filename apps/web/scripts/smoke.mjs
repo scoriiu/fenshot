@@ -12,14 +12,22 @@ const IMAGE = new URL("../../extension/tests/e2e/fixtures/lichess-endgame-black.
 const PAGES = ["/", "/de/", "/ru/", "/ar/", "/zh/"];
 
 const { origin, close } = await serveDist();
+/** Where the site sends its anonymous counts: production's. A test answers them itself, so none reaches it. */
+const COUNTS = "https://kibitzo.com/api/op/**";
 
 const browser = await chromium.launch();
+/** A browser context whose pages count nothing into production (COUNTS). */
+async function quietContext(options) {
+  const context = await browser.newContext(options);
+  await context.route(COUNTS, (route) => route.fulfill({ status: 204 }));
+  return context;
+}
 const problems = [];
 const PHONE = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true };
 const DESKTOP = { viewport: { width: 1280, height: 900 } };
 for (const [path, screen] of [...PAGES.map((p) => [p, PHONE]), ["/de/", DESKTOP]]) {
   const width = screen.viewport.width;
-  const page = await (await browser.newContext(screen)).newPage();
+  const page = await (await quietContext(screen)).newPage();
   const failed = [];
   page.on("response", (r) => {
     if (r.status() >= 400) failed.push(`${r.status()} ${r.url().replace(origin, "")}`);

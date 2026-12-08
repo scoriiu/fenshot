@@ -57,6 +57,8 @@
   "readCantOpen": "Impossibile aprire questo PDF.",
   "readOpening": "Apertura del libro…",
   "readLibrary": "Libreria",
+  "readLocked": "Questo PDF è protetto da password, quindi non può essere letto qui.",
+  "readNoRoom": "Questo browser non ha più spazio per conservare il libro. Rimuovi un libro dalla tua biblioteca e riprova.",
   "readContents": "Indice",
   "readZoomIn": "Più grande",
   "readZoomOut": "Più piccolo",

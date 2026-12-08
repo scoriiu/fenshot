@@ -57,6 +57,8 @@
   "readCantOpen": "无法打开这个 PDF。",
   "readOpening": "正在打开你的书…",
   "readLibrary": "书库",
+  "readLocked": "此 PDF 受密码保护，无法在这里阅读。",
+  "readNoRoom": "此浏览器已没有空间保存这本书。请从书架中移除一本书后再试。",
   "readContents": "目录",
   "readZoomIn": "放大",
   "readZoomOut": "缩小",

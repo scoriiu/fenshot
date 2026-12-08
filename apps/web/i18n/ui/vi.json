@@ -57,6 +57,8 @@
   "readCantOpen": "Không mở được tệp PDF này.",
   "readOpening": "Đang mở sách của bạn…",
   "readLibrary": "Thư viện",
+  "readLocked": "PDF này được khóa bằng mật khẩu nên không thể đọc ở đây.",
+  "readNoRoom": "Trình duyệt này không còn chỗ để lưu sách. Hãy xóa một cuốn khỏi thư viện rồi thử lại.",
   "readContents": "Mục lục",
   "readZoomIn": "Phóng to",
   "readZoomOut": "Thu nhỏ",

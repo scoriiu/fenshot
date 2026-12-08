@@ -57,6 +57,8 @@
   "readCantOpen": "Acest PDF nu a putut fi deschis.",
   "readOpening": "Se deschide cartea…",
   "readLibrary": "Bibliotecă",
+  "readLocked": "Acest PDF este protejat cu parolă, așa că nu poate fi citit aici.",
+  "readNoRoom": "Browserul nu mai are loc să păstreze cartea. Scoate o carte din bibliotecă și încearcă din nou.",
   "readContents": "Cuprins",
   "readZoomIn": "Mai mare",
   "readZoomOut": "Mai mic",

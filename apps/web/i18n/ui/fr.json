@@ -57,6 +57,8 @@
   "readCantOpen": "Impossible d'ouvrir ce PDF.",
   "readOpening": "Ouverture de votre livre…",
   "readLibrary": "Bibliothèque",
+  "readLocked": "Ce PDF est protégé par un mot de passe, il ne peut pas être lu ici.",
+  "readNoRoom": "Ce navigateur n'a plus de place pour garder le livre. Retirez un livre de votre bibliothèque et réessayez.",
   "readContents": "Sommaire",
   "readZoomIn": "Agrandir",
   "readZoomOut": "Réduire",

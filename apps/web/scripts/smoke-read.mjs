@@ -3,9 +3,9 @@
 // Makes a two-page PDF with one diagram, opens it in the reader in English
 // and in a language page, at phone and desktop size, and fails when the
 // diagram is not found by itself, the search is not in a worker, its board has no pieces, a move cannot be
-// played, the book's words cannot be searched, its diagrams cannot be exported as a PGN and a FEN list, a board set in a chess font is not read exactly from the text, the engine's bar is missing or misplaced, the book is not in the library after a reload, a request fails or
+// played, the book's words cannot be searched, its diagrams cannot be exported as a PGN and a FEN list, a board set in a chess font is not read exactly from the text, a PDF locked with a password is not named as such and counted with its reason, the engine's bar is missing or misplaced, the book is not in the library after a reload, a request fails or
 // the page grew wider than the screen.
-import { readFileSync, mkdtempSync } from "node:fs";
+import { readFileSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { chromium } from "playwright";
@@ -16,7 +16,15 @@ const PHONE = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch:
 const DESKTOP = { viewport: { width: 1280, height: 900 } };
 
 const { origin, close } = await serveDist();
+/** Where the site sends its anonymous counts: production's. A test answers them itself, so none reaches it. */
+const COUNTS = "https://kibitzo.com/api/op/**";
 const browser = await chromium.launch();
+/** A browser context whose pages count nothing into production (COUNTS). */
+async function quietContext(options) {
+  const context = await browser.newContext(options);
+  await context.route(COUNTS, (route) => route.fulfill({ status: 204 }));
+  return context;
+}
 
 /** A book of two pages: words, and on the second a diagram with words under it. */
 async function makeBook() {
@@ -31,7 +39,7 @@ async function makeBook() {
 }
 
 async function check(path, screen, book) {
-  const page = await (await browser.newContext(screen)).newPage();
+  const page = await (await quietContext(screen)).newPage();
   const failed = [];
   page.on("response", (r) => { if (r.status() >= 400) failed.push(`${r.status()} ${r.url().replace(origin, "")}`); });
   page.on("pageerror", (e) => failed.push(`error ${e.message}`));
@@ -161,7 +169,7 @@ async function checkTypeset() {
   const file = join(mkdtempSync(join(tmpdir(), "fenshot-smoke-")), "typeset.pdf");
   await maker.pdf({ path: file, format: "A4" });
   await maker.close();
-  const page = await (await browser.newContext(DESKTOP)).newPage();
+  const page = await (await quietContext(DESKTOP)).newPage();
   await page.goto(origin + "/read/");
   await page.setInputFiles("input[type=file]", file);
   await page.getByTestId("reader").waitFor({ timeout: 30000 });
@@ -176,9 +184,51 @@ async function checkTypeset() {
   } finally { await page.close(); }
 }
 
+/**
+ * A PDF locked with a password: the reader says so in words and counts why (ReadApp.tsx). Written by hand, as no tool
+ * here encrypts a PDF: pdf.js stops at the Standard security handler's check of the empty password, before anything
+ * else of the file is read, so values that match no password are enough.
+ */
+function lockedPdf() {
+  const hex = (n) => Array.from({ length: n }, (_, i) => ((i * 37 + 11) % 256).toString(16).padStart(2, "0")).join("");
+  const objects = [
+    "<< /Type /Catalog /Pages 2 0 R >>",
+    "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+    "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] >>",
+    `<< /Filter /Standard /V 1 /R 2 /O <${hex(32)}> /U <${hex(32)}> /P -4 >>`,
+  ];
+  let out = "%PDF-1.4\n";
+  const at = objects.map((body, i) => { const pos = out.length; out += `${i + 1} 0 obj\n${body}\nendobj\n`; return pos; });
+  const xref = out.length;
+  out += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n${at.map((p) => `${String(p).padStart(10, "0")} 00000 n \n`).join("")}`;
+  out += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R /Encrypt 4 0 R /ID [<${hex(16)}> <${hex(16)}>] >>\nstartxref\n${xref}\n%%EOF\n`;
+  const file = join(mkdtempSync(join(tmpdir(), "fenshot-smoke-")), "locked.pdf");
+  writeFileSync(file, out, "latin1");
+  return file;
+}
+
+async function checkLocked() {
+  const page = await (await quietContext(DESKTOP)).newPage();
+  const counted = [];
+  await page.route(COUNTS, (route) => { try { counted.push(JSON.parse(route.request().postData() ?? "{}")); } catch { /* not a count */ } return route.fulfill({ status: 204 }); });
+  await page.goto(origin + "/read/");
+  await page.setInputFiles("input[type=file]", lockedPdf());
+  try {
+    await page.getByText("locked with a password").waitFor({ timeout: 15000 });
+    await page.waitForTimeout(500);
+    const fail = counted.find((c) => c.name === "read-fail")?.properties;
+    const ok = fail?.why === "cant-open" && fail?.stage === "pdf" && fail?.error === "PasswordException";
+    console.log(`locked     1280  ${ok ? "ok" : "FAIL"}`);
+    return ok ? [] : [`locked: counted ${JSON.stringify(fail)}`];
+  } catch (e) {
+    console.log("locked     1280  FAIL");
+    return [`locked: ${String(e.message ?? e).split("\n")[0].slice(0, 140)}`];
+  } finally { await page.close(); }
+}
+
 const book = await makeBook();
 const problems = [];
-problems.push(...(await checkTypeset()));
+problems.push(...(await checkTypeset()), ...(await checkLocked()));
 for (const [path, screen] of [["/read/", DESKTOP], ["/read/", PHONE], ["/de/read/", PHONE], ["/ar/read/", DESKTOP]]) problems.push(...(await check(path, screen, book)));
 await browser.close();
 close();
