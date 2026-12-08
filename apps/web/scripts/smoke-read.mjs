@@ -3,7 +3,7 @@
 // Makes a two-page PDF with one diagram, opens it in the reader in English
 // and in a language page, at phone and desktop size, and fails when the
 // diagram is not found by itself, the search is not in a worker, its board has no pieces, a move cannot be
-// played, the book's words cannot be searched, its diagrams cannot be exported as a PGN and a FEN list, the engine's bar is missing or misplaced, the book is not in the library after a reload, a request fails or
+// played, the book's words cannot be searched, its diagrams cannot be exported as a PGN and a FEN list, a board set in a chess font is not read exactly from the text, the engine's bar is missing or misplaced, the book is not in the library after a reload, a request fails or
 // the page grew wider than the screen.
 import { readFileSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -143,8 +143,42 @@ async function check(path, screen, book) {
   return failed.map((f) => `${path} (${screen.viewport.width}): ${f}`);
 }
 
+/**
+ * A board set in a chess font (fontBoards.ts), as Quality Chess books set theirs: one character a square, lowercase
+ * on a light square and uppercase on a dark one, "+" an empty dark square. Typed here in Courier, whose characters
+ * are all one width, with lines as high as a character is wide. The reader must read it from the text, exactly.
+ */
+const TYPESET = "r1bqk1nr/pppp1ppp/2n5/2b1p3/1PB1P3/5N2/P1PP1PPP/RNBQK2R";
+async function checkTypeset() {
+  const rows = TYPESET.split("/").map((rank, r) => [...rank.replace(/\d/g, (n) => " ".repeat(+n))].map((p, c) => {
+    const dark = (r + c) % 2 === 1;
+    if (p === " ") return dark ? "+" : " ";
+    const ch = p === p.toUpperCase() ? "pnbrqk"["PNBRQK".indexOf(p)] : "omvtwl"["pnbrqk".indexOf(p)];
+    return dark ? ch.toUpperCase() : ch;
+  }).join(""));
+  const maker = await browser.newPage();
+  await maker.setContent(`<body style="margin:60px"><p style="font:16px Georgia">A board set in type.</p><pre style="font:30px/18px Courier,monospace;margin:30px 0">${rows.join("\n")}</pre><p style="font:16px Georgia">Words after it.</p></body>`);
+  const file = join(mkdtempSync(join(tmpdir(), "fenshot-smoke-")), "typeset.pdf");
+  await maker.pdf({ path: file, format: "A4" });
+  await maker.close();
+  const page = await (await browser.newContext(DESKTOP)).newPage();
+  await page.goto(origin + "/read/");
+  await page.setInputFiles("input[type=file]", file);
+  await page.getByTestId("reader").waitFor({ timeout: 30000 });
+  try {
+    await page.getByTestId("read-diagram").first().click({ timeout: 30000 });
+    const fen = (await page.getByTestId("read-fen").textContent({ timeout: 10000 })) ?? "";
+    console.log(`typeset    1280  ${fen.startsWith(TYPESET + " ") ? "ok" : "FAIL"}`);
+    return fen.startsWith(TYPESET + " ") ? [] : [`typeset: read ${fen}`];
+  } catch (e) {
+    console.log("typeset    1280  FAIL");
+    return [`typeset: ${String(e.message ?? e).split("\n")[0].slice(0, 140)}`];
+  } finally { await page.close(); }
+}
+
 const book = await makeBook();
 const problems = [];
+problems.push(...(await checkTypeset()));
 for (const [path, screen] of [["/read/", DESKTOP], ["/read/", PHONE], ["/de/read/", PHONE], ["/ar/read/", DESKTOP]]) problems.push(...(await check(path, screen, book)));
 await browser.close();
 close();

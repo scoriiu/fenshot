@@ -6,7 +6,7 @@ import type { Diagram } from "./store";
  * model, the marks beside a board) happens in the worker, so the page's own thread stays free for the reader.
  */
 /** Raised when the finder finds more than it did: pages it searched before are then searched again. */
-export const FINDER = 5;
+export const FINDER = 6;
 
 export type Box = { x0: number; y0: number; x1: number; y1: number };
 /** Where the model and its runtime are, as absolute addresses (a worker cannot resolve the page's relative ones). */

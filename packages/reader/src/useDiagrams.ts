@@ -5,6 +5,7 @@ import type { Point } from "./PageView";
 import { drawPage, sideBelow, turnNear, wordsOf, type Doc, type Word } from "./pdf";
 import { FINDER, type Box } from "./protocol";
 import { openSearch, type Search } from "./search";
+import { fontBoards } from "./fontBoards";
 import { allDiagrams, diagramsOf, saveDiagrams, type Diagram } from "./store";
 
 /**
@@ -31,6 +32,8 @@ export interface Spot { page: number; diagram: Diagram }
 
 /** The same diagram, found twice. */
 export const same = (a: Diagram, b: Diagram) => Math.abs(a.x0 - b.x0) < 0.03 && Math.abs(a.y0 - b.y0) < 0.03;
+/** A diagram lying over another: its middle is inside the other's box. */
+const covers = (box: Diagram, d: Diagram) => { const x = (d.x0 + d.x1) / 2, y = (d.y0 + d.y1) / 2; return x > box.x0 && x < box.x1 && y > box.y0 && y < box.y1; };
 /** The order they are read in: row by row, each row from the left. */
 const inReadingOrder = (a: Diagram, b: Diagram) => (Math.abs(a.y0 - b.y0) > (a.y1 - a.y0) / 2 ? a.y0 - b.y0 : a.x0 - b.x0);
 
@@ -118,9 +121,15 @@ export function useDiagrams(doc: Doc, bookId: string, page: number, pane: RefObj
         list = kept?.list ?? [];
         if (!kept?.full || kept.finder !== FINDER) {
           worked = true;
-          const [picture, words] = await Promise.all([pictureOf(doc, n, FIND_WIDTH, sheet.current), wordsOf(doc, n).catch(() => [])]);
+          // A diagram set in a chess font is read from the text, exactly (fontBoards.ts); the pictures are read
+          // for the rest, and a picture read where a typeset board stands is dropped.
+          const [typeset, words] = await Promise.all([fontBoards(doc, n).catch(() => []), wordsOf(doc, n).catch(() => [])]);
+          const typesetNow = typeset.map((d) => withWords(words, d));
+          if (typesetNow.length && !gone) show(n, typesetNow);
+          const free = (d: Diagram) => !typeset.some((t) => covers(t, d));
+          const picture = await pictureOf(doc, n, FIND_WIDTH, sheet.current);
           // Each diagram shows as soon as it is found: a page of six is not kept waiting for the sixth.
-          const searchedNow = (await s.page(picture, (d) => { if (!gone) show(n, [withWords(words, d)]); })).map((d) => withWords(words, d));
+          const searchedNow = [...typesetNow, ...(await s.page(picture, (d) => { if (!gone && free(d)) show(n, [withWords(words, d)]); })).filter(free).map((d) => withWords(words, d))];
           list = [...searchedNow, ...list.filter((d) => !searchedNow.some((k) => same(k, d)))];
           void saveDiagrams(bookId, n, { full: true, finder: FINDER, list });
         }
