@@ -518,6 +518,7 @@
   align-items: stretch;
   gap: 6px;
   direction: ltr;
+  container-type: inline-size;
 }
 .rd-board-row > .rd-board {
   flex: 1 1 0;
@@ -559,9 +560,17 @@
 }
 
 /* Beside the board: White's part from the bottom (from the top when the board is turned). */
+/* As long as the squares, not the box around them: the squares are a multiple of 8 px wide (.rd-play), what is left
+   of the row once the bar and the gap (28 + 6 px) are taken. */
 .rd-eval-v {
   width: 28px;
   display: none;
+}
+@supports (width: round(down, 1px, 8px)) {
+  .rd-eval-v {
+    align-self: flex-start;
+    height: round(down, calc(100cqw - 34px), 8px);
+  }
 }
 .rd-eval-v .rd-eval-fill {
   left: 0;
@@ -606,6 +615,7 @@
 .rd-eval-h {
   height: 20px;
   width: 100%;
+  width: round(down, 100%, 8px);
   display: none;
 }
 .rd-eval-h .rd-eval-fill {

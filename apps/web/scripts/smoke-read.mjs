@@ -83,6 +83,11 @@ async function check(path, screen, book) {
     const list = await fileFrom("read-export-fen");
     if (list.name !== "smoke-book FEN.txt" || list.text !== fens[0] + "\n") throw new Error(`FEN list: ${list.name} ${list.text.slice(0, 120)}`);
     await page.getByTestId("read-export").waitFor({ state: "detached", timeout: 3000 });
+    // Open, then a press outside the list closes it.
+    await page.getByTestId("read-export-open").click();
+    await page.getByTestId("read-export").waitFor({ timeout: 3000 });
+    await page.getByTestId("read-nav-count").click();
+    await page.getByTestId("read-export").waitFor({ state: "detached", timeout: 3000 });
   });
   await step("the diagram did not open a board", async () => {
     await diagram.click();
@@ -111,8 +116,11 @@ async function check(path, screen, book) {
     await shown.waitFor({ timeout: 15000 });
     await page.waitForFunction(() => document.querySelector('[data-testid^="read-eval-"] .rd-eval-label')?.textContent, null, { timeout: 30000 });
     if (await page.getByTestId(phone ? "read-eval-bar" : "read-eval-strip").isVisible()) throw new Error("both bars");
-    const bar = await shown.boundingBox(), board = await page.getByTestId("read-board").boundingBox();
-    if (phone ? bar.y + bar.height > board.y || Math.abs(bar.width - board.width) > 2 : Math.abs(bar.height - board.height) > 2 || bar.x + bar.width > board.x) throw new Error("misplaced");
+    // Measured on the squares, not the box around them: the squares are a multiple of 8 px (founder 2026-12-08: the
+    // bar ended below the board).
+    const bar = await shown.boundingBox(), board = await page.locator('[data-testid="read-board"] .ls-squares').boundingBox();
+    const off = phone ? [bar.x - board.x, bar.x + bar.width - (board.x + board.width)] : [bar.y - board.y, bar.y + bar.height - (board.y + board.height)];
+    if (off.some((d) => Math.abs(d) > 0.5) || (phone ? bar.y + bar.height > board.y : bar.x + bar.width > board.x)) throw new Error(`misplaced by ${off.join(", ")} px`);
     if (Math.abs(board.width - board.height) > 2) throw new Error("board not square");
   });
   await step("the engine's bar stayed with the engine off", async () => {

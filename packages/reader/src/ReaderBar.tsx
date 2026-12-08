@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import { useT } from "./host";
 import { chaptersOf, type Doc } from "./pdf";
 
@@ -10,13 +10,15 @@ const Icon = ({ d, width = 2 }: { d: string; width?: number }) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={d} /></svg>
 );
 
-/** Escape closes a list that hangs from the bar. */
-function useEscape(open: boolean, close: () => void) {
+/** A list that hangs from the bar closes with Escape and with a press anywhere outside it. */
+function useDismiss(open: boolean, close: () => void, holder: RefObject<HTMLElement | null>) {
   useEffect(() => {
     if (!open) return;
     const key = (e: KeyboardEvent) => { if (e.key === "Escape") close(); };
+    const press = (e: PointerEvent) => { if (!holder.current?.contains(e.target as Node)) close(); };
     window.addEventListener("keydown", key);
-    return () => window.removeEventListener("keydown", key);
+    document.addEventListener("pointerdown", press, true);
+    return () => { window.removeEventListener("keydown", key); document.removeEventListener("pointerdown", press, true); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 }
@@ -26,10 +28,11 @@ function Contents({ doc, onPage }: { doc: Doc; onPage(n: number): void }) {
   const [chapters, setChapters] = useState<{ title: string; page: number; depth: number }[]>([]);
   const [open, setOpen] = useState(false);
   useEffect(() => { void chaptersOf(doc).then(setChapters); }, [doc]);
-  useEscape(open, () => setOpen(false));
+  const holder = useRef<HTMLDivElement>(null);
+  useDismiss(open, () => setOpen(false), holder);
   if (!chapters.length) return null;
   return (
-    <div className="rd-contents">
+    <div className="rd-contents" ref={holder}>
       <button type="button" className="rd-chip" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={t("readContents")} data-testid="read-contents-open">
         <Icon d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" />
         <span>{t("readContents")}</span>
@@ -58,10 +61,11 @@ export interface ExportProps {
 function Export({ total, about, onPgn, onFens }: ExportProps) {
   const t = useT();
   const [open, setOpen] = useState(false);
-  useEscape(open, () => setOpen(false));
+  const holder = useRef<HTMLDivElement>(null);
+  useDismiss(open, () => setOpen(false), holder);
   const pick = (make: () => void) => () => { make(); setOpen(false); };
   return (
-    <div className="rd-contents rd-export">
+    <div className="rd-contents rd-export" ref={holder}>
       <button type="button" className={`rd-icon ${open ? "on" : ""}`} onClick={() => setOpen(!open)} disabled={!total} aria-expanded={open} aria-label={t("readExport")} title={t("readExport")} data-testid="read-export-open">
         <Icon d="M12 4v11M7 11l5 5 5-5M5 20h14" />
       </button>
