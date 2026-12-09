@@ -1,6 +1,6 @@
 {
   "name": "@kibitzo/chess-book-reader",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "A chess-book reader for the browser: open a PDF, every diagram is found and read, a click puts it on your board beside the page. React, with the board, words and look given by the site.",
   "type": "module",
   "main": "./dist/index.js",
