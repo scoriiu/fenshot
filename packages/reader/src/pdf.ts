@@ -3,6 +3,7 @@
  * a width in pixels. Everything happens in the browser; no part of a book leaves the device.
  */
 import type { PDFDocumentProxy, RenderTask } from "pdfjs-dist";
+import type { Box } from "./protocol";
 
 export type Doc = PDFDocumentProxy;
 let lib: Promise<typeof import("pdfjs-dist")> | null = null;
@@ -136,4 +137,39 @@ export function sideBelow(words: Word[], box: { x0: number; y0: number; x1: numb
   if (one && eight && Math.abs(one.fy - eight.fy) > height * 0.5) return one.fy > eight.fy ? "white" : "black";
   if (a && h && Math.abs(a.fx - h.fx) > side * 0.5) return a.fx < h.fx ? "white" : "black";
   return null;
+}
+
+type Matrix = [number, number, number, number, number, number];
+const times = (m: Matrix, t: Matrix): Matrix => [m[0] * t[0] + m[2] * t[1], m[1] * t[0] + m[3] * t[1], m[0] * t[2] + m[2] * t[3], m[1] * t[2] + m[3] * t[3], m[0] * t[4] + m[2] * t[5] + m[4], m[1] * t[4] + m[3] * t[5] + m[5]];
+
+/**
+ * Where the PDF itself places pictures shaped like a diagram on page `n`, in fractions of the page. A scanned
+ * book put through text recognition keeps its words as text and each diagram as a picture of its own, and the
+ * file says where each picture stands (measured 2026-12-09 on such a copy of a book of 362 pages: 803 diagrams,
+ * of which looking at the page found 78; read where the file places them, 52 of 57 on the first pages).
+ * A picture that fills the page (a scan with no text) or a small or long one (an ornament, a rule) is not one.
+ */
+export async function diagramPictures(doc: Doc, n: number): Promise<Box[]> {
+  const { OPS } = await pdfjs();
+  const page = await doc.getPage(n);
+  const view = page.getViewport({ scale: 1 });
+  const { fnArray, argsArray } = await page.getOperatorList();
+  const painted = new Set<number>([OPS.paintImageXObject, OPS.paintInlineImageXObject, OPS.paintImageMaskXObject]);
+  const stack: Matrix[] = [], out: Box[] = [];
+  let at: Matrix = [1, 0, 0, 1, 0, 0];
+  for (let i = 0; i < fnArray.length; i++) {
+    const fn = fnArray[i], args = argsArray[i] as unknown[] | null;
+    if (fn === OPS.save) stack.push(at);
+    else if (fn === OPS.restore || fn === OPS.paintFormXObjectEnd) at = stack.pop() ?? at;
+    else if (fn === OPS.transform && args?.length === 6) at = times(at, args as Matrix);
+    else if (fn === OPS.paintFormXObjectBegin) { stack.push(at); if (args?.[0]) at = times(at, Array.from(args[0] as ArrayLike<number>) as Matrix); }
+    else if (painted.has(fn)) {
+      // A picture is drawn on the unit square, wherever the matrix in force puts it.
+      const corners = [[0, 0], [1, 0], [0, 1], [1, 1]].map(([x, y]) => view.convertToViewportPoint(at[0] * x + at[2] * y + at[4], at[1] * x + at[3] * y + at[5]));
+      const xs = corners.map((c) => c[0]), ys = corners.map((c) => c[1]);
+      const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), w = x1 - x0, h = y1 - y0;
+      if (w > view.width * 0.12 && w < view.width * 0.85 && w / h > 0.75 && w / h < 1.35) out.push({ x0: x0 / view.width, y0: y0 / view.height, x1: x1 / view.width, y1: y1 / view.height });
+    }
+  }
+  return out;
 }

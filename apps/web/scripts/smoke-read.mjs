@@ -3,7 +3,7 @@
 // Makes a two-page PDF with one diagram, opens it in the reader in English
 // and in a language page, at phone and desktop size, and fails when the
 // diagram is not found by itself, the search is not in a worker, its board has no pieces, a move cannot be
-// played, the book's words cannot be searched, its diagrams cannot be exported as a PGN and a FEN list, a board set in a chess font is not read exactly from the text, a PDF locked with a password is not named as such and counted with its reason, the engine's bar is missing or misplaced, the book is not in the library after a reload, a request fails or
+// played, the book's words cannot be searched, its diagrams cannot be exported as a PGN and a FEN list, a board set in a chess font is not read exactly from the text, the place of a picture in the PDF is not handed to the search, a PDF locked with a password is not named as such and counted with its reason, the engine's bar is missing or misplaced, the book is not in the library after a reload, a request fails or
 // the page grew wider than the screen.
 import { readFileSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -40,6 +40,15 @@ async function makeBook() {
 
 async function check(path, screen, book) {
   const page = await (await quietContext(screen)).newPage();
+  // What the page hands the search worker with a page's picture: where the PDF places its pictures (pdf.ts).
+  await page.addInitScript(() => {
+    const post = Worker.prototype.postMessage;
+    window.__hints = [];
+    Worker.prototype.postMessage = function (message, transfer) {
+      if (message?.type === "page" && message.hints) window.__hints.push(...message.hints);
+      return post.call(this, message, transfer);
+    };
+  });
   const failed = [];
   page.on("response", (r) => { if (r.status() >= 400) failed.push(`${r.status()} ${r.url().replace(origin, "")}`); });
   page.on("pageerror", (e) => failed.push(`error ${e.message}`));
@@ -52,6 +61,14 @@ async function check(path, screen, book) {
   });
   const diagram = page.getByTestId("read-diagram").first();
   await step("the diagram was not found", () => diagram.waitFor({ timeout: 30000 }));
+  // A scan put through text recognition keeps each diagram as a picture, and the board finder misses most of them
+  // (2026-12-09: 78 of 803 in one such book). The PDF says where its pictures stand: the search is told.
+  await step("the picture's place in the PDF was not handed to the search", async () => {
+    const sheet = await page.locator('[data-page="2"]').boundingBox(), mark = await diagram.boundingBox();
+    const fx = (mark.x + mark.width / 2 - sheet.x) / sheet.width, fy = (mark.y + mark.height / 2 - sheet.y) / sheet.height;
+    const hints = await page.evaluate(() => window.__hints);
+    if (!hints.some((h) => fx > h.x0 && fx < h.x1 && fy > h.y0 && fy < h.y1)) throw new Error(`${hints.length} places, none holds the diagram`);
+  });
   // The search must stay off the page's thread: on it, a big book made the page freeze 170 times (2026-12-05).
   await step("the search for diagrams does not run in a worker", async () => {
     if (!page.workers().some((w) => w.url().includes("search.worker"))) throw new Error("no worker");
@@ -65,7 +82,8 @@ async function check(path, screen, book) {
     if (!(await input.evaluate((el) => el === document.activeElement))) throw new Error("not focused");
     await input.fill("page has");
     await page.getByTestId("read-search-note").filter({ hasText: /2/ }).waitFor({ timeout: 15000 });
-    if ((await page.getByTestId("read-hit-on").count()) < 1) throw new Error("no mark");
+    // The mark is drawn a moment after the count is written (seen to fail on a busy machine).
+    await page.getByTestId("read-hit-on").first().waitFor({ state: "attached", timeout: 5000 }).catch(() => { throw new Error("no mark"); });
     const first = await page.getByTestId("read-hit-on").first().evaluate((el) => el.closest("[data-page]").dataset.page);
     await input.press("Enter");
     await page.waitForTimeout(300);

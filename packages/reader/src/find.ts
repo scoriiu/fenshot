@@ -1,7 +1,8 @@
 /**
  * Diagrams on a page of a book. Three ways in:
- *  - findDiagrams reads a whole page in the background: the board finder is run, what it found is covered, and it
- *    is run again, so a page with several diagrams gives them all;
+ *  - findDiagrams reads a whole page in the background: first the pictures the PDF places on it, where they
+ *    stand; then the board finder is run, what it found is covered, and it is run again, so a page with several
+ *    diagrams gives them all;
  *  - readAt reads the diagram under a double-click, for a diagram the background pass missed: a window around
  *    the click, then wider ones, until a board is found that the click is on;
  *  - readBox reads the diagram in a box the reader drew.
@@ -148,6 +149,116 @@ export async function readBox(scanner: Scanner, page: Canvas, box: { x0: number;
   return null;
 }
 
+/** A position a game can hold: one king of each colour, no pawn on the first or the last rank. */
+export function possible(placement: string): boolean {
+  const ranks = placement.split("/");
+  return placement.split("K").length === 2 && placement.split("k").length === 2 && !/[Pp]/.test(ranks[0] + ranks[7]);
+}
+
+/**
+ * A picture of the PDF read as a diagram (pdf.ts, diagramPictures). Where the picture stands is known, and that
+ * is used twice. Measured 2026-12-09 on a scanned book with hatched squares, on 11 diagrams whose position is
+ * known (110 reads, at two sizes and five framings):
+ *  - a wrong read is nearly always the board placed a square off, and the model is as sure of it as of a right
+ *    one (44 reads, up to 88% on their least sure square). Such a board sticks out of its picture: every right
+ *    read kept the board inside it (56 of 56, at most 1.4% over an edge). So a look counts only when its board
+ *    lies inside the picture;
+ *  - the looks that agree on where the board is then vote on every square, each with how sure it is, because
+ *    a single look can take a pawn on a hatched square for a bishop while the others see the pawn.
+ * It stops as soon as one look is settled; a picture no look agrees on gives nothing (the reader can still draw a
+ * box around it). On those 11 diagrams: 9 exact and none wrong, where the first framing that read gave 7 exact
+ * and 2 a square off.
+ */
+const PICTURE_ROOMS = [0.08, 0, 0.04, 0.14, -0.02];
+/** A board may reach this far over an edge of its picture (a share of the picture), and is at least this much of it. */
+const OVER_EDGE = 0.03, LEAST_OF_PICTURE = 0.6;
+/** No more looks once the squares are all this sure and the position is one a game can hold. */
+const SETTLED = 0.7;
+/** The width a page is searched at (useDiagrams, FIND_WIDTH): the first looks at a picture are at that size. */
+const SEARCH_WIDTH = 1300;
+
+interface Look { cells: string[]; sure: number[]; box: Box; mean: number }
+
+/** The 64 squares of a placement, the eighth rank first, "" for an empty one. */
+const cellsOf = (placement: string) => placement.split("/").flatMap((rank) => [...rank].flatMap((c) => (c >= "1" && c <= "8" ? Array<string>(Number(c)).fill("") : [c])));
+const placementOf = (cells: string[]) => Array.from({ length: 8 }, (_, r) => cells.slice(r * 8, r * 8 + 8).map((c) => c || "1").join("").replace(/1+/g, (m) => String(m.length))).join("/");
+
+/** One look at a picture with some room around it: the model's read and where it placed the board, in page pixels. */
+async function lookAt(scanner: Scanner, page: Canvas, pic: Box, room: number, size: number): Promise<Look | null> {
+  const bw = pic.x1 - pic.x0, bh = pic.y1 - pic.y0;
+  const x = Math.max(0, Math.round(pic.x0 - bw * room)), y = Math.max(0, Math.round(pic.y0 - bh * room));
+  const w = Math.min(page.width, Math.round(pic.x1 + bw * room)) - x, h = Math.min(page.height, Math.round(pic.y1 + bh * room)) - y;
+  if (w < 16 || h < 16) return null;
+  const part = new OffscreenCanvas(Math.round(w * size), Math.round(h * size));
+  part.getContext("2d")?.drawImage(page, x, y, w, h, 0, 0, part.width, part.height);
+  const r = await scanner.recognize(part);
+  if (!r || r.meanConfidence < READABLE_MEAN || r.placement === "8/8/8/8/8/8/8/8") return null;
+  const at = inPixels(r, w), box = { x0: x + at.x0, y0: y + at.y0, x1: x + at.x1, y1: y + at.y1 };
+  const over = Math.max((pic.x0 - box.x0) / bw, (box.x1 - pic.x1) / bw, (pic.y0 - box.y0) / bh, (box.y1 - pic.y1) / bh);
+  if (over > OVER_EDGE || box.x1 - box.x0 < Math.min(bw, bh) * LEAST_OF_PICTURE || !plausible(box.x0, box.y0, box.x1, box.y1, page.width)) return null;
+  // The model's squares run from the first rank up; a placement from the eighth rank down.
+  const cells = cellsOf(r.placement), sure = cells.map((_, j) => r.confidences[(7 - (j >> 3)) * 8 + (j & 7)]);
+  return { cells, sure, box, mean: r.meanConfidence };
+}
+
+interface Agreed { cells: string[]; min: number; mean: number; box: Box; possible: boolean }
+const ahead = (a: number[], b: number[]) => { const i = a.findIndex((v, k) => v !== b[k]); return i >= 0 && a[i] > b[i]; };
+
+/**
+ * What the looks that place the board alike say together: each square is the piece most of their weight is on,
+ * and it is as sure as their average (a look that saw another piece counts as not sure at all). Of several
+ * places for the board, a possible position goes first, then the place more looks agree on.
+ */
+function agreed(looks: Look[]): Agreed | null {
+  const groups: Look[][] = [];
+  for (const look of looks) {
+    const near = (look.box.x1 - look.box.x0) / 8 / 4;
+    const group = groups.find(([g]) => Math.abs(g.box.x0 - look.box.x0) < near && Math.abs(g.box.y0 - look.box.y0) < near && Math.abs(g.box.x1 - look.box.x1) < near && Math.abs(g.box.y1 - look.box.y1) < near);
+    if (group) group.push(look); else groups.push([look]);
+  }
+  let best: Agreed | null = null, bestOrder: number[] = [];
+  for (const group of groups) {
+    const cells: string[] = [], sure: number[] = [];
+    for (let j = 0; j < 64; j++) {
+      const weight = new Map<string, number>();
+      for (const look of group) weight.set(look.cells[j], (weight.get(look.cells[j]) ?? 0) + look.sure[j]);
+      const [piece, most] = [...weight].sort((x, y) => y[1] - x[1])[0];
+      cells.push(piece);
+      sure.push(most / group.length);
+    }
+    const said: Agreed = { cells, min: Math.min(...sure), mean: sure.reduce((x, y) => x + y, 0) / 64, box: group[0].box, possible: possible(placementOf(cells)) };
+    const order = [Number(said.possible), group.length, said.mean];
+    if (!best || ahead(order, bestOrder)) { best = said; bestOrder = order; }
+  }
+  return best;
+}
+
+async function readPicture(scanner: Scanner, page: Canvas, hint: Box): Promise<Diagram | null> {
+  const { width: w, height: h } = page;
+  const pic = { x0: hint.x0 * w, y0: hint.y0 * h, x1: hint.x1 * w, y1: hint.y1 * h };
+  const looks: Look[] = [];
+  let said: Agreed | null = null;
+  // First at the size the page is searched at, then, when that settles nothing, as large as the page was drawn
+  // (useDiagrams draws a page with pictures at the size of a diagram the reader asks for).
+  const small = Math.min(1, SEARCH_WIDTH / w);
+  looking: for (const size of small < 1 ? [small, 1] : [1]) {
+    for (const room of PICTURE_ROOMS) {
+      const look = await lookAt(scanner, page, pic, room, size);
+      if (!look) continue;
+      looks.push(look);
+      said = agreed(looks);
+      if (said && said.possible && said.min >= SETTLED) break looking;
+    }
+  }
+  // The looks agree on a board inside the picture: it is shown, with a word of caution while a square is in doubt
+  // (the reader corrects one piece sooner than he sets up a position). Not a position no game can hold that the
+  // looks are also unsure of.
+  if (!said || said.mean < READABLE_MEAN || (said.min < READABLE_MIN && !said.possible)) return null;
+  const { box } = said;
+  const d: Diagram = { x0: box.x0 / w, y0: box.y0 / h, x1: box.x1 / w, y1: box.y1 / h, placement: placementOf(said.cells), flipped: false, min: said.min, mean: said.mean };
+  return blackMarked(page, box.x0, box.y0, box.x1, box.y1) ? { ...d, turn: "b" } : d;
+}
+
 /** A square that looks like a board this much (see `boardness`) is read; below it the page has no more boards. */
 const BOARDLIKE = 0.6;
 
@@ -239,26 +350,46 @@ function gapsIn(found: Diagram[], w: number, h: number): Rect[] {
  * of every such page instead found the same diagrams and took four times as long (325 s against 83 s on a book
  * of 187 pages). The page's canvas is drawn over: pass a copy.
  */
-export async function findDiagrams(scanner: Scanner, page: Canvas, onFound?: (d: Diagram) => void): Promise<Diagram[]> {
+export async function findDiagrams(scanner: Scanner, page: Canvas, onFound?: (d: Diagram) => void, hints: Box[] = []): Promise<Diagram[]> {
   const { width: w, height: h } = page;
   const pen = page.getContext("2d");
   if (!pen) return [];
   const scratch = new OffscreenCanvas(1, 1), crop = new OffscreenCanvas(1, 1);
   const found: Diagram[] = [];
+  const cover = (box: Box) => {
+    const pad = (box.x1 - box.x0) * 0.05;
+    pen.fillStyle = "#fff";
+    pen.fillRect(box.x0 - pad, box.y0 - pad, box.x1 - box.x0 + 2 * pad, box.y1 - box.y0 + 2 * pad);
+  };
+  // First the pictures the PDF itself places on the page (pdf.ts, diagramPictures): where one stands is known, so
+  // it is read there (readPicture) and nothing has to be looked for.
+  for (const hint of hints) {
+    const d = await readPicture(scanner, page, hint);
+    if (!d || found.some((f) => overlap(f, d) > 0.5)) continue;
+    found.push(d);
+    onFound?.(d);
+  }
+  // A board the search below finds on a picture that could not be read must lie inside that picture too.
+  const pictures = hints.map((p) => ({ x0: p.x0 * w, y0: p.y0 * h, x1: p.x1 * w, y1: p.y1 * h }));
+  const offItsPicture = (d: Diagram) => {
+    const cx = ((d.x0 + d.x1) / 2) * w, cy = ((d.y0 + d.y1) / 2) * h, pic = pictures.find((p) => cx > p.x0 && cx < p.x1 && cy > p.y0 && cy < p.y1);
+    if (!pic) return false;
+    const bw = pic.x1 - pic.x0, bh = pic.y1 - pic.y0;
+    return Math.max((pic.x0 - d.x0 * w) / bw, (d.x1 * w - pic.x1) / bw, (pic.y0 - d.y0 * h) / bh, (d.y1 * h - pic.y1) / bh) > OVER_EDGE;
+  };
+  for (const d of found) cover({ x0: d.x0 * w, y0: d.y0 * h, x1: d.x1 * w, y1: d.y1 * h });
   let looks = 0;
   const search = async (rect: Rect, tries: number) => {
     for (let i = 0; i < tries && looks < MAX_LOOKS; i++, looks++) {
       const seen = await lookIn(scanner, page, rect, scratch, crop);
       if (!seen) return;
       const d = seen.diagram;
-      if (d && !found.some((f) => overlap(f, d) > 0.5)) {
+      if (d && !offItsPicture(d) && !found.some((f) => overlap(f, d) > 0.5)) {
         found.push(d);
         onFound?.(d);
       }
       // Cover what was read, or the board that could not be, and look again for another.
-      const { cover } = seen, pad = (cover.x1 - cover.x0) * 0.05;
-      pen.fillStyle = "#fff";
-      pen.fillRect(cover.x0 - pad, cover.y0 - pad, cover.x1 - cover.x0 + 2 * pad, cover.y1 - cover.y0 + 2 * pad);
+      cover(seen.cover);
     }
   };
   await search([0, 0, w, h], MAX_LOOKS);

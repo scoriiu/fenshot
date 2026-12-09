@@ -6,7 +6,7 @@ import type { Diagram } from "./store";
  * model, the marks beside a board) happens in the worker, so the page's own thread stays free for the reader.
  */
 /** Raised when the finder finds more than it did: pages it searched before are then searched again. */
-export const FINDER = 6;
+export const FINDER = 8;
 
 export type Box = { x0: number; y0: number; x1: number; y1: number };
 /** Where the model and its runtime are, as absolute addresses (a worker cannot resolve the page's relative ones). */
@@ -14,8 +14,8 @@ export interface Recognition { modelUrl: string; wasmPaths: string | { mjs: stri
 
 export type Ask =
   | { type: "init"; recognition: Recognition }
-  /** Every diagram of a page. */
-  | { type: "page"; id: number; bitmap: ImageBitmap }
+  /** Every diagram of a page. `hints`: where the PDF places pictures shaped like a diagram (fractions). */
+  | { type: "page"; id: number; bitmap: ImageBitmap; hints?: Box[] }
   /** The diagram at a point of a page (fractions). */
   | { type: "at"; id: number; bitmap: ImageBitmap; fx: number; fy: number }
   /** The diagram in a box the reader drew (fractions). */

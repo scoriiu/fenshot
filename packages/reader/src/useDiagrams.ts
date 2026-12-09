@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } fro
 import { flipPlacement } from "@scoriiu/fenshot";
 import { useReaderHost, useTrack } from "./host";
 import type { Point } from "./PageView";
-import { drawPage, sideBelow, turnNear, wordsOf, type Doc, type Word } from "./pdf";
+import { diagramPictures, drawPage, sideBelow, turnNear, wordsOf, type Doc, type Word } from "./pdf";
 import { FINDER, type Box } from "./protocol";
 import { openSearch, type Search } from "./search";
 import { fontBoards } from "./fontBoards";
@@ -121,15 +121,18 @@ export function useDiagrams(doc: Doc, bookId: string, page: number, pane: RefObj
         list = kept?.list ?? [];
         if (!kept?.full || kept.finder !== FINDER) {
           worked = true;
-          // A diagram set in a chess font is read from the text, exactly (fontBoards.ts); the pictures are read
-          // for the rest, and a picture read where a typeset board stands is dropped.
-          const [typeset, words] = await Promise.all([fontBoards(doc, n).catch(() => []), wordsOf(doc, n).catch(() => [])]);
+          // A diagram set in a chess font is read from the text, exactly (fontBoards.ts). The rest is read from
+          // the page's picture: first where the PDF itself places a picture shaped like a diagram, then wherever
+          // a board is found. A read where a typeset board stands is dropped.
+          const [typeset, words, pictures] = await Promise.all([fontBoards(doc, n).catch(() => []), wordsOf(doc, n).catch(() => []), diagramPictures(doc, n).catch(() => [])]);
           const typesetNow = typeset.map((d) => withWords(words, d));
           if (typesetNow.length && !gone) show(n, typesetNow);
           const free = (d: Diagram) => !typeset.some((t) => covers(t, d));
-          const picture = await pictureOf(doc, n, FIND_WIDTH, sheet.current);
+          // A page with such pictures is drawn as large as for a diagram the reader asks for: a picture the first
+          // looks do not settle is looked at again at that size (find.ts, readPicture).
+          const picture = await pictureOf(doc, n, pictures.length ? READ_WIDTH : FIND_WIDTH, sheet.current);
           // Each diagram shows as soon as it is found: a page of six is not kept waiting for the sixth.
-          const searchedNow = [...typesetNow, ...(await s.page(picture, (d) => { if (!gone && free(d)) show(n, [withWords(words, d)]); })).filter(free).map((d) => withWords(words, d))];
+          const searchedNow = [...typesetNow, ...(await s.page(picture, (d) => { if (!gone && free(d)) show(n, [withWords(words, d)]); }, pictures)).filter(free).map((d) => withWords(words, d))];
           list = [...searchedNow, ...list.filter((d) => !searchedNow.some((k) => same(k, d)))];
           void saveDiagrams(bookId, n, { full: true, finder: FINDER, list });
         }

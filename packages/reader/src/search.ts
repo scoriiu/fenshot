@@ -6,8 +6,8 @@ import type { Diagram } from "./store";
  * does one job at a time, in the order asked.
  */
 export interface Search {
-  /** Every diagram of a page, each told through `onFound` as soon as it is found. */
-  page(bitmap: ImageBitmap, onFound: (d: Diagram) => void): Promise<Diagram[]>;
+  /** Every diagram of a page, each told through `onFound` as soon as it is found. `hints`: the PDF's own pictures. */
+  page(bitmap: ImageBitmap, onFound: (d: Diagram) => void, hints?: Box[]): Promise<Diagram[]>;
   /** The diagram at a point of a page (fractions), or null. */
   at(bitmap: ImageBitmap, fx: number, fy: number): Promise<Diagram | null>;
   /** The diagram in a box the reader drew (fractions), or null. */
@@ -46,7 +46,7 @@ export function openSearch(worker: Worker, recognition: Recognition): Search {
     send(make(id), [bitmap]);
   });
   return {
-    page: (bitmap, onFound) => ask<Diagram[]>((id) => ({ type: "page", id, bitmap }), bitmap, onFound),
+    page: (bitmap, onFound, hints) => ask<Diagram[]>((id) => ({ type: "page", id, bitmap, hints }), bitmap, onFound),
     at: (bitmap, fx, fy) => ask<Diagram | null>((id) => ({ type: "at", id, bitmap, fx, fy }), bitmap),
     box: (bitmap, box) => ask<Diagram | null>((id) => ({ type: "box", id, bitmap, box }), bitmap),
     get stopped() { return stopped; },

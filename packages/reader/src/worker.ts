@@ -61,7 +61,7 @@ async function answer(ask: Ask): Promise<void> {
   if (ask.type === "init") { recognition = ask.recognition; void load(recognition).catch(() => { model = null; }); return; }
   const page = canvasOf(ask.bitmap);
   if (ask.type === "page") {
-    const diagrams = await findDiagrams(scanner, page, (diagram) => scope.postMessage({ type: "found", id: ask.id, diagram }));
+    const diagrams = await findDiagrams(scanner, page, (diagram) => scope.postMessage({ type: "found", id: ask.id, diagram }), ask.hints);
     scope.postMessage({ type: "page", id: ask.id, diagrams });
   } else {
     const diagram = ask.type === "at" ? await readAt(scanner, page, ask.fx, ask.fy) : await readBox(scanner, page, ask.box);
