@@ -44,4 +44,4 @@ jobs:
       # first, or the reader's own build cannot find it.
       - run: npm run build --workspace @scoriiu/fenshot
       - run: npm run build --workspace @kibitzo/chess-book-reader
-      - run: npm stage publish --workspace @kibitzo/chess-book-reader
+      - run: npm --version && npm stage publish --workspace @kibitzo/chess-book-reader --loglevel verbose
