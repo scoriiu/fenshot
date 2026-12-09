@@ -35,4 +35,7 @@ jobs:
             echo "Tag $GITHUB_REF_NAME does not match package version $PKG_VERSION"
             exit 1
           fi
+      # The reader is typed against the recognizer's build (@scoriiu/fenshot, this repo's other workspace): build it
+      # first, or the reader's own build cannot find it.
+      - run: npm run build --workspace @scoriiu/fenshot
       - run: npm publish --workspace @kibitzo/chess-book-reader
