@@ -4,6 +4,10 @@ name: Release reader
 # @scoriiu/fenshot. npmjs.com must trust this workflow file for the package (set once, by hand, after the
 # package's first publish).
 #
+# The trusted publisher is stage-only (npm's default, and the founder's word before every reader release): the tag
+# stages the version, and it goes live only when a maintainer approves it with 2FA on npmjs.com (Account, Staged
+# packages) or with `npm stage approve`.
+#
 # To release: bump the version in packages/reader/package.json, commit, then:
 #   git tag reader-v<version> && git push --tags
 
@@ -38,4 +42,5 @@ jobs:
       # The reader is typed against the recognizer's build (@scoriiu/fenshot, this repo's other workspace): build it
       # first, or the reader's own build cannot find it.
       - run: npm run build --workspace @scoriiu/fenshot
-      - run: npm publish --workspace @kibitzo/chess-book-reader
+      - run: npm run build --workspace @kibitzo/chess-book-reader
+      - run: npm stage publish --workspace @kibitzo/chess-book-reader
