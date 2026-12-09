@@ -28,7 +28,8 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          registry-url: https://registry.npmjs.org
+          # No registry-url: it writes a placeholder token to .npmrc, which `npm stage publish` sends instead of
+          # the trusted publisher's OIDC identity (401, 2026-12-09).
       - run: npm install -g npm@latest
       - run: npm ci
       - name: Verify tag matches package version
