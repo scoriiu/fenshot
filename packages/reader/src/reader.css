@@ -72,6 +72,24 @@
   font-size: 15px;
 }
 
+/* The sample book: a quiet link under the place to drop one's own, not a second button. */
+.rd-sample {
+  border: 0;
+  background: none;
+  padding: 6px 4px;
+  min-height: 32px;
+  color: var(--fsr-accent);
+  font: inherit;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.rd-sample:hover {
+  color: var(--fsr-text);
+}
+
 .rd-drop-sub kbd {
   background: #1e293b;
   border: 1px solid var(--fsr-border);

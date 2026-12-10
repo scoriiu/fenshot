@@ -38,7 +38,7 @@ export function BookReader({ host }: { host: ReaderHost }) {
 function ReadApp() {
   const t = useT();
   const count = useTrack();
-  const { header } = useReaderHost();
+  const { header, sampleBook } = useReaderHost();
   const [books, setBooks] = useState<Book[]>([]);
   const [open, setOpen] = useState<{ book: Book; doc: Doc } | null>(null);
   const [busy, setBusy] = useState(false);
@@ -88,6 +88,19 @@ function ReadApp() {
     }
   }, [t, count]);
 
+  /** The site's sample book, fetched and opened as a file the visitor dropped: it joins his library. */
+  const openSample = useCallback(async () => {
+    if (!sampleBook) return;
+    count("read-sample");
+    try {
+      const response = await fetch(sampleBook.url);
+      if (!response.ok) throw new Error(String(response.status));
+      await openFile(new File([await response.blob()], sampleBook.fileName, { type: "application/pdf" }));
+    } catch {
+      setError(t("readCantOpen"));
+    }
+  }, [sampleBook, count, openFile, t]);
+
   // Once, on arrival: the library, and the book the address names.
   const arrived = useRef(false);
   useEffect(() => {
@@ -136,7 +149,7 @@ function ReadApp() {
   return (
     <div className="fsr-library">
       {header}
-      <Library books={books} counts={counts} busy={busy} error={error} onFile={(f) => void openFile(f)} onOpen={(b) => void openBook(b)}
+      <Library books={books} counts={counts} busy={busy} error={error} onFile={(f) => void openFile(f)} onSample={() => void openSample()} onOpen={(b) => void openBook(b)}
         onRename={(b, name) => void saveBook({ ...b, name, renamed: true }).then(refresh)} onRemove={(b) => void removeBook(b.id).then(refresh)} />
     </div>
   );

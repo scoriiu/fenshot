@@ -91,6 +91,7 @@
   "readFinding": "Diagramme werden gesucht: {done} von {pages} Seiten",
   "readDiagramPrev": "Vorheriges Diagramm",
   "readDiagramNext": "Nächstes Diagramm",
+  "readSample": "Kein PDF zur Hand? Öffne ein Beispielbuch",
   "readSelect": "Diagramm markieren",
   "readSelectHint": "Zieh einen Rahmen um das Diagramm.",
   "readSelectTitle": "Zieh einen Rahmen um ein Diagramm, das nicht gefunden wurde",

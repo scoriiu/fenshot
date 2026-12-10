@@ -39,6 +39,9 @@ export interface ReaderHost {
   header?: ReactNode;
   /** Under the place to drop a book, while the library is empty (a demo film, say). */
   emptyLibrary?: ReactNode;
+  /** A book the visitor may open with one click to see the reader work, kept in his library like his own. A
+   *  public-domain book the site serves; `fileName` names it on the shelf. */
+  sampleBook?: { url: string; fileName: string };
 }
 
 export const READER_EN = {
@@ -91,6 +94,7 @@ export const READER_EN = {
   "readSearchPrev": "Previous place",
   "readSearchReading": "Reading the text: {done} of {pages} pages",
   "readSearchScan": "This book is a scan: it has no text to search",
+  "readSample": "No PDF at hand? Open a sample book",
   "readSelect": "Select diagram",
   "readSelectHint": "Drag a box around the diagram.",
   "readSelectTitle": "Draw a box around a diagram that was not found",

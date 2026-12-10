@@ -91,6 +91,7 @@
   "readFinding": "Đang tìm sơ đồ: {done}/{pages} trang",
   "readDiagramPrev": "Sơ đồ trước",
   "readDiagramNext": "Sơ đồ tiếp",
+  "readSample": "Không có sẵn PDF? Mở một cuốn sách mẫu",
   "readSelect": "Chọn sơ đồ",
   "readSelectHint": "Kéo một khung quanh sơ đồ.",
   "readSelectTitle": "Vẽ khung quanh một sơ đồ chưa được tìm thấy",

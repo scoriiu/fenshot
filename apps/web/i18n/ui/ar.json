@@ -91,6 +91,7 @@
   "readFinding": "جارٍ البحث عن المخططات: الصفحة {done} من {pages}",
   "readDiagramPrev": "المخطط السابق",
   "readDiagramNext": "المخطط التالي",
+  "readSample": "ليس لديك ملف PDF؟ افتح كتابًا تجريبيًا",
   "readSelect": "تحديد مخطط",
   "readSelectHint": "اسحب إطارًا حول المخطط.",
   "readSelectTitle": "ارسم إطارًا حول مخطط لم يُعثر عليه",

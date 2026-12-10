@@ -91,6 +91,7 @@
   "readFinding": "Diyagramlar aranıyor: {done} / {pages} sayfa",
   "readDiagramPrev": "Önceki diyagram",
   "readDiagramNext": "Sonraki diyagram",
+  "readSample": "Elinizde PDF yok mu? Örnek bir kitap açın",
   "readSelect": "Diyagram seç",
   "readSelectHint": "Diyagramın çevresine bir çerçeve sürükleyin.",
   "readSelectTitle": "Bulunamayan bir diyagramın çevresine çerçeve çizin",

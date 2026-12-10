@@ -91,6 +91,7 @@
   "readFinding": "Diagrammen zoeken: pagina {done} van {pages}",
   "readDiagramPrev": "Vorig diagram",
   "readDiagramNext": "Volgend diagram",
+  "readSample": "Geen PDF bij de hand? Open een voorbeeldboek",
   "readSelect": "Diagram selecteren",
   "readSelectHint": "Sleep een kader om het diagram.",
   "readSelectTitle": "Trek een kader om een diagram dat niet gevonden is",

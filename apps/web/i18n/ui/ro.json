@@ -91,6 +91,7 @@
   "readFinding": "Caut diagramele: pagina {done} din {pages}",
   "readDiagramPrev": "Diagrama anterioară",
   "readDiagramNext": "Diagrama următoare",
+  "readSample": "Nu ai un PDF la îndemână? Deschide o carte de probă",
   "readSelect": "Selectează diagrama",
   "readSelectHint": "Trage un chenar în jurul diagramei.",
   "readSelectTitle": "Desenează un chenar în jurul unei diagrame care nu a fost găsită",

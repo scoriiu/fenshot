@@ -3,7 +3,7 @@
 // Makes a two-page PDF with one diagram, opens it in the reader in English
 // and in a language page, at phone and desktop size, and fails when the
 // diagram is not found by itself, the search is not in a worker, its board has no pieces, a move cannot be
-// played, the book's words cannot be searched, its diagrams cannot be exported as a PGN and a FEN list, a board set in a chess font is not read exactly from the text, the place of a picture in the PDF is not handed to the search, a PDF locked with a password is not named as such and counted with its reason, the engine's bar is missing or misplaced, the book is not in the library after a reload, a request fails or
+// played, the book's words cannot be searched, its diagrams cannot be exported as a PGN and a FEN list, a board set in a chess font is not read exactly from the text, the place of a picture in the PDF is not handed to the search, the sample book does not open with one click, a PDF locked with a password is not named as such and counted with its reason, the engine's bar is missing or misplaced, the book is not in the library after a reload, a request fails or
 // the page grew wider than the screen.
 import { readFileSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -244,9 +244,28 @@ async function checkLocked() {
   } finally { await page.close(); }
 }
 
+/** The sample book (main.tsx, sampleBook): one click opens it, its diagrams are found, and it is kept in the library. */
+async function checkSample() {
+  const page = await (await quietContext(PHONE)).newPage();
+  try {
+    await page.goto(origin + "/read/");
+    await page.getByTestId("read-sample").click({ timeout: 15000 });
+    await page.getByTestId("reader").waitFor({ timeout: 30000 });
+    await page.getByTestId("read-diagram").first().waitFor({ timeout: 60000 });
+    await page.goto(origin + "/read/");
+    await page.getByTestId("read-book").first().waitFor({ timeout: 10000 });
+    if (await page.getByTestId("read-sample").count()) throw new Error("still offered once on the shelf");
+    console.log("sample     390   ok");
+    return [];
+  } catch (e) {
+    console.log("sample     390   FAIL");
+    return [`sample: ${String(e.message ?? e).split("\n")[0].slice(0, 140)}`];
+  } finally { await page.close(); }
+}
+
 const book = await makeBook();
 const problems = [];
-problems.push(...(await checkTypeset()), ...(await checkLocked()));
+problems.push(...(await checkTypeset()), ...(await checkLocked()), ...(await checkSample()));
 for (const [path, screen] of [["/read/", DESKTOP], ["/read/", PHONE], ["/de/read/", PHONE], ["/ar/read/", DESKTOP]]) problems.push(...(await check(path, screen, book)));
 await browser.close();
 close();

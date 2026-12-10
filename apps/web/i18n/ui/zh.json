@@ -91,6 +91,7 @@
   "readFinding": "正在查找棋局图：已完成 {done}/{pages} 页",
   "readDiagramPrev": "上一个棋局图",
   "readDiagramNext": "下一个棋局图",
+  "readSample": "手边没有 PDF？打开一本示例书",
   "readSelect": "框选棋局图",
   "readSelectHint": "拖出一个框，框住棋局图。",
   "readSelectTitle": "框选一个未被识别出的棋局图",

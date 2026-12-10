@@ -91,6 +91,7 @@
   "readFinding": "در حال یافتن دیاگرام‌ها: {done} از {pages} صفحه",
   "readDiagramPrev": "دیاگرام قبلی",
   "readDiagramNext": "دیاگرام بعدی",
+  "readSample": "PDF دم دست ندارید؟ یک کتاب نمونه را باز کنید",
   "readSelect": "انتخاب دیاگرام",
   "readSelectHint": "دور دیاگرام یک کادر بکشید.",
   "readSelectTitle": "دور دیاگرامی که پیدا نشد یک کادر بکشید",

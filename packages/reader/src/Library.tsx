@@ -91,12 +91,14 @@ function BookRow({ book, diagrams, onOpen, onRename, onRemove }: { book: Book; d
   );
 }
 
-export function Library({ books, counts, busy, error, onFile, onOpen, onRename, onRemove }: {
+export function Library({ books, counts, busy, error, onFile, onSample, onOpen, onRename, onRemove }: {
   books: Book[]; counts: Map<string, number>; busy: boolean; error: string | null;
-  onFile(file: File): void; onOpen(book: Book): void; onRename(book: Book, name: string): void; onRemove(book: Book): void;
+  onFile(file: File): void; onSample(): void; onOpen(book: Book): void; onRename(book: Book, name: string): void; onRemove(book: Book): void;
 }) {
   const t = useT();
-  const { emptyLibrary } = useReaderHost();
+  const { emptyLibrary, sampleBook } = useReaderHost();
+  // Offered until the sample is on the shelf: then it opens from there, and goes when the reader removes it.
+  const sampleOffered = !!sampleBook && !books.some((b) => fileNameOf(b) === sampleBook.fileName);
   const input = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
   const points = [
@@ -124,6 +126,9 @@ export function Library({ books, counts, busy, error, onFile, onOpen, onRename, 
               {t("readChoose")}
             </button>
             <div className="rd-drop-sub">{t("readDropSub")}</div>
+            {sampleOffered && (
+              <button type="button" className="rd-sample" onClick={(e) => { e.stopPropagation(); onSample(); }} data-testid="read-sample">{t("readSample")}</button>
+            )}
             <div className="rd-drop-hint">{t("readPrivate")}</div>
             {error && <div className="rd-error">{error}</div>}
           </>

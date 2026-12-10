@@ -91,6 +91,7 @@
   "readFinding": "מחפש דיאגרמות: עמוד {done} מתוך {pages}",
   "readDiagramPrev": "הדיאגרמה הקודמת",
   "readDiagramNext": "הדיאגרמה הבאה",
+  "readSample": "אין לך PDF בהישג יד? פתחו ספר לדוגמה",
   "readSelect": "סימון דיאגרמה",
   "readSelectHint": "גררו מסגרת סביב הדיאגרמה.",
   "readSelectTitle": "סמנו מסגרת סביב דיאגרמה שלא זוהתה",

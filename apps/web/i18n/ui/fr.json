@@ -91,6 +91,7 @@
   "readFinding": "Recherche des diagrammes : {done} pages sur {pages}",
   "readDiagramPrev": "Diagramme précédent",
   "readDiagramNext": "Diagramme suivant",
+  "readSample": "Pas de PDF sous la main ? Ouvrez un livre d'exemple",
   "readSelect": "Sélectionner un diagramme",
   "readSelectHint": "Tracez un cadre autour du diagramme.",
   "readSelectTitle": "Tracez un cadre autour d'un diagramme qui n'a pas été trouvé",

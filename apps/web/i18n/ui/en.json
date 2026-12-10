@@ -91,6 +91,7 @@
   "readFinding": "Finding the diagrams: {done} of {pages} pages",
   "readDiagramPrev": "Previous diagram",
   "readDiagramNext": "Next diagram",
+  "readSample": "No PDF at hand? Open a sample book",
   "readSelect": "Select diagram",
   "readSelectHint": "Drag a box around the diagram.",
   "readSelectTitle": "Draw a box around a diagram that was not found",
