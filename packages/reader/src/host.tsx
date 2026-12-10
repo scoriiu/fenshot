@@ -39,9 +39,12 @@ export interface ReaderHost {
   header?: ReactNode;
   /** Under the place to drop a book, while the library is empty (a demo film, say). */
   emptyLibrary?: ReactNode;
-  /** A book the visitor may open with one click to see the reader work, kept in his library like his own. A
-   *  public-domain book the site serves; `fileName` names it on the shelf. */
-  sampleBook?: { url: string; fileName: string };
+  /**
+   * A book already on the shelf at the first visit, to see the reader work, kept like the visitor's own (he may
+   * remove it, and it does not come back by itself). A public-domain book the site serves; `fileName` names it.
+   * `diagramsUrl`: the book already read, as SampleDiagrams, so it opens with its diagrams found.
+   */
+  sampleBook?: { url: string; fileName: string; diagramsUrl?: string };
 }
 
 export const READER_EN = {

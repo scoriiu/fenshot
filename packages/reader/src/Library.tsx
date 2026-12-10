@@ -136,7 +136,8 @@ export function Library({ books, counts, busy, error, onFile, onSample, onOpen, 
         <input ref={input} type="file" accept="application/pdf,.pdf" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) onFile(f); e.target.value = ""; }} />
       </div>
 
-      {books.length === 0 && emptyLibrary}
+      {/* The demo stays while the sample is the only book: it was put there for the visitor, not by him. */}
+      {books.every((b) => sampleBook && fileNameOf(b) === sampleBook.fileName) && emptyLibrary}
 
       {books.length > 0 && (
         <section className="lib-section">

@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ReaderHostProvider, useReaderHost, useT, useTrack, type ReaderHost } from "./host";
 import { Library } from "./Library";
-import { addBook, diagramCounts, fileOf, listBooks, removeBook, saveBook, takeIncoming, type Book } from "./store";
+import { addBook, diagramCounts, fileOf, listBooks, markSampleShelved, removeBook, sampleShelved, saveBook, saveDiagrams, takeIncoming, type Book, type SampleDiagrams } from "./store";
+import { FINDER } from "./protocol";
 import { configurePdf, coverOf, openPdf, type Doc } from "./pdf";
 import { Reader } from "./Reader";
 
@@ -101,6 +102,25 @@ function ReadApp() {
     }
   }, [sampleBook, count, openFile, t]);
 
+  /** At the first visit, the sample is put on the shelf, read already when the site ships its diagrams. */
+  const shelveSample = useCallback(async () => {
+    if (!sampleBook || sampleShelved()) return;
+    markSampleShelved();
+    try {
+      const response = await fetch(sampleBook.url);
+      if (!response.ok) return;
+      const file = new File([await response.blob()], sampleBook.fileName, { type: "application/pdf" });
+      const doc = await openPdf(file);
+      const book = await addBook(file, doc.numPages, { cover: await coverOf(doc) });
+      void doc.loadingTask.destroy();
+      const read = sampleBook.diagramsUrl ? await fetch(sampleBook.diagramsUrl).then((r) => (r.ok ? (r.json() as Promise<SampleDiagrams>) : null)).catch(() => null) : null;
+      if (read?.finder === FINDER) {
+        for (let n = 1; n <= book.pages; n++) await saveDiagrams(book.id, n, { full: true, finder: FINDER, list: read.pages[n] ?? [] });
+      }
+      await refresh();
+    } catch { /* the reader works as well without it */ }
+  }, [sampleBook, refresh]);
+
   // Once, on arrival: the library, and the book the address names.
   const arrived = useRef(false);
   useEffect(() => {
@@ -108,6 +128,7 @@ function ReadApp() {
     arrived.current = true;
     void listBooks().then(async (all) => {
       setBooks(all);
+      if (!all.length) void shelveSample();
       void diagramCounts().then(setCounts).catch(() => {});
       const id = decodeURIComponent(location.hash.slice(1));
       if (id === "incoming") {
@@ -117,7 +138,7 @@ function ReadApp() {
       const book = id ? all.find((b) => b.id === id) : undefined;
       if (book) void openBook(book);
     }).catch(() => setBooks([]));
-  }, [openBook, openFile]);
+  }, [openBook, openFile, shelveSample]);
 
   // A PDF dropped anywhere on the page, in the library or over a book.
   useEffect(() => {

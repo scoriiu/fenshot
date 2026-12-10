@@ -155,3 +155,15 @@ export async function saveDiagrams(id: string, page: number, known: PageDiagrams
 export function sizeText(bytes: number): string {
   return bytes >= 1048576 ? `${(bytes / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`;
 }
+
+/** A book already read, shipped beside it: the diagrams of each page, by the finder that found them. */
+export interface SampleDiagrams { finder: number; pages: Record<string, Diagram[]> }
+
+const SAMPLE_SHELVED = "chess-book-reader:sample-shelved";
+/** The sample was put on the shelf once: it is not put there again (the visitor may have removed it). */
+export function sampleShelved(): boolean {
+  try { return localStorage.getItem(SAMPLE_SHELVED) === "1"; } catch { return true; }
+}
+export function markSampleShelved(): void {
+  try { localStorage.setItem(SAMPLE_SHELVED, "1"); } catch { /* a private window keeps nothing */ }
+}

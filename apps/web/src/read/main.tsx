@@ -35,10 +35,11 @@ void loadStrings(lang).then((strings: Strings) => {
         </div>
       </header>
     ),
+    // On the shelf at the first visit, read already (scripts/sample-diagrams.mjs writes the .json beside it).
     // Capablanca's Chess Fundamentals (1921, public domain): the Preface and the first 13 examples of Chapter I, set
     // from the 1921 edition's text and diagrams. Every one of its 13 diagrams reads right (checked square by square,
     // 2026-12-10); the examples after the 13th were left out because their scans read wrong.
-    sampleBook: { url: "/read/capablanca-chess-fundamentals-sample.pdf", fileName: "Chess Fundamentals, Capablanca (sample).pdf" },
+    sampleBook: { url: "/read/capablanca-chess-fundamentals-sample.pdf", fileName: "Chess Fundamentals, Capablanca (sample).pdf", diagramsUrl: "/read/capablanca-chess-fundamentals-sample.json" },
     emptyLibrary: <DemoVideo src="/read/reader-demo.mp4" poster="/read/reader-demo-poster.jpg" seenKey="fenshot-reader-demo-seen" ratio="1748 / 1080" />,
   };
   createRoot(document.getElementById("root")!).render(
