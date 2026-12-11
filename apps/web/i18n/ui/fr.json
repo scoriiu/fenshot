@@ -2,7 +2,7 @@
   "tagline": "Une capture d'échecs en entrée. La FEN en sortie. Rien ne quitte votre navigateur.",
   "github": "GitHub",
   "scanning": "Lecture de l'échiquier…",
-  "dropTitle": "Déposez une image ici",
+  "dropTitle": "Déposez une image ou un PDF",
   "dropSub": "ou collez-la avec {keys}",
   "dropHint": "chess.com · lichess · diagrammes de livre · posts reddit",
   "noBoard": "Aucun échiquier trouvé dans cette image. Essayez de recadrer plus serré.",
@@ -133,7 +133,6 @@
   "heroTitle": "Montrez-lui une position d'échecs. Obtenez *l'échiquier*.",
   "heroLede": "Une capture d'écran, une photo, un diagramme dans un livre. fenshot le lit dans votre navigateur et vous donne la position, prête à être jouée ou ouverte sur Lichess.",
   "startHere": "commencez ici",
-  "choosePicture": "Choisir une image",
   "takePhoto": "Prendre une photo",
   "heroExtension": "Vous lisez des échiquiers sur des pages web ? L'extension le fait en un clic :",
   "artLabel": "Un diagramme de Chess Fundamentals de Capablanca (1921), lu en échiquier",
@@ -146,5 +145,6 @@
   "heroReaderCta": "Vous lisez un livre entier ? Ouvrez le lecteur de livres",
   "footerMadeBy": "Fait par Solomon",
   "legalPrivacy": "Confidentialité",
-  "legalTerms": "Conditions"
+  "legalTerms": "Conditions",
+  "chooseFile": "Choisir un fichier"
 }

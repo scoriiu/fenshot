@@ -2,7 +2,7 @@
   "tagline": "Dán ảnh chụp màn hình cờ vua. Nhận FEN. Không gì rời khỏi trình duyệt.",
   "github": "GitHub",
   "scanning": "Đang đọc bàn cờ…",
-  "dropTitle": "Thả ảnh vào đây",
+  "dropTitle": "Thả ảnh hoặc tệp PDF vào đây",
   "dropSub": "hoặc dán bằng {keys}",
   "dropHint": "chess.com · lichess · sơ đồ sách · bài đăng reddit",
   "noBoard": "Không tìm thấy bàn cờ trong ảnh. Hãy thử cắt sát hơn.",
@@ -133,7 +133,6 @@
   "heroTitle": "Cho nó xem một thế cờ. Nhận *bàn cờ*.",
   "heroLede": "Ảnh chụp màn hình, ảnh chụp, sơ đồ trong sách. fenshot đọc nó ngay trong trình duyệt và cho bạn thế cờ, sẵn sàng để chơi tiếp hoặc mở trên Lichess.",
   "startHere": "bắt đầu ở đây",
-  "choosePicture": "Chọn ảnh",
   "takePhoto": "Chụp ảnh",
   "heroExtension": "Đọc bàn cờ trên trang web? Tiện ích làm việc đó chỉ với một cú nhấp:",
   "artLabel": "Một sơ đồ trong Chess Fundamentals của Capablanca (1921), được đọc thành bàn cờ",
@@ -146,5 +145,6 @@
   "heroReaderCta": "Đọc cả một cuốn sách? Mở trình đọc sách",
   "footerMadeBy": "Do Solomon làm",
   "legalPrivacy": "Quyền riêng tư",
-  "legalTerms": "Điều khoản"
+  "legalTerms": "Điều khoản",
+  "chooseFile": "Chọn tệp"
 }

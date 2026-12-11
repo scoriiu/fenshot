@@ -2,7 +2,7 @@
   "tagline": "Entra una captura de ajedrez. Sale un FEN. Nada sale de tu navegador.",
   "github": "GitHub",
   "scanning": "Leyendo el tablero…",
-  "dropTitle": "Suelta una imagen aquí",
+  "dropTitle": "Suelta una imagen o un PDF",
   "dropSub": "o pégala con {keys}",
   "dropHint": "chess.com · lichess · diagramas de libros · posts de reddit",
   "noBoard": "No se encontró ningún tablero en esa imagen. Prueba a recortarla más.",
@@ -133,7 +133,6 @@
   "heroTitle": "Muéstrale una posición de ajedrez. Obtén *el tablero*.",
   "heroLede": "Una captura, una foto, un diagrama de un libro. fenshot lo lee en tu navegador y te da la posición, lista para jugarla o abrirla en Lichess.",
   "startHere": "empieza aquí",
-  "choosePicture": "Elegir una imagen",
   "takePhoto": "Hacer una foto",
   "heroExtension": "¿Lees tableros en páginas web? La extensión lo hace con un clic:",
   "artLabel": "Un diagrama de Chess Fundamentals de Capablanca (1921), convertido en tablero",
@@ -146,5 +145,6 @@
   "heroReaderCta": "¿Lees un libro entero? Abre el lector de libros",
   "footerMadeBy": "Hecho por Solomon",
   "legalPrivacy": "Privacidad",
-  "legalTerms": "Condiciones"
+  "legalTerms": "Condiciones",
+  "chooseFile": "Elegir un archivo"
 }

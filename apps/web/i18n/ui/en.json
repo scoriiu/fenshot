@@ -2,7 +2,7 @@
   "tagline": "Chess screenshot in. FEN out. Nothing leaves your browser.",
   "github": "GitHub",
   "scanning": "Reading the board…",
-  "dropTitle": "Drop a picture here",
+  "dropTitle": "Drop a picture or a PDF",
   "dropSub": "or paste it with {keys}",
   "dropHint": "chess.com · lichess · book diagrams · reddit posts",
   "noBoard": "No chessboard found in that image. Try a tighter crop.",
@@ -133,7 +133,6 @@
   "heroTitle": "Show it a chess position. Get *the board*.",
   "heroLede": "A screenshot, a photo, a diagram in a book. fenshot reads it in your browser and gives you the position, ready to play out or to open on Lichess.",
   "startHere": "start here",
-  "choosePicture": "Choose a picture",
   "takePhoto": "Take a photo",
   "heroExtension": "Reading boards on web pages? The extension does it in one click:",
   "artLabel": "A diagram in Capablanca's Chess Fundamentals (1921), read into a board",
@@ -146,5 +145,6 @@
   "heroReaderCta": "Reading a whole book? Open the book reader",
   "footerMadeBy": "Made by Solomon",
   "legalPrivacy": "Privacy",
-  "legalTerms": "Terms"
+  "legalTerms": "Terms",
+  "chooseFile": "Choose a file"
 }

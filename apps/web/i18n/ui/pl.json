@@ -2,7 +2,7 @@
   "tagline": "Zrzut ekranu na wejściu. FEN na wyjściu. Nic nie opuszcza przeglądarki.",
   "github": "GitHub",
   "scanning": "Odczytuję szachownicę…",
-  "dropTitle": "Upuść tu obraz",
+  "dropTitle": "Upuść obraz lub PDF",
   "dropSub": "albo wklej go przez {keys}",
   "dropHint": "chess.com · lichess · diagramy z książek · posty z reddit",
   "noBoard": "Nie znaleziono szachownicy na tym obrazie. Spróbuj przyciąć go ciaśniej.",
@@ -133,7 +133,6 @@
   "heroTitle": "Pokaż mu pozycję szachową. Dostaniesz *szachownicę*.",
   "heroLede": "Zrzut ekranu, zdjęcie, diagram w książce. fenshot odczytuje go w przeglądarce i daje ci pozycję, gotową do rozegrania lub otwarcia na Lichess.",
   "startHere": "zacznij tutaj",
-  "choosePicture": "Wybierz obraz",
   "takePhoto": "Zrób zdjęcie",
   "heroExtension": "Czytasz szachownice na stronach? Rozszerzenie robi to jednym kliknięciem:",
   "artLabel": "Diagram z Chess Fundamentals Capablanki (1921), odczytany jako szachownica",
@@ -146,5 +145,6 @@
   "heroReaderCta": "Czytasz całą książkę? Otwórz czytnik książek",
   "footerMadeBy": "Zrobił Solomon",
   "legalPrivacy": "Prywatność",
-  "legalTerms": "Regulamin"
+  "legalTerms": "Regulamin",
+  "chooseFile": "Wybierz plik"
 }

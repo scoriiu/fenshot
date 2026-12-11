@@ -2,7 +2,7 @@
   "tagline": "Satranç ekran görüntüsü girer, FEN çıkar. Hiçbir şey tarayıcınızdan çıkmaz.",
   "github": "GitHub",
   "scanning": "Tahta okunuyor…",
-  "dropTitle": "Resmi buraya bırak",
+  "dropTitle": "Bir resim ya da PDF bırak",
   "dropSub": "ya da {keys} ile yapıştır",
   "dropHint": "chess.com · lichess · kitap diyagramları · reddit gönderileri",
   "noBoard": "Bu görselde satranç tahtası bulunamadı. Daha sıkı kırpmayı deneyin.",
@@ -133,7 +133,6 @@
   "heroTitle": "Ona bir satranç konumu göster. *Tahtayı* al.",
   "heroLede": "Bir ekran görüntüsü, bir fotoğraf, bir kitaptaki diyagram. fenshot onu tarayıcında okur ve sana konumu verir; oynamaya ya da Lichess'te açmaya hazır.",
   "startHere": "buradan başla",
-  "choosePicture": "Resim seç",
   "takePhoto": "Fotoğraf çek",
   "heroExtension": "Web sayfalarındaki tahtaları mı okuyorsun? Eklenti bunu tek tıkla yapar:",
   "artLabel": "Capablanca'nın Chess Fundamentals (1921) kitabından bir diyagram, tahtaya okunmuş",
@@ -146,5 +145,6 @@
   "heroReaderCta": "Bütün bir kitap mı okuyorsun? Kitap okuyucuyu aç",
   "footerMadeBy": "Solomon yaptı",
   "legalPrivacy": "Gizlilik",
-  "legalTerms": "Koşullar"
+  "legalTerms": "Koşullar",
+  "chooseFile": "Dosya seç"
 }

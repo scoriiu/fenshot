@@ -2,7 +2,7 @@
   "tagline": "Dentro lo screenshot di scacchi. Fuori la FEN. Nulla esce dal tuo browser.",
   "github": "GitHub",
   "scanning": "Lettura della scacchiera…",
-  "dropTitle": "Trascina qui un'immagine",
+  "dropTitle": "Trascina un'immagine o un PDF",
   "dropSub": "o incollala con {keys}",
   "dropHint": "chess.com · lichess · diagrammi dei libri · post di reddit",
   "noBoard": "Nessuna scacchiera trovata nell'immagine. Prova a ritagliarla meglio.",
@@ -133,7 +133,6 @@
   "heroTitle": "Mostragli una posizione di scacchi. Ottieni *la scacchiera*.",
   "heroLede": "Uno screenshot, una foto, un diagramma in un libro. fenshot lo legge nel tuo browser e ti dà la posizione, pronta da giocare o da aprire su Lichess.",
   "startHere": "inizia qui",
-  "choosePicture": "Scegli un'immagine",
   "takePhoto": "Scatta una foto",
   "heroExtension": "Leggi scacchiere sulle pagine web? L'estensione lo fa con un clic:",
   "artLabel": "Un diagramma da Chess Fundamentals di Capablanca (1921), letto come scacchiera",
@@ -146,5 +145,6 @@
   "heroReaderCta": "Leggi un libro intero? Apri il lettore di libri",
   "footerMadeBy": "Fatto da Solomon",
   "legalPrivacy": "Privacy",
-  "legalTerms": "Termini"
+  "legalTerms": "Termini",
+  "chooseFile": "Scegli un file"
 }

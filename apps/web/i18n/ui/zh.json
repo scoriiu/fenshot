@@ -2,7 +2,7 @@
   "tagline": "国际象棋截图进，FEN出。数据不离开你的浏览器。",
   "github": "GitHub",
   "scanning": "正在识别棋盘…",
-  "dropTitle": "把图片拖到这里",
+  "dropTitle": "拖入图片或 PDF",
   "dropSub": "或用 {keys} 粘贴",
   "dropHint": "chess.com · lichess · 书中的棋局图 · reddit 帖子",
   "noBoard": "图片中没有找到棋盘。试试裁剪得更紧一些。",
@@ -133,7 +133,6 @@
   "heroTitle": "给它一个棋局。得到*棋盘*。",
   "heroLede": "截图、照片、书里的棋图。fenshot 在你的浏览器里读取它，给你局面，可以直接下，也可以在 Lichess 打开。",
   "startHere": "从这里开始",
-  "choosePicture": "选择图片",
   "takePhoto": "拍照",
   "heroExtension": "在网页上读棋盘？扩展一键搞定：",
   "artLabel": "卡帕布兰卡《国际象棋基础》(1921) 中的一幅棋图，被读成棋盘",
@@ -146,5 +145,6 @@
   "heroReaderCta": "要读整本书？打开读书器",
   "footerMadeBy": "Solomon 制作",
   "legalPrivacy": "隐私",
-  "legalTerms": "条款"
+  "legalTerms": "条款",
+  "chooseFile": "选择文件"
 }

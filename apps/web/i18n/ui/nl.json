@@ -2,7 +2,7 @@
   "tagline": "Schaakscreenshot erin. FEN eruit. Niets verlaat je browser.",
   "github": "GitHub",
   "scanning": "Bord wordt gelezen…",
-  "dropTitle": "Zet hier een afbeelding neer",
+  "dropTitle": "Zet een afbeelding of een pdf neer",
   "dropSub": "of plak hem met {keys}",
   "dropHint": "chess.com · lichess · boekdiagrammen · reddit-posts",
   "noBoard": "Geen schaakbord gevonden in deze afbeelding. Probeer strakker bij te snijden.",
@@ -133,7 +133,6 @@
   "heroTitle": "Laat het een schaakstelling zien. Krijg *het bord*.",
   "heroLede": "Een screenshot, een foto, een diagram in een boek. fenshot leest het in je browser en geeft je de stelling, klaar om uit te spelen of op Lichess te openen.",
   "startHere": "begin hier",
-  "choosePicture": "Kies een afbeelding",
   "takePhoto": "Maak een foto",
   "heroExtension": "Borden lezen op webpagina's? De extensie doet het met één klik:",
   "artLabel": "Een diagram uit Capablanca's Chess Fundamentals (1921), gelezen als bord",
@@ -146,5 +145,6 @@
   "heroReaderCta": "Een heel boek lezen? Open de boeklezer",
   "footerMadeBy": "Gemaakt door Solomon",
   "legalPrivacy": "Privacy",
-  "legalTerms": "Voorwaarden"
+  "legalTerms": "Voorwaarden",
+  "chooseFile": "Kies een bestand"
 }

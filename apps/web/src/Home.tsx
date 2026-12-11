@@ -94,13 +94,13 @@ function PictureForm<Store extends string>(p: HeroProps<Store>) {
               </div>
               {p.noBoard && <div className="noboard">{t("noBoard")}</div>}
               <div className="drop-buttons">
-                <button type="button" className="btn btn-primary" onClick={(e) => { e.stopPropagation(); pick(p.fileInputRef.current); }}>{t("choosePicture")}</button>
+                <button type="button" className="btn btn-primary" onClick={(e) => { e.stopPropagation(); pick(p.fileInputRef.current); }}>{t("chooseFile")}</button>
                 <button type="button" className="btn take-photo" onClick={(e) => { e.stopPropagation(); pick(camera); }}>{t("takePhoto")}</button>
               </div>
             </div>
           </>
         )}
-        <input ref={p.fileInputRef} type="file" accept="image/*" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) p.onFile(f); e.target.value = ""; }} />
+        <input ref={p.fileInputRef} type="file" accept="image/*,application/pdf,.pdf" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) p.onFile(f); e.target.value = ""; }} />
         <input ref={(el) => { camera = el; }} type="file" accept="image/*" capture="environment" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) p.onFile(f); e.target.value = ""; }} />
       </div>
     </div>

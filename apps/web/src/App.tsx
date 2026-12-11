@@ -146,31 +146,40 @@ export default function App({ lang }: { lang: string }) {
     return () => window.removeEventListener("hashchange", open);
   }, [setUp]);
 
+  /** What the page was given, however it came (dropped, chosen, pasted): a PDF goes to the reader, which opens it
+   *  on arrival; a picture is read here (founder 2026-12-11: "it should automatically recognize"). */
+  const take = useCallback(
+    (files: File[]) => {
+      const book = files.find((f) => f.type === "application/pdf" || /\.pdf$/i.test(f.name));
+      if (book) return void handOver(book).then(() => location.assign(`${homeOf(lang)}read/#incoming`));
+      const picture = files.find((f) => f.type.startsWith("image/"));
+      if (picture) void scan(picture);
+    },
+    [scan, lang],
+  );
+
   useEffect(() => {
     const onPaste = (e: ClipboardEvent) => {
-      const item = Array.from(e.clipboardData?.items ?? []).find((i) => i.type.startsWith("image/"));
-      const file = item?.getAsFile();
-      if (file) {
+      const files = Array.from(e.clipboardData?.items ?? [])
+        .filter((i) => i.kind === "file" && (i.type.startsWith("image/") || i.type === "application/pdf"))
+        .map((i) => i.getAsFile())
+        .filter((f): f is File => !!f);
+      if (files.length) {
         e.preventDefault();
-        void scan(file);
+        take(files);
       }
     };
     window.addEventListener("paste", onPaste);
     return () => window.removeEventListener("paste", onPaste);
-  }, [scan]);
+  }, [take]);
 
   const onDrop = useCallback(
     (e: React.DragEvent) => {
       e.preventDefault();
       setDragging(false);
-      const files = Array.from(e.dataTransfer.files);
-      // A book goes to the reader, which opens it on arrival.
-      const book = files.find((f) => f.type === "application/pdf" || /\.pdf$/i.test(f.name));
-      if (book) return void handOver(book).then(() => location.assign(`${homeOf(lang)}read/#incoming`));
-      const file = files.find((f) => f.type.startsWith("image/"));
-      if (file) void scan(file);
+      take(Array.from(e.dataTransfer.files));
     },
-    [scan, lang],
+    [take],
   );
 
   const result = phase.kind === "result" ? phase : null;
@@ -247,7 +256,7 @@ export default function App({ lang }: { lang: string }) {
           onDragging={setDragging}
           onDrop={onDrop}
           onWarm={() => recognizer.warmUp()}
-          onFile={(f) => void scan(f)}
+          onFile={(f) => take([f])}
           onSetUp={setUp}
         />
       )}

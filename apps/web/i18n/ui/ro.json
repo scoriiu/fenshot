@@ -2,7 +2,7 @@
   "tagline": "Captura de șah intră. FEN-ul iese. Nimic nu părăsește browserul.",
   "github": "GitHub",
   "scanning": "Citesc tabla…",
-  "dropTitle": "Trage o imagine aici",
+  "dropTitle": "Trage o imagine sau un PDF",
   "dropSub": "sau lipește-o cu {keys}",
   "dropHint": "chess.com · lichess · diagrame din cărți · postări de pe reddit",
   "noBoard": "Nu am găsit nicio tablă de șah în imagine. Încearcă o decupare mai strânsă.",
@@ -133,7 +133,6 @@
   "heroTitle": "Arată-i o poziție de șah. Primești *tabla*.",
   "heroLede": "O captură de ecran, o fotografie, o diagramă dintr-o carte. fenshot o citește în browserul tău și îți dă poziția, gata de jucat sau de deschis pe Lichess.",
   "startHere": "începe aici",
-  "choosePicture": "Alege o imagine",
   "takePhoto": "Fă o fotografie",
   "heroExtension": "Citești table pe pagini web? Extensia o face dintr-un clic:",
   "artLabel": "O diagramă din Chess Fundamentals de Capablanca (1921), citită ca tablă",
@@ -146,5 +145,6 @@
   "heroReaderCta": "Citești o carte întreagă? Deschide cititorul de cărți",
   "footerMadeBy": "Făcut de Solomon",
   "legalPrivacy": "Confidențialitate",
-  "legalTerms": "Termeni"
+  "legalTerms": "Termeni",
+  "chooseFile": "Alege un fișier"
 }

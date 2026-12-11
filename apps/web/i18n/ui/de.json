@@ -2,7 +2,7 @@
   "tagline": "Schach-Screenshot rein. FEN raus. Nichts verlässt deinen Browser.",
   "github": "GitHub",
   "scanning": "Brett wird gelesen…",
-  "dropTitle": "Bild hier ablegen",
+  "dropTitle": "Bild oder PDF hier ablegen",
   "dropSub": "oder mit {keys} einfügen",
   "dropHint": "chess.com · Lichess · Buchdiagramme · Reddit-Posts",
   "noBoard": "Kein Schachbrett im Bild gefunden. Versuch es mit einem engeren Ausschnitt.",
@@ -133,7 +133,6 @@
   "heroTitle": "Zeig ihm eine Schachstellung. Hol dir *das Brett*.",
   "heroLede": "Ein Screenshot, ein Foto, ein Diagramm in einem Buch. fenshot liest es in deinem Browser und gibt dir die Stellung, bereit zum Weiterspielen oder zum Öffnen auf Lichess.",
   "startHere": "hier anfangen",
-  "choosePicture": "Bild auswählen",
   "takePhoto": "Foto aufnehmen",
   "heroExtension": "Bretter auf Webseiten lesen? Die Erweiterung macht das mit einem Klick:",
   "artLabel": "Ein Diagramm aus Capablancas Chess Fundamentals (1921), als Brett gelesen",
@@ -146,5 +145,6 @@
   "heroReaderCta": "Ein ganzes Buch lesen? Öffne den Buchleser",
   "footerMadeBy": "Gemacht von Solomon",
   "legalPrivacy": "Datenschutz",
-  "legalTerms": "Nutzungsbedingungen"
+  "legalTerms": "Nutzungsbedingungen",
+  "chooseFile": "Datei auswählen"
 }
