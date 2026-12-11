@@ -7,9 +7,10 @@ import ortMjsUrl from "../ort/ort-wasm-simd-threaded.mjs?url";
 import ortWasmUrl from "../ort/ort-wasm-simd-threaded.wasm?url";
 import modelUrl from "../../../../packages/fenshot/model/chess-tiles-v2.onnx?url";
 import { DemoVideo } from "../Demo";
-import { currentLang, homeOf, loadStrings, StringsContext, type Strings } from "../i18n";
-import { LanguagePicker } from "../LanguagePicker";
+import { currentLang, loadStrings, StringsContext, type Strings } from "../i18n";
+import { SiteHeader } from "../Home";
 import { BoardPanel } from "./BoardPanel";
+import "../paper.css";
 import "../app.css";
 import "./read.css";
 
@@ -25,16 +26,7 @@ void loadStrings(lang).then((strings: Strings) => {
     t: (key, vars) => fill(strings[key], vars),
     track: (event, data) => (window as unknown as { fenshotTrack?: (name: string, data?: object) => void }).fenshotTrack?.(event, data),
     BoardPanel,
-    header: (
-      <header className="header">
-        <h1 className="brand"><a href={homeOf(lang)}><span className="brand-accent">fen</span>shot</a></h1>
-        <p className="tagline">{strings.readTagline}</p>
-        <div className="header-end">
-          <LanguagePicker current={lang} path="read/" />
-          <a className="gh-link" href="https://github.com/scoriiu/fenshot" target="_blank" rel="noreferrer">{strings.github}</a>
-        </div>
-      </header>
-    ),
+    header: <SiteHeader lang={lang} on="reader" path="read/" />,
     // On the shelf at the first visit, read already (scripts/sample-diagrams.mjs writes the .json beside it).
     // Capablanca's Chess Fundamentals (1921, public domain): the Preface and the first 13 examples of Chapter I, set
     // from the 1921 edition's text and diagrams. Every one of its 13 diagrams reads right (checked square by square,

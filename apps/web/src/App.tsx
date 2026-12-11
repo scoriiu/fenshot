@@ -10,8 +10,7 @@ import {
 import { BLACK, Board, SpareRow, WHITE, type BoardHandle, type Tool } from "./Board";
 import { homeOf, useT } from "./i18n";
 import { handOver } from "@kibitzo/chess-book-reader";
-import { LanguagePicker } from "./LanguagePicker";
-import { DemoVideo, NewBadge, readerIsNew } from "./Demo";
+import { Hero, SiteHeader } from "./Home";
 // src/ort/ is synced from onnxruntime-web by scripts/sync-ort.mjs
 // (predev/prebuild); ?url makes Vite emit the files as hashed assets.
 import ortMjsUrl from "./ort/ort-wasm-simd-threaded.mjs?url";
@@ -96,7 +95,6 @@ export default function App({ lang }: { lang: string }) {
   const [dragging, setDragging] = useState(false);
   const browser = useMemo(detectBrowser, []);
   /** Which film the panel beside the scanner shows: the book reader while it is new, then the extension. */
-  const [demo, setDemo] = useState<"reader" | "extension">(() => (readerIsNew() ? "reader" : "extension"));
 
   const recognizer = useMemo(
     () =>
@@ -246,139 +244,24 @@ export default function App({ lang }: { lang: string }) {
 
   return (
     <div className="page">
-      <header className="header">
-        <h1 className="brand">
-          <span className="brand-accent">fen</span>shot
-        </h1>
-        <p className="tagline">{t("tagline")}</p>
-        <div className="header-end">
-          <a className="header-read" href={`${homeOf(lang)}read/`} data-track="header-read" data-testid="header-read">
-            {t("headerRead")}{readerIsNew() && <NewBadge />}
-          </a>
-          <LanguagePicker current={lang} />
-          <a className="gh-link" href="https://github.com/scoriiu/fenshot" target="_blank" rel="noreferrer">
-            {t("github")}
-          </a>
-        </div>
-      </header>
+      <SiteHeader lang={lang} on="scanner" />
 
       {!result && (
-        <main className="idle-grid">
-        <div
-          className={`dropzone ${dragging ? "dropzone-active" : ""} ${phase.kind === "scanning" ? "dropzone-busy" : ""}`}
-          onDragOver={(e) => {
-            e.preventDefault();
-            setDragging(true);
-          }}
-          onDragLeave={() => setDragging(false)}
+        <Hero
+          lang={lang}
+          browser={browser}
+          stores={STORES}
+          icon={(name) => <BrowserIcon name={name} />}
+          dragging={dragging}
+          scanning={phase.kind === "scanning"}
+          noBoard={phase.kind === "noboard"}
+          fileInputRef={fileInputRef}
+          onDragging={setDragging}
           onDrop={onDrop}
-          onPointerEnter={() => recognizer.warmUp()}
-          onClick={() => fileInputRef.current?.click()}
-        >
-          {phase.kind === "scanning" ? (
-            <div className="scan-status">
-              <div className="spinner" />
-              {t("scanning")}
-            </div>
-          ) : (
-            <>
-              <div className="drop-title">{t("dropTitle")}</div>
-              <div className="drop-sub">
-                {t("dropSub").split("{keys}").map((part, i) => (
-                  <span key={i}>
-                    {i > 0 && (<span dir="ltr"><kbd>Ctrl</kbd>+<kbd>V</kbd></span>)}
-                    {part}
-                  </span>
-                ))}
-              </div>
-              <div className="drop-hint">{t("dropHint")}</div>
-              {phase.kind === "noboard" && (
-                <div className="noboard">{t("noBoard")}</div>
-              )}
-              <button
-                type="button"
-                className="setup-link"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setUp();
-                }}
-              >
-                {t("setUpPosition")}
-              </button>
-              <a className="read-link" href={`${homeOf(lang)}read/`} onClick={(e) => e.stopPropagation()} data-track="read-link" data-testid="read-link">
-                {readerIsNew() && <NewBadge />}
-                {t("readLink")}
-              </a>
-            </>
-          )}
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept="image/*"
-            hidden
-            onChange={(e) => {
-              const f = e.target.files?.[0];
-              if (f) void scan(f);
-              e.target.value = "";
-            }}
-          />
-        </div>
-        <aside className="ext-panel" aria-label={demo === "reader" ? t("demoTabReader") : t("extensionPanel")}>
-          <div className="demo-tabs" role="tablist">
-            <button type="button" role="tab" aria-selected={demo === "reader"} className={demo === "reader" ? "on" : ""} onClick={() => setDemo("reader")} data-track="demo-tab" data-track-tab="reader" data-testid="demo-tab-reader">
-              {t("demoTabReader")}{readerIsNew() && <NewBadge />}
-            </button>
-            <button type="button" role="tab" aria-selected={demo === "extension"} className={demo === "extension" ? "on" : ""} onClick={() => setDemo("extension")} data-track="demo-tab" data-track-tab="extension" data-testid="demo-tab-extension">
-              {t("demoTabExtension")}
-            </button>
-          </div>
-          {demo === "reader" ? (
-            <>
-              <DemoVideo key="reader" src="/read/reader-demo.mp4" poster="/read/reader-demo-poster.jpg" seenKey="fenshot-reader-demo-seen" ratio="1748 / 1080" />
-              <div className="ext-panel-body">
-                <p className="ext-panel-note">{t("readerNote")}</p>
-                <div className="ext-panel-buttons">
-                  <a className="install-btn primary" href={`${homeOf(lang)}read/`} data-track="read-panel" data-testid="demo-reader-open">{t("readDropTitle")}</a>
-                </div>
-                <div className="ext-panel-meta">
-                  <span>{t("metaFree")}</span>
-                  <span>{t("metaOpenSource")}</span>
-                  <span>{t("metaNothingUploaded")}</span>
-                </div>
-              </div>
-            </>
-          ) : (
-            <>
-          <DemoVideo key="extension" src="/fenshot-demo.mp4" poster="/fenshot-demo-poster.jpg" seenKey="fenshot-demo-seen" ratio="1748 / 1080" />
-          <div className="ext-panel-body">
-            <p className="ext-panel-note">{t("extensionNote")}</p>
-            <div className="ext-panel-buttons">
-              {(Object.keys(STORES) as StoreName[]).map((name) => (
-                <a
-                  key={name}
-                  className={`install-btn ${name === browser ? "primary" : ""}`}
-                  href={STORES[name]}
-                  target="_blank"
-                  rel="noreferrer"
-                  data-track="store-click"
-                  data-track-store={name.toLowerCase()}
-                >
-                  <BrowserIcon name={name} />
-                  {name === browser ? t("addTo", { browser: name }) : name}
-                </a>
-              ))}
-            </div>
-            <div className="ext-panel-meta">
-              <span>{t("metaFree")}</span>
-              <span>{t("metaOpenSource")}</span>
-              <span>{t("metaNoAccount")}</span>
-              <span>{t("metaNothingUploaded")}</span>
-            </div>
-          </div>
-            </>
-          )}
-        </aside>
-        </main>
+          onWarm={() => recognizer.warmUp()}
+          onFile={(f) => void scan(f)}
+          onSetUp={setUp}
+        />
       )}
 
       {result && fen && (

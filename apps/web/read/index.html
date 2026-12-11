@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>try{var t=localStorage.getItem("fenshot-theme");document.documentElement.dataset.theme=t==="dark"||t==="light"?t:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}catch(e){}</script>
     <title>Chess PDF reader: play every diagram of your book | fenshot</title>
     <meta
       name="description"
@@ -27,14 +28,14 @@
   <body>
     <div id="root" style="min-height:100vh"></div>
 
-    <section id="seo-content" style="max-width:720px;margin:0 auto;padding:48px 20px 64px;color:#cbd5e1;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.65;font-size:16px">
-      <h2 style="color:#f8fafc;font-size:22px;margin:0 0 12px">A chess book you can play</h2>
+    <section id="seo-content" class="seo">
+      <h2>A chess book you can play</h2>
       <p>Open a chess book as a PDF and read it here. fenshot finds the diagrams on every page; click one and the position opens on a board beside the page, with legal moves, and Stockfish when you want it. Play the moves the author writes about, take them back, and go on reading.</p>
-      <h2 style="color:#f8fafc;font-size:22px;margin:32px 0 12px">Your books stay on your device</h2>
+      <h2>Your books stay on your device</h2>
       <p>The book is read inside your browser and kept on this device, so it opens again on the page where you stopped. It is never uploaded. You can rename a book or remove it at any time.</p>
-      <h2 style="color:#f8fafc;font-size:22px;margin:32px 0 12px">Which books work</h2>
+      <h2>Which books work</h2>
       <p>Books made as digital PDFs read best. Scans of old printed books are harder: when a diagram cannot be read surely, draw a box around it, or set the position up by hand beside the page.</p>
-      <p><a href="/" style="color:#f59e0b">Read a position from a screenshot instead</a></p>
+      <p><a href="/">Read a position from a screenshot instead</a></p>
     </section>
 
     <script type="module" src="/src/read/main.tsx"></script>

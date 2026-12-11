@@ -16,7 +16,7 @@
 
 .rd-side-state {
   margin-inline-start: auto;
-  color: #e2e8f0;
+  color: var(--ink);
   font-size: 14px;
   font-weight: 600;
 }
@@ -68,7 +68,7 @@
   border: 0;
   border-radius: 4px;
   background: none;
-  color: rgba(255, 255, 255, 0.7);
+  color: color-mix(in srgb, var(--ink) 70%, transparent);
   cursor: pointer;
   transition: color 0.15s, background-color 0.15s;
 }
@@ -77,11 +77,11 @@
   height: 24px;
 }
 .rd-step-btn:hover {
-  color: #fff;
-  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--ink);
+  background-color: color-mix(in srgb, var(--ink) 10%, transparent);
 }
 .rd-step-btn:active {
-  background-color: rgba(255, 255, 255, 0.15);
+  background-color: color-mix(in srgb, var(--ink) 15%, transparent);
 }
 .rd-step-btn:disabled {
   opacity: 0.2;
@@ -101,7 +101,7 @@
   height: 0;
   transform: translateX(-50%);
   border-inline: 5px solid transparent;
-  border-top: 5px solid rgba(252, 211, 77, 0.8);
+  border-top: 5px solid var(--accent);
   pointer-events: none;
 }
 .rd-band {
@@ -124,7 +124,7 @@
   min-width: 0;
   justify-content: center;
   font-size: 12px;
-  color: #475569;
+  color: var(--muted);
   -webkit-mask-image: none;
   mask-image: none;
 }
@@ -141,7 +141,7 @@
   padding: 0 4px 0 8px;
   font-size: 14px;
   font-variant-numeric: tabular-nums;
-  color: #64748b;
+  color: var(--muted);
 }
 .rd-band-move {
   position: relative;
@@ -150,17 +150,17 @@
   border: 0;
   border-radius: 6px;
   background: none;
-  color: #cbd5e1;
+  color: var(--text);
   font-size: 14px;
   cursor: pointer;
   scroll-snap-align: center;
   transition: transform 0.15s, color 0.15s;
 }
 .rd-band-move:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
 }
 .rd-band-move.on {
-  color: #fff;
+  color: var(--ink);
   font-weight: 600;
   transform: scale(1.2);
 }
@@ -171,7 +171,7 @@
   inset-inline: 8px;
   height: 2.5px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.7);
+  background: var(--accent);
 }
 .rd-fig {
   font-size: 1.45em;
@@ -208,7 +208,7 @@
   width: 32px;
   height: 18px;
   border-radius: 9px;
-  background: #334155;
+  background: var(--border);
   transition: background 0.15s;
 }
 
@@ -220,7 +220,7 @@
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: #cbd5e1;
+  background: var(--card);
   transition: transform 0.15s, background 0.15s;
 }
 
@@ -230,7 +230,7 @@
 
 .rd-engine.on .rd-switch-knob::after {
   transform: translateX(14px);
-  background: #0c1117;
+  background: var(--on-accent);
 }
 
 .rd-score {
@@ -238,8 +238,8 @@
   min-width: 44px;
   padding: 3px 6px;
   border-radius: 6px;
-  background: #e2e8f0;
-  color: #0c1117;
+  background: var(--ink);
+  color: var(--bg);
   font-size: 13px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -249,9 +249,9 @@
 .rd-engine-line {
   flex: 1;
   min-width: 0;
-  color: #e2e8f0;
+  color: var(--ink);
   font-size: 13px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--type);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -476,7 +476,7 @@
   justify-content: center;
   width: 14px;
   height: 16px;
-  color: rgb(100 116 139);
+  color: var(--muted);
   opacity: 0.75;
   cursor: nwse-resize;
   touch-action: none;
@@ -495,7 +495,7 @@
 .rd-corner:focus-visible,
 .rd-sizing .rd-corner {
   opacity: 1;
-  color: rgb(251 191 36);
+  color: var(--accent);
   transform: scale(1.2);
   outline: none;
 }
@@ -663,5 +663,203 @@
   .rd-eval-seam,
   .rd-eval-glow {
     transition: none;
+  }
+}
+
+/* ── fenshot's shelf (paper.css): the drop area drawn by hand, the books standing on a shelf with their first page as
+   the cover, and the three promises as plain words. Only this site's look: the reader's own styles stay as they are. */
+.lib-page-host .rd-drop {
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  background-image: repeating-linear-gradient(-45deg, transparent 0 9px, var(--hatch) 9px 10px);
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.3, 1.2), background-color 0.25s;
+}
+
+.lib-page-host .rd-drop::before {
+  inset: 0;
+  background: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+  opacity: 1;
+  border: 2.4px solid var(--ink);
+  border-radius: 22px 7px 18px 9px / 9px 18px 7px 22px;
+  filter: url(#fs-rough);
+  transition: border-color 0.2s;
+}
+
+.lib-page-host .rd-drop::after {
+  display: none;
+}
+
+.lib-page-host .rd-drop:hover,
+.lib-page-host .rd-drop-active {
+  transform: rotate(-0.5deg) translateY(-3px);
+  background-color: var(--wash);
+}
+
+.lib-page-host .rd-drop:hover::before,
+.lib-page-host .rd-drop-active::before {
+  border-color: var(--accent);
+}
+
+.lib-page-host .rd-drop-title {
+  font-size: 30px;
+}
+
+.lib-page-host .rd-drop-hint {
+  font-family: var(--type);
+}
+
+.lib-page-host .lib-head h2 {
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.lib-page-host .lib-list {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 34px 40px;
+  padding: 10px 12px 26px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+/* The shelf the books stand on, drawn under the last row. */
+.lib-page-host .lib-list::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+  height: 14px;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 14' preserveAspectRatio='none'><path d='M2 4 C 100 2, 200 6, 398 3 M6 10 C 140 8, 260 12, 394 9' fill='none' stroke='%23887a64' stroke-width='2' stroke-linecap='round'/></svg>") center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+.lib-page-host .lib-row {
+  position: relative;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  width: 168px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.lib-page-host .lib-row:hover {
+  background: none;
+}
+
+.lib-page-host .lib-cover {
+  width: 168px;
+  height: 224px;
+  border: 0;
+  border-radius: 2px 6px 6px 2px;
+  background: var(--leaf);
+  color: var(--sheet);
+  box-shadow: inset 8px 0 0 rgba(0, 0, 0, 0.16), 0 14px 22px -12px var(--shadow);
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.3, 1.2);
+}
+
+.lib-page-host .lib-cover:hover {
+  transform: translateY(-6px) rotate(-1deg);
+}
+
+.lib-page-host .lib-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.lib-page-host .lib-cover svg {
+  width: 44px;
+  height: 44px;
+}
+
+.lib-page-host .lib-about {
+  min-width: 0;
+}
+
+.lib-page-host .lib-name {
+  font-style: italic;
+  font-size: 16px;
+  white-space: normal;
+  text-align: start;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.lib-page-host .lib-meta {
+  font-family: var(--type);
+  font-size: 12px;
+  white-space: normal;
+}
+
+.lib-page-host .lib-size,
+.lib-page-host .lib-when,
+.lib-page-host .lib-when-inline {
+  display: none;
+}
+
+.lib-page-host .lib-open {
+  align-self: flex-start;
+}
+
+.lib-page-host .lib-menu {
+  position: absolute;
+  top: 6px;
+  inset-inline-end: 6px;
+}
+
+.lib-page-host .lib-menu .rd-icon {
+  background: color-mix(in srgb, var(--sheet) 85%, transparent);
+  color: var(--on-sheet);
+  border-radius: 8px;
+}
+
+.lib-page-host .lib-points {
+  border-top: 1.5px solid var(--border);
+}
+
+.lib-page-host .lib-points svg {
+  display: none;
+}
+
+.lib-page-host .lib-point-title {
+  font-family: var(--hand);
+  font-weight: 500;
+  font-size: 24px;
+  color: var(--accent);
+}
+
+.lib-page-host .lib-point-sub {
+  font-size: 15.5px;
+}
+
+@media (max-width: 700px) {
+  .lib-page-host .lib-list {
+    gap: 26px 22px;
+  }
+  .lib-page-host .lib-row,
+  .lib-page-host .lib-cover {
+    width: 150px;
+  }
+  .lib-page-host .lib-cover {
+    height: 200px;
+  }
+  .lib-page-host .rd-drop-title {
+    font-size: 24px;
   }
 }

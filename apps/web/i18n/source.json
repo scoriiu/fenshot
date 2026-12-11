@@ -153,8 +153,8 @@
       "/"
     ]
   },
-  "0c7c37d00a": {
-    "text": "Everything runs in your browser. The image is never uploaded anywhere: a small neural network reads the board locally, which is why the scan finishes in about a second. The whole tool is free and <a href=\"https://github.com/scoriiu/fenshot\" style=\"color:#fbbf24\">open source</a>.",
+  "468896dde7": {
+    "text": "Everything runs in your browser. The image is never uploaded anywhere: a small neural network reads the board locally, which is why the scan finishes in about a second. The whole tool is free and <a href=\"https://github.com/scoriiu/fenshot\">open source</a>.",
     "kind": "text",
     "pages": [
       "/"
@@ -188,8 +188,8 @@
       "/"
     ]
   },
-  "8510371fd6": {
-    "text": "If you analyze positions often, the <a href=\"/extension/\" style=\"color:#fbbf24\">browser extension</a> reads the board straight off any webpage without screenshots: chess.com games, Lichess studies, YouTube videos, articles.",
+  "088ffd8bd5": {
+    "text": "If you analyze positions often, the <a href=\"/extension/\">browser extension</a> reads the board straight off any webpage without screenshots: chess.com games, Lichess studies, YouTube videos, articles.",
     "kind": "text",
     "pages": [
       "/"
@@ -202,8 +202,8 @@
       "/"
     ]
   },
-  "8176988097": {
-    "text": "On a page that shows a game as a move list, such as chessgames.com, a Lichess study or a chess blog, the <a href=\"/extension/\" style=\"color:#fbbf24\">fenshot extension</a> imports the whole game in one click, checks that every move is legal, and opens it on Lichess or on Kibitzo for a full review.",
+  "5f57861b1b": {
+    "text": "On a page that shows a game as a move list, such as chessgames.com, a Lichess study or a chess blog, the <a href=\"/extension/\">fenshot extension</a> imports the whole game in one click, checks that every move is legal, and opens it on Lichess or on Kibitzo for a full review.",
     "kind": "text",
     "pages": [
       "/"
@@ -280,64 +280,113 @@
       "/photo-of-chess-board-to-fen/"
     ]
   },
-  "8b5ffce5d6": {
-    "text": "<a href=\"/best-move-from-chess-screenshot/\" style=\"color:#fbbf24\">Best move from a chess screenshot</a>: scan the position, then ask the engine",
+  "107d8b5e3a": {
+    "text": "<a href=\"/best-move-from-chess-screenshot/\">Best move from a chess screenshot</a>: scan the position, then ask the engine",
     "kind": "text",
     "pages": [
-      "/"
+      "/",
+      "/chess-board-scanner/",
+      "/chess-book-diagram-to-fen/",
+      "/chess-image-to-board/",
+      "/chess-screenshot-to-fen/",
+      "/chesscom-screenshot-to-lichess/",
+      "/photo-of-chess-board-to-fen/"
     ]
   },
-  "185c54c9be": {
-    "text": "<a href=\"/chess-board-scanner/\" style=\"color:#fbbf24\">Chess board scanner</a>: analyze any position from a picture",
+  "60cc8dd727": {
+    "text": "<a href=\"/chess-board-scanner/\">Chess board scanner</a>: analyze any position from a picture",
     "kind": "text",
     "pages": [
-      "/"
+      "/",
+      "/best-move-from-chess-screenshot/",
+      "/chess-book-diagram-to-fen/",
+      "/chess-image-to-board/",
+      "/chess-screenshot-to-fen/",
+      "/chesscom-screenshot-to-lichess/",
+      "/photo-of-chess-board-to-fen/"
     ]
   },
-  "99f200af6f": {
-    "text": "<a href=\"/chess-screenshot-to-fen/\" style=\"color:#fbbf24\">Chess screenshot to FEN</a>: chess.com, Lichess or video screenshots",
+  "93ddb19434": {
+    "text": "<a href=\"/chess-screenshot-to-fen/\">Chess screenshot to FEN</a>: chess.com, Lichess or video screenshots",
     "kind": "text",
     "pages": [
-      "/"
+      "/",
+      "/best-move-from-chess-screenshot/",
+      "/chess-board-scanner/",
+      "/chess-book-diagram-to-fen/",
+      "/chess-image-to-board/",
+      "/chesscom-screenshot-to-lichess/",
+      "/photo-of-chess-board-to-fen/"
     ]
   },
-  "14d30653ed": {
-    "text": "<a href=\"/chess-image-to-board/\" style=\"color:#fbbf24\">Chess image to board</a>: any picture of a position",
+  "6b0eaf9955": {
+    "text": "<a href=\"/chess-image-to-board/\">Chess image to board</a>: any picture of a position",
     "kind": "text",
     "pages": [
-      "/"
+      "/",
+      "/best-move-from-chess-screenshot/",
+      "/chess-board-scanner/",
+      "/chess-book-diagram-to-fen/",
+      "/chess-screenshot-to-fen/",
+      "/chesscom-screenshot-to-lichess/",
+      "/photo-of-chess-board-to-fen/"
     ]
   },
-  "0607bf4be8": {
-    "text": "<a href=\"/photo-of-chess-board-to-fen/\" style=\"color:#fbbf24\">Photo of a chess board to FEN</a>: a real board or a printed page",
+  "eb5e0c77b6": {
+    "text": "<a href=\"/photo-of-chess-board-to-fen/\">Photo of a chess board to FEN</a>: a real board or a printed page",
     "kind": "text",
     "pages": [
-      "/"
+      "/",
+      "/best-move-from-chess-screenshot/",
+      "/chess-board-scanner/",
+      "/chess-book-diagram-to-fen/",
+      "/chess-image-to-board/",
+      "/chess-screenshot-to-fen/",
+      "/chesscom-screenshot-to-lichess/"
     ]
   },
-  "f30988a042": {
-    "text": "<a href=\"/chess-book-diagram-to-fen/\" style=\"color:#fbbf24\">Chess book diagram to FEN</a>: diagrams from books and PDFs",
+  "79f7efe7d9": {
+    "text": "<a href=\"/chess-book-diagram-to-fen/\">Chess book diagram to FEN</a>: diagrams from books and PDFs",
     "kind": "text",
     "pages": [
-      "/"
+      "/",
+      "/best-move-from-chess-screenshot/",
+      "/chess-board-scanner/",
+      "/chess-image-to-board/",
+      "/chess-screenshot-to-fen/",
+      "/chesscom-screenshot-to-lichess/",
+      "/photo-of-chess-board-to-fen/"
     ]
   },
-  "a84f059be5": {
-    "text": "<a href=\"/chesscom-screenshot-to-lichess/\" style=\"color:#fbbf24\">Chess.com screenshot to Lichess</a>: move a position between sites",
+  "7d66ccd253": {
+    "text": "<a href=\"/chesscom-screenshot-to-lichess/\">Chess.com screenshot to Lichess</a>: move a position between sites",
     "kind": "text",
     "pages": [
-      "/"
+      "/",
+      "/best-move-from-chess-screenshot/",
+      "/chess-board-scanner/",
+      "/chess-book-diagram-to-fen/",
+      "/chess-image-to-board/",
+      "/chess-screenshot-to-fen/",
+      "/photo-of-chess-board-to-fen/"
     ]
   },
-  "9f26d39e09": {
-    "text": "<a href=\"/extension/\" style=\"color:#fbbf24\">The fenshot browser extension</a>: read the board straight off any page, and whole games",
+  "c2a0051125": {
+    "text": "<a href=\"/extension/\">The fenshot browser extension</a>: read the board straight off any page, and whole games",
     "kind": "text",
     "pages": [
-      "/"
+      "/",
+      "/best-move-from-chess-screenshot/",
+      "/chess-board-scanner/",
+      "/chess-book-diagram-to-fen/",
+      "/chess-image-to-board/",
+      "/chess-screenshot-to-fen/",
+      "/chesscom-screenshot-to-lichess/",
+      "/photo-of-chess-board-to-fen/"
     ]
   },
-  "17568f5468": {
-    "text": "<a href=\"/accuracy/\" style=\"color:#fbbf24\">How accurate is fenshot</a>: an open benchmark on real chess.com, Lichess and Reddit images",
+  "71cef355f9": {
+    "text": "<a href=\"/accuracy/\">How accurate is fenshot</a>: an open benchmark on real chess.com, Lichess and Reddit images",
     "kind": "text",
     "pages": [
       "/"
@@ -922,91 +971,6 @@
       "/chess-image-to-board/"
     ]
   },
-  "60cc8dd727": {
-    "text": "<a href=\"/chess-board-scanner/\">Chess board scanner</a>: analyze any position from a picture",
-    "kind": "text",
-    "pages": [
-      "/best-move-from-chess-screenshot/",
-      "/chess-book-diagram-to-fen/",
-      "/chess-image-to-board/",
-      "/chess-screenshot-to-fen/",
-      "/chesscom-screenshot-to-lichess/",
-      "/photo-of-chess-board-to-fen/"
-    ]
-  },
-  "93ddb19434": {
-    "text": "<a href=\"/chess-screenshot-to-fen/\">Chess screenshot to FEN</a>: chess.com, Lichess or video screenshots",
-    "kind": "text",
-    "pages": [
-      "/best-move-from-chess-screenshot/",
-      "/chess-board-scanner/",
-      "/chess-book-diagram-to-fen/",
-      "/chess-image-to-board/",
-      "/chesscom-screenshot-to-lichess/",
-      "/photo-of-chess-board-to-fen/"
-    ]
-  },
-  "6b0eaf9955": {
-    "text": "<a href=\"/chess-image-to-board/\">Chess image to board</a>: any picture of a position",
-    "kind": "text",
-    "pages": [
-      "/best-move-from-chess-screenshot/",
-      "/chess-board-scanner/",
-      "/chess-book-diagram-to-fen/",
-      "/chess-screenshot-to-fen/",
-      "/chesscom-screenshot-to-lichess/",
-      "/photo-of-chess-board-to-fen/"
-    ]
-  },
-  "eb5e0c77b6": {
-    "text": "<a href=\"/photo-of-chess-board-to-fen/\">Photo of a chess board to FEN</a>: a real board or a printed page",
-    "kind": "text",
-    "pages": [
-      "/best-move-from-chess-screenshot/",
-      "/chess-board-scanner/",
-      "/chess-book-diagram-to-fen/",
-      "/chess-image-to-board/",
-      "/chess-screenshot-to-fen/",
-      "/chesscom-screenshot-to-lichess/"
-    ]
-  },
-  "79f7efe7d9": {
-    "text": "<a href=\"/chess-book-diagram-to-fen/\">Chess book diagram to FEN</a>: diagrams from books and PDFs",
-    "kind": "text",
-    "pages": [
-      "/best-move-from-chess-screenshot/",
-      "/chess-board-scanner/",
-      "/chess-image-to-board/",
-      "/chess-screenshot-to-fen/",
-      "/chesscom-screenshot-to-lichess/",
-      "/photo-of-chess-board-to-fen/"
-    ]
-  },
-  "7d66ccd253": {
-    "text": "<a href=\"/chesscom-screenshot-to-lichess/\">Chess.com screenshot to Lichess</a>: move a position between sites",
-    "kind": "text",
-    "pages": [
-      "/best-move-from-chess-screenshot/",
-      "/chess-board-scanner/",
-      "/chess-book-diagram-to-fen/",
-      "/chess-image-to-board/",
-      "/chess-screenshot-to-fen/",
-      "/photo-of-chess-board-to-fen/"
-    ]
-  },
-  "c2a0051125": {
-    "text": "<a href=\"/extension/\">The fenshot browser extension</a>: read the board straight off any page, and whole games",
-    "kind": "text",
-    "pages": [
-      "/best-move-from-chess-screenshot/",
-      "/chess-board-scanner/",
-      "/chess-book-diagram-to-fen/",
-      "/chess-image-to-board/",
-      "/chess-screenshot-to-fen/",
-      "/chesscom-screenshot-to-lichess/",
-      "/photo-of-chess-board-to-fen/"
-    ]
-  },
   "7fa3dd1027": {
     "text": "fenshot is MIT open source. The analysis board is powered by <a href=\"https://kibitzo.com/?utm_source=fenshot&amp;utm_medium=web&amp;utm_campaign=seo\">kibitzo.com</a>, where a coach can also review your full games.",
     "kind": "text",
@@ -1179,18 +1143,6 @@
     "kind": "text",
     "pages": [
       "/chess-board-scanner/"
-    ]
-  },
-  "107d8b5e3a": {
-    "text": "<a href=\"/best-move-from-chess-screenshot/\">Best move from a chess screenshot</a>: scan the position, then ask the engine",
-    "kind": "text",
-    "pages": [
-      "/chess-board-scanner/",
-      "/chess-book-diagram-to-fen/",
-      "/chess-image-to-board/",
-      "/chess-screenshot-to-fen/",
-      "/chesscom-screenshot-to-lichess/",
-      "/photo-of-chess-board-to-fen/"
     ]
   },
   "d5718eaa27": {
@@ -2013,8 +1965,8 @@
       "/read/"
     ]
   },
-  "0ae1c4855c": {
-    "text": "<a href=\"/\" style=\"color:#f59e0b\">Read a position from a screenshot instead</a>",
+  "1bf4bf2542": {
+    "text": "<a href=\"/\">Read a position from a screenshot instead</a>",
     "kind": "text",
     "pages": [
       "/read/"

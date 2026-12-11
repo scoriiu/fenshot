@@ -34,7 +34,7 @@ for (const [path, screen] of [...PAGES.map((p) => [p, PHONE]), ["/de/", DESKTOP]
   });
   page.on("pageerror", (e) => failed.push(`error ${e.message}`));
   await page.goto(origin + path);
-  await page.setInputFiles("input[type=file]", IMAGE);
+  await page.setInputFiles("input[type=file]:not([capture])", IMAGE);
   await page.waitForSelector("code.fen", { timeout: 30000 }).catch(() => failed.push("no position shown"));
   await page.waitForTimeout(800);
   // The board is an editor: with the bin in hand, a press on a piece takes it off and the FEN follows.
@@ -84,8 +84,9 @@ for (const [path, screen] of [...PAGES.map((p) => [p, PHONE]), ["/de/", DESKTOP]
   if (failed.length) problems.push(`${path}: ${failed.join(", ")}`);
   if (seen.width !== width) problems.push(`${path}: page is ${seen.width}px wide on a ${width}px screen`);
   if (!pieceSet || !seen.pieces) problems.push(`${path}: the board has no piece set`);
-  if (seen.background !== "rgb(12, 17, 23)") problems.push(`${path}: page background became ${seen.background}`);
-  const ok = !failed.length && seen.width === width && pieceSet && seen.pieces > 0 && edited && seen.leftToRight && seen.spares === 16 && seen.scrollWidth <= seen.width && seen.background === "rgb(12, 17, 23)";
+  const paper = ["rgb(242, 234, 219)", "rgb(27, 35, 32)"].includes(seen.background);
+  if (!paper) problems.push(`${path}: page background became ${seen.background}`);
+  const ok = !failed.length && seen.width === width && pieceSet && seen.pieces > 0 && edited && seen.leftToRight && seen.spares === 16 && seen.scrollWidth <= seen.width && paper;
   console.log(`${path.padEnd(6)} ${String(width).padEnd(5)} ${ok ? "ok" : "FAIL"}`);
   await page.close();
 }
