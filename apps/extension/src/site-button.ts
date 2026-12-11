@@ -48,6 +48,14 @@ function kibitzoMark(): SVGSVGElement {
   return svg;
 }
 
+/**
+ * Kibitzo's primary button (kibitzo.com's ds Button, founder 2026-12-11: the button carries Kibitzo's look, it leads
+ * there): a deep amber gradient, white text, a soft dark shadow. The size and font stay the site's, so it sits in
+ * their row.
+ */
+const KIBITZO_LOOK = "background: linear-gradient(90deg, #92400e, #b45309); color: #fff; border: 0; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, .3), 0 4px 6px -4px rgba(0, 0, 0, .3); text-shadow: none;";
+const KIBITZO_HOVER = "background: linear-gradient(90deg, #b45309, #b85500); color: #fff;";
+
 function linkEl(href: string): HTMLAnchorElement {
   const a = document.createElement("a");
   a.href = href;
@@ -76,38 +84,11 @@ function chessComPlayers(): string[] {
 }
 
 /**
- * Our button is Game Review's twin in shape (height, corners, font, read
- * live from it) in chess.com's own grey secondary colours, so it belongs
- * to the same family without competing with their green call to action
- * (founder 2026-10-28). Fallbacks measured on chess.com that day.
+ * Our button is Game Review's twin in shape (height, corners, font, read live from it), in Kibitzo's amber
+ * (founder 2026-12-11; until then chess.com's grey secondary colours, founder 2026-10-28, so as not to compete with
+ * their green Game Review). Fallbacks measured on chess.com on 2026-10-28.
  */
-const CC_SECONDARY = {
-  bg: "linear-gradient(180deg, rgba(255, 255, 255, .1) 0%, rgba(255, 255, 255, .05) 100%)",
-  bgHover: "linear-gradient(180deg, rgba(255, 255, 255, .14) 0%, rgba(255, 255, 255, .05) 100%), linear-gradient(180deg, rgba(255, 255, 255, .05) 0%, rgba(255, 255, 255, 0) 100%)",
-  shadow: "inset 0 .1rem 0 0 rgba(255, 255, 255, .08), 0 .1rem .2rem 0 rgba(0, 0, 0, .14), 0 .2rem .4rem 0 rgba(0, 0, 0, .1)",
-  shadowHover: "inset 0 .1rem 0 0 rgba(255, 255, 255, .14), 0 .1rem .2rem 0 rgba(0, 0, 0, .14), 0 .2rem .4rem 0 rgba(0, 0, 0, .1)",
-  text: "rgba(255, 255, 255, .85)",
-  textHover: "#FFFFFF",
-  iconHover: "rgba(255, 255, 255, .85)",
-};
 const CC_REVIEW_SHAPE = { borderRadius: "10px", font: '800 22px/1 "Chess Sans", sans-serif', height: 64 };
-
-/** chess.com's secondary button variables (rest and hover), read live so the theme follows theirs. */
-function chessComTone(): typeof CC_SECONDARY {
-  const native = [...document.querySelectorAll('[class*="cc-button-secondary"]')].find((e) => e.getBoundingClientRect().width > 0);
-  if (!native) return CC_SECONDARY;
-  const cs = getComputedStyle(native);
-  const v = (name: string, fallback: string) => cs.getPropertyValue(name).trim() || fallback;
-  return {
-    bg: v("--cc-bg-color", CC_SECONDARY.bg),
-    bgHover: v("--cc-bg-color-hover", CC_SECONDARY.bgHover),
-    shadow: v("--cc-bg-box-shadow", CC_SECONDARY.shadow),
-    shadowHover: v("--cc-bg-box-shadow-hover", CC_SECONDARY.shadowHover),
-    text: v("--textColor", CC_SECONDARY.text),
-    textHover: v("--textColorHover", CC_SECONDARY.textHover),
-    iconHover: v("--iconColorHover", CC_SECONDARY.iconHover),
-  };
-}
 
 function chessComShape(review: HTMLElement) {
   const cs = getComputedStyle(review);
@@ -120,7 +101,6 @@ function chessComShape(review: HTMLElement) {
 }
 
 function chessComButton(href: string, review: HTMLElement): HTMLElement {
-  const tone = chessComTone();
   const shape = chessComShape(review);
   const host = document.createElement("div");
   host.setAttribute(MARK, "");
@@ -129,10 +109,8 @@ function chessComButton(href: string, review: HTMLElement): HTMLElement {
   style.textContent = `
     :host { all: initial; display: block; }
     a { box-sizing: border-box; display: flex; align-items: center; justify-content: center; width: 100%; height: ${shape.height}px;
-        border-radius: ${shape.borderRadius}; background: ${tone.bg}; box-shadow: ${tone.shadow};
-        color: ${tone.text}; text-decoration: none; font: ${shape.font}; }
-    a:hover { background: ${tone.bgHover}; box-shadow: ${tone.shadowHover}; color: ${tone.textHover}; }
-    a:hover svg { color: ${tone.iconHover}; }
+        border-radius: ${shape.borderRadius}; text-decoration: none; font: ${shape.font}; ${KIBITZO_LOOK} }
+    a:hover { ${KIBITZO_HOVER} }
     svg { width: 1em; height: 1em; }`;
   root.append(style, linkEl(href));
   return host;
@@ -172,7 +150,19 @@ function lichessGameId(): string | null {
   return fromPath && !LICHESS_RESERVED.test(fromPath) ? fromPath : null;
 }
 
+/** Once per page: Kibitzo's look on our Lichess buttons, over Lichess's own button styles. */
+function lichessLook() {
+  if (document.getElementById("kibitzo-button-look")) return;
+  const style = document.createElement("style");
+  style.id = "kibitzo-button-look";
+  const important = (css: string) => css.replace(/;/g, " !important;");
+  style.textContent = `a[${MARK}] { ${important(KIBITZO_LOOK)} border-radius: 8px !important; }
+    a[${MARK}]:hover { ${important(KIBITZO_HOVER)} }`;
+  document.head.append(style);
+}
+
 function lichessButton(href: string, className: string): HTMLAnchorElement {
+  lichessLook();
   const a = linkEl(href);
   a.className = className;
   a.setAttribute(MARK, "");
