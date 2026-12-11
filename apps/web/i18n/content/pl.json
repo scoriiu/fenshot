@@ -2,7 +2,6 @@
   "2998580709": "„Poprawnie” oznacza, że zgadzają się wszystkie 64 pola. Ostrzeżenie oznacza, że fenshot poinformował użytkownika, że odczyt może być błędny, i zaproponował edytor do poprawek. Najważniejsza jest czerwona kolumna: błąd bez ostrzeżenia.",
   "d17421b81d": "Obraz szachowy na FEN: zrzut ekranu lub zdjęcie na szachownicę",
   "50e3dfcaec": "fenshot: zrzut ekranu szachy na FEN, za darmo i open source",
-  "65c835a7d6": "Wklej zrzut ekranu z partii lub diagram z książki, a dostaniesz szachownicę do analizy. Działa w przeglądarce, za darmo, open source, Lichess jednym kliknięciem.",
   "913456d40c": "Wklej dowolny zrzut ekranu z szachownicą i od razu analizuj pozycję. Za darmo, open source, w twojej przeglądarce.",
   "0dcfc27e5d": "Konwerter zrzutów ekranu szachowych na FEN. Odczytuje pozycje ze zrzutów ekranu, zdjęć i diagramów z książek, w całości w przeglądarce, i otwiera je na szachownicy analizy, na której możesz grać.",
   "0e986d7023": "Czym jest FEN?",
@@ -143,9 +142,6 @@
   "90db2946ed": "Tak. Książki drukowane i w PDF to jedno z głównych zastosowań: zrób zrzut ekranu diagramu w czytniku PDF albo sfotografuj lub zeskanuj wydrukowaną stronę, wklej obraz, a pozycja stanie się żywą szachownicą. Czytanie książki o gambicie z telefonem obok przestaje być ćwiczeniem pamięci.",
   "b0b95a99de": "Zamień obraz szachowy na prawdziwą szachownicę do gry: zrzuty ekranu, zdjęcia, diagramy z książek. Pozycja i darmowy silnik w przeglądarce, bez wysyłania.",
   "8bbd0acc06": "Wklej zrzut ekranu z szachownicą i od razu masz FEN. Działa z chess.com, Lichess, wideo i diagramami z książek. Za darmo, open source, obraz zostaje u ciebie.",
-  "7dd6003ff0": "Darmowe rozszerzenie Chrome: szachownica na FEN i Lichess | fenshot",
-  "4ef251a5b6": "Za darmo dla Chrome, Firefox i Edge: jedno kliknięcie odczytuje szachownicę lub listę ruchów z ekranu i otwiera ją na Lichess. Open source, działa lokalnie.",
-  "0772ee6d8c": "Dowolna szachownica z ekranu na Lichess lub FEN, jednym kliknięciem",
   "4e3b8227d9": "fenshot to darmowe rozszerzenie przeglądarki open source dla Chrome, Firefox i Edge. Widzisz gdzieś pozycję szachową, na Lichess, chess.com, w filmie na YouTube, w książce PDF albo we wpisie na blogu, i chcesz ją przeanalizować? Kliknij ikonę fenshot. Rozszerzenie przechwytuje widoczną kartę, odczytuje szachownicę siecią neuronową działającą w twojej przeglądarce i pokazuje ci pozycję. Potem możesz przeanalizować ją na Kibitzo, otworzyć na Lichess albo skopiować FEN i użyć go gdziekolwiek.",
   "ff50590d0e": "Całe partie z chessgames.com, Lichess i blogów, nie tylko pozycje",
   "4e24c27dd4": "fenshot odczytuje pozycję ze zrzutu ekranu, diagramu lub zdjęcia szachowego i daje ci żywą szachownicę do analizy. Wklej zrzut ekranu z chess.com lub Lichess, zdjęcie diagramu z książki szachowej albo pozycję, którą ktoś wrzucił na Reddit lub przesłał ci na czacie. Jedno kliknięcie i masz zapis FEN oraz szachownicę, na której naprawdę możesz przesuwać bierki, z darmowym silnikiem Stockfish.",
@@ -272,5 +268,9 @@
   "6047204067": "Odtwórz demo",
   "d1d195f1e7": "Dodaj do Chrome",
   "1bf14b2c6f": "Dodaj do Firefox",
-  "e713dc70ca": "Dodaj do Edge"
+  "e713dc70ca": "Dodaj do Edge",
+  "8a411c2e4a": "Wklej zrzut ekranu z partii lub diagram z książki, a dostaniesz szachownicę do analizy. Działa w przeglądarce, za darmo, open source, Kibitzo jednym kliknięciem.",
+  "6b8dc32397": "Darmowe rozszerzenie Chrome: szachownica na FEN i Kibitzo, Lichess | fenshot",
+  "26cc8941e9": "Za darmo dla Chrome, Firefox i Edge: jedno kliknięcie odczytuje szachownicę lub listę ruchów z ekranu i otwiera ją na Kibitzo. Open source, działa lokalnie.",
+  "aff4bc18e4": "Dowolna szachownica z ekranu na Kibitzo lub FEN, jednym kliknięciem"
 }

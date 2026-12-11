@@ -27,8 +27,8 @@
       "/"
     ]
   },
-  "65c835a7d6": {
-    "text": "Paste any chess screenshot or book diagram and it becomes an analyzable board. Runs entirely in your browser, free and open source, one click to Lichess.",
+  "8a411c2e4a": {
+    "text": "Paste any chess screenshot or book diagram and it becomes an analyzable board. Runs entirely in your browser, free and open source, one click to Kibitzo.",
     "kind": "meta",
     "pages": [
       "/"
@@ -1551,15 +1551,15 @@
       "/chesscom-screenshot-to-lichess/"
     ]
   },
-  "7dd6003ff0": {
-    "text": "Free Chrome extension: chess screenshot to Lichess or FEN | fenshot",
+  "6b8dc32397": {
+    "text": "Free Chrome extension: chess screenshot to Kibitzo, Lichess or FEN | fenshot",
     "kind": "title",
     "pages": [
       "/extension/"
     ]
   },
-  "4ef251a5b6": {
-    "text": "Free for Chrome, Firefox and Edge: one click reads any chess board or move list on your screen and opens it on Lichess. Open source, runs on your device.",
+  "26cc8941e9": {
+    "text": "Free for Chrome, Firefox and Edge: one click reads any chess board or move list on your screen and opens it on Kibitzo. Open source, runs on your device.",
     "kind": "description",
     "pages": [
       "/extension/"
@@ -1663,8 +1663,8 @@
       "/extension/"
     ]
   },
-  "0772ee6d8c": {
-    "text": "Any chess board on your screen to Lichess or FEN, in one click",
+  "aff4bc18e4": {
+    "text": "Any chess board on your screen to Kibitzo or FEN, in one click",
     "kind": "text",
     "pages": [
       "/extension/"

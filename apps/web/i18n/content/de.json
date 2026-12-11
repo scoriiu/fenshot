@@ -2,7 +2,6 @@
   "2998580709": "„Richtig“ heißt: Alle 64 Felder stimmen. Eine Warnung heißt: fenshot hat angezeigt, dass die Erkennung falsch sein könnte, und den Editor zum Korrigieren angeboten. Die rote Spalte, falsch ohne Warnung, ist die wichtigste.",
   "d17421b81d": "Schachbild in FEN: Screenshot oder Foto zum Brett | fenshot",
   "50e3dfcaec": "fenshot: Schach-Screenshot in FEN, kostenlos und Open Source",
-  "65c835a7d6": "Füge einen Schach-Screenshot oder ein Buchdiagramm ein und es wird zum analysierbaren Brett. Läuft komplett im Browser, kostenlos und Open Source, mit einem Klick auf Lichess.",
   "913456d40c": "Füge einen Schach-Screenshot ein und er wird zum analysierbaren Brett. Kostenlos, Open Source, direkt im Browser.",
   "0dcfc27e5d": "Wandelt Schach-Screenshots in FEN um. Liest Schachstellungen aus Screenshots, Fotos und Buchdiagrammen, komplett im Browser, und öffnet sie auf einem spielbaren Analysebrett.",
   "0e986d7023": "Was ist eine FEN?",
@@ -143,9 +142,6 @@
   "90db2946ed": "Ja. Gedruckte Bücher und PDF-Bücher sind einer der Hauptanwendungsfälle: Mach in deinem PDF-Reader einen Screenshot vom Diagramm oder fotografiere bzw. scanne die gedruckte Seite, füge das Bild ein, und die Stellung wird zu einem echten Brett. Ein Gambit-Buch mit dem Handy daneben zu lesen ist dann keine Gedächtnisübung mehr.",
   "b0b95a99de": "Mach aus einem Schachbild ein echtes, spielbares Brett: Screenshots, Fotos, Buchdiagramme. Stellung und kostenlose Engine, im Browser, ohne Upload.",
   "8bbd0acc06": "Schach-Screenshot einfügen, sofort die FEN erhalten. Für chess.com, Lichess, Videos und Buchdiagramme. Kostenlos, Open Source, das Bild bleibt im Browser.",
-  "7dd6003ff0": "Chrome-Erweiterung gratis: Schachbrett zu Lichess oder FEN | fenshot",
-  "4ef251a5b6": "Kostenlos für Chrome, Firefox und Edge: Ein Klick liest jedes Schachbrett oder jede Zugliste am Bildschirm und öffnet sie auf Lichess. Open Source, lokal.",
-  "0772ee6d8c": "Jedes Schachbrett auf deinem Bildschirm zu Lichess oder FEN, mit einem Klick",
   "4e3b8227d9": "fenshot ist eine kostenlose Open-Source-Browser-Erweiterung für Chrome, Firefox und Edge. Du siehst irgendwo eine Schachstellung, auf Lichess, chess.com, in einem YouTube-Video, einem PDF-Buch oder einem Blogartikel, und willst sie analysieren? Klick auf das fenshot Symbol. Die Erweiterung erfasst den sichtbaren Tab, liest das Brett mit einem neuronalen Netz, das in deinem Browser läuft, und zeigt dir die Stellung. Von dort kannst du sie auf Kibitzo analysieren, auf Lichess öffnen oder die FEN kopieren und überall nutzen.",
   "ff50590d0e": "Ganze Partien von chessgames.com, Lichess und Blogs, nicht nur Stellungen",
   "4e24c27dd4": "fenshot liest die Stellung aus einem Schach-Screenshot, Diagramm oder Foto und gibt dir ein analysierbares Brett. Füge einen Screenshot von chess.com oder Lichess ein, ein Foto eines Diagramms aus einem Schachbuch oder eine Stellung, die jemand auf Reddit gepostet oder dir im Chat geschickt hat. Einen Klick später hast du den FEN-String und ein Brett, auf dem du die Figuren wirklich ziehen kannst, samt kostenloser Stockfish-Engine.",
@@ -272,5 +268,9 @@
   "6047204067": "Demo abspielen",
   "d1d195f1e7": "Zu Chrome hinzufügen",
   "1bf14b2c6f": "Zu Firefox hinzufügen",
-  "e713dc70ca": "Zu Edge hinzufügen"
+  "e713dc70ca": "Zu Edge hinzufügen",
+  "8a411c2e4a": "Füge einen Schach-Screenshot oder ein Buchdiagramm ein und es wird zum analysierbaren Brett. Läuft komplett im Browser, kostenlos und Open Source, mit einem Klick auf Kibitzo.",
+  "6b8dc32397": "Chrome-Erweiterung gratis: Schachbrett zu Kibitzo, Lichess oder FEN | fenshot",
+  "26cc8941e9": "Kostenlos für Chrome, Firefox und Edge: Ein Klick liest jedes Schachbrett oder jede Zugliste am Bildschirm und öffnet sie auf Kibitzo. Open Source, lokal.",
+  "aff4bc18e4": "Jedes Schachbrett auf deinem Bildschirm zu Kibitzo oder FEN, mit einem Klick"
 }

@@ -3,7 +3,6 @@
   "d17421b81d": "Imagine de șah în FEN: captură sau poză, tablă jucabilă | fenshot",
   "6e1f1296b0": "Transformă orice imagine de șah într-o tablă jucabilă: capturi de ecran, poze, diagrame din cărți. Gratuit, open source, în browser. Lipește poza, ia FEN-ul.",
   "50e3dfcaec": "fenshot: captură de ecran de șah în FEN, gratuit și open source",
-  "65c835a7d6": "Lipește orice captură de ecran de șah sau diagramă din carte și devine o tablă de analiză. Rulează complet în browser, gratuit și open source, la un clic de Lichess.",
   "913456d40c": "Lipește orice captură de ecran de șah și devine o tablă de analiză. Gratuit, open source, în browserul tău.",
   "0dcfc27e5d": "Convertor de capturi de ecran de șah în FEN. Citește poziții de șah din capturi de ecran, poze și diagrame din cărți, complet în browser, și le deschide pe o tablă de analiză jucabilă.",
   "0e986d7023": "Ce este un FEN?",
@@ -149,8 +148,6 @@
   "14fc9cf0c5": "Recunoașterea se descurcă cu temele de tablă și seturile de piese de pe chess.com și detectează ce culoare e jos, așa că pozițiile ies corect din perspectiva oricărui jucător.",
   "c05d7b136e": "Pentru folosire zilnică: extensia",
   "54801375ec": "Dacă faci asta zilnic, <a href=\"/extension/\">extensia de browser fenshot</a> sare peste captura de ecran: un clic pe orice pagină cu o tablă vizibilă o citește direct. Merge pe chess.com, Lichess, YouTube și în articole de presă.",
-  "7dd6003ff0": "Extensie Chrome gratuită: captură de șah în Lichess/FEN | fenshot",
-  "4ef251a5b6": "Gratuită pentru Chrome, Firefox și Edge: un clic citește orice tablă de șah sau listă de mutări de pe ecran și o deschide pe Lichess. Open source, local.",
   "9f4be0a9e2": "Extensia fenshot: tabla de șah în FEN dintr-un clic",
   "04a5efb9b7": "Citește orice tablă de șah de pe ecran și o deschide pe o tablă de analiză jucabilă. Gratuită, open source, rulează local. Chrome, Firefox, Edge.",
   "8f42b8e59b": "Extensie de browser care citește poziția de șah de pe orice pagină sau captură de ecran și o deschide pe o tablă de analiză jucabilă. Imagine de șah în FEN dintr-un clic.",
@@ -168,7 +165,6 @@
   "025376adf3": "extensia este pentru browserele de desktop. pe telefon, versiunea web de mai jos face același lucru, fără instalare.",
   "d948bd1377": "un clic până la magazinul browserului tău.",
   "52bd9883f3": "nu vrei să instalezi nimic? <a href=\"/\">folosește versiunea web</a> · <a href=\"https://github.com/scoriiu/fenshot\" target=\"_blank\" rel=\"noreferrer\">codul sursă pe github</a>",
-  "0772ee6d8c": "Orice tablă de șah de pe ecran în Lichess sau FEN, dintr-un clic",
   "4e3b8227d9": "fenshot este o extensie de browser gratuită și open source pentru Chrome, Firefox și Edge. Vezi o poziție de șah undeva, pe Lichess, pe chess.com, într-un videoclip YouTube, într-un PDF cu o carte sau într-un articol de blog, și vrei s-o analizezi? Apasă pe iconița fenshot. Extensia face o captură a tabului vizibil, citește tabla cu o rețea neuronală care rulează în browserul tău și îți arată poziția. De acolo o poți analiza pe Kibitzo, o poți deschide pe Lichess sau poți copia FEN-ul ca să-l folosești oriunde.",
   "eb69b933f5": "fenshot este făcut de echipa din spatele <a href=\"https://kibitzo.com/\">Kibitzo</a>. Dacă îl știi drept FenShot by Kibitzo de pe <a href=\"https://kibitzo.com/extension\">kibitzo.com/extension</a>, este aceeași extensie, cu aceleași pagini în magazine, nu o a doua.",
   "ff50590d0e": "Partide întregi de pe chessgames.com, Lichess și bloguri, nu doar poziții",
@@ -272,5 +268,9 @@
   "6047204067": "Pornește demo",
   "d1d195f1e7": "Adaugă în Chrome",
   "1bf14b2c6f": "Adaugă în Firefox",
-  "e713dc70ca": "Adaugă în Edge"
+  "e713dc70ca": "Adaugă în Edge",
+  "8a411c2e4a": "Lipește orice captură de ecran de șah sau diagramă din carte și devine o tablă de analiză. Rulează complet în browser, gratuit și open source, la un clic de Kibitzo.",
+  "6b8dc32397": "Extensie Chrome gratuită: captură de șah în Kibitzo, Lichess/FEN | fenshot",
+  "26cc8941e9": "Gratuită pentru Chrome, Firefox și Edge: un clic citește orice tablă de șah sau listă de mutări de pe ecran și o deschide pe Kibitzo. Open source, local.",
+  "aff4bc18e4": "Orice tablă de șah de pe ecran în Kibitzo sau FEN, dintr-un clic"
 }

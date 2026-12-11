@@ -2,7 +2,6 @@
   "2998580709": "\"Corretto\" significa che tutte le 64 caselle corrispondono. Un avviso significa che fenshot ha segnalato all'utente che la lettura potrebbe essere sbagliata e gli ha proposto l'editor per correggerla. La colonna rossa, sbagliato senza avviso, è quella che conta di più.",
   "d17421b81d": "Immagine di scacchi in FEN: screenshot o foto in scacchiera | fenshot",
   "50e3dfcaec": "fenshot: screenshot di scacchi in FEN, gratis e open source",
-  "65c835a7d6": "Incolla uno screenshot di scacchi o un diagramma del libro e diventa una scacchiera da analizzare. Nel browser, gratis, open source, un clic per Lichess.",
   "913456d40c": "Incolla uno screenshot di scacchi e diventa una scacchiera da analizzare. Gratis, open source, nel tuo browser.",
   "0dcfc27e5d": "Convertitore da screenshot di scacchi a FEN. Legge le posizioni da screenshot, foto e diagrammi dei libri, tutto nel browser, e le apre su una scacchiera di analisi giocabile.",
   "0e986d7023": "Che cos'è la FEN?",
@@ -143,9 +142,6 @@
   "90db2946ed": "Sì. I libri stampati e i libri in PDF sono uno degli usi principali: fai uno screenshot del diagramma nel tuo lettore PDF, oppure fotografa o scansiona la pagina stampata, incolla l'immagine e la posizione diventa una scacchiera viva. Studiare un libro sui gambetti con il telefono accanto smette di essere un esercizio di memoria.",
   "b0b95a99de": "Trasforma un'immagine di scacchi in una vera scacchiera giocabile: screenshot, foto, diagrammi dei libri. Posizione e motore gratis, nel browser, senza upload.",
   "8bbd0acc06": "Incolla uno screenshot di scacchi e ottieni subito la FEN. Per chess.com, Lichess, video e diagrammi dei libri. Gratis, open source, l'immagine resta nel browser.",
-  "7dd6003ff0": "Estensione Chrome gratis: screenshot di scacchi su Lichess o in FEN",
-  "4ef251a5b6": "Gratis per Chrome, Firefox ed Edge: un clic legge qualsiasi scacchiera o lista di mosse sullo schermo e la apre su Lichess. Open source, gira sul tuo dispositivo.",
-  "0772ee6d8c": "Qualsiasi scacchiera sul tuo schermo su Lichess o in FEN, con un clic",
   "4e3b8227d9": "fenshot è un'estensione per il browser gratuita e open source per Chrome, Firefox ed Edge. Vedi una posizione di scacchi da qualche parte, su Lichess, su chess.com, in un video di YouTube, in un libro in PDF o in un articolo di un blog, e vuoi analizzarla? Clicca sull'icona di fenshot. L'estensione cattura la scheda visibile, legge la scacchiera con una rete neurale che gira dentro il tuo browser e ti mostra la posizione. Da lì puoi analizzarla su Kibitzo, aprirla su Lichess o copiare la FEN per usarla dove vuoi.",
   "ff50590d0e": "Partite intere da chessgames.com, Lichess e blog, non solo posizioni",
   "4e24c27dd4": "fenshot legge la posizione da uno screenshot, un diagramma o una foto di scacchi e ti dà una scacchiera viva da analizzare. Incolla uno screenshot da chess.com o Lichess, la foto di un diagramma di un libro di scacchi, o una posizione che qualcuno ha pubblicato su Reddit o ti ha mandato in chat. Un clic dopo hai la stringa FEN e una scacchiera su cui muovere davvero i pezzi, con il motore Stockfish gratuito.",
@@ -272,5 +268,9 @@
   "6047204067": "Guarda la demo",
   "d1d195f1e7": "Aggiungi a Chrome",
   "1bf14b2c6f": "Aggiungi a Firefox",
-  "e713dc70ca": "Aggiungi a Edge"
+  "e713dc70ca": "Aggiungi a Edge",
+  "8a411c2e4a": "Incolla uno screenshot di scacchi o un diagramma del libro e diventa una scacchiera da analizzare. Nel browser, gratis, open source, un clic per Kibitzo.",
+  "6b8dc32397": "Estensione Chrome gratis: screenshot di scacchi su Kibitzo, Lichess o in FEN",
+  "26cc8941e9": "Gratis per Chrome, Firefox ed Edge: un clic legge qualsiasi scacchiera o lista di mosse sullo schermo e la apre su Kibitzo. Open source, gira sul tuo dispositivo.",
+  "aff4bc18e4": "Qualsiasi scacchiera sul tuo schermo su Kibitzo o in FEN, con un clic"
 }

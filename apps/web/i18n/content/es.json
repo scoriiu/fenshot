@@ -2,7 +2,6 @@
   "2998580709": "\"Correcto\" significa que coinciden las 64 casillas. Un aviso significa que fenshot avisó al usuario de que la lectura podía estar mal y le ofreció el editor para corregirla. La columna roja, incorrecto sin aviso, es la que más importa.",
   "d17421b81d": "Imagen de ajedrez a FEN: captura o foto a tablero | fenshot",
   "50e3dfcaec": "fenshot: captura de pantalla de ajedrez a FEN, gratis y de código abierto",
-  "65c835a7d6": "Pega cualquier captura de ajedrez o diagrama de libro y se convierte en un tablero para analizar. Funciona en tu navegador, gratis y de código abierto, a un clic de Lichess.",
   "913456d40c": "Pega cualquier captura de ajedrez y se convierte en un tablero para analizar. Gratis, de código abierto, en tu navegador.",
   "0dcfc27e5d": "Conversor de capturas de pantalla de ajedrez a FEN. Lee posiciones de ajedrez en capturas, fotos y diagramas de libros, todo en el navegador, y las abre en un tablero de análisis jugable.",
   "0e986d7023": "¿Qué es un FEN?",
@@ -143,9 +142,6 @@
   "90db2946ed": "Sí. Los libros impresos y en PDF son uno de los usos principales: haz una captura del diagrama en tu lector de PDF, o fotografía o escanea la página impresa, pega la imagen y la posición se convierte en un tablero vivo. Leer un libro de gambitos con el móvil al lado deja de ser un ejercicio de memoria.",
   "b0b95a99de": "Convierte una imagen de ajedrez en un tablero real y jugable: capturas, fotos, diagramas de libros. Posición y motor gratis, en tu navegador, sin subir nada.",
   "8bbd0acc06": "Pega una captura de ajedrez y obtén el FEN al instante. Funciona con chess.com, Lichess, vídeos y diagramas de libros. Gratis, código abierto, sin subir la imagen.",
-  "7dd6003ff0": "Extensión de Chrome gratis: ajedrez a Lichess o FEN | fenshot",
-  "4ef251a5b6": "Gratis para Chrome, Firefox y Edge: un clic lee cualquier tablero o lista de jugadas en tu pantalla y lo abre en Lichess. Código abierto, funciona en tu equipo.",
-  "0772ee6d8c": "Cualquier tablero de ajedrez de tu pantalla a Lichess o FEN, con un clic",
   "4e3b8227d9": "fenshot es una extensión gratuita y de código abierto para Chrome, Firefox y Edge. ¿Ves una posición de ajedrez en cualquier sitio, en Lichess, chess.com, un vídeo de YouTube, un libro en PDF o un artículo de blog, y quieres analizarla? Haz clic en el icono de fenshot. La extensión captura la pestaña visible, lee el tablero con una red neuronal que se ejecuta dentro de tu navegador y te muestra la posición. Desde ahí puedes analizarla en Kibitzo, abrirla en Lichess o copiar el FEN para usarlo donde quieras.",
   "ff50590d0e": "Partidas completas de chessgames.com, Lichess y blogs, no solo posiciones",
   "4e24c27dd4": "fenshot lee la posición de una captura, un diagrama o una foto de ajedrez y te da un tablero vivo para analizar. Pega una captura de chess.com o Lichess, la foto de un diagrama de un libro de ajedrez o una posición que alguien publicó en Reddit o te envió por chat. Un clic después tienes la cadena FEN y un tablero en el que puedes mover las piezas de verdad, con el motor Stockfish gratis.",
@@ -272,5 +268,9 @@
   "6047204067": "Ver demo",
   "d1d195f1e7": "Añadir a Chrome",
   "1bf14b2c6f": "Añadir a Firefox",
-  "e713dc70ca": "Añadir a Edge"
+  "e713dc70ca": "Añadir a Edge",
+  "8a411c2e4a": "Pega cualquier captura de ajedrez o diagrama de libro y se convierte en un tablero para analizar. Funciona en tu navegador, gratis y de código abierto, a un clic de Kibitzo.",
+  "6b8dc32397": "Extensión de Chrome gratis: ajedrez a Kibitzo, Lichess o FEN | fenshot",
+  "26cc8941e9": "Gratis para Chrome, Firefox y Edge: un clic lee cualquier tablero o lista de jugadas en tu pantalla y lo abre en Kibitzo. Código abierto, funciona en tu equipo.",
+  "aff4bc18e4": "Cualquier tablero de ajedrez de tu pantalla a Kibitzo o FEN, con un clic"
 }

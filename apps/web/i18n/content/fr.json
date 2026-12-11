@@ -2,7 +2,6 @@
   "2998580709": "« Juste » signifie que les 64 cases correspondent toutes. Un avertissement signifie que fenshot a prévenu l'utilisateur que la lecture pouvait être fausse et lui a proposé l'éditeur pour la corriger. La colonne rouge, fausse sans avertissement, est celle qui compte le plus.",
   "d17421b81d": "Image d'échecs en FEN : capture ou photo en échiquier | fenshot",
   "50e3dfcaec": "fenshot : capture d'écran échecs en FEN, gratuit et open source",
-  "65c835a7d6": "Collez une capture d'écran d'échecs ou un diagramme de livre et obtenez un échiquier à analyser. Tout se passe dans votre navigateur, gratuit et open source, Lichess en un clic.",
   "913456d40c": "Collez une capture d'écran d'échecs, elle devient un échiquier à analyser. Gratuit, open source, dans votre navigateur.",
   "0dcfc27e5d": "Convertisseur de capture d'écran d'échecs en FEN. Lit les positions d'échecs sur les captures, photos et diagrammes de livre, entièrement dans le navigateur, et les ouvre sur un échiquier d'analyse jouable.",
   "0e986d7023": "Qu'est-ce que la FEN ?",
@@ -144,9 +143,6 @@
   "90db2946ed": "Oui. Les livres imprimés et les livres PDF sont l'un des usages principaux : faites une capture d'écran du diagramme dans votre lecteur PDF, ou photographiez ou scannez la page imprimée, collez l'image, et la position devient un échiquier vivant. Lire un livre sur les gambits avec un téléphone à côté n'est plus un exercice de mémoire.",
   "b0b95a99de": "Transformez une image d'échecs en vrai échiquier jouable : captures, photos, diagrammes de livre. Position et moteur gratuit, dans votre navigateur, sans envoi.",
   "8bbd0acc06": "Collez une capture d'écran d'échecs, obtenez la FEN aussitôt. Pour chess.com, Lichess, vidéos, diagrammes de livre. Gratuit, open source, l'image reste chez vous.",
-  "7dd6003ff0": "Extension Chrome gratuite : échiquier vers Lichess ou FEN | fenshot",
-  "4ef251a5b6": "Gratuit pour Chrome, Firefox et Edge : un clic lit n'importe quel échiquier ou liste de coups à l'écran et l'ouvre sur Lichess. Open source, tourne en local.",
-  "0772ee6d8c": "N'importe quel échiquier à l'écran vers Lichess ou FEN, en un clic",
   "4e3b8227d9": "fenshot est une extension de navigateur gratuite et open source pour Chrome, Firefox et Edge. Vous voyez une position d'échecs quelque part, sur Lichess, chess.com, dans une vidéo YouTube, un livre PDF ou un article de blog, et vous voulez l'analyser ? Cliquez sur l'icône fenshot. L'extension capture l'onglet visible, lit l'échiquier grâce à un réseau de neurones qui tourne dans votre navigateur, et vous affiche la position. Vous pouvez ensuite l'analyser sur Kibitzo, l'ouvrir sur Lichess ou copier la FEN pour l'utiliser où vous voulez.",
   "ff50590d0e": "Des parties entières depuis chessgames.com, Lichess et les blogs, pas seulement des positions",
   "4e24c27dd4": "fenshot lit la position sur une capture d'écran, un diagramme ou une photo d'échecs et vous donne un échiquier vivant, prêt à analyser. Collez une capture d'écran de chess.com ou de Lichess, la photo d'un diagramme de livre d'échecs, ou une position publiée sur Reddit ou reçue dans une conversation. Un clic plus tard, vous avez la FEN et un échiquier sur lequel vous pouvez vraiment déplacer les pièces, avec un moteur Stockfish gratuit.",
@@ -272,5 +268,9 @@
   "6047204067": "Voir la démo",
   "d1d195f1e7": "Ajouter à Chrome",
   "1bf14b2c6f": "Ajouter à Firefox",
-  "e713dc70ca": "Ajouter à Edge"
+  "e713dc70ca": "Ajouter à Edge",
+  "8a411c2e4a": "Collez une capture d'écran d'échecs ou un diagramme de livre et obtenez un échiquier à analyser. Tout se passe dans votre navigateur, gratuit et open source, Kibitzo en un clic.",
+  "6b8dc32397": "Extension Chrome gratuite : échiquier vers Kibitzo, Lichess ou FEN | fenshot",
+  "26cc8941e9": "Gratuit pour Chrome, Firefox et Edge : un clic lit n'importe quel échiquier ou liste de coups à l'écran et l'ouvre sur Kibitzo. Open source, tourne en local.",
+  "aff4bc18e4": "N'importe quel échiquier à l'écran vers Kibitzo ou FEN, en un clic"
 }

@@ -2,7 +2,6 @@
   "2998580709": "\"Goed\" betekent dat alle 64 velden kloppen. Een waarschuwing betekent dat fenshot de gebruiker liet weten dat de herkenning fout kan zijn en de editor aanbood om het te verbeteren. De rode kolom, fout zonder waarschuwing, is de belangrijkste.",
   "d17421b81d": "Schaakafbeelding naar FEN: screenshot of foto naar bord | fenshot",
   "50e3dfcaec": "fenshot: schaak screenshot naar FEN, gratis en open source",
-  "65c835a7d6": "Plak een schaakscreenshot of boekdiagram en je hebt een analyseerbaar bord. Draait volledig in je browser, gratis en open source, met één klik naar Lichess.",
   "913456d40c": "Plak een schaakscreenshot en je hebt een analyseerbaar bord. Gratis, open source, in je browser.",
   "0dcfc27e5d": "Schaak screenshot naar FEN converter. Leest schaakstellingen uit screenshots, foto's en boekdiagrammen, volledig in de browser, en opent ze op een speelbaar analysebord.",
   "0e986d7023": "Wat is een FEN?",
@@ -143,9 +142,6 @@
   "90db2946ed": "Ja. Gedrukte boeken en PDF-boeken zijn een van de belangrijkste toepassingen: maak een screenshot van het diagram in je PDF-lezer, of fotografeer of scan de gedrukte pagina, plak de afbeelding, en de stelling wordt een live bord. Een gambietboek lezen met je telefoon ernaast is geen geheugenoefening meer.",
   "b0b95a99de": "Zet een schaakafbeelding om in een echt, speelbaar bord: screenshots, foto's, boekdiagrammen. De stelling plus een gratis engine in je browser, zonder upload.",
   "8bbd0acc06": "Plak een schaakscreenshot, krijg direct de FEN. Voor chess.com, Lichess, video's en boekdiagrammen. Gratis, open source, de afbeelding blijft in je browser.",
-  "7dd6003ff0": "Gratis Chrome-extensie: schaakbord naar Lichess of FEN | fenshot",
-  "4ef251a5b6": "Gratis voor Chrome, Firefox en Edge: één klik leest elk schaakbord of elke zettenlijst op je scherm en opent die op Lichess. Open source, draait op je apparaat.",
-  "0772ee6d8c": "Elk schaakbord op je scherm naar Lichess of FEN, in één klik",
   "4e3b8227d9": "fenshot is een gratis, open-source browserextensie voor Chrome, Firefox en Edge. Zie je ergens een schaakstelling, op Lichess, chess.com, in een YouTube-video, een boek-PDF of een blogpost, en wil je die analyseren? Klik op het fenshot-icoon. De extensie legt het zichtbare tabblad vast, leest het bord met een neuraal netwerk dat in je browser draait en toont je de stelling. Daarna kun je hem analyseren op Kibitzo, openen op Lichess of de FEN kopiëren om overal te gebruiken.",
   "ff50590d0e": "Hele partijen van chessgames.com, Lichess en blogs, niet alleen stellingen",
   "4e24c27dd4": "fenshot leest de stelling uit een schaakscreenshot, diagram of foto en geeft je een live bord om te analyseren. Plak een screenshot van chess.com of Lichess, een foto van een diagram uit een schaakboek, of een stelling die iemand op Reddit plaatste of je in een chat stuurde. Eén klik later heb je de FEN en een bord waarop je echt stukken kunt verzetten, met een gratis Stockfish-engine.",
@@ -272,5 +268,9 @@
   "6047204067": "Demo afspelen",
   "d1d195f1e7": "Toevoegen aan Chrome",
   "1bf14b2c6f": "Toevoegen aan Firefox",
-  "e713dc70ca": "Toevoegen aan Edge"
+  "e713dc70ca": "Toevoegen aan Edge",
+  "8a411c2e4a": "Plak een schaakscreenshot of boekdiagram en je hebt een analyseerbaar bord. Draait volledig in je browser, gratis en open source, met één klik naar Kibitzo.",
+  "6b8dc32397": "Gratis Chrome-extensie: schaakbord naar Kibitzo, Lichess of FEN | fenshot",
+  "26cc8941e9": "Gratis voor Chrome, Firefox en Edge: één klik leest elk schaakbord of elke zettenlijst op je scherm en opent die op Kibitzo. Open source, draait op je apparaat.",
+  "aff4bc18e4": "Elk schaakbord op je scherm naar Kibitzo of FEN, in één klik"
 }

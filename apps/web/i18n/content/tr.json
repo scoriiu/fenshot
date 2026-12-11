@@ -2,7 +2,6 @@
   "2998580709": "\"Doğru\", 64 karenin hepsinin eşleştiği anlamına gelir. Uyarı, fenshot'ın kullanıcıya okumanın yanlış olabileceğini söyleyip düzeltmesi için editörü önerdiği anlamına gelir. En önemli sütun kırmızı olanıdır: uyarısız yanlışlar.",
   "d17421b81d": "Satranç Görselini FEN'e Çevir: Fotoğraftan Oynanabilir Tahta",
   "50e3dfcaec": "fenshot: satranç ekran görüntüsünden FEN, ücretsiz ve açık kaynak",
-  "65c835a7d6": "Satranç ekran görüntüsünü ya da kitap diyagramını yapıştırın, analiz edilebilir tahtaya dönüşsün. Tamamen tarayıcıda, ücretsiz, açık kaynak, tek tıkla Lichess.",
   "913456d40c": "Satranç ekran görüntüsünü yapıştırın, analiz edilebilir bir tahtaya dönüşsün. Ücretsiz, açık kaynak, tarayıcınızda.",
   "0dcfc27e5d": "Satranç ekran görüntüsünü FEN'e çeviren araç. Ekran görüntülerinden, fotoğraflardan ve kitap diyagramlarından pozisyonu tamamen tarayıcıda okur ve oynanabilir bir analiz tahtasında açar.",
   "0e986d7023": "FEN nedir?",
@@ -144,9 +143,6 @@
   "90db2946ed": "Evet. Basılı kitaplar ve PDF kitaplar başlıca kullanım alanlarından biridir: PDF okuyucunuzda diyagramın ekran görüntüsünü alın ya da basılı sayfanın fotoğrafını çekin veya tarayın, görseli yapıştırın; pozisyon canlı bir tahtaya dönüşür. Yanında telefonla bir gambit kitabı okumak artık hafıza egzersizi olmaktan çıkar.",
   "b0b95a99de": "Satranç görselini gerçek, oynanabilir bir tahtaya çevirin: ekran görüntüsü, fotoğraf, kitap diyagramı. Pozisyon ve ücretsiz motor tarayıcıda, yükleme yok.",
   "8bbd0acc06": "Satranç ekran görüntüsünü yapıştırın, FEN'i anında alın. chess.com, Lichess, videolar ve kitap diyagramlarıyla çalışır. Ücretsiz, açık kaynak, görsel tarayıcıda kalır.",
-  "7dd6003ff0": "Ücretsiz Chrome eklentisi: satranç ekran görüntüsünden Lichess ve FEN",
-  "4ef251a5b6": "Chrome, Firefox ve Edge için ücretsiz: tek tık, ekrandaki her satranç tahtasını veya hamle listesini okur ve Lichess'te açar. Açık kaynak, cihazınızda çalışır.",
-  "0772ee6d8c": "Ekranınızdaki her satranç tahtası tek tıkla Lichess'te veya FEN olarak",
   "4e3b8227d9": "fenshot; Chrome, Firefox ve Edge için ücretsiz ve açık kaynaklı bir tarayıcı eklentisidir. Lichess'te, chess.com'da, bir YouTube videosunda, PDF bir kitapta ya da bir blog yazısında bir satranç pozisyonu gördünüz ve analiz etmek mi istiyorsunuz? fenshot simgesine tıklayın. Eklenti görünen sekmeyi yakalar, tahtayı tarayıcınızın içinde çalışan bir sinir ağıyla okur ve size pozisyonu gösterir. Oradan Kibitzo'da analiz edebilir, Lichess'te açabilir ya da FEN'i kopyalayıp istediğiniz yerde kullanabilirsiniz.",
   "ff50590d0e": "Sadece pozisyonlar değil: chessgames.com, Lichess ve bloglardan oyunların tamamı",
   "4e24c27dd4": "fenshot, bir satranç ekran görüntüsündeki, diyagramındaki veya fotoğrafındaki pozisyonu okur ve size canlı, analiz edilebilir bir tahta verir. chess.com ya da Lichess ekran görüntüsünü, bir satranç kitabı diyagramının fotoğrafını ya da Reddit'te paylaşılan veya sohbette gönderilen bir pozisyonu yapıştırın. Bir tık sonra elinizde FEN dizisi ve taşları gerçekten oynatabildiğiniz, ücretsiz Stockfish motorlu bir tahta olur.",
@@ -272,5 +268,9 @@
   "6047204067": "Demoyu oynat",
   "d1d195f1e7": "Chrome için ekle",
   "1bf14b2c6f": "Firefox için ekle",
-  "e713dc70ca": "Edge için ekle"
+  "e713dc70ca": "Edge için ekle",
+  "8a411c2e4a": "Satranç ekran görüntüsünü ya da kitap diyagramını yapıştırın, analiz edilebilir tahtaya dönüşsün. Tamamen tarayıcıda, ücretsiz, açık kaynak, tek tıkla Kibitzo.",
+  "6b8dc32397": "Ücretsiz Chrome eklentisi: satranç ekran görüntüsünden Kibitzo, Lichess ve FEN",
+  "26cc8941e9": "Chrome, Firefox ve Edge için ücretsiz: tek tık, ekrandaki her satranç tahtasını veya hamle listesini okur ve Kibitzo'da açar. Açık kaynak, cihazınızda çalışır.",
+  "aff4bc18e4": "Ekranınızdaki her satranç tahtası tek tıkla Kibitzo'da veya FEN olarak"
 }

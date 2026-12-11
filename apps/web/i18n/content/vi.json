@@ -2,7 +2,6 @@
   "2998580709": "“Đúng” nghĩa là cả 64 ô đều khớp. Có cảnh báo nghĩa là fenshot đã báo cho người dùng rằng kết quả có thể sai và mở trình chỉnh sửa để sửa. Cột màu đỏ, sai mà không có cảnh báo, là cột quan trọng nhất.",
   "d17421b81d": "Chuyển ảnh cờ vua sang FEN: từ ảnh chụp thành bàn cờ | fenshot",
   "50e3dfcaec": "fenshot: ảnh chụp màn hình cờ vua sang FEN, miễn phí, mã nguồn mở",
-  "65c835a7d6": "Dán ảnh chụp màn hình cờ vua hoặc sơ đồ trong sách, bạn có ngay bàn cờ để phân tích. Chạy hoàn toàn trong trình duyệt, miễn phí, mã nguồn mở, một cú nhấp sang Lichess.",
   "913456d40c": "Dán ảnh chụp màn hình cờ vua, bạn có ngay bàn cờ để phân tích. Miễn phí, mã nguồn mở, chạy trong trình duyệt.",
   "0dcfc27e5d": "Công cụ chuyển ảnh chụp màn hình cờ vua sang FEN. Nhận diện thế cờ từ ảnh chụp màn hình, ảnh chụp và sơ đồ sách ngay trong trình duyệt, rồi mở trên bàn cờ phân tích chơi được.",
   "0e986d7023": "FEN là gì?",
@@ -143,9 +142,6 @@
   "90db2946ed": "Có. Sách in và sách PDF là một trong những công dụng chính: chụp màn hình sơ đồ trong trình đọc PDF, hoặc chụp ảnh hay quét trang sách in, dán ảnh vào, và thế cờ trở thành bàn cờ sống. Đọc sách về gambit với điện thoại bên cạnh không còn là bài tập trí nhớ.",
   "b0b95a99de": "Biến ảnh cờ vua thành bàn cờ thật, chơi được: ảnh chụp màn hình, ảnh chụp, sơ đồ sách. Có thế cờ và engine miễn phí ngay trong trình duyệt, không tải lên.",
   "8bbd0acc06": "Dán ảnh chụp màn hình cờ vua, có ngay FEN. Dùng được với chess.com, Lichess, video và sơ đồ sách. Miễn phí, mã nguồn mở, ảnh không rời trình duyệt.",
-  "7dd6003ff0": "Tiện ích Chrome miễn phí: bàn cờ sang Lichess hoặc FEN | fenshot",
-  "4ef251a5b6": "Miễn phí cho Chrome, Firefox và Edge: một cú nhấp đọc mọi bàn cờ hay danh sách nước đi trên màn hình và mở trên Lichess. Mã nguồn mở, chạy trên máy bạn.",
-  "0772ee6d8c": "Mọi bàn cờ trên màn hình sang Lichess hoặc FEN, chỉ một cú nhấp",
   "4e3b8227d9": "fenshot là tiện ích trình duyệt miễn phí, mã nguồn mở cho Chrome, Firefox và Edge. Bắt gặp một thế cờ ở đâu đó, trên Lichess, chess.com, trong video YouTube, sách PDF hay bài blog, và muốn phân tích nó? Nhấn vào biểu tượng fenshot. Tiện ích chụp lại tab đang hiển thị, đọc bàn cờ bằng một mạng nơ-ron chạy ngay trong trình duyệt và hiển thị thế cờ cho bạn. Từ đó bạn có thể phân tích trên Kibitzo, mở trên Lichess, hoặc sao chép FEN để dùng ở bất cứ đâu.",
   "ff50590d0e": "Cả ván đấu từ chessgames.com, Lichess và blog, không chỉ thế cờ",
   "4e24c27dd4": "fenshot đọc thế cờ từ ảnh chụp màn hình, sơ đồ hoặc ảnh chụp cờ vua và trả về một bàn cờ sống để phân tích. Dán ảnh chụp màn hình từ chess.com hay Lichess, ảnh chụp sơ đồ trong sách cờ, hoặc một thế cờ ai đó đăng trên Reddit hay gửi cho bạn qua tin nhắn. Chỉ một cú nhấp, bạn có chuỗi FEN và một bàn cờ thật sự đi quân được, kèm engine Stockfish miễn phí.",
@@ -272,5 +268,9 @@
   "6047204067": "Xem demo",
   "d1d195f1e7": "Thêm vào Chrome",
   "1bf14b2c6f": "Thêm vào Firefox",
-  "e713dc70ca": "Thêm vào Edge"
+  "e713dc70ca": "Thêm vào Edge",
+  "8a411c2e4a": "Dán ảnh chụp màn hình cờ vua hoặc sơ đồ trong sách, bạn có ngay bàn cờ để phân tích. Chạy hoàn toàn trong trình duyệt, miễn phí, mã nguồn mở, một cú nhấp sang Kibitzo.",
+  "6b8dc32397": "Tiện ích Chrome miễn phí: bàn cờ sang Kibitzo, Lichess hoặc FEN | fenshot",
+  "26cc8941e9": "Miễn phí cho Chrome, Firefox và Edge: một cú nhấp đọc mọi bàn cờ hay danh sách nước đi trên màn hình và mở trên Kibitzo. Mã nguồn mở, chạy trên máy bạn.",
+  "aff4bc18e4": "Mọi bàn cờ trên màn hình sang Kibitzo hoặc FEN, chỉ một cú nhấp"
 }

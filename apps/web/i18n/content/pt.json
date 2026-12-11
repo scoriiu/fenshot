@@ -2,7 +2,6 @@
   "2998580709": "\"Certo\" significa que as 64 casas batem. Um aviso significa que o fenshot avisou o usuário de que a leitura podia estar errada e ofereceu o editor para corrigir. A coluna vermelha, errado sem aviso, é a que mais importa.",
   "d17421b81d": "Imagem de xadrez para FEN: print ou foto vira tabuleiro | fenshot",
   "50e3dfcaec": "fenshot: print de xadrez para FEN, grátis e de código aberto",
-  "65c835a7d6": "Cole qualquer print de xadrez ou diagrama de livro e ele vira um tabuleiro para analisar. Roda no seu navegador, grátis e de código aberto, a um clique do Lichess.",
   "913456d40c": "Cole qualquer print de xadrez e ele vira um tabuleiro para analisar. Grátis, de código aberto, no seu navegador.",
   "0dcfc27e5d": "Conversor de print de xadrez para FEN. Lê posições de prints, fotos e diagramas de livro, tudo no navegador, e abre num tabuleiro de análise jogável.",
   "0e986d7023": "O que é FEN?",
@@ -143,9 +142,6 @@
   "90db2946ed": "Sim. Livros impressos e livros em PDF são um dos principais usos: tire um print do diagrama no seu leitor de PDF, ou fotografe ou escaneie a página impressa, cole a imagem, e a posição vira um tabuleiro vivo. Estudar um livro de gambitos com o celular do lado deixa de ser um exercício de memória.",
   "b0b95a99de": "Transforme uma imagem de xadrez num tabuleiro de verdade, jogável: prints, fotos, diagramas de livro. Posição e engine grátis, no navegador, sem upload.",
   "8bbd0acc06": "Cole um print de xadrez e pegue o FEN na hora. Funciona com chess.com, Lichess, vídeos e diagramas de livro. Grátis, de código aberto, a imagem fica no navegador.",
-  "7dd6003ff0": "Extensão grátis para Chrome: print de xadrez para Lichess ou FEN",
-  "4ef251a5b6": "Grátis para Chrome, Firefox e Edge: um clique lê qualquer tabuleiro ou lista de lances na sua tela e abre no Lichess. Código aberto, roda no seu dispositivo.",
-  "0772ee6d8c": "Qualquer tabuleiro na sua tela para o Lichess ou FEN, com um clique",
   "4e3b8227d9": "O fenshot é uma extensão para navegador grátis e de código aberto para Chrome, Firefox e Edge. Viu uma posição de xadrez em algum lugar, no Lichess, no chess.com, num vídeo do YouTube, num livro em PDF ou num post de blog, e quer analisá-la? Clique no ícone do fenshot. A extensão captura a aba visível, lê o tabuleiro com uma rede neural que roda dentro do seu navegador e mostra a posição. A partir daí você pode analisá-la no Kibitzo, abri-la no Lichess ou copiar o FEN para usar onde quiser.",
   "ff50590d0e": "Partidas inteiras do chessgames.com, do Lichess e de blogs, não só posições",
   "4e24c27dd4": "O fenshot lê a posição de uma captura de tela, um diagrama ou uma foto de xadrez e te entrega um tabuleiro vivo, pronto para analisar. Cole um print do chess.com ou do Lichess, uma foto de um diagrama de livro ou uma posição que alguém postou no Reddit ou te mandou no chat. Um clique depois você tem o FEN e um tabuleiro onde dá para mover as peças de verdade, com uma engine Stockfish grátis.",
@@ -272,5 +268,9 @@
   "6047204067": "Ver demo",
   "d1d195f1e7": "Adicionar ao Chrome",
   "1bf14b2c6f": "Adicionar ao Firefox",
-  "e713dc70ca": "Adicionar ao Edge"
+  "e713dc70ca": "Adicionar ao Edge",
+  "8a411c2e4a": "Cole qualquer print de xadrez ou diagrama de livro e ele vira um tabuleiro para analisar. Roda no seu navegador, grátis e de código aberto, a um clique do Kibitzo.",
+  "6b8dc32397": "Extensão grátis para Chrome: print de xadrez para Kibitzo, Lichess ou FEN",
+  "26cc8941e9": "Grátis para Chrome, Firefox e Edge: um clique lê qualquer tabuleiro ou lista de lances na sua tela e abre no Kibitzo. Código aberto, roda no seu dispositivo.",
+  "aff4bc18e4": "Qualquer tabuleiro na sua tela para o Kibitzo ou FEN, com um clique"
 }
