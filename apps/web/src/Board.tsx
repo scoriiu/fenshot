@@ -1,5 +1,5 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
-import type { Board as LightsquareBoard, PieceCode } from "@kibitzo/lightsquare";
+import type { Board as LightsquareBoard, Module, ModuleHooks, PieceCode } from "@kibitzo/lightsquare";
 import { editor, type Editor, type EditorTool } from "@kibitzo/lightsquare/editor";
 import { Lightsquare } from "@kibitzo/lightsquare/react";
 import "@kibitzo/lightsquare/lightsquare.css";
@@ -42,6 +42,56 @@ function pieceCursors(into: Partial<Record<Tool, string>>): void {
   }
 }
 
+/** How long a finger rests on a piece before moving for the gesture to be a drag rather than a scroll. */
+const HOLD_MS = 140;
+
+/**
+ * On a touch screen the page scrolls over the board (founder 2026-12-11: "when scrolling on top of the board it
+ * moves pieces"). The board lets the browser pan up and down (`touch-action: pan-y`, in app.css) and this decides,
+ * per touch, who has it:
+ *   - the eraser or a piece in hand, or a piece already selected (the next tap is a move): the board, always;
+ *   - a press on a piece held still for HOLD_MS, then moved: the board (a drag);
+ *   - anything quicker: the page scrolls, and the piece the press selected is let go.
+ * A sideways drag needs no wait: the page does not scroll sideways.
+ */
+function scrollGuard(wrap: HTMLElement, tool: () => Tool, unselect: () => void): Module<ModuleHooks> {
+  return (surface) => {
+    let touch: { id: number; at: number; wasSelected: boolean; decided: boolean; drag: boolean } | null = null;
+    const down = (e: PointerEvent) => {
+      touch = e.pointerType === "touch" && e.isPrimary ? { id: e.pointerId, at: e.timeStamp, wasSelected: surface.selected() !== null, decided: false, drag: false } : null;
+    };
+    const start = (e: TouchEvent) => {
+      if (touch && (tool() !== "move" || touch.wasSelected) && e.cancelable) e.preventDefault();
+    };
+    const move = (e: TouchEvent) => {
+      if (!touch) return;
+      if (!touch.decided) {
+        touch.decided = true;
+        touch.drag = e.timeStamp - touch.at >= HOLD_MS && surface.selected() !== null;
+      }
+      // Every move of a drag, not only the first: the browser would take the next one for a scroll.
+      if (touch.drag && e.cancelable) e.preventDefault();
+    };
+    const cancel = (e: PointerEvent) => {
+      if (!touch || e.pointerId !== touch.id) return;
+      if (!touch.wasSelected) unselect();
+      touch = null;
+    };
+    wrap.addEventListener("pointerdown", down, true);
+    wrap.addEventListener("touchstart", start, { passive: false });
+    wrap.addEventListener("touchmove", move, { passive: false });
+    wrap.addEventListener("pointercancel", cancel, true);
+    return {
+      destroy() {
+        wrap.removeEventListener("pointerdown", down, true);
+        wrap.removeEventListener("touchstart", start);
+        wrap.removeEventListener("touchmove", move);
+        wrap.removeEventListener("pointercancel", cancel, true);
+      },
+    };
+  };
+}
+
 /**
  * The board of the result screen, and an editor at once: with the hand the
  * pieces move freely, the eraser and a piece in hand work on the squares
@@ -53,6 +103,7 @@ export const Board = forwardRef<BoardHandle, { placement: string; flipped: boole
   ref,
 ) {
   const board = useRef<LightsquareBoard>(null);
+  const wrap = useRef<HTMLDivElement>(null);
   const edit = useRef<Editor | null>(null);
   const latest = useRef({ onEdit, tool });
   latest.current = { onEdit, tool };
@@ -73,7 +124,9 @@ export const Board = forwardRef<BoardHandle, { placement: string; flipped: boole
       }),
     );
     edit.current = made;
+    const guard = wrap.current ? b.use(scrollGuard(wrap.current, () => latest.current.tool, () => b.select(null))) : null;
     return () => {
+      guard?.destroy?.();
       made.destroy?.();
       edit.current = null;
     };
@@ -85,7 +138,11 @@ export const Board = forwardRef<BoardHandle, { placement: string; flipped: boole
 
   useImperativeHandle(ref, () => ({ carry: (piece, event) => edit.current?.drag(piece, event) }), []);
 
-  return <Lightsquare ref={board} className="board-host" position={placement} orientation={flipped ? "black" : "white"} movable="both" />;
+  return (
+    <div ref={wrap} className="board-touch">
+      <Lightsquare ref={board} className="board-host" position={placement} orientation={flipped ? "black" : "white"} movable="both" />
+    </div>
+  );
 });
 
 const HAND = (

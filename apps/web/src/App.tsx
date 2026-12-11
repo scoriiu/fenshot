@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Chess } from "chess.js";
 import {
   createRecognizer,
@@ -82,6 +82,9 @@ export default function App({ lang }: { lang: string }) {
   const [copied, setCopied] = useState(false);
   const [tool, setTool] = useState<Tool>("move");
   const boardRef = useRef<BoardHandle>(null);
+  /** On a phone the picture and the board are two slides: the board first, the picture one swipe away. */
+  const trackRef = useRef<HTMLDivElement>(null);
+  const boardSlideRef = useRef<HTMLElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
   /** Which film the panel beside the scanner shows: the book reader while it is new, then the extension. */
@@ -241,6 +244,18 @@ export default function App({ lang }: { lang: string }) {
 
   const lichessFen = fen?.replaceAll(" ", "_");
 
+  const imageUrl = result?.imageUrl;
+  useLayoutEffect(() => {
+    const track = trackRef.current, slide = boardSlideRef.current;
+    if (track && slide && imageUrl) track.scrollLeft = slide.offsetLeft - track.offsetLeft;
+  }, [imageUrl]);
+  const slideTo = (to: "picture" | "board") => {
+    const track = trackRef.current, slide = boardSlideRef.current;
+    if (!track || !slide) return;
+    if (to === "picture") count("see-picture");
+    track.scrollTo({ left: to === "picture" ? 0 : slide.offsetLeft - track.offsetLeft, behavior: "smooth" });
+  };
+
   return (
     <div className="page">
 
@@ -263,7 +278,7 @@ export default function App({ lang }: { lang: string }) {
 
       {result && fen && (
         <main className="result">
-          <div className={`media-row ${result.imageUrl ? "" : "media-solo"}`}>
+          <div ref={trackRef} className={`media-row ${result.imageUrl ? "" : "media-solo"}`}>
             {result.imageUrl && (
               <>
                 {/* The picture as on the home page: taped on a sheet of paper, the board in it circled in red pencil,
@@ -275,13 +290,17 @@ export default function App({ lang }: { lang: string }) {
                     <svg className="shot-ring" viewBox="0 0 306 296" preserveAspectRatio="none" aria-hidden><path className="ink red" d="M40 22 C 120 2, 250 6, 286 60 C 312 120, 300 230, 250 268 C 180 300, 60 292, 24 240 C -6 180, 2 70, 44 20 C 60 8, 96 6, 120 10" /></svg>
                   </div>
                   <figcaption className="hand">{t("yourScreenshot")}</figcaption>
+                  <button type="button" className="slide-chip to-board" onClick={() => slideTo("board")} aria-label={t("yourPosition")}>
+                    <span className="slide-chip-board" aria-hidden />
+                    <svg viewBox="0 0 24 24" aria-hidden><path d="M9 6l6 6-6 6" /></svg>
+                  </button>
                 </figure>
                 <div className="transform-arrow" aria-hidden>
                   <svg viewBox="0 0 64 40"><path className="ink pencil" d="M4 26 C 18 8, 40 6, 56 18" /><path className="ink pencil" d="M45 11 L 57 19 L 44 25" /></svg>
                 </div>
               </>
             )}
-            <figure className="shot-card board-card">
+            <figure ref={boardSlideRef} className="shot-card board-card">
               {/* The side at the top of the board has its pieces above it, the other below, as on Lichess. */}
               <SpareRow pieces={result.flipped ? WHITE : BLACK} tool={tool} labels={spareLabels(result.flipped ? "white" : "black")} onPick={setTool} onCarry={carry} />
               <div className="shot-frame board-frame">
@@ -290,7 +309,15 @@ export default function App({ lang }: { lang: string }) {
                 </div>
               </div>
               <SpareRow pieces={result.flipped ? BLACK : WHITE} tool={tool} labels={spareLabels(result.flipped ? "black" : "white")} onPick={setTool} onCarry={carry} />
-              <figcaption>{result.scan ? t("whatFenshotRead", { pct: Math.round(result.scan.meanConfidence * 100) }) : t("yourPosition")}</figcaption>
+              <figcaption>
+                {result.imageUrl && (
+                  <button type="button" className="slide-chip to-picture" onClick={() => slideTo("picture")} aria-label={t("yourScreenshot")}>
+                    <svg viewBox="0 0 24 24" aria-hidden><path d="M15 6l-6 6 6 6" /></svg>
+                    <img src={result.imageUrl} alt="" />
+                  </button>
+                )}
+                <span>{result.scan ? t("whatFenshotRead", { pct: Math.round(result.scan.meanConfidence * 100) }) : t("yourPosition")}</span>
+              </figcaption>
             </figure>
           </div>
           <div className="result-panel">

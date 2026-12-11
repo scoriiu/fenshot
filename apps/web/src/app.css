@@ -784,35 +784,122 @@ body:has(.ls-layer > .ls-piece.ls-dragging) .spare {
   }
 }
 
-/* A phone: the board must be large enough to edit with a finger, so it
-   takes the full width, and the screenshot sits small above it. */
+.slide-chip {
+  display: none;
+}
+
+/* A phone (founder 2026-12-11: "the top part the recognized board, swipe to see the image"): the board fills the
+   screen's width, the picture is one slide to its left, reached by a swipe beside the board or by the chip under it
+   (an arrow and the picture, small). The page scrolls over the board (Board.tsx, scrollGuard): the board lets it
+   pan up and down only, so a sideways swipe on the board stays a move of a piece and never turns the slides. */
 @media (max-width: 700px) {
-  .media-row {
-    grid-template-columns: 1fr;
-    gap: 6px;
-    justify-items: center;
+  .media-row:not(.media-solo) {
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    direction: ltr;
+    margin: 0 -18px;
   }
-  .transform-arrow,
-  [dir="rtl"] .transform-arrow {
-    transform: rotate(90deg);
-    height: 28px;
+  .media-row:not(.media-solo)::-webkit-scrollbar {
+    display: none;
   }
-  .transform-arrow svg {
-    width: 26px;
-    height: 26px;
+  .media-row:not(.media-solo) > .shot-card {
+    flex: 0 0 100%;
+    max-width: none;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+    margin: 0;
+  }
+  [dir="rtl"] .media-row > .shot-card {
+    direction: rtl;
+  }
+  .media-row:not(.media-solo) > .board-card {
+    padding: 8px 18px;
+  }
+  .transform-arrow {
+    display: none;
+  }
+  /* The picture's slide: the paper, large, in the middle of the board's height. */
+  .media-row:not(.media-solo) > .shot-paper {
+    align-self: center;
+    flex-basis: calc(100% - 56px);
+    margin: 0 28px;
+    padding: 12px 12px 8px;
   }
   .shot-card {
     padding: 8px;
   }
-  /* The screenshot, small. (Not the board's card, which comes first when there is no picture.) */
-  .media-row > .shot-card:not(.board-card) {
-    max-width: 150px;
-  }
-  .media-row > .shot-card:not(.board-card) figcaption {
-    display: none;
-  }
   .board-card {
     max-width: none;
+  }
+  .board-card figcaption {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 44px;
+  }
+  .slide-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 44px;
+    padding: 0 8px 0 4px;
+    border: 1.6px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+    color: var(--text);
+    cursor: pointer;
+  }
+  .slide-chip svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .slide-chip img {
+    width: 34px;
+    height: 34px;
+    object-fit: cover;
+    border-radius: 4px;
+  }
+  /* The chip on the left, the caption in the middle of the card all the same. */
+  .board-card figcaption > span {
+    flex: 1;
+  }
+  .board-card figcaption:has(.to-picture)::after {
+    content: "";
+    width: 70px;
+    flex-shrink: 0;
+  }
+  /* Back to the board, on the paper's corner. */
+  .shot-paper .to-board {
+    position: absolute;
+    right: -6px;
+    bottom: -10px;
+    z-index: 3;
+    padding: 0 4px 0 8px;
+    box-shadow: 0 6px 16px -6px var(--shadow);
+  }
+  .slide-chip-board {
+    width: 26px;
+    height: 26px;
+    border-radius: 3px;
+    background: conic-gradient(var(--ink) 25%, transparent 0 50%, var(--ink) 0 75%, transparent 0) 0 0 / 50% 50%;
+    border: 1.5px solid var(--ink);
+  }
+}
+
+/* The page may scroll over the board, up and down; Board.tsx decides per touch whether a finger moves a piece. */
+@media (pointer: coarse) {
+  .board-touch .board-host .ls-board.ls-interactive {
+    touch-action: pan-y;
   }
 }
 
