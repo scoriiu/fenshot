@@ -1,29 +1,5 @@
-@import "./fonts.css";
-
-/* fenshot's look (fenshot.com, founder 2026-12-11): the club's blackboard, chalk-coloured writing, red chalk for what
-   matters, a chess book's serif, notes in a hand. The colours are those of the site's dark look. */
 :root {
   color-scheme: dark;
-  --bg: #1b2320;
-  --card: #222c28;
-  --card2: #26312c;
-  --border: #3b4a43;
-  --text: #ddd8c8;
-  --ink: #ece6d6;
-  --muted: #a3a895;
-  --faint: #7f8676;
-  --accent: #ef9d86;
-  --accent-soft: rgba(239, 157, 134, 0.14);
-  --leaf: #a6d3b8;
-  --leaf-soft: rgba(166, 211, 184, 0.16);
-  --rose: #ef9d86;
-  --sheet: #f4eedf;
-  --on-sheet: #27211a;
-  --sq-light: #eedfc0;
-  --sq-dark: #b6976a;
-  --serif: "Literata Variable", "Iowan Old Style", Georgia, serif;
-  --hand: "Caveat", "Bradley Hand", cursive;
-  --type: "Courier Prime", "Courier New", monospace;
 }
 
 * {
@@ -34,11 +10,9 @@
 
 body {
   width: 340px;
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--serif);
-  font-optical-sizing: auto;
-  line-height: 1.2;
+  background: #0c1117;
+  color: #cbd5e1;
+  font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   font-size: 14px;
 }
 
@@ -58,28 +32,28 @@ body.wide {
 }
 
 .brand .name {
-  color: var(--accent);
+  color: #fbbf24;
   font-weight: 700;
   letter-spacing: 0.02em;
 }
 
 .brand .tag {
-  color: var(--faint);
+  color: #64748b;
   font-size: 11px;
 }
 
 .state {
   padding: 28px 8px;
   text-align: center;
-  color: var(--muted);
+  color: #94a3b8;
 }
 
 .state .spinner {
   width: 26px;
   height: 26px;
   margin: 0 auto 10px;
-  border: 3px solid var(--accent-soft);
-  border-top-color: var(--accent);
+  border: 3px solid rgba(251, 191, 36, 0.2);
+  border-top-color: #fbbf24;
   border-radius: 50%;
   animation: spin 0.9s linear infinite;
 }
@@ -93,7 +67,7 @@ body.wide {
 .state .hint {
   margin-top: 6px;
   font-size: 12px;
-  color: var(--faint);
+  color: #64748b;
 }
 
 .board {
@@ -106,9 +80,9 @@ body.wide {
   direction: ltr;
   width: 100%;
   aspect-ratio: 1;
-  border-radius: 2px;
+  border-radius: 8px;
   overflow: hidden;
-  border: 1px solid var(--ink);
+  border: 1px solid rgba(51, 65, 85, 0.8);
 }
 
 .sq {
@@ -120,13 +94,13 @@ body.wide {
 }
 
 .sq.light {
-  background: var(--sq-light);
-  --coord: var(--sq-dark);
+  background: #f0d9b5;
+  --coord: #b58863;
 }
 
 .sq.dark {
-  background: var(--sq-dark);
-  --coord: var(--sq-light);
+  background: #b58863;
+  --coord: #f0d9b5;
 }
 
 /* Rank numbers down the left column, file letters along the bottom row,
@@ -160,9 +134,9 @@ body.wide {
   border-radius: 8px;
   font-size: 12px;
   line-height: 1.45;
-  background: color-mix(in srgb, var(--rose) 12%, transparent);
-  border: 1px solid color-mix(in srgb, var(--rose) 40%, transparent);
-  color: var(--rose);
+  background: rgba(244, 63, 94, 0.1);
+  border: 1px solid rgba(244, 63, 94, 0.35);
+  color: #fda4af;
 }
 
 .turn {
@@ -173,7 +147,7 @@ body.wide {
 
 .turn .label {
   font-size: 12px;
-  color: var(--faint);
+  color: #64748b;
   align-self: center;
   margin-inline-end: 2px;
 }
@@ -182,9 +156,9 @@ body.wide {
   flex: 1;
   height: 30px;
   border-radius: 7px;
-  border: 1px solid var(--border);
-  background: var(--card2);
-  color: var(--muted);
+  border: 1px solid #334155;
+  background: #1e293b;
+  color: #94a3b8;
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
@@ -199,13 +173,13 @@ body.wide {
 }
 
 .turn button.side:hover {
-  border-color: var(--faint);
+  border-color: #64748b;
 }
 
 .turn button.active {
-  background: var(--accent-soft);
-  border-color: color-mix(in srgb, var(--accent) 50%, transparent);
-  color: var(--accent);
+  background: rgba(251, 191, 36, 0.15);
+  border-color: rgba(251, 191, 36, 0.5);
+  color: #fbbf24;
 }
 
 .actions {
@@ -221,9 +195,9 @@ body.wide {
   align-items: center;
   justify-content: center;
   border-radius: 8px;
-  border: 1px solid var(--border);
-  background: var(--card2);
-  color: var(--text);
+  border: 1px solid #334155;
+  background: #1e293b;
+  color: #cbd5e1;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -231,18 +205,18 @@ body.wide {
 }
 
 .btn:hover {
-  background: var(--card2);
+  background: #283548;
 }
 
 .btn.primary {
   grid-column: span 2;
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--bg);
+  background: #f59e0b;
+  border-color: #f59e0b;
+  color: #0c1117;
 }
 
 .btn.primary:hover {
-  background: var(--accent);
+  background: #fbbf24;
 }
 
 .state.compact {
@@ -267,7 +241,7 @@ body.wide {
   margin-top: 10px;
   text-align: center;
   font-size: 11px;
-  color: var(--faint);
+  color: #64748b;
 }
 
 .crop-stage {
@@ -277,7 +251,7 @@ body.wide {
   touch-action: none;
   border-radius: 8px;
   overflow: hidden;
-  border: 1px solid var(--border);
+  border: 1px solid rgba(51, 65, 85, 0.8);
 }
 
 .crop-canvas {
@@ -288,7 +262,7 @@ body.wide {
 
 .crop-sel {
   position: absolute;
-  border: 2px solid var(--accent);
+  border: 2px solid #fbbf24;
   box-shadow: 0 0 0 9999px rgba(2, 6, 12, 0.55);
   pointer-events: none;
 }
@@ -302,7 +276,7 @@ body.wide {
 
 .crop-bar .hint {
   font-size: 12px;
-  color: var(--muted);
+  color: #94a3b8;
 }
 
 .btn.small {
@@ -320,7 +294,7 @@ body.wide {
 .linkish {
   background: none;
   border: none;
-  color: var(--faint);
+  color: #64748b;
   font-size: 12px;
   cursor: pointer;
   text-decoration: underline;
@@ -329,17 +303,17 @@ body.wide {
 }
 
 .linkish:hover {
-  color: var(--accent);
+  color: #fbbf24;
 }
 
 .linkish.strong {
-  color: var(--accent);
+  color: #fbbf24;
   font-weight: 600;
 }
 
 /* The one-time rating ask lives in the footer line: same height as the
    line it replaces, never a new row. */
-.rating-ask { display: inline; color: var(--muted); }
+.rating-ask { display: inline; color: #94a3b8; }
 .rating-ask .linkish { font-size: inherit; padding: 0; }
 
 /* Two cards side by side: position (screenshot) and game (move list). */
@@ -361,15 +335,15 @@ body.two {
   flex-direction: column;
   padding: 10px 12px 12px;
   border-radius: 12px;
-  background: var(--card);
-  border: 1px solid var(--border);
+  background: #111827;
+  border: 1px solid rgba(51, 65, 85, 0.7);
 }
 
 .card-head {
   height: 40px; /* fixed: the pager must not push the game board down */
   margin-bottom: 8px;
   padding-bottom: 6px;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid rgba(51, 65, 85, 0.6);
 }
 
 .card-row {
@@ -384,7 +358,7 @@ body.two {
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: #fbbf24;
 }
 
 /* Where the card's content came from, in plain words. */
@@ -392,19 +366,19 @@ body.two {
   margin-top: 2px;
   font-size: 11px;
   line-height: 14px;
-  color: var(--muted);
+  color: #94a3b8;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .card-sub.warn {
-  color: var(--rose);
+  color: #fda4af;
 }
 
 .pager-count {
   font-size: 11px;
-  color: var(--muted);
+  color: #94a3b8;
   margin-inline-end: 4px;
   align-self: center;
 }
@@ -450,9 +424,9 @@ button.nav {
   width: 30px;
   height: 30px;
   border-radius: 6px;
-  border: 1px solid var(--border);
-  background: var(--card2);
-  color: var(--text);
+  border: 1px solid #334155;
+  background: #1e293b;
+  color: #cbd5e1;
   font-size: 13px;
   line-height: 1;
   cursor: pointer;
@@ -460,8 +434,8 @@ button.nav {
 }
 
 button.nav:hover:not(:disabled) {
-  background: var(--card2);
-  color: var(--accent);
+  background: #283548;
+  color: #fbbf24;
 }
 
 button.nav:disabled {
@@ -472,7 +446,7 @@ button.nav:disabled {
 .games-note {
   font-size: 12px;
   line-height: 1.45;
-  color: var(--muted);
+  color: #94a3b8;
 }
 
 /* One caption line under each card's control row, same height in both. */
@@ -492,11 +466,11 @@ button.nav:disabled {
   direction: ltr;
   unicode-bidi: isolate;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  color: var(--faint);
+  color: #64748b;
 }
 
 .game-label {
-  color: var(--text);
+  color: #cbd5e1;
   font-size: 12px;
 }
 
@@ -516,34 +490,34 @@ button.nav:disabled {
 /* The game card: a cooler nuance than the position card, so the two
    sources read as different at a glance without shouting. */
 .card.games {
-  background: var(--card);
-  border-color: var(--leaf-soft);
+  background: #0f1a2b;
+  border-color: rgba(56, 189, 248, 0.22);
 }
 
 .card.games .card-title {
-  color: var(--leaf);
+  color: #7dd3fc;
 }
 
 .card.games .board.mini {
-  border-color: var(--leaf-soft);
+  border-color: rgba(56, 189, 248, 0.25);
 }
 
 .card.games .sq.light {
-  background: var(--sq-light);
-  --coord: var(--sq-dark);
+  background: #dfe6ec;
+  --coord: #6f8ea4;
 }
 
 .card.games .sq.dark {
-  background: var(--sq-dark);
-  --coord: var(--sq-light);
+  background: #86a2b6;
+  --coord: #dfe6ec;
 }
 
 .card.games button.nav {
-  border-color: var(--leaf-soft);
+  border-color: rgba(56, 189, 248, 0.25);
 }
 
 .card.games button.nav:hover:not(:disabled) {
-  color: var(--leaf);
+  color: #7dd3fc;
 }
 
 .move-counter {
@@ -553,7 +527,7 @@ button.nav:disabled {
   justify-content: center;
   gap: 2px;
   font-size: 12px;
-  color: var(--faint);
+  color: #64748b;
   font-variant-numeric: tabular-nums;
 }
 
@@ -564,12 +538,12 @@ button.nav:disabled {
 .move-counter .san {
   padding: 2px 6px;
   border-radius: 5px;
-  color: var(--muted);
+  color: #94a3b8;
 }
 
 .move-counter .san.active {
-  background: var(--leaf-soft);
-  color: var(--ink);
+  background: rgba(125, 211, 252, 0.14);
+  color: #f8fafc;
   font-weight: 600;
 }
 
@@ -579,11 +553,11 @@ button.nav:disabled {
   margin-top: 10px;
   text-align: center;
   font-size: 11px;
-  color: var(--border);
+  color: #475569;
 }
 
 .footer a {
-  color: var(--faint);
+  color: #64748b;
 }
 
 .site-pill {
@@ -593,9 +567,9 @@ button.nav:disabled {
   height: 22px;
   padding: 0 9px;
   border-radius: 6px;
-  border: 1px solid var(--border);
+  border: 1px solid #334155;
   background: transparent;
-  color: var(--faint);
+  color: #64748b;
   font: 600 11px/20px inherit;
   font-family: inherit;
   cursor: pointer;
@@ -616,9 +590,9 @@ button.nav:disabled {
   width: 230px;
   padding: 8px 10px;
   border-radius: 8px;
-  border: 1px solid var(--border);
-  background: var(--card);
-  color: var(--text);
+  border: 1px solid #334155;
+  background: #111827;
+  color: #cbd5e1;
   font-size: 11.5px;
   font-weight: 500;
   line-height: 1.45;
@@ -637,18 +611,18 @@ button.nav:disabled {
 }
 
 .site-pill:hover {
-  color: var(--text);
-  border-color: var(--border);
+  color: #cbd5e1;
+  border-color: #475569;
 }
 
 .site-pill.invite {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--bg);
+  background: #f59e0b;
+  border-color: #f59e0b;
+  color: #0c1117;
 }
 
 .site-pill.invite:hover {
-  background: var(--accent);
+  background: #fbbf24;
 }
 
 /* After the inline footer (wide layout) the footer's auto margin already
@@ -659,8 +633,8 @@ button.nav:disabled {
 
 /* On: quiet. It already did its job; a small green dot is the only signal. */
 .site-pill.on {
-  border-color: var(--card2);
-  color: var(--faint);
+  border-color: #1e293b;
+  color: #64748b;
 }
 
 .site-pill.on::before {
@@ -672,120 +646,4 @@ button.nav:disabled {
   border-radius: 50%;
   background: rgba(52, 211, 153, 0.75);
   vertical-align: 1px;
-}
-
-/* ── fenshot's look on the popup's parts (the colours above, the hand below) ── */
-
-/* The mark: "fenshot" in the italic serif, a red-chalk line under it, as in the site's header. */
-.brand .name {
-  position: relative;
-  color: var(--ink);
-  font-style: italic;
-  font-weight: 600;
-  font-size: 16px;
-  line-height: 1;
-  letter-spacing: -0.01em;
-}
-
-.brand .name::after {
-  content: "";
-  position: absolute;
-  left: -1px;
-  right: -4px;
-  bottom: -3px;
-  height: 7px;
-  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 104 10' preserveAspectRatio='none'><path d='M2 6 C 18 1, 30 9, 46 5 S 78 2, 102 6' fill='none' stroke='%23ef9d86' stroke-width='2.6' stroke-linecap='round'/></svg>") center / 100% 100% no-repeat;
-}
-
-.brand .tag {
-  font-family: var(--hand);
-  font-size: 14px;
-  line-height: 13px;
-  color: var(--muted);
-}
-
-/* Buttons cut by hand: chalk outline; the main one filled with chalk. */
-.btn {
-  border-radius: 14px 5px 12px 6px / 6px 12px 5px 14px;
-  border: 1.5px solid var(--ink);
-  background: transparent;
-  color: var(--ink);
-  font-family: var(--serif);
-  font-size: 13.5px;
-  font-weight: 500;
-}
-
-.btn:hover {
-  background: var(--accent-soft);
-}
-
-.btn.primary,
-.btn.primary:hover {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--bg);
-  font-weight: 600;
-}
-
-.btn.primary:hover {
-  background: var(--accent);
-  border-color: var(--accent);
-}
-
-/* Cards: a sheet of the board, its edge drawn, its title in a hand. */
-.card {
-  border-radius: 16px 6px 14px 8px / 8px 14px 6px 16px;
-}
-
-.card-title {
-  font-family: var(--hand);
-  font-size: 15px;
-  line-height: 1;
-  font-weight: 500;
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--accent);
-}
-
-.card.games .card-title {
-  color: var(--leaf);
-}
-
-.caption,
-.caption.fen,
-.move-counter,
-.footer {
-  font-family: var(--type);
-}
-
-.footer {
-  line-height: 13px;
-}
-
-.linkish {
-  line-height: 14px;
-}
-
-.site-pill {
-  font-family: var(--serif);
-  border-radius: 10px 4px 9px 5px / 5px 9px 4px 10px;
-}
-
-.warning {
-  border-radius: 12px 5px 10px 6px / 6px 10px 5px 12px;
-}
-
-/* The book serif sets its lines a little taller than the system font did: these keep their old heights, so the
-   popup stays inside Chrome's 600px. */
-.rescan {
-  line-height: 16px;
-}
-
-.turn .label,
-.move-counter .num {
-  line-height: 14px;
-}
-
-.move-counter .san {
-  line-height: 18px;
 }
