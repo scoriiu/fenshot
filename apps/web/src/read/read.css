@@ -723,21 +723,22 @@
   position: relative;
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 34px 40px;
+  align-items: flex-start;
+  --shelf-gap: 40px;
+  gap: 40px var(--shelf-gap);
   padding: 10px 12px 26px;
   border: 0;
   border-radius: 0;
   background: none;
 }
 
-/* The shelf the books stand on, drawn under the last row. */
-.lib-page-host .lib-list::after {
+/* The shelf: a piece under each book, reaching half the gap on each side, so a row of books stands on one line. */
+.lib-page-host .lib-row::after {
   content: "";
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 6px;
+  left: calc(var(--shelf-gap) / -2);
+  right: calc(var(--shelf-gap) / -2);
+  bottom: -16px;
   height: 14px;
   background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 14' preserveAspectRatio='none'><path d='M2 4 C 100 2, 200 6, 398 3 M6 10 C 140 8, 260 12, 394 9' fill='none' stroke='%23887a64' stroke-width='2' stroke-linecap='round'/></svg>") center / 100% 100% no-repeat;
   pointer-events: none;
@@ -793,6 +794,8 @@
 .lib-page-host .lib-name {
   font-style: italic;
   font-size: 16px;
+  line-height: 1.3;
+  min-height: 2.6em;
   white-space: normal;
   text-align: start;
   display: -webkit-box;
@@ -804,6 +807,9 @@
 .lib-page-host .lib-meta {
   font-family: var(--type);
   font-size: 12px;
+  line-height: 1.45;
+  min-height: 2.9em;
+  margin-top: 4px;
   white-space: normal;
 }
 
@@ -850,7 +856,8 @@
 
 @media (max-width: 700px) {
   .lib-page-host .lib-list {
-    gap: 26px 22px;
+    --shelf-gap: 22px;
+    gap: 36px var(--shelf-gap);
   }
   .lib-page-host .lib-row,
   .lib-page-host .lib-cover {
