@@ -486,7 +486,7 @@ dl.meta dd {
 /* The film's own room, before its script has drawn it. */
 #demo-slot {
   aspect-ratio: 1748 / 1080;
-  background: #0c1117;
+  background: #0c1117 url("/fenshot-demo-poster.jpg") center / cover no-repeat;
 }
 
 .photo .demo-media {

@@ -15,18 +15,30 @@ const contentPages = readdirSync(page("."), { withFileTypes: true })
   .map((d) => d.name);
 
 /**
- * Light or dark is decided before the first paint, on every page: the reader's own choice (Ink.tsx's ThemeSwitch
- * keeps it), else what the device asks for. Written into each page's head here, so no page can forget it.
+ * Light or dark is decided before the first paint, on every page: dark (the blackboard, founder 2026-12-11), unless
+ * the visitor chose the light with the switch in the header (header-wire.ts keeps the choice). Written into each page's head here, so no page can forget it.
  */
-const THEME = 'try{var t=localStorage.getItem("fenshot-theme");document.documentElement.dataset.theme=t==="dark"||t==="light"?t:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}catch(e){}';
-/** The page's colour before any stylesheet has come: no white frame between two pages, light or dark. */
-const PAGE_COLOUR = 'html{background:#f2eadb}html[data-theme="dark"]{background:#1b2320}';
+const THEME = 'try{document.documentElement.dataset.theme=localStorage.getItem("fenshot-theme")==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}';
+/** The page's colour before any stylesheet has come: no white frame between two pages. */
+const PAGE_COLOUR = 'html{background:#1b2320}html[data-theme="light"]{background:#f2eadb}';
+
 const themeBeforePaint: Plugin = {
   name: "fenshot-theme-before-paint",
   transformIndexHtml: () => [
     { tag: "script", children: THEME, injectTo: "head-prepend" },
     { tag: "style", children: PAGE_COLOUR, injectTo: "head-prepend" },
   ],
+};
+
+/**
+ * The dev server sends the styles after the page (by script), so for a moment the page shows bare. There, and only
+ * there, the page waits hidden until paper.css shows it. The built site links its styles in the head, so it never
+ * needs this, and never risks a page that stays hidden.
+ */
+const devWaitForStyles: Plugin = {
+  name: "fenshot-dev-wait-for-styles",
+  apply: "serve",
+  transformIndexHtml: () => [{ tag: "style", children: "body{opacity:0}", injectTo: "head-prepend" }],
 };
 
 /** The header, written into the page (header.ts): English here, the other languages in scripts/i18n-build.mjs. */
@@ -39,7 +51,7 @@ const headerInPage: Plugin = {
 // (src/pages.tsx: the header, and the film on the extension page).
 // The reader package is built from its source here, so fenshot.com always runs the reader as it is in this repo.
 export default defineConfig({
-  plugins: [react(), themeBeforePaint, headerInPage],
+  plugins: [react(), themeBeforePaint, headerInPage, devWaitForStyles],
   resolve: {
     alias: [
       { find: "@kibitzo/chess-book-reader/reader.css", replacement: page("../../packages/reader/src/reader.css") },

@@ -63,6 +63,7 @@ a {
 }
 
 .site-nav a {
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -301,7 +302,18 @@ a {
   }
   .header {
     gap: 12px;
-    padding: 14px 0 6px;
+    height: 60px;
+    padding: 0;
+  }
+  .site-nav {
+    min-width: 0;
+  }
+  .site-nav a {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .site-nav .new-badge {
+    display: none;
   }
   .mark {
     font-size: 26px;

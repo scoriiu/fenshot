@@ -4,7 +4,8 @@
  * It is written into each page's HTML when the site is built (vite.config.ts for English, scripts/i18n-build.mjs for
  * the other languages), so it is on the screen from the first frame of every page, and a page change never shows a
  * page without it. Its few behaviours (the light switch, closing the language list) are wired by wireHeader in
- * header-wire.ts. Plain strings, no React and no imports: the build scripts load this file as it is.
+ * header-wire.ts. Plain strings, no React and no imports: the build scripts load this file as it is. Every picture
+ * carries its own size, so the header stays a header in the moment before the stylesheet has come.
  */
 
 export type SitePage = "scanner" | "reader" | "extension" | "accuracy" | "none";
@@ -35,10 +36,10 @@ const homeOf = (code: string) => (code === "en" ? "/" : `/${code}/`);
 
 /** The filter that makes a line wobble like a pen's: every drawn line on the page points at it (paper.css, .ink). */
 const ROUGH = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="fs-rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="7" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="4.5"/></filter></defs></svg>`;
-const STAR = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.6 6 6.4.6-4.9 4.3 1.5 6.3L12 16.4 6.4 19.7l1.5-6.3L3 9.1l6.4-.6z" fill="currentColor"/></svg>`;
-const MOON = `<svg class="to-dark" viewBox="0 0 22 22" aria-hidden="true"><path class="ink" d="M17 14A8 8 0 0 1 8 3.2 8 8 0 1 0 17 14z"/></svg>`;
-const SUN = `<svg class="to-light" viewBox="0 0 22 22" aria-hidden="true"><circle class="ink" cx="11" cy="11" r="4.2"/><path class="ink" d="M11 1.5v3M11 17.5v3M1.5 11h3M17.5 11h3M4.3 4.3l2.1 2.1M15.6 15.6l2.1 2.1M4.3 17.7l2.1-2.1M15.6 6.4l2.1-2.1"/></svg>`;
-const UNDERLINE = `<svg viewBox="0 0 104 10" aria-hidden="true"><path class="ink red" d="M2 6 C 18 1, 30 9, 46 5 S 78 2, 102 6"/></svg>`;
+const STAR = `<svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.6 6 6.4.6-4.9 4.3 1.5 6.3L12 16.4 6.4 19.7l1.5-6.3L3 9.1l6.4-.6z" fill="currentColor"/></svg>`;
+const MOON = `<svg class="to-dark" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path class="ink" d="M17 14A8 8 0 0 1 8 3.2 8 8 0 1 0 17 14z"/></svg>`;
+const SUN = `<svg class="to-light" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle class="ink" cx="11" cy="11" r="4.2"/><path class="ink" d="M11 1.5v3M11 17.5v3M1.5 11h3M17.5 11h3M4.3 4.3l2.1 2.1M15.6 15.6l2.1 2.1M4.3 17.7l2.1-2.1M15.6 6.4l2.1-2.1"/></svg>`;
+const UNDERLINE = `<svg width="104" height="10" viewBox="0 0 104 10" aria-hidden="true"><path class="ink red" d="M2 6 C 18 1, 30 9, 46 5 S 78 2, 102 6"/></svg>`;
 
 /**
  * The header's HTML for one page in one language. `path` is the page below a language's home ("read/"), so the
@@ -51,7 +52,8 @@ export function siteHeaderHtml(o: { words: HeaderWords; lang: string; on: SitePa
   const isNew = (o.now ?? Date.now()) < READER_NEW_UNTIL;
   const link = (page: SitePage, href: string, label: string, track = "") =>
     `<a class="${page === on ? "on" : ""}" href="${href}"${page === on ? ' aria-current="page"' : ""}${track ? ` data-track="${track}"` : ""}>${label}</a>`;
-  const badge = isNew && on !== "reader" ? `<span class="new-badge">${STAR}${esc(w.badgeNew)}</span>` : "";
+  // On every page, the reader's own too: the menu keeps one width, so no link moves when the page changes.
+  const badge = isNew ? `<span class="new-badge">${STAR}${esc(w.badgeNew)}</span>` : "";
   const items = locales
     .map((l) => `<li><a href="${homeOf(l.code)}${path}" hreflang="${l.code}" lang="${l.code}"${l.code === lang ? ' aria-current="true"' : ""}><span aria-hidden="true">${l.flag}</span> ${esc(l.name)}</a></li>`)
     .join("");

@@ -40,7 +40,8 @@ function ReadApp() {
   const t = useT();
   const count = useTrack();
   const { header, sampleBook } = useReaderHost();
-  const [books, setBooks] = useState<Book[]>([]);
+  // null until the shelf has been read from this device: the library is drawn once, whole, never empty first.
+  const [books, setBooks] = useState<Book[] | null>(null);
   const [open, setOpen] = useState<{ book: Book; doc: Doc } | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -126,10 +127,10 @@ function ReadApp() {
   useEffect(() => {
     if (arrived.current) return;
     arrived.current = true;
-    void listBooks().then(async (all) => {
+    void Promise.all([listBooks(), diagramCounts().catch(() => new Map<string, number>())]).then(async ([all, found]) => {
+      setCounts(found);
       setBooks(all);
       if (!all.length) void shelveSample();
-      void diagramCounts().then(setCounts).catch(() => {});
       const id = decodeURIComponent(location.hash.slice(1));
       if (id === "incoming") {
         const file = await takeIncoming();
@@ -167,6 +168,7 @@ function ReadApp() {
   useEffect(() => { document.body.classList.toggle("reading", open !== null); }, [open]);
 
   if (open) return <Reader key={open.book.id} book={open.book} doc={open.doc} onLibrary={toLibrary} onProgress={progress} />;
+  if (!books) return <div className="fsr-library" />;
   return (
     <div className="fsr-library">
       {header}

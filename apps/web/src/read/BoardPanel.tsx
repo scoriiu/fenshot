@@ -76,11 +76,25 @@ function PlayBoard({ game, flipped, best, onPlay }: { game: Chess; flipped: bool
   const arrows = useRef<Shapes | null>(null);
   const picker = useRef<Promotion | null>(null);
   const last = game.history({ verbose: true }).at(-1);
+  const position = useRef({ game, flipped });
+  position.current = { game, flipped };
   // Once for a board: a ref that changed with every render would add the arrows' layer again each time.
   const attach = useCallback((b: LsBoard | null) => {
     board.current = b;
-    // The reader draws his own arrows and circles: right-drag, right-click (Alt blue, Shift yellow).
-    arrows.current = b ? b.use(shapes({ draw: true })) : null;
+    // The reader draws his own arrows and circles: right-drag, right-click. As on Kibitzo (founder 2026-12-11): from
+    // the other side's piece red, from his own or an empty square green (Alt blue, Shift yellow), each side's
+    // numbered from 1 in the order drawn.
+    const nameFor = (keys: { shiftKey: boolean; altKey: boolean }, from: string) => {
+      const piece = position.current.game.get(from as Square);
+      const bottom = position.current.flipped ? "b" : "w";
+      if (piece && piece.color !== bottom) return "theirs";
+      return keys.shiftKey ? "yellow" : keys.altKey ? "blue" : "green";
+    };
+    const labelFor = (arrow: { name?: string }, drawn: readonly { name?: string }[]) => {
+      const theirs = arrow.name === "theirs";
+      return String(drawn.filter((a) => (a.name === "theirs") === theirs).indexOf(arrow) + 1);
+    };
+    arrows.current = b ? b.use(shapes({ draw: true, nameFor, labelFor })) : null;
     picker.current = b ? b.use(promotion()) : null;
   }, []);
   useEffect(() => {

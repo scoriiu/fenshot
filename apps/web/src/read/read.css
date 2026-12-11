@@ -870,3 +870,8 @@
     font-size: 24px;
   }
 }
+
+/* The arrows the reader draws from the other side's piece (BoardPanel.tsx, as on Kibitzo): Kibitzo's blunder red. */
+.rd-board {
+  --ls-shape-theirs: #983449;
+}

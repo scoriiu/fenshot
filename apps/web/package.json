@@ -18,7 +18,7 @@
     "@fontsource/caveat": "5.3.1",
     "@fontsource/courier-prime": "5.3.1",
     "@kibitzo/chess-book-reader": "*",
-    "@kibitzo/lightsquare": "0.1.8",
+    "@kibitzo/lightsquare": "0.1.9",
     "@scoriiu/fenshot": "^0.1.0",
     "chess.js": "^1.0.0",
     "onnxruntime-web": "1.26.0",
