@@ -696,7 +696,7 @@ html:not([dir="rtl"]) .ext-intro > p::first-letter {
   padding: 16px 16px 12px;
   background: var(--sheet);
   color: var(--on-sheet);
-  transform: rotate(2deg);
+  /* Straight: a board fenshot can read (a tilted one is not found). */
   box-shadow: 0 20px 36px -18px var(--shadow);
 }
 

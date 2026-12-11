@@ -356,12 +356,14 @@ html[data-browser="edge"] .store-link[data-store="edge"] {
   transform: rotate(-3deg);
 }
 
+/* The board stands straight: it is what fenshot reads, and fenshot reads only a board square to the screen (a tilted
+   board here was "no chessboard found" by our own extension, a user's report, 2026-12-11). The book page beside it
+   keeps its tilt. */
 .result-art {
   position: absolute;
   right: 2px;
   top: 214px;
   width: 262px;
-  transform: rotate(2.5deg);
 }
 
 .art-board {
