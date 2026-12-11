@@ -34,12 +34,12 @@ const K_PATH = "M 588 543 C 619 540 666 549 695 560 C 685 574 675 590 666 606 C 
 
 function kibitzoMark(): SVGSVGElement {
   const svg = document.createElementNS(SVG_NS, "svg");
-  svg.setAttribute("viewBox", "310 538 471 467");
+  svg.setAttribute("viewBox", "314 540 462 461");
   svg.setAttribute("width", "15");
   svg.setAttribute("height", "15");
   svg.setAttribute("aria-hidden", "true");
-  // On the label's baseline, as the letters beside it.
-  svg.style.cssText = "vertical-align:baseline;margin-right:.4em;position:relative;top:1px";
+  // The box ends at the K's foot (y 1001), so on the baseline the K stands where the letters beside it stand.
+  svg.style.cssText = "vertical-align:baseline;margin-right:.4em";
   const p = document.createElementNS(SVG_NS, "path");
   p.setAttribute("d", K_PATH);
   p.setAttribute("fill", "currentColor");
