@@ -25,26 +25,26 @@ function openUrl(params: Record<string, string>): string {
 }
 
 const SVG_NS = "http://www.w3.org/2000/svg";
-/** Kibitzo's knight (public/favicon.svg), one colour: inline, so no site CSP can block it. */
-const KNIGHT_PATHS = [
-  "M25.192 23.015c-.1654 6.9672-11.758 5.2189-11.516 18.104l22.86.1184c-2.094-6.442 9.69-25.16-11.931-32.258v-.0001s-2.4381-2.601-5.9655-2.8237l.2227 3.5347-4.5583 4.5816c-2.6294 3.1455-8.7347 8.3784-7.7513 9.6111 3.1158 5.3041 6.3306 4.4316 6.3306 4.4316 4.2418-4.5433 5.8193-2.0894 12.309-5.2997z",
-  "M25 36.457s-9.1309.048-11.691 1.6192c-1.7273 1.0602-2.1348 3.6514-1.8998 6.3237h27.182c.235-2.6723-.1725-5.2636-1.8999-6.3237-2.5597-1.5711-11.691-1.6192-11.691-1.6192z",
-];
+/**
+ * Kibitzo's logo, the knight K (kibitzo.com's public/favicon.svg, founder 2026-12-11: the buttons on Lichess and
+ * chess.com carry it), in the text's colour. Its eye is a hole (even-odd), not a mask: no id that could meet one of
+ * the site's, and inline, so no site CSP can block it.
+ */
+const K_PATH = "M 588 543 C 619 540 666 549 695 560 C 685 574 675 590 666 606 C 677 617 688 628 699 640 C 702 643 701 652 705 659 C 729 695 752 731 776 767 C 769 779 763 794 757 808 C 740 813 721 815 703 817 C 690 796 680 783 659 771 C 654 771 649 772 644 772 C 599 774 568 744 566 700 C 538 773 601 812 647 855 C 692 896 713 940 715 1001 L 601 1001 C 584 979 559 941 544 917 L 508 865 C 486 832 466 803 463 762 C 461 733 466 711 478 684 C 500 638 535 613 581 595 C 480 605 411 715 447 810 C 474 881 519 917 498 1001 L 315 1001 C 314 985 315 963 315 947 L 315 849 L 315 548 L 415 548 L 415 638 C 461 580 513 549 588 543 z M 636 648 C 648 650 682 670 684 682 L 683 682 C 675 684 671 686 664 685 C 650 683 645 672 648 659 L 648 658 C 645 654 640 651 636 648 z";
 
-function knightIcon(): SVGSVGElement {
+function kibitzoMark(): SVGSVGElement {
   const svg = document.createElementNS(SVG_NS, "svg");
-  svg.setAttribute("viewBox", "6 5 38 40");
-  svg.setAttribute("width", "16");
-  svg.setAttribute("height", "16");
+  svg.setAttribute("viewBox", "310 538 471 467");
+  svg.setAttribute("width", "15");
+  svg.setAttribute("height", "15");
   svg.setAttribute("aria-hidden", "true");
-  // Inline on the label's baseline: the knight's base sits on the text's baseline.
-  svg.style.cssText = "vertical-align:baseline;margin-right:.4em;transform:scaleX(-1)";
-  for (const d of KNIGHT_PATHS) {
-    const p = document.createElementNS(SVG_NS, "path");
-    p.setAttribute("d", d);
-    p.setAttribute("fill", "currentColor");
-    svg.append(p);
-  }
+  // On the label's baseline, as the letters beside it.
+  svg.style.cssText = "vertical-align:baseline;margin-right:.4em;position:relative;top:1px";
+  const p = document.createElementNS(SVG_NS, "path");
+  p.setAttribute("d", K_PATH);
+  p.setAttribute("fill", "currentColor");
+  p.setAttribute("fill-rule", "evenodd");
+  svg.append(p);
   return svg;
 }
 
@@ -56,7 +56,7 @@ function linkEl(href: string): HTMLAnchorElement {
   a.title = t("siteButtonTitle");
   const label = document.createElement("span");
   label.style.whiteSpace = "nowrap";
-  label.append(knightIcon(), LABEL);
+  label.append(kibitzoMark(), LABEL);
   a.append(label);
   return a;
 }
