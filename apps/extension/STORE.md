@@ -150,13 +150,17 @@ forms below stay English.
 
 ## Release notes (0.7.0)
 
-A new icon, and Kibitzo's own button.
+A new look, a new icon, and Kibitzo's own button.
 
-- New icon: a chess board circled in red chalk, the look of the new fenshot.com.
+- A new look, the one of the new fenshot.com: the colours of a club's blackboard, a chess book's typeface, notes
+  in a hand.
+- New icon: a chess board circled in red chalk.
 - The Analyze in Kibitzo button on chess.com and Lichess now looks like Kibitzo's own buttons, with Kibitzo's
   logo beside its name.
 
-Notes to reviewer (AMO): no new permission and no new file. src/site-button.ts: the button that is added (only
+Notes to reviewer (AMO): no new permission. New file src/fonts.css: three fonts (Literata, Caveat, Courier Prime,
+SIL Open Font License, from the @fontsource packages), bundled with the extension, nothing loaded from the web.
+src/popup.css: the popup's colours and fonts. src/site-button.ts: the button that is added (only
 after the user turns it on, only on finished games) is styled in Kibitzo's colours instead of the site's, and its
 icon is Kibitzo's logo, drawn inline as one SVG path; on Lichess one style element is added to the page head for it.
 The icons in public/icons are new pictures, written by apps/web/scripts/build-icons.mjs. Build steps unchanged (see
