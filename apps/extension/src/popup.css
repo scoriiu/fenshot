@@ -789,3 +789,8 @@ button.nav:disabled {
 .move-counter .san {
   line-height: 18px;
 }
+
+/* A warning in the single column: the FEN's line under the board, in red chalk (popup.ts, warningLine). */
+.caption.warn {
+  color: var(--rose);
+}

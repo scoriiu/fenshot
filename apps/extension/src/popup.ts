@@ -186,6 +186,13 @@ interface ReadWarning {
  *  pushed the popup over the cap and made it scroll (CI on Linux,
  *  2026-09-28: 657px). The warning takes the header's fixed-height
  *  source line instead, which is where "can I trust this card" belongs. */
+function warningLine(w: ReadWarning): HTMLElement {
+  const line = el("div", "caption warn", w.short);
+  line.title = w.full;
+  line.setAttribute("role", "status");
+  return line;
+}
+
 function warningSub(w: ReadWarning): HTMLElement {
   const sub = el("div", "card-sub warn", w.short);
   sub.title = w.full;
@@ -209,7 +216,10 @@ function renderScreen(position: HTMLElement[], origin: ScanOrigin | null, warnin
   const game = gamesEl();
   if (!game) {
     document.body.classList.remove("two");
-    render(...(warning ? [position[0], el("div", "warning", warning.full), ...position.slice(1)] : position));
+    // A warning takes the FEN's line under the board, in its short form (the full sentence on hover): a block of its
+    // own made the screen 621px, over Chrome's 600px cap, and hid the last rows (founder 2026-12-11). The FEN stays a
+    // click away (Copy FEN).
+    render(...(warning ? position.map((e) => (e.classList.contains("fen") ? warningLine(warning) : e)) : position));
     return;
   }
   document.body.classList.add("two");
