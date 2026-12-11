@@ -11,7 +11,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { LOCALES, flushJsonLd, parseHtml, walk } from "./i18n-lib.mjs";
-import { siteHeaderHtml, withHeader } from "../src/header.ts";
+import { siteFooterHtml, siteHeaderHtml, withFooter, withHeader } from "../src/header.ts";
 
 const WEB = new URL("..", import.meta.url).pathname;
 const DIST = join(WEB, "dist");
@@ -22,7 +22,7 @@ const today = new Date().toISOString().slice(0, 10);
 const codes = LOCALES.map((l) => l.code);
 const pages = ["/"];
 for (const d of readdirSync(DIST, { withFileTypes: true })) {
-  if (d.isDirectory() && !codes.includes(d.name) && existsSync(join(DIST, d.name, "index.html"))) pages.push(`/${d.name}/`);
+  if (d.isDirectory() && !codes.includes(d.name) && !["privacy", "terms"].includes(d.name) && existsSync(join(DIST, d.name, "index.html"))) pages.push(`/${d.name}/`);
 }
 const urlOf = (code, page) => (code === "en" ? page : `/${code}${page}`);
 const fileOf = (code, page) => join(DIST, urlOf(code, page), "index.html");
@@ -110,6 +110,7 @@ function render(code, page, englishHtml) {
   let out = root.toString();
   if (code !== "en") out = out.replace(/(src|href|poster)="\.\.?\//g, '$1="/');
   out = withHeader(out, (on, path) => siteHeaderHtml({ words: headerWords(code), lang: code, on, path, locales: LOCALES }));
+  out = withFooter(out, () => siteFooterHtml({ words: headerWords(code) }));
   return out;
 }
 

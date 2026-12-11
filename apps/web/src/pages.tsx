@@ -2,7 +2,6 @@ import { StrictMode, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { Lightsquare } from "@kibitzo/lightsquare/react";
 import "@kibitzo/lightsquare/lightsquare.css";
-import { DemoVideo } from "./Demo";
 import { wireHeader } from "./header-wire";
 import { currentLang, loadStrings, StringsContext, type Strings } from "./i18n";
 import "./paper.css";
@@ -11,8 +10,8 @@ import "./pages.css";
 
 /**
  * The content pages (the extension, the accuracy report, the guides): written whole in their index.html, header
- * included (header.ts), so they read without a script. This wires the header and, on the extension page, draws its
- * film and the little game in the "whole games" card.
+ * included (header.ts), so they read without a script. This wires the header and, on the extension page, its film's
+ * play button and the little game in the "whole games" card.
  */
 
 /** The Ruy Lopez to move 3, the game in the card: 1. e4 e5 2. Nf3 Nc6 3. Bb5 (positions from chess.js). */
@@ -55,7 +54,15 @@ function mount(id: string, strings: Strings, node: ReactNode) {
 }
 
 wireHeader();
+
+// The film waits on its still, in the page from the first frame, and plays when asked (founder 2026-12-11: a film
+// that started by itself changed the page under the reader's eyes).
+document.querySelectorAll<HTMLElement>(".film").forEach((film) => {
+  const video = film.querySelector("video"), play = film.querySelector<HTMLButtonElement>(".film-play");
+  if (!video || !play) return;
+  play.addEventListener("click", () => { film.classList.add("playing"); void video.play(); });
+  video.addEventListener("ended", () => film.classList.remove("playing"));
+});
 void loadStrings(currentLang()).then((strings) => {
-  mount("demo-slot", strings, <DemoVideo src="/fenshot-demo.mp4" poster="/fenshot-demo-poster.jpg" seenKey="fenshot-demo-seen" ratio="1748 / 1080" />);
   mount("game-slot", strings, <LittleGame />);
 });

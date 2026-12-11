@@ -483,15 +483,51 @@ dl.meta dd {
   transform: rotate(-3deg);
 }
 
-/* The film's own room, before its script has drawn it. */
-#demo-slot {
+/* The film: its still, and a play button on it, both in the page from the first frame. */
+.film {
+  position: relative;
   aspect-ratio: 1748 / 1080;
-  background: #0c1117 url("/fenshot-demo-poster.jpg") center / cover no-repeat;
+  background: #0c1117;
 }
 
-.photo .demo-media {
-  border: 0;
+.film video {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
+
+.film-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(-2deg);
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 16px 5px 13px 6px / 6px 13px 5px 16px;
+  background: var(--sheet);
+  color: var(--on-sheet);
+  font-family: var(--hand);
+  font-size: 24px;
+  font-weight: 500;
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+}
+
+.film-play::before {
+  content: "\25B6";
+  margin-inline-end: 10px;
+  font-size: 0.8em;
+  color: #b3392c;
+}
+
+.film-play:hover {
+  transform: translate(-50%, -50%) rotate(-2deg) scale(1.05);
+}
+
+.film.playing .film-play {
+  display: none;
+}
+
 
 @media (max-width: 1100px) {
   .ext-hero {
@@ -1052,4 +1088,53 @@ html:not([dir="rtl"]) .ext-intro > p::first-letter {
   .home-doc > section {
     margin-top: 52px;
   }
+}
+
+/* The extension's store buttons, in the page from the first frame: the visitor's own browser's is the main one and
+   says "Add to ...", the others give their name (the head names the browser: vite.config.ts, DEVICE). On a phone
+   the line says the extension is for a computer. */
+.btn.store .store-add {
+  display: none;
+  margin: 0;
+}
+
+html[data-browser="chrome"]:not([data-mobile]) .btn.store[data-store="chrome"],
+html[data-browser="firefox"]:not([data-mobile]) .btn.store[data-store="firefox"],
+html[data-browser="edge"]:not([data-mobile]) .btn.store[data-store="edge"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+html[data-browser="chrome"]:not([data-mobile]) .btn.store[data-store="chrome"] .store-add,
+html[data-browser="firefox"]:not([data-mobile]) .btn.store[data-store="firefox"] .store-add,
+html[data-browser="edge"]:not([data-mobile]) .btn.store[data-store="edge"] .store-add {
+  display: inline;
+}
+
+html[data-browser="chrome"]:not([data-mobile]) .btn.store[data-store="chrome"] .store-name,
+html[data-browser="firefox"]:not([data-mobile]) .btn.store[data-store="firefox"] .store-name,
+html[data-browser="edge"]:not([data-mobile]) .btn.store[data-store="edge"] .store-name {
+  display: none;
+}
+
+.status-mobile,
+html[data-mobile] .status-desktop {
+  display: none;
+}
+
+html[data-mobile] .status-mobile {
+  display: block;
+}
+
+.ext-hero .status {
+  margin-bottom: 0;
+}
+
+/* The legal pages: the chapter look, plainer. */
+.legal .updated {
+  font-family: var(--type);
+  font-size: 13px;
+  color: var(--muted);
 }

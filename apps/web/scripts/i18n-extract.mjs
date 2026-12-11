@@ -9,6 +9,8 @@ const WEB = new URL("..", import.meta.url).pathname;
 
 /** Folders of apps/web that are not a page. */
 const NOT_PAGES = new Set(["dist", "i18n", "node_modules", "public", "scripts", "src"]);
+/** Pages in English only, the same address from every language: the legal pages. */
+export const ENGLISH_ONLY = new Set(["privacy", "terms"]);
 
 export function englishPages() {
   // Every page keeps its English index.html in its own folder: the scanner at the root, then the reader, the
@@ -16,7 +18,7 @@ export function englishPages() {
   const pages = [{ path: "/", file: join(WEB, "index.html") }];
   for (const d of readdirSync(WEB, { withFileTypes: true })) {
     const f = join(WEB, d.name, "index.html");
-    if (d.isDirectory() && !NOT_PAGES.has(d.name) && existsSync(f)) pages.push({ path: `/${d.name}/`, file: f });
+    if (d.isDirectory() && !NOT_PAGES.has(d.name) && !ENGLISH_ONLY.has(d.name) && existsSync(f)) pages.push({ path: `/${d.name}/`, file: f });
   }
   return pages;
 }

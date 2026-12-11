@@ -116,6 +116,12 @@
   }
 }
 
+/* On a return visit the page arrives as it was left (snapshot.ts), the frame drawn: it does not draw itself again. */
+#root[data-restored] .drawn-frame path {
+  animation: none;
+  stroke-dashoffset: 0;
+}
+
 .doodle {
   width: 112px;
   height: 112px;
@@ -1005,21 +1011,6 @@ body:has(.ls-layer > .ls-piece.ls-dragging) .spare {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
-}
-
-.footer {
-  padding-top: 20px;
-  color: var(--muted);
-  font-size: 13px;
-  text-align: center;
-}
-
-.footer a {
-  color: var(--muted);
-}
-
-.footer .contact {
-  white-space: nowrap;
 }
 
 /* A wide screen, as on Lichess's editor: the picture and the board side

@@ -395,19 +395,6 @@ export default function App({ lang }: { lang: string }) {
         </main>
       )}
 
-      <footer className="footer">
-        {t("footerBefore")}{" "}
-        <a href="https://kibitzo.com/?utm_source=fenshot&utm_medium=web&utm_campaign=footer" target="_blank" rel="noopener">
-          kibitzo.com
-        </a>
-        {" · "}
-        <span className="contact">
-          {t("suggestions")}{" "}
-          <a href="mailto:contact@kibitzo.com?subject=fenshot" data-track="contact" dir="ltr">
-            contact@kibitzo.com
-          </a>
-        </span>
-      </footer>
     </div>
   );
 }

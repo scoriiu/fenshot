@@ -11,6 +11,11 @@
 export type SitePage = "scanner" | "reader" | "extension" | "accuracy" | "none";
 
 export interface HeaderWords {
+  footerBefore: string;
+  suggestions: string;
+  footerMadeBy: string;
+  legalPrivacy: string;
+  legalTerms: string;
   navScanner: string;
   headerRead: string;
   navExtension: string;
@@ -65,6 +70,25 @@ export function siteHeaderHtml(o: { words: HeaderWords; lang: string; on: SitePa
     + `<button type="button" class="theme-switch" data-to-dark="${esc(w.themeToDark)}" data-to-light="${esc(w.themeToLight)}" aria-label="${esc(w.themeToDark)}" title="${esc(w.themeToDark)}" data-testid="theme-switch">${MOON}${SUN}</button>`
     + `<a class="gh-link" href="https://github.com/scoriiu/fenshot" target="_blank" rel="noreferrer">${esc(w.github)}</a>`
     + `</div></header>`;
+}
+
+/**
+ * The footer of every page, written in the same way: what fenshot is and who to write to, then "Made by Solomon" and
+ * the legal pages (founder 2026-12-11: the company is named there, where the law asks for it, not at the foot of every
+ * page). The legal pages are in English only, the same address from every language.
+ */
+export function siteFooterHtml(o: { words: HeaderWords }): string {
+  const w = o.words;
+  return `<footer class="site-footer" id="site-end" translate="no">`
+    + `<p>${esc(w.footerBefore)} <a href="https://kibitzo.com/?utm_source=fenshot&amp;utm_medium=web&amp;utm_campaign=footer" target="_blank" rel="noopener">kibitzo.com</a>`
+    + ` · <span class="contact">${esc(w.suggestions)} <a href="mailto:contact@kibitzo.com?subject=fenshot" data-track="contact" dir="ltr">contact@kibitzo.com</a></span></p>`
+    + `<p class="site-footer-made"><span class="hand">${esc(w.footerMadeBy)}</span> · <a href="/privacy/">${esc(w.legalPrivacy)}</a> · <a href="/terms/">${esc(w.legalTerms)}</a></p>`
+    + `</footer>`;
+}
+
+/** Writes the footer into a page's HTML, in place of its placeholder or of the footer written in English. */
+export function withFooter(html: string, make: () => string): string {
+  return html.replace(/<div id="site-footer"><\/div>|<footer class="site-footer"[\s\S]*?<\/footer>/, make);
 }
 
 /** Where a page asks for the header: `<div id="site-header" data-on="..." data-path="..."></div>`, or a header already written. */

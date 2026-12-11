@@ -108,7 +108,6 @@
   "3736085b79": "读不出棋盘时会怎样？",
   "cfd16ea440": "它会直接告诉你，而不是瞎猜，并带你到编辑器，在分析前修正格子。",
   "1304529a41": "截图进，FEN出。免费、开源，完全在浏览器中运行。",
-  "5da52801fd": "添加到 {browser}",
   "025376adf3": "扩展适用于桌面浏览器。在手机上，下方的网页版功能一样，无需安装。",
   "d948bd1377": "一键前往浏览器扩展商店。",
   "52bd9883f3": "不想安装？<a href=\"/\">使用网页版</a> · <a href=\"https://github.com/scoriiu/fenshot\" target=\"_blank\" rel=\"noreferrer\">GitHub 上的源代码</a>",
@@ -269,5 +268,9 @@
   "088ffd8bd5": "如果你经常分析局面，<a href=\"/extension/\">浏览器扩展</a>无需截图就能直接从任何网页读取棋盘：chess.com 对局、Lichess 研究、YouTube 视频、文章都可以。",
   "5f57861b1b": "在以着法列表展示对局的页面上，比如 chessgames.com、Lichess 研究或国际象棋博客，<a href=\"/extension/\">fenshot 扩展</a>可以一键导入整盘对局，逐步检查每一步是否合法，并在 Lichess 或 Kibitzo 上打开，进行完整复盘。",
   "71cef355f9": "<a href=\"/accuracy/\">fenshot 有多准</a>：基于 chess.com、Lichess 和 Reddit 真实图片的公开基准测试",
-  "1bf4bf2542": "<a href=\"/\">改为从截图识别局面</a>"
+  "1bf4bf2542": "<a href=\"/\">改为从截图识别局面</a>",
+  "6047204067": "播放演示",
+  "d1d195f1e7": "添加到 Chrome",
+  "1bf14b2c6f": "添加到 Firefox",
+  "e713dc70ca": "添加到 Edge"
 }

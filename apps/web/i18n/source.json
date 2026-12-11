@@ -1670,8 +1670,8 @@
       "/extension/"
     ]
   },
-  "5da52801fd": {
-    "text": "Add to {browser}",
+  "d948bd1377": {
+    "text": "one click to your browser's store.",
     "kind": "text",
     "pages": [
       "/extension/"
@@ -1684,8 +1684,22 @@
       "/extension/"
     ]
   },
-  "d948bd1377": {
-    "text": "one click to your browser's store.",
+  "d1d195f1e7": {
+    "text": "Add to Chrome",
+    "kind": "text",
+    "pages": [
+      "/extension/"
+    ]
+  },
+  "1bf14b2c6f": {
+    "text": "Add to Firefox",
+    "kind": "text",
+    "pages": [
+      "/extension/"
+    ]
+  },
+  "e713dc70ca": {
+    "text": "Add to Edge",
     "kind": "text",
     "pages": [
       "/extension/"
@@ -1693,6 +1707,13 @@
   },
   "52bd9883f3": {
     "text": "prefer no install? <a href=\"/\">use the web version</a> · <a href=\"https://github.com/scoriiu/fenshot\" target=\"_blank\" rel=\"noreferrer\">source on github</a>",
+    "kind": "text",
+    "pages": [
+      "/extension/"
+    ]
+  },
+  "6047204067": {
+    "text": "Play demo",
     "kind": "text",
     "pages": [
       "/extension/"

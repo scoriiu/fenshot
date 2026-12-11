@@ -104,4 +104,6 @@ The site is served in 16 languages (`apps/web/i18n/locales.json`), each under `/
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE), © 2026 Danubian Research AG, Zug, Switzerland.
+
+The name fenshot and its logo are trademarks of Danubian Research AG and are not covered by the MIT license: a fork is welcome, under its own name.

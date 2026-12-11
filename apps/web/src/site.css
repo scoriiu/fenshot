@@ -227,66 +227,6 @@ a {
   pointer-events: none;
 }
 
-.demo-media {
-  position: relative;
-  overflow: hidden;
-  border-bottom: 1px solid var(--border);
-}
-
-.demo-media video {
-  display: block;
-  width: 100%;
-  height: auto;
-  /* Reserve the box before the poster loads (1748x1080 video, 960x594
-     poster: same ratio), or the panel below it jumps (CLS). */
-  aspect-ratio: 1748 / 1080;
-}
-
-.demo-scanline {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 3px;
-  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 85%, transparent), transparent);
-  box-shadow: 0 0 18px 4px color-mix(in srgb, var(--accent) 25%, transparent);
-  /* Duration matches the demo video (16.2s); single sweep aligned with
-     the popup moment (~5s in). */
-  animation: demo-scan 16.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  pointer-events: none;
-}
-
-@keyframes demo-scan {
-  0%, 30% { transform: translateY(0); opacity: 0; }
-  32% { opacity: 1; }
-  38% { transform: translateY(min(44vh, 460px)); opacity: 1; }
-  41% { opacity: 0; }
-  42%, 100% { transform: translateY(0); opacity: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .demo-scanline { animation: none; opacity: 0; }
-}
-
-.demo-replay {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(12, 17, 23, 0.55);
-  border: none;
-  color: var(--text);
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.15s;
-}
-
-.demo-replay:hover {
-  background: rgba(12, 17, 23, 0.35);
-}
-
 /* A narrow screen keeps one link: to the other tool. */
 @media (max-width: 900px) {
   .site-nav a:nth-child(n + 3),
@@ -325,4 +265,52 @@ a {
   .site-nav a:not(.on) ~ a {
     display: none;
   }
+}
+
+/* The footer of every page (header.ts, siteFooterHtml): a ruled line, then who made it and the legal pages. */
+.site-footer {
+  position: relative;
+  margin-top: 40px;
+  padding: 26px 0 34px;
+  font-family: var(--type);
+  font-size: 13px;
+  line-height: 1.7;
+  text-align: center;
+  color: var(--muted);
+}
+
+.site-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  border-top: 1.5px solid var(--border);
+  filter: url(#fs-rough);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer a {
+  color: var(--muted);
+  text-underline-offset: 3px;
+}
+
+.site-footer a:hover {
+  color: var(--accent);
+}
+
+.site-footer .contact {
+  white-space: nowrap;
+}
+
+.site-footer-made {
+  margin-top: 6px !important;
+}
+
+.site-footer-made .hand {
+  font-size: 21px;
+  color: var(--pencil);
 }

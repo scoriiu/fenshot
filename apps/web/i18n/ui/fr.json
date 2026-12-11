@@ -143,5 +143,8 @@
   "noteBody": "C'est gratuit, le code est ouvert, et vos images ne quittent jamais votre ordinateur. S'il lit quelque chose de travers, dites-le-moi.",
   "readersSaid": "Ce qu'en disent les lecteurs",
   "quoteCite": "un lecteur sur r/ChessBooks",
-  "heroReaderCta": "Vous lisez un livre entier ? Ouvrez le lecteur de livres"
+  "heroReaderCta": "Vous lisez un livre entier ? Ouvrez le lecteur de livres",
+  "footerMadeBy": "Fait par Solomon",
+  "legalPrivacy": "Confidentialité",
+  "legalTerms": "Conditions"
 }

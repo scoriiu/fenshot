@@ -108,7 +108,6 @@
   "3736085b79": "¿Qué pasa si no puede leer un tablero?",
   "cfd16ea440": "Te lo dice en lugar de adivinar, y te lleva a un editor donde puedes corregir las casillas antes de analizar.",
   "1304529a41": "entra una captura, sale un FEN. gratis, de código abierto, funciona por completo en tu navegador.",
-  "5da52801fd": "Añadir a {browser}",
   "025376adf3": "la extensión es para navegadores de ordenador. en el móvil, la versión web de abajo hace lo mismo, sin instalar nada.",
   "d948bd1377": "un clic hasta la tienda de tu navegador.",
   "52bd9883f3": "¿prefieres no instalar nada? <a href=\"/\">usa la versión web</a> · <a href=\"https://github.com/scoriiu/fenshot\" target=\"_blank\" rel=\"noreferrer\">código en github</a>",
@@ -269,5 +268,9 @@
   "088ffd8bd5": "Si analizas posiciones a menudo, la <a href=\"/extension/\">extensión para el navegador</a> lee el tablero directamente de cualquier página web, sin capturas: partidas de chess.com, estudios de Lichess, vídeos de YouTube, artículos.",
   "5f57861b1b": "En una página que muestra una partida como lista de jugadas, como chessgames.com, un estudio de Lichess o un blog de ajedrez, la <a href=\"/extension/\">extensión de fenshot</a> importa la partida completa con un clic, comprueba que todas las jugadas sean legales y la abre en Lichess o en Kibitzo para un análisis completo.",
   "71cef355f9": "<a href=\"/accuracy/\">Qué precisión tiene fenshot</a>: un benchmark abierto con imágenes reales de chess.com, Lichess y Reddit",
-  "1bf4bf2542": "<a href=\"/\">O lee una posición desde una captura de pantalla</a>"
+  "1bf4bf2542": "<a href=\"/\">O lee una posición desde una captura de pantalla</a>",
+  "6047204067": "Ver demo",
+  "d1d195f1e7": "Añadir a Chrome",
+  "1bf14b2c6f": "Añadir a Firefox",
+  "e713dc70ca": "Añadir a Edge"
 }

@@ -108,7 +108,6 @@
   "3736085b79": "Que se passe-t-il quand elle ne parvient pas à lire un échiquier ?",
   "cfd16ea440": "Elle vous le dit au lieu de deviner, et vous envoie vers un éditeur où corriger les cases avant l'analyse.",
   "1304529a41": "une capture en entrée, une FEN en sortie. gratuit, open source, entièrement dans votre navigateur.",
-  "5da52801fd": "Ajouter à {browser}",
   "025376adf3": "l'extension est faite pour les navigateurs d'ordinateur. sur téléphone, la version web ci-dessous fait la même chose, sans installation.",
   "d948bd1377": "un clic vers la boutique de votre navigateur.",
   "52bd9883f3": "vous préférez ne rien installer ? <a href=\"/\">utilisez la version web</a> · <a href=\"https://github.com/scoriiu/fenshot\" target=\"_blank\" rel=\"noreferrer\">code source sur github</a>",
@@ -269,5 +268,9 @@
   "088ffd8bd5": "Si vous analysez souvent des positions, l'<a href=\"/extension/\">extension de navigateur</a> lit l'échiquier directement sur n'importe quelle page web, sans capture d'écran : parties sur chess.com, études Lichess, vidéos YouTube, articles.",
   "5f57861b1b": "Sur une page qui affiche une partie sous forme de liste de coups, comme chessgames.com, une étude Lichess ou un blog d'échecs, l'<a href=\"/extension/\">extension fenshot</a> importe toute la partie en un clic, vérifie que chaque coup est légal, et l'ouvre sur Lichess ou sur Kibitzo pour une analyse complète.",
   "71cef355f9": "<a href=\"/accuracy/\">Quelle est la précision de fenshot</a> : un benchmark ouvert sur de vraies images chess.com, Lichess et Reddit",
-  "1bf4bf2542": "<a href=\"/\">Lire plutôt une position depuis une capture d'écran</a>"
+  "1bf4bf2542": "<a href=\"/\">Lire plutôt une position depuis une capture d'écran</a>",
+  "6047204067": "Voir la démo",
+  "d1d195f1e7": "Ajouter à Chrome",
+  "1bf14b2c6f": "Ajouter à Firefox",
+  "e713dc70ca": "Ajouter à Edge"
 }
