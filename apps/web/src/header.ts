@@ -1,0 +1,74 @@
+/**
+ * fenshot's header, the same on every page: the mark, the four pages, the language, the light, the source.
+ *
+ * It is written into each page's HTML when the site is built (vite.config.ts for English, scripts/i18n-build.mjs for
+ * the other languages), so it is on the screen from the first frame of every page, and a page change never shows a
+ * page without it. Its few behaviours (the light switch, closing the language list) are wired by wireHeader in
+ * header-wire.ts. Plain strings, no React and no imports: the build scripts load this file as it is.
+ */
+
+export type SitePage = "scanner" | "reader" | "extension" | "accuracy" | "none";
+
+export interface HeaderWords {
+  navScanner: string;
+  headerRead: string;
+  navExtension: string;
+  navAccuracy: string;
+  themeToDark: string;
+  themeToLight: string;
+  github: string;
+  language: string;
+  badgeNew: string;
+}
+
+export interface Locale {
+  code: string;
+  name: string;
+  flag: string;
+}
+
+/** Until when the book reader is marked "New" (founder 2026-12-05). A "New" that never goes away means nothing. */
+export const READER_NEW_UNTIL = Date.UTC(2027, 0, 31);
+
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const homeOf = (code: string) => (code === "en" ? "/" : `/${code}/`);
+
+/** The filter that makes a line wobble like a pen's: every drawn line on the page points at it (paper.css, .ink). */
+const ROUGH = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="fs-rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="7" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="4.5"/></filter></defs></svg>`;
+const STAR = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.6 6 6.4.6-4.9 4.3 1.5 6.3L12 16.4 6.4 19.7l1.5-6.3L3 9.1l6.4-.6z" fill="currentColor"/></svg>`;
+const MOON = `<svg class="to-dark" viewBox="0 0 22 22" aria-hidden="true"><path class="ink" d="M17 14A8 8 0 0 1 8 3.2 8 8 0 1 0 17 14z"/></svg>`;
+const SUN = `<svg class="to-light" viewBox="0 0 22 22" aria-hidden="true"><circle class="ink" cx="11" cy="11" r="4.2"/><path class="ink" d="M11 1.5v3M11 17.5v3M1.5 11h3M17.5 11h3M4.3 4.3l2.1 2.1M15.6 15.6l2.1 2.1M4.3 17.7l2.1-2.1M15.6 6.4l2.1-2.1"/></svg>`;
+const UNDERLINE = `<svg viewBox="0 0 104 10" aria-hidden="true"><path class="ink red" d="M2 6 C 18 1, 30 9, 46 5 S 78 2, 102 6"/></svg>`;
+
+/**
+ * The header's HTML for one page in one language. `path` is the page below a language's home ("read/"), so the
+ * language list leads to this same page in another language. `now` decides whether the reader is still "New".
+ */
+export function siteHeaderHtml(o: { words: HeaderWords; lang: string; on: SitePage; path: string; locales: Locale[]; now?: number }): string {
+  const { words: w, lang, on, path, locales } = o;
+  const home = homeOf(lang);
+  const here = locales.find((l) => l.code === lang) ?? locales[0];
+  const isNew = (o.now ?? Date.now()) < READER_NEW_UNTIL;
+  const link = (page: SitePage, href: string, label: string, track = "") =>
+    `<a class="${page === on ? "on" : ""}" href="${href}"${page === on ? ' aria-current="page"' : ""}${track ? ` data-track="${track}"` : ""}>${label}</a>`;
+  const badge = isNew && on !== "reader" ? `<span class="new-badge">${STAR}${esc(w.badgeNew)}</span>` : "";
+  const items = locales
+    .map((l) => `<li><a href="${homeOf(l.code)}${path}" hreflang="${l.code}" lang="${l.code}"${l.code === lang ? ' aria-current="true"' : ""}><span aria-hidden="true">${l.flag}</span> ${esc(l.name)}</a></li>`)
+    .join("");
+  return `<header class="header" data-on="${on}" data-path="${path}" translate="no">${ROUGH}`
+    + `<a class="mark" href="${home}" aria-label="fenshot">fenshot${UNDERLINE}</a>`
+    + `<nav class="site-nav">${link("scanner", home, esc(w.navScanner))}${link("reader", `${home}read/`, esc(w.headerRead) + badge, "header-read")}${link("extension", `${home}extension/`, esc(w.navExtension))}${link("accuracy", `${home}accuracy/`, esc(w.navAccuracy))}</nav>`
+    + `<div class="header-end">`
+    + `<details class="lang-picker"><summary aria-label="${esc(w.language)}"><span aria-hidden="true">${here.flag}</span> ${here.code.toUpperCase()}</summary><ul>${items}</ul></details>`
+    + `<button type="button" class="theme-switch" data-to-dark="${esc(w.themeToDark)}" data-to-light="${esc(w.themeToLight)}" aria-label="${esc(w.themeToDark)}" title="${esc(w.themeToDark)}" data-testid="theme-switch">${MOON}${SUN}</button>`
+    + `<a class="gh-link" href="https://github.com/scoriiu/fenshot" target="_blank" rel="noreferrer">${esc(w.github)}</a>`
+    + `</div></header>`;
+}
+
+/** Where a page asks for the header: `<div id="site-header" data-on="..." data-path="..."></div>`, or a header already written. */
+export const HEADER_PLACE = /<div id="site-header"[^>]*data-on="([a-z]+)"[^>]*data-path="([^"]*)"[^>]*><\/div>|<header class="header" data-on="([a-z]+)" data-path="([^"]*)"[\s\S]*?<\/header>/;
+
+/** Writes the header into a page's HTML, in place of its placeholder or of the header written in English. */
+export function withHeader(html: string, make: (on: SitePage, path: string) => string): string {
+  return html.replace(HEADER_PLACE, (_m, on1, path1, on2, path2) => make((on1 ?? on2) as SitePage, path1 ?? path2 ?? ""));
+}

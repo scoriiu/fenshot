@@ -10,7 +10,7 @@ import {
 import { BLACK, Board, SpareRow, WHITE, type BoardHandle, type Tool } from "./Board";
 import { homeOf, useT } from "./i18n";
 import { handOver } from "@kibitzo/chess-book-reader";
-import { Hero, SiteHeader } from "./Home";
+import { Hero } from "./Home";
 // src/ort/ is synced from onnxruntime-web by scripts/sync-ort.mjs
 // (predev/prebuild); ?url makes Vite emit the files as hashed assets.
 import ortMjsUrl from "./ort/ort-wasm-simd-threaded.mjs?url";
@@ -244,7 +244,6 @@ export default function App({ lang }: { lang: string }) {
 
   return (
     <div className="page">
-      <SiteHeader lang={lang} on="scanner" />
 
       {!result && (
         <Hero

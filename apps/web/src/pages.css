@@ -1,0 +1,1055 @@
+/* The content pages (the extension, the accuracy report, the guides): a chapter of the book. A hand-drawn swash under
+   the title, a red initial, the sections numbered in pencil, the call to try it drawn as the scanner's own box, and on
+   the accuracy page the numbers on index cards and a ledger with the column that matters circled. The pictures are
+   masks, so they take the colour of the look (paper.css). */
+:root {
+  --pic-doodle: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 112 112' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath stroke-width='2.4' d='M7.5 8.4 L 105.3 7.1 L 104.0 104.9 L 6.7 103.5 Z M31.6 7.1 L 32.9 104.5 M9.3 31.6 L 104.0 30.6 M56.5 8.0 L 54.6 105.3 M7.1 56.5 L 104.9 55.5 M81.3 8.9 L 79.5 103.1 M8.0 81.3 L 102.7 80.5'/%3E%3Cpath stroke-width='1.2' d='M37.4 9.5 L 33.5 11.2 M42.5 9.5 L 33.5 19.4 M47.6 9.5 L 33.5 24.5 M55.9 9.5 L 33.5 29.6 M55.0 15.5 L 39.5 31.9 M54.0 21.5 L 45.5 30.9 M53.1 27.5 L 51.5 30.1 M85.4 9.5 L 81.5 12.9 M90.5 9.5 L 81.5 18.1 M95.6 9.5 L 81.5 23.1 M103.8 9.5 L 81.5 31.4 M103.0 15.5 L 87.5 30.5 M102.0 21.5 L 93.5 29.6 M101.2 27.5 L 99.5 31.9 M11.2 33.5 L 9.5 37.4 M19.4 33.5 L 9.5 42.5 M24.5 33.5 L 9.5 47.6 M29.6 33.5 L 9.5 55.9 M31.9 39.5 L 15.5 55.0 M30.9 45.5 L 21.5 54.0 M30.1 51.5 L 27.5 53.1 M59.1 33.5 L 57.5 36.0 M67.4 33.5 L 57.5 41.1 M72.5 33.5 L 57.5 49.4 M77.6 33.5 L 57.5 54.5 M79.8 39.5 L 63.5 53.6 M79.0 45.5 L 69.5 55.9 M78.0 51.5 L 75.5 55.0 M36.0 57.5 L 33.5 59.1 M41.1 57.5 L 33.5 67.4 M49.4 57.5 L 33.5 72.5 M54.5 57.5 L 33.5 77.6 M53.6 63.5 L 39.5 79.8 M55.9 69.5 L 45.5 79.0 M55.0 75.5 L 51.5 78.0 M84.0 57.5 L 81.5 61.0 M89.2 57.5 L 81.5 66.0 M97.4 57.5 L 81.5 71.2 M102.5 57.5 L 81.5 79.4 M101.6 63.5 L 87.5 78.5 M103.8 69.5 L 93.5 77.6 M103.0 75.5 L 99.5 79.8 M12.9 81.5 L 9.5 85.4 M18.1 81.5 L 9.5 90.5 M23.1 81.5 L 9.5 95.6 M31.4 81.5 L 9.5 103.8 M30.5 87.5 L 15.5 103.0 M29.6 93.5 L 21.5 102.0 M31.9 99.5 L 27.5 101.2 M61.0 81.5 L 57.5 84.0 M66.0 81.5 L 57.5 89.2 M71.2 81.5 L 57.5 97.4 M79.4 81.5 L 57.5 102.5 M78.5 87.5 L 63.5 101.6 M77.6 93.5 L 69.5 103.8 M79.8 99.5 L 75.5 103.0'/%3E%3C/svg%3E");
+  --pic-dash: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 10' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M2 6 C 6 3.5, 11 7, 18 4'/%3E%3C/svg%3E");
+  --pic-loop: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60' preserveAspectRatio='none' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath vector-effect='non-scaling-stroke' d='M22 8 C 60 1, 108 6, 114 28 C 118 48, 86 57, 56 56 C 24 55, 4 46, 6 28 C 8 14, 28 6, 58 5 C 70 5, 80 6, 88 8'/%3E%3C/svg%3E");
+  --pic-rule: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 10' preserveAspectRatio='none' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath vector-effect='non-scaling-stroke' d='M2 5 C 80 2, 150 8, 230 4 S 340 3, 398 6'/%3E%3C/svg%3E");
+  --pic-tick: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 26' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 14 C 6 16, 9 19, 11 22 C 15 14, 21 7, 28 3'/%3E%3C/svg%3E");
+  --pic-swash: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' preserveAspectRatio='none' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'%3E%3Cpath vector-effect='non-scaling-stroke' d='M3 9 C 40 3, 70 13, 110 7 S 170 4, 197 10'/%3E%3C/svg%3E");
+}
+
+/* Room for the header before its script has drawn it, so the page under it does not jump. */
+.header-slot {
+  min-height: 82px;
+}
+
+.doc {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 26px 0 64px;
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--text);
+  counter-reset: section;
+}
+
+.doc a {
+  color: var(--ink);
+  text-decoration-color: color-mix(in srgb, var(--accent) 65%, transparent);
+  text-underline-offset: 4px;
+}
+
+.doc a:hover {
+  color: var(--accent);
+}
+
+.crumb {
+  margin: 0 0 20px;
+  font-family: var(--type);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.crumb a {
+  color: var(--muted);
+}
+
+.doc h1,
+.ext-hero h1 {
+  margin: 0;
+  font-size: 48px;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* The swash under the title, in red ink. */
+.doc h1::after,
+.ext-hero h1::after {
+  content: "";
+  display: block;
+  width: 190px;
+  height: 14px;
+  margin-top: 12px;
+  background: var(--accent);
+  -webkit-mask: var(--pic-swash) center / 100% 100% no-repeat;
+  mask: var(--pic-swash) center / 100% 100% no-repeat;
+}
+
+.lead {
+  margin: 22px 0 0;
+  font-size: 21px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+/* A red initial, as a chapter opens. Not where letters join (Arabic, Persian, Hebrew). */
+html:not([dir="rtl"]) .doc .lead::first-letter {
+  float: left;
+  margin: 0.06em 0.1em 0 0;
+  font-size: 3.5em;
+  line-height: 0.8;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.doc h2 {
+  position: relative;
+  margin: 46px 0 12px;
+  font-size: 27px;
+  line-height: 1.2;
+  font-weight: 600;
+  color: var(--ink);
+  counter-increment: section;
+  scroll-margin-top: 24px;
+}
+
+/* The section's number, pencilled in the margin. */
+.doc h2::before {
+  content: counter(section) ".";
+  position: absolute;
+  inset-inline-end: calc(100% + 16px);
+  top: -0.12em;
+  font-family: var(--hand);
+  font-weight: 500;
+  font-size: 1.3em;
+  color: var(--accent);
+  transform: rotate(-6deg);
+  white-space: nowrap;
+}
+
+.doc h3 {
+  margin: 26px 0 6px;
+  font-size: 20px;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.doc p,
+.doc ul,
+.doc ol {
+  margin: 0 0 14px;
+}
+
+.doc ul {
+  list-style: none;
+  padding-inline-start: 30px;
+}
+
+.doc ul li {
+  position: relative;
+  margin-bottom: 8px;
+}
+
+/* A dash of the pen for a bullet. */
+.doc ul li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -30px;
+  top: 0.62em;
+  width: 18px;
+  height: 9px;
+  background: var(--accent);
+  -webkit-mask: var(--pic-dash) center / contain no-repeat;
+  mask: var(--pic-dash) center / contain no-repeat;
+}
+
+.doc ol {
+  padding-inline-start: 30px;
+}
+
+.doc ol li::marker {
+  font-family: var(--hand);
+  font-size: 1.25em;
+  color: var(--accent);
+}
+
+.doc strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.doc code {
+  font-family: var(--type);
+  font-size: 0.86em;
+  padding: 1px 6px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  word-break: break-word;
+}
+
+/* The call to try it: the scanner's box, drawn small, the whole of it one link. */
+.cta-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin: 34px 0 10px;
+  padding: 26px 30px;
+  background-image: repeating-linear-gradient(-45deg, transparent 0 9px, var(--hatch) 9px 10px);
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.3, 1.2), background-color 0.25s;
+}
+
+.cta-row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2.4px solid var(--ink);
+  border-radius: 22px 7px 18px 9px / 9px 18px 7px 22px;
+  filter: url(#fs-rough);
+  pointer-events: none;
+  transition: border-color 0.2s;
+}
+
+.cta-row:hover {
+  transform: rotate(-0.6deg) translateY(-3px);
+  background-color: var(--wash);
+}
+
+.cta-row:hover::before {
+  border-color: var(--accent);
+}
+
+.doc a.cta {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-size: 26px;
+  line-height: 1.2;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.cta::before {
+  content: "";
+  flex: none;
+  width: 72px;
+  height: 72px;
+  background: var(--ink);
+  -webkit-mask: var(--pic-doodle) center / contain no-repeat;
+  mask: var(--pic-doodle) center / contain no-repeat;
+}
+
+.cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.doc footer {
+  position: relative;
+  margin-top: 56px;
+  padding-top: 22px;
+  font-family: var(--type);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.doc footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: var(--border);
+  -webkit-mask: var(--pic-rule) center / 100% 100% no-repeat;
+  mask: var(--pic-rule) center / 100% 100% no-repeat;
+}
+
+.doc footer a {
+  color: var(--muted);
+}
+
+/* ── The accuracy report ── */
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin: 40px -70px 14px;
+}
+
+/* A number on an index card, written by hand and taped up. The card is paper in both looks. */
+.tile {
+  position: relative;
+  padding: 22px 16px 16px;
+  background: var(--sheet);
+  color: var(--on-sheet);
+  box-shadow: 0 14px 26px -14px var(--shadow);
+}
+
+.tile::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 70px;
+  height: 22px;
+  margin-left: -35px;
+  background: rgba(230, 214, 160, 0.78);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  transform: rotate(-2deg);
+}
+
+.tile:nth-child(1) { transform: rotate(-1.6deg); }
+.tile:nth-child(2) { transform: rotate(1deg) translateY(6px); }
+.tile:nth-child(3) { transform: rotate(-0.7deg); }
+.tile:nth-child(4) { transform: rotate(1.5deg) translateY(4px); }
+
+.tile .num {
+  font-family: var(--hand);
+  font-weight: 500;
+  font-size: 58px;
+  line-height: 1;
+  color: #b3392c;
+}
+
+.tile .of {
+  margin-top: 4px;
+  font-family: var(--type);
+  font-size: 13px;
+  color: #6b6152;
+}
+
+.tile .what {
+  margin-top: 10px;
+  font-size: 14.5px;
+  line-height: 1.4;
+}
+
+dl.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 28px 0 0;
+  font-family: var(--type);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+dl.meta dt::after {
+  content: ":";
+}
+
+dl.meta dd {
+  margin: 0 14px 0 0;
+  color: var(--ink);
+}
+
+.scroll {
+  overflow-x: auto;
+  margin: 18px -70px 22px;
+  padding: 14px 0 6px;
+}
+
+/* A ledger: ruled lines, typed figures. */
+.doc table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15.5px;
+}
+
+.doc th {
+  padding: 8px 10px 10px;
+  font-family: var(--type);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: end;
+  vertical-align: bottom;
+  color: var(--muted);
+  border-bottom: 2px solid var(--ink);
+}
+
+.doc td {
+  padding: 10px;
+  font-family: var(--type);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  border-bottom: 1px solid var(--border);
+}
+
+.doc th:first-child,
+.doc td:first-child {
+  text-align: start;
+  padding-inline-start: 0;
+}
+
+.doc td:first-child {
+  font-family: var(--serif);
+  color: var(--ink);
+}
+
+.doc td.bad {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* The column that matters most, circled. */
+.doc table:has(td.bad) th:nth-child(6) {
+  position: relative;
+  color: var(--accent);
+}
+
+.doc table:has(td.bad) th:nth-child(6)::after {
+  content: "";
+  position: absolute;
+  inset: -8px -4px -2px;
+  background: var(--accent);
+  -webkit-mask: var(--pic-loop) center / 100% 100% no-repeat;
+  mask: var(--pic-loop) center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+/* ── The extension ── */
+
+.ext-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+  gap: 56px;
+  align-items: center;
+  padding: 34px 0 30px;
+}
+
+.ext-hero .kicker {
+  max-width: 24em;
+  margin-bottom: 12px;
+  line-height: 1.15;
+  transform: rotate(-1.2deg);
+}
+
+.ext-hero h1 {
+  font-size: 52px;
+}
+
+.ext-hero .status {
+  margin-top: 26px;
+  font-size: 19px;
+  color: var(--muted);
+}
+
+.ext-hero .buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.btn.store {
+  gap: 9px;
+  height: 48px;
+  min-width: 150px;
+  padding: 0 20px;
+  font-size: 17px;
+  white-space: nowrap;
+}
+
+.btn.store svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.ext-hero .foot {
+  margin-top: 22px;
+  font-family: var(--type);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.ext-hero .foot a {
+  color: var(--muted);
+}
+
+/* The film, as a photograph taped to the page. */
+.photo {
+  position: relative;
+  padding: 12px 12px 14px;
+  background: var(--sheet);
+  transform: rotate(1.8deg);
+  box-shadow: 0 22px 40px -20px var(--shadow);
+}
+
+.photo .tape {
+  position: absolute;
+  top: -14px;
+  left: 42%;
+  z-index: 1;
+  width: 104px;
+  height: 30px;
+  background: rgba(230, 214, 160, 0.78);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  transform: rotate(-3deg);
+}
+
+/* The film's own room, before its script has drawn it. */
+#demo-slot {
+  aspect-ratio: 1748 / 1080;
+  background: #0c1117;
+}
+
+.photo .demo-media {
+  border: 0;
+}
+
+@media (max-width: 1100px) {
+  .ext-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+  .photo {
+    max-width: 620px;
+  }
+  .tiles,
+  .scroll {
+    margin-inline: 0;
+  }
+}
+
+/* No margin to pencil a number in: it stands before the title. */
+@media (max-width: 900px) {
+  .doc h2::before {
+    position: static;
+    display: inline-block;
+    margin-inline-end: 8px;
+  }
+}
+
+@media (max-width: 700px) {
+  .header-slot {
+    min-height: 60px;
+  }
+  .doc {
+    padding-top: 14px;
+    font-size: 17px;
+  }
+  .doc h1,
+  .ext-hero h1 {
+    font-size: 34px;
+  }
+  .lead {
+    font-size: 18.5px;
+  }
+  .doc h2 {
+    margin-top: 38px;
+    font-size: 23px;
+  }
+  .cta-row {
+    padding: 20px;
+    gap: 16px;
+  }
+  .doc a.cta {
+    gap: 16px;
+    font-size: 21px;
+  }
+  .cta::before {
+    width: 54px;
+    height: 54px;
+  }
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 14px;
+  }
+  .tile .num {
+    font-size: 48px;
+  }
+  .ext-hero {
+    padding-top: 16px;
+  }
+  .ext-hero .status {
+    font-size: 17px;
+  }
+  .doc table {
+    min-width: 640px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-row,
+  .cta-row:hover {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* ── The extension page, below its first screen: each part laid out on its own ── */
+
+.ext-doc {
+  max-width: 1080px;
+  padding-top: 30px;
+}
+
+.ext-doc > section {
+  margin-top: 64px;
+}
+
+.ext-doc > section:first-child {
+  margin-top: 0;
+}
+
+.ext-doc h2 {
+  margin-top: 0;
+}
+
+/* What it is: one large paragraph, and the note about Kibitzo pencilled beside it. */
+.ext-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 48px;
+  align-items: start;
+}
+
+.ext-intro > p {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+html:not([dir="rtl"]) .ext-intro > p::first-letter {
+  float: left;
+  margin: 0.06em 0.1em 0 0;
+  font-size: 3.4em;
+  line-height: 0.8;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.margin-note {
+  position: relative;
+  margin-top: 8px;
+  padding-inline-start: 22px;
+  font-family: var(--hand);
+  font-weight: 500;
+  font-size: 23px;
+  line-height: 1.25;
+  color: var(--pencil);
+  transform: rotate(-1.5deg);
+}
+
+/* A pencil bracket holding the note. */
+.margin-note::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 2px;
+  bottom: 2px;
+  width: 10px;
+  border: 2px solid var(--accent);
+  border-inline-end: 0;
+  border-radius: 10px 0 0 10px;
+  filter: url(#fs-rough);
+}
+
+.margin-note a {
+  color: var(--pencil);
+}
+
+/* Whole games: the words, and beside them the popup's game card, taped on, playable. */
+.ext-games {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 64px;
+  align-items: center;
+}
+
+.game-card {
+  position: relative;
+  margin: 0;
+  padding: 16px 16px 12px;
+  background: var(--sheet);
+  color: var(--on-sheet);
+  transform: rotate(2deg);
+  box-shadow: 0 20px 36px -18px var(--shadow);
+}
+
+.game-card .tape {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  width: 92px;
+  height: 28px;
+  margin-left: -46px;
+  background: rgba(230, 214, 160, 0.78);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  transform: rotate(-3deg);
+}
+
+.game-board {
+  aspect-ratio: 1;
+}
+
+.game-board-ls {
+  --ls-light: #eedfc0;
+  --ls-dark: #b6976a;
+  display: block;
+  box-shadow: 0 0 0 2px #27211a;
+}
+
+.game-moves {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 4px;
+  margin: 12px 0 0;
+  font-family: var(--type);
+  font-size: 15px;
+}
+
+.game-moves b {
+  font-weight: 400;
+  color: #6b6152;
+  margin-inline-end: 2px;
+}
+
+.game-moves button {
+  padding: 2px 5px;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  font: inherit;
+  color: #27211a;
+  cursor: pointer;
+}
+
+.game-moves button:hover {
+  background: rgba(179, 57, 44, 0.1);
+}
+
+.game-moves button.on {
+  color: #b3392c;
+  font-weight: 700;
+  text-decoration: underline wavy;
+  text-underline-offset: 4px;
+}
+
+/* Private by design: four promises, each ticked in red. */
+.promises {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 48px;
+  margin: 22px 0 0 !important;
+  padding: 0 !important;
+}
+
+.doc .promises li {
+  margin: 0;
+  padding-inline-start: 46px;
+  font-size: 18px;
+}
+
+.doc .promises li::before {
+  inset-inline-start: 0;
+  top: 0;
+  width: 30px;
+  height: 26px;
+  -webkit-mask: var(--pic-tick) center / contain no-repeat;
+  mask: var(--pic-tick) center / contain no-repeat;
+}
+
+/* Works with: a note pinned under the title, its edge a red pencil line. */
+.works-note {
+  position: relative;
+  margin: 18px 0 0;
+  padding: 4px 0 4px 30px;
+  font-size: 21px;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.works-note::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--accent);
+  border-radius: 2px;
+  filter: url(#fs-rough);
+}
+
+[dir="rtl"] .works-note {
+  padding: 4px 30px 4px 0;
+}
+
+/* Common questions: index cards, two by two. */
+.qas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px;
+  margin-top: 22px;
+}
+
+.qa {
+  padding: 22px 24px 18px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px 6px 16px 8px / 8px 16px 6px 18px;
+}
+
+.qa:nth-child(odd) {
+  transform: rotate(-0.5deg);
+}
+
+.qa:nth-child(even) {
+  transform: rotate(0.6deg);
+}
+
+.doc .qa h3 {
+  margin: 0 0 8px;
+  font-size: 21px;
+}
+
+.doc .qa h3::before {
+  content: "Q.";
+  margin-inline-end: 8px;
+  font-family: var(--hand);
+  font-style: normal;
+  font-weight: 500;
+  font-size: 1.2em;
+  color: var(--accent);
+}
+
+.qa p {
+  margin: 0;
+  font-size: 17px;
+}
+
+/* No install? The scanner's box, as on the guides: the title and the links inside it. */
+.ext-noinstall {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  column-gap: 26px;
+  align-items: center;
+}
+
+.ext-noinstall::after {
+  content: "";
+  grid-row: 1 / span 2;
+  grid-column: 1;
+  width: 76px;
+  height: 76px;
+  background: var(--ink);
+  -webkit-mask: var(--pic-doodle) center / contain no-repeat;
+  mask: var(--pic-doodle) center / contain no-repeat;
+}
+
+.ext-noinstall h2 {
+  grid-column: 2;
+  margin: 0 0 4px;
+}
+
+.doc .ext-noinstall h2::before {
+  content: none;
+}
+
+.ext-noinstall p {
+  grid-column: 2;
+  margin: 0;
+}
+
+.ext-noinstall:hover {
+  transform: none;
+}
+
+@media (max-width: 900px) {
+  .ext-intro,
+  .ext-games {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+  .game-card {
+    width: 300px;
+    max-width: 100%;
+    justify-self: center;
+  }
+  .promises,
+  .qas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .ext-doc > section {
+    margin-top: 48px;
+  }
+  .ext-intro > p {
+    font-size: 19px;
+  }
+  .ext-noinstall {
+    grid-template-columns: 56px minmax(0, 1fr);
+    column-gap: 16px;
+  }
+  .ext-noinstall::after {
+    width: 54px;
+    height: 54px;
+  }
+}
+
+/* ── The words under the scanner and the reader ── */
+
+.seo.doc {
+  max-width: 1080px;
+  padding: 72px 40px 80px;
+}
+
+.home-doc > section {
+  margin-top: 72px;
+}
+
+.home-doc > section:first-child {
+  margin-top: 0;
+}
+
+.home-doc h2 {
+  margin-top: 0;
+}
+
+.home-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 56px;
+  align-items: end;
+}
+
+.home-intro .lead {
+  margin-bottom: 0;
+}
+
+.home-intro-more p {
+  font-size: 17px;
+  color: var(--muted);
+}
+
+.home-intro-more p:last-child {
+  margin-bottom: 0;
+}
+
+/* The three steps, each on a card with its number written large. */
+.doc .steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.doc .steps li {
+  position: relative;
+  padding: 58px 22px 22px;
+  counter-increment: step;
+  background-image: repeating-linear-gradient(-45deg, transparent 0 9px, var(--hatch) 9px 10px);
+  font-size: 17px;
+}
+
+.doc .steps li::marker {
+  content: none;
+}
+
+.doc .steps li::before {
+  content: counter(step);
+  position: absolute;
+  top: 6px;
+  inset-inline-start: 20px;
+  font-family: var(--hand);
+  font-weight: 500;
+  font-size: 50px;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.doc .steps li::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--ink);
+  border-radius: 20px 7px 16px 9px / 9px 16px 7px 20px;
+  filter: url(#fs-rough);
+  pointer-events: none;
+}
+
+.doc .steps li:nth-child(2) {
+  transform: rotate(0.8deg);
+}
+
+.doc .steps li:nth-child(3) {
+  transform: rotate(-0.6deg);
+}
+
+.home-how .margin-note {
+  max-width: 720px;
+  margin-top: 30px;
+}
+
+/* More ways: the guides, as entries in a contents page. */
+.doc .guides {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 48px;
+  margin-top: 18px;
+}
+
+.doc .guides li {
+  margin: 0;
+  padding: 10px 0 10px;
+  border-bottom: 1px dashed var(--border);
+  font-size: 16px;
+  color: var(--muted);
+}
+
+.doc .guides li::before {
+  top: 1.05em;
+}
+
+.doc .guides a {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* The reader's three promises, side by side. */
+.read-doc .cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 44px;
+}
+
+.read-doc .col h2 {
+  margin-top: 0;
+  font-size: 23px;
+}
+
+.read-doc .col p {
+  font-size: 17px;
+}
+
+.read-back {
+  margin-top: 28px;
+  font-family: var(--hand);
+  font-size: 24px;
+}
+
+@media (max-width: 900px) {
+  .home-intro,
+  .doc .steps,
+  .doc .guides,
+  .read-doc .cols {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+  .home-intro {
+    gap: 24px;
+  }
+}
+
+@media (max-width: 700px) {
+  .seo.doc {
+    padding: 48px 18px 60px;
+  }
+  .home-doc > section {
+    margin-top: 52px;
+  }
+}

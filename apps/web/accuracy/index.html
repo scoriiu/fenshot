@@ -28,39 +28,11 @@
   "distribution": { "@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://github.com/scoriiu/fenshot/tree/main/tools/benchmark" }
 }
 </script>
-<style>
-:root { --bg:#0c1117; --text:#e2e8f0; --muted:#94a3b8; --amber:#f59e0b; --amber-l:#fbbf24; --card:#131923; --line:#1e293b }
-* { box-sizing:border-box }
-body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; line-height:1.65 }
-main { max-width:760px; margin:0 auto; padding:48px 20px 64px }
-h1 { color:#fef3c7; font-size:30px; line-height:1.2; margin:0 0 8px }
-h2 { color:#fef3c7; font-size:21px; margin:36px 0 10px }
-p, li { color:#cbd5e1; font-size:15px }
-a { color:var(--amber-l) }
-.lead { font-size:17px; color:#e2e8f0 }
-.crumb { color:var(--muted); font-size:13px; margin-bottom:22px }
-.crumb a { color:var(--muted) }
-.tiles { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin:24px 0 8px }
-.tile { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px }
-.tile .num { color:#fef3c7; font-size:28px; font-weight:700; line-height:1.1 }
-.tile .of { color:var(--muted); font-size:13px; margin-top:2px }
-.tile .what { color:#cbd5e1; font-size:14px; margin-top:8px; line-height:1.45 }
-.scroll { overflow-x:auto; margin:12px 0; border:1px solid var(--line); border-radius:16px }
-table { border-collapse:collapse; width:100%; font-size:13px; min-width:560px }
-th, td { padding:9px 10px; text-align:end; border-bottom:1px solid var(--line); color:#cbd5e1; white-space:nowrap }
-th:first-child, td:first-child { text-align:start; white-space:normal }
-thead th { color:var(--muted); font-weight:600; background:var(--card) }
-tbody tr:last-child td { border-bottom:0 }
-td.bad { color:#fda4af }
-dl.meta { display:grid; grid-template-columns:auto 1fr; gap:4px 14px; font-size:14px; color:var(--muted); margin:18px 0 0 }
-dl.meta dd { margin:0; color:#cbd5e1 }
-code { background:var(--card); border:1px solid var(--line); border-radius:6px; padding:1px 6px; font-size:13px }
-footer { color:#64748b; font-size:13px; margin-top:44px; border-top:1px solid var(--line); padding-top:18px }
-@media (min-width:640px) { .tiles { grid-template-columns:repeat(4,1fr) } }
-</style>
 </head>
 <body>
-<main>
+<div class="page">
+<div id="site-header" class="header-slot" data-on="accuracy" data-path="accuracy/"></div>
+<main class="doc">
 <p class="crumb"><a href="/">fenshot</a> / Accuracy</p>
 <h1>How accurate is fenshot?</h1>
 <p class="lead">We measure it on chess images where the right answer is known: boards drawn by chess.com and Lichess themselves, book diagrams typeset the way printed books are, and real screenshots posted on Reddit. Below are the results, the method, and every place where fenshot fails. The test, the data and the results are open source, so anyone can re-run them.</p>
@@ -131,5 +103,7 @@ footer { color:#64748b; font-size:13px; margin-top:44px; border-top:1px solid va
 
 <footer>fenshot is MIT open source, made by the team behind <a href="https://kibitzo.com/?utm_source=fenshot&amp;utm_medium=web&amp;utm_campaign=accuracy">Kibitzo</a>. <a href="/">Try fenshot</a> · <a href="/extension/">Browser extension</a></footer>
 </main>
+</div>
+<script type="module" src="/src/pages.tsx"></script>
 </body>
 </html>

@@ -5,7 +5,7 @@
 //   node tools/benchmark/publish.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 
-const PAGE = "apps/web/public/accuracy/index.html";
+const PAGE = "apps/web/accuracy/index.html";
 const bench = JSON.parse(readFileSync("tools/benchmark/results.json", "utf8"));
 const reddit = JSON.parse(readFileSync("tools/benchmark/reddit-results.json", "utf8"));
 /** One entry per benchmark run, oldest first: what the "What changed" table compares. */

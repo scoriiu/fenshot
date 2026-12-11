@@ -7,13 +7,16 @@ import { parseHtml, walk } from "./i18n-lib.mjs";
 
 const WEB = new URL("..", import.meta.url).pathname;
 
+/** Folders of apps/web that are not a page. */
+const NOT_PAGES = new Set(["dist", "i18n", "node_modules", "public", "scripts", "src"]);
+
 export function englishPages() {
-  // The two React apps keep their English page beside their script (index.html, read/index.html); the rest are
-  // static pages in public/.
-  const pages = [{ path: "/", file: join(WEB, "index.html") }, { path: "/read/", file: join(WEB, "read", "index.html") }];
-  for (const d of readdirSync(join(WEB, "public"), { withFileTypes: true })) {
-    const f = join(WEB, "public", d.name, "index.html");
-    if (d.isDirectory() && existsSync(f)) pages.push({ path: `/${d.name}/`, file: f });
+  // Every page keeps its English index.html in its own folder: the scanner at the root, then the reader, the
+  // extension, the accuracy report and the guides.
+  const pages = [{ path: "/", file: join(WEB, "index.html") }];
+  for (const d of readdirSync(WEB, { withFileTypes: true })) {
+    const f = join(WEB, d.name, "index.html");
+    if (d.isDirectory() && !NOT_PAGES.has(d.name) && existsSync(f)) pages.push({ path: `/${d.name}/`, file: f });
   }
   return pages;
 }

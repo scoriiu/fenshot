@@ -1,46 +1,8 @@
-import { useEffect, useState } from "react";
-
 /**
- * The hand-drawn pieces of fenshot's look (paper.css): the filter that makes a line wobble like a pen's, the theme
- * switch, a small chessboard drawn in pencil, and a frame drawn round a box. All still pictures: a frame draws
+ * The hand-drawn pieces of fenshot's look (paper.css): a small chessboard drawn in pencil, a frame drawn round a box,
+ * and a wavy underline. (The filter that makes their lines wobble is in the header, header.ts.) All still pictures: a frame draws
  * itself once, when the page opens, and nothing moves at rest.
  */
-export function InkDefs() {
-  return (
-    <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden>
-      <defs>
-        <filter id="fs-rough" x="-10%" y="-10%" width="120%" height="120%">
-          <feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="7" result="t" />
-          <feDisplacementMap in="SourceGraphic" in2="t" scale="4.5" />
-        </filter>
-      </defs>
-    </svg>
-  );
-}
-
-const THEME_KEY = "fenshot-theme";
-type Theme = "light" | "dark";
-const currentTheme = (): Theme => (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
-
-/** The switch between the book (light) and the blackboard (dark), kept on this device. */
-export function ThemeSwitch({ labels }: { labels: { toDark: string; toLight: string } }) {
-  const [theme, setTheme] = useState<Theme>(currentTheme);
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    try { localStorage.setItem(THEME_KEY, theme); } catch { /* a private window keeps nothing */ }
-  }, [theme]);
-  const label = theme === "dark" ? labels.toLight : labels.toDark;
-  return (
-    <button type="button" className="theme-switch" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label={label} title={label} data-testid="theme-switch">
-      {theme === "dark" ? (
-        <svg viewBox="0 0 22 22" aria-hidden><circle className="ink" cx="11" cy="11" r="4.2" /><path className="ink" d="M11 1.5v3M11 17.5v3M1.5 11h3M17.5 11h3M4.3 4.3l2.1 2.1M15.6 15.6l2.1 2.1M4.3 17.7l2.1-2.1M15.6 6.4l2.1-2.1" /></svg>
-      ) : (
-        <svg viewBox="0 0 22 22" aria-hidden><path className="ink" d="M17 14A8 8 0 0 1 8 3.2 8 8 0 1 0 17 14z" /></svg>
-      )}
-    </button>
-  );
-}
-
 /** A small chessboard drawn in pencil: frame, lines, and hatching on the dark squares. */
 export function BoardDoodle({ className = "" }: { className?: string }) {
   const j = (n: number) => (((n * 37) % 7) - 3) * 0.45;

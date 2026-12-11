@@ -17,7 +17,7 @@ This repo holds the open-source fenshot projects (MIT):
   become wrong; publish the new numbers with `node tools/benchmark/publish.mjs`.
   Never train on benchmark images.
 - **The website's English pages are the source** (`apps/web/index.html`,
-  `apps/web/public/*/index.html`); translations live in `apps/web/i18n/`.
+  `apps/web/*/index.html`); translations live in `apps/web/i18n/`.
   After an English edit: `node scripts/i18n-extract.mjs`, translate the new
   segments, `node scripts/i18n-check.mjs` must pass. `npm run smoke -w web`
   checks the result screen on language pages.

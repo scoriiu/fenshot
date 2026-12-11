@@ -1,0 +1,316 @@
+/* fenshot's frame, shared by every page (the scanner, the reader, and the content pages of pages.css): the page's
+   width, the header (header.ts) and the buttons. Colours and fonts come from paper.css. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+.page,
+.site-top {
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 0 40px 28px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* The header above an app (the scanner, the reader), written into the page before the app is drawn. */
+.site-top {
+  min-height: 0;
+  padding-bottom: 0;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  padding: 24px 0 18px;
+}
+
+.mark {
+  position: relative;
+  font-size: 30px;
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-decoration: none;
+  line-height: 1.1;
+}
+
+.mark svg {
+  position: absolute;
+  left: -2px;
+  bottom: -8px;
+  width: 104px;
+  height: 10px;
+  overflow: visible;
+}
+
+.site-nav {
+  display: flex;
+  gap: 26px;
+  font-size: 16px;
+}
+
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 4px 0;
+  border-bottom: 1.5px solid transparent;
+}
+
+.site-nav a:hover {
+  color: var(--ink);
+}
+
+.site-nav a.on {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+
+.header-end {
+  margin-inline-start: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gh-link {
+  color: var(--muted);
+  font-size: 15px;
+  text-decoration: none;
+  padding: 6px 4px;
+}
+
+.gh-link:hover {
+  color: var(--ink);
+}
+
+/* Language picker: a quiet word that opens a list of flag + native name. Logical properties so it mirrors in fa/ar/he. */
+.lang-picker {
+  position: relative;
+}
+
+.lang-picker summary {
+  list-style: none;
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 15px;
+  padding: 6px 4px;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.lang-picker summary::-webkit-details-marker {
+  display: none;
+}
+
+.lang-picker summary:hover,
+.lang-picker[open] summary {
+  color: var(--ink);
+}
+
+.lang-picker ul {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + 6px);
+  z-index: 70;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  min-width: 190px;
+  max-height: 70vh;
+  overflow-y: auto;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px 4px 12px 4px;
+  box-shadow: 0 14px 30px -12px var(--shadow);
+}
+
+.lang-picker a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 7px;
+  color: var(--text);
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.lang-picker a:hover {
+  background: var(--accent-soft);
+}
+
+.lang-picker a[aria-current="true"] {
+  color: var(--accent);
+}
+
+.new-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px 2px 5px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.new-badge svg {
+  width: 11px;
+  height: 11px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 16px 5px 13px 6px / 6px 13px 5px 16px;
+  border: 1.6px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--accent-soft);
+}
+
+.btn-primary {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.btn-quiet {
+  height: 36px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+  pointer-events: none;
+}
+
+.demo-media {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+
+.demo-media video {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* Reserve the box before the poster loads (1748x1080 video, 960x594
+     poster: same ratio), or the panel below it jumps (CLS). */
+  aspect-ratio: 1748 / 1080;
+}
+
+.demo-scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 85%, transparent), transparent);
+  box-shadow: 0 0 18px 4px color-mix(in srgb, var(--accent) 25%, transparent);
+  /* Duration matches the demo video (16.2s); single sweep aligned with
+     the popup moment (~5s in). */
+  animation: demo-scan 16.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes demo-scan {
+  0%, 30% { transform: translateY(0); opacity: 0; }
+  32% { opacity: 1; }
+  38% { transform: translateY(min(44vh, 460px)); opacity: 1; }
+  41% { opacity: 0; }
+  42%, 100% { transform: translateY(0); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-scanline { animation: none; opacity: 0; }
+}
+
+.demo-replay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(12, 17, 23, 0.55);
+  border: none;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.demo-replay:hover {
+  background: rgba(12, 17, 23, 0.35);
+}
+
+/* A narrow screen keeps one link: to the other tool. */
+@media (max-width: 900px) {
+  .site-nav a:nth-child(n + 3),
+  .site-nav a.on {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .page,
+  .site-top {
+    padding: 0 18px 24px;
+  }
+  .header {
+    gap: 12px;
+    padding: 14px 0 6px;
+  }
+  .mark {
+    font-size: 26px;
+  }
+  .gh-link {
+    display: none;
+  }
+  /* One row: the mark, one link (the first that is not this page), the language, the light. */
+  .site-nav a:not(.on) ~ a {
+    display: none;
+  }
+}

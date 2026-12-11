@@ -1,45 +1,13 @@
 import type { ReactNode, RefObject } from "react";
 import { Lightsquare } from "@kibitzo/lightsquare/react";
 import { homeOf, useT } from "./i18n";
-import { LanguagePicker } from "./LanguagePicker";
-import { NewBadge, readerIsNew } from "./Demo";
-import { BoardDoodle, DrawnFrame, InkDefs, ThemeSwitch, Underline } from "./Ink";
+import { BoardDoodle, DrawnFrame, Underline } from "./Ink";
 
 /**
  * fenshot's home (founder 2026-12-11, the concept he chose): the picture form first, large, with a hand-drawn
  * board in it; beside it a page of a real chess book, its diagram circled in red pencil and becoming a board; under
  * them a note from the maker and what readers said. Paper in the light, the club's blackboard in the dark.
  */
-type Page = "scanner" | "reader" | "extension" | "accuracy";
-
-export function SiteHeader({ lang, on, path = "" }: { lang: string; on: Page; path?: string }) {
-  const t = useT();
-  const home = homeOf(lang);
-  const link = (page: Page, href: string, label: ReactNode, track?: string) => (
-    <a className={page === on ? "on" : ""} href={href} aria-current={page === on ? "page" : undefined} data-track={track}>{label}</a>
-  );
-  return (
-    <header className="header">
-      <InkDefs />
-      <a className="mark" href={home} aria-label="fenshot">
-        fenshot
-        <svg viewBox="0 0 104 10" aria-hidden><path className="ink red" d="M2 6 C 18 1, 30 9, 46 5 S 78 2, 102 6" /></svg>
-      </a>
-      <nav className="site-nav">
-        {link("scanner", home, t("navScanner"))}
-        {link("reader", `${home}read/`, <>{t("headerRead")}{readerIsNew() && on !== "reader" && <NewBadge />}</>, "header-read")}
-        {link("extension", `${home}extension/`, t("navExtension"))}
-        {link("accuracy", `${home}accuracy/`, t("navAccuracy"))}
-      </nav>
-      <div className="header-end">
-        <LanguagePicker current={lang} path={path} />
-        <ThemeSwitch labels={{ toDark: t("themeToDark"), toLight: t("themeToLight") }} />
-        <a className="gh-link" href="https://github.com/scoriiu/fenshot" target="_blank" rel="noreferrer">{t("github")}</a>
-      </div>
-    </header>
-  );
-}
-
 /** The title with its one word underlined in red ink: the word stands between *stars* in the words. */
 function Title({ text }: { text: string }) {
   const [before, word, after] = text.split("*");

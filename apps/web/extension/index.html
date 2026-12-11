@@ -94,68 +94,16 @@
  ]
 }
 </script>
-<style>
-  :root {
-    --bg: #0c1117;
-    --text: #e2e8f0;
-    --muted: #94a3b8;
-    --border: #263243;
-    --accent: #f59e0b;
-  }
-  * { box-sizing: border-box; margin: 0; }
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-    min-height: 100vh;
-    padding: 24px;
-  }
-  .card { max-width: 460px; margin: 56px auto 0; text-align: center; }
-  .content { max-width: 680px; margin: 64px auto 48px; line-height: 1.65; font-size: 15px; color: #cbd5e1; }
-  .content h1 { color: #fef3c7; font-size: 24px; margin: 0 0 12px; }
-  .content h2 { color: #fef3c7; font-size: 19px; margin: 32px 0 10px; scroll-margin-top: 24px; }
-  .content h3 { color: #e2e8f0; font-size: 16px; margin: 18px 0 6px; }
-  .content p, .content ul, .content ol { margin: 0 0 12px; }
-  .content ul, .content ol { padding-left: 20px; }
-  .content a { color: #fbbf24; }
-  .brand { font-size: 30px; font-weight: 700; color: #f1f5f9; letter-spacing: -0.02em; }
-  .brand span { color: var(--accent); }
-  .tag { color: var(--muted); font-size: 14px; margin-top: 6px; }
-  .status { margin-top: 26px; font-size: 15px; color: var(--muted); }
-  .buttons { margin-top: 18px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-  a.store {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-width: 168px;
-    padding: 0 16px;
-    white-space: nowrap;
-    height: 42px;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    color: var(--muted);
-    font-size: 14px;
-    font-weight: 500;
-    text-decoration: none;
-  }
-  a.store svg { width: 16px; height: 16px; flex: none; }
-  a.store:hover { color: var(--text); border-color: var(--muted); }
-  a.store.primary {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #0c1117;
-    font-weight: 600;
-  }
-  .foot { margin-top: 26px; font-size: 13px; color: var(--muted); }
-  .foot a { color: var(--muted); }
-</style>
   <script>(function(){var R="https://kibitzo.com/api/op/fenshot";function s(n,p){try{var b=JSON.stringify({name:n,properties:p||{}});if(navigator.sendBeacon&&navigator.sendBeacon(R,new Blob([b],{type:"text/plain"})))return;fetch(R,{method:"POST",body:b,mode:"cors",keepalive:true,headers:{"content-type":"text/plain"}}).catch(function(){})}catch(e){}}window.fenshotTrack=s;s("screen_view",{__path:location.pathname+location.search,__referrer:document.referrer,__title:document.title.slice(0,120)});document.addEventListener("click",function(e){var el=e.target&&e.target.closest&&e.target.closest("[data-track]");if(!el)return;var p={};for(var k in el.dataset){if(k.indexOf("track")===0&&k!=="track")p[k.charAt(5).toLowerCase()+k.slice(6)]=el.dataset[k]}s(el.dataset.track,p)},true)})();</script>
 </head>
 <body>
-<div class="card">
-  <div class="brand" translate="no"><span>fen</span>shot</div>
-  <div class="tag">screenshot in, FEN out. free, open source, runs entirely in your browser.</div>
+<div class="page">
+<div id="site-header" class="header-slot" data-on="extension" data-path="extension/"></div>
+<main>
+<section class="ext-hero">
+  <div class="ext-copy">
+  <div class="tag kicker hand">screenshot in, FEN out. free, open source, runs entirely in your browser.</div>
+  <h1>Any chess board on your screen to Lichess or FEN, in one click</h1>
   <div class="status" id="status"></div>
   <div class="buttons" id="buttons"></div>
   <p id="t-add" hidden>Add to {browser}</p>
@@ -165,33 +113,65 @@
     prefer no install? <a href="/">use the web version</a> ·
     <a href="https://github.com/scoriiu/fenshot" target="_blank" rel="noreferrer">source on github</a>
   </div>
-</div>
+  </div>
+  <div class="photo"><i class="tape"></i><div id="demo-slot"></div></div>
+</section>
 
-<main class="content">
-  <h1>Any chess board on your screen to Lichess or FEN, in one click</h1>
+<div class="doc ext-doc">
+  <section class="ext-intro">
   <p>fenshot is a free, open-source browser extension for Chrome, Firefox and Edge. See a chess position anywhere, on Lichess, chess.com, a YouTube video, a book PDF or a blog post, and want to analyze it? Click the fenshot icon. The extension captures the visible tab, reads the board with a neural network that runs inside your browser, and shows you the position. From there you can analyze it on Kibitzo, open it on Lichess, or copy the FEN to use anywhere.</p>
-  <p>fenshot is made by the team behind <a href="https://kibitzo.com/">Kibitzo</a>. If you know it as FenShot by Kibitzo from <a href="https://kibitzo.com/extension">kibitzo.com/extension</a>, it is this same extension, with the same store listings, not a second one.</p>
+  <aside class="margin-note">fenshot is made by the team behind <a href="https://kibitzo.com/">Kibitzo</a>. If you know it as FenShot by Kibitzo from <a href="https://kibitzo.com/extension">kibitzo.com/extension</a>, it is this same extension, with the same store listings, not a second one.</aside>
+  </section>
 
+  <section class="ext-games">
+    <div>
   <h2 id="games">Whole games from chessgames.com, Lichess and blogs, not just positions</h2>
   <p>In the popup, next to the position it read, there is a second card: the game. It appears whenever the page shows a move list. One click on <strong>Analyze on Kibitzo</strong> there sends the whole game, not just the position, so the coach can review every move.</p>
   <p>On a page that shows a game as a move list, such as chessgames.com, Lichess, a chess.com article or a blog, fenshot finds it, checks that every move is legal, and shows it on a small board you can step through. One click opens the full game on Kibitzo or Lichess, or copies the PGN. Several games on one page? Page through them.</p>
+    </div>
+    <figure class="game-card" aria-hidden="true">
+      <i class="tape"></i>
+      <div id="game-slot" class="game-board"></div>
+    </figure>
+  </section>
 
+  <section class="ext-private">
   <h2>Private by design</h2>
-  <ul>
+  <ul class="promises">
     <li>The screenshot and the page text are read only when you click the icon, and only from that tab.</li>
     <li>Recognition runs entirely on your device. Nothing leaves your browser.</li>
     <li>The extension has no account, no analytics and no tracking, and makes no network requests of its own. The fenshot.com website counts anonymous page views, without cookies.</li>
     <li>Fully open source under MIT: <a href="https://github.com/scoriiu/fenshot">github.com/scoriiu/fenshot</a>.</li>
   </ul>
+  </section>
 
+  <section class="ext-works">
   <h2>Works with</h2>
-  <p>Lichess and chess.com in their common themes, book diagrams, and most piece sets. When a position is hard to read, fenshot says so instead of pretending, and routes you to an editor to fix the squares. How often each case happens is measured in the <a href="/accuracy/">open accuracy benchmark</a>.</p>
+  <blockquote class="works-note">Lichess and chess.com in their common themes, book diagrams, and most piece sets. When a position is hard to read, fenshot says so instead of pretending, and routes you to an editor to fix the squares. How often each case happens is measured in the <a href="/accuracy/">open accuracy benchmark</a>.</blockquote>
+  </section>
 
+  <section class="ext-faq">
   <h2>Common questions</h2>
-  <h3>Is the extension free?</h3><p>Yes. fenshot is free and open source under the MIT license. There is no account, no quota and nothing to upgrade.</p><h3>Does it upload my screen?</h3><p>No. It reads the visible tab only when you click the icon, and the recognition runs entirely on your device. The extension makes no network requests and collects no data.</p><h3>Which browsers does it support?</h3><p>Chrome, Firefox and Edge on desktop. On a phone, the web version at fenshot.com does the same job without an install.</p><h3>Can it import a whole game, not just a position?</h3><p>Yes. On a page that shows a game as a move list, such as chessgames.com, Lichess, a chess.com article or a blog, fenshot finds it, checks that every move is legal, and lets you step through it or open it on Kibitzo or Lichess.</p><h3>What happens when it cannot read a board?</h3><p>It says so instead of guessing, and sends you to an editor where you can fix the squares before analyzing.</p>
+  <div class="qas">
+    <div class="qa"><h3>Is the extension free?</h3>
+      <p>Yes. fenshot is free and open source under the MIT license. There is no account, no quota and nothing to upgrade.</p></div>
+    <div class="qa"><h3>Does it upload my screen?</h3>
+      <p>No. It reads the visible tab only when you click the icon, and the recognition runs entirely on your device. The extension makes no network requests and collects no data.</p></div>
+    <div class="qa"><h3>Which browsers does it support?</h3>
+      <p>Chrome, Firefox and Edge on desktop. On a phone, the web version at fenshot.com does the same job without an install.</p></div>
+    <div class="qa"><h3>Can it import a whole game, not just a position?</h3>
+      <p>Yes. On a page that shows a game as a move list, such as chessgames.com, Lichess, a chess.com article or a blog, fenshot finds it, checks that every move is legal, and lets you step through it or open it on Kibitzo or Lichess.</p></div>
+    <div class="qa"><h3>What happens when it cannot read a board?</h3>
+      <p>It says so instead of guessing, and sends you to an editor where you can fix the squares before analyzing.</p></div>
+  </div>
+  </section>
 
+  <section class="ext-noinstall cta-row">
   <h2>No install?</h2>
   <p>Paste any chess screenshot on <a href="/">fenshot.com</a> for the same recognition in the page, or read the guides for <a href="/chess-screenshot-to-fen/">screenshots</a>, <a href="/photo-of-chess-board-to-fen/">photos of a board</a> and <a href="/chess-book-diagram-to-fen/">book diagrams</a>.</p>
+</div>
+  </section>
+</div>
 </main>
 <script>
   var STORES = {
@@ -222,6 +202,8 @@
     var svg = document.createElementNS(SVG_NS, "svg");
     svg.setAttribute("viewBox", "0 0 24 24");
     svg.setAttribute("fill", "currentColor");
+    svg.setAttribute("width", "18");
+    svg.setAttribute("height", "18");
     svg.setAttribute("aria-hidden", "true");
     var path = document.createElementNS(SVG_NS, "path");
     path.setAttribute("d", ICONS[name]);
@@ -231,7 +213,7 @@
 
   Object.keys(STORES).forEach(function (name) {
     var a = document.createElement("a");
-    a.className = "store" + (name === browser && (!isMobile || isFirefoxAndroid) ? " primary" : "");
+    a.className = "btn store" + (name === browser && (!isMobile || isFirefoxAndroid) ? " btn-primary" : "");
     a.href = STORES[name];
     a.target = "_blank";
     a.rel = "noreferrer";
@@ -244,5 +226,7 @@
 
   statusEl.textContent = text(isMobile && !isFirefoxAndroid ? "t-mobile" : "t-desktop");
 </script>
+</div>
+<script type="module" src="/src/pages.tsx"></script>
 </body>
 </html>

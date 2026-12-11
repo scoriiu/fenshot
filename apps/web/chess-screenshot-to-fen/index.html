@@ -14,29 +14,15 @@
 <meta property="og:description" content="Paste a chess screenshot, get the FEN instantly. Works with chess.com, Lichess, videos and book diagrams. Free, open source, the image stays in your browser." />
 <meta property="og:url" content="https://fenshot.com/chess-screenshot-to-fen/" />
 <meta property="og:image" content="https://fenshot.com/og.png" />
-<style>
-:root { --bg:#0c1117; --text:#e2e8f0; --muted:#94a3b8; --amber:#f59e0b; --amber-l:#fbbf24; --card:#131923; }
-* { box-sizing:border-box }
-body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; line-height:1.65 }
-main { max-width:720px; margin:0 auto; padding:48px 20px 64px }
-h1 { color:#fef3c7; font-size:30px; line-height:1.2; margin:0 0 8px }
-h2 { color:#fef3c7; font-size:21px; margin:32px 0 10px }
-h3 { color:var(--text); font-size:16px; margin:20px 0 6px }
-p, li { color:#cbd5e1; font-size:15px }
-a { color:var(--amber-l) }
-.lead { font-size:17px; color:#e2e8f0 }
-.cta { display:inline-block; background:linear-gradient(135deg,#f59e0b,#d97706); color:#0c1117; font-weight:700; padding:13px 28px; border-radius:12px; text-decoration:none; margin:18px 0 6px }
-.crumb { color:var(--muted); font-size:13px; margin-bottom:22px }
-.crumb a { color:var(--muted) }
-footer { color:#64748b; font-size:13px; margin-top:44px; border-top:1px solid #1e293b; padding-top:18px }
-</style>
 </head>
 <body>
-<main>
+<div class="page">
+<div id="site-header" class="header-slot" data-on="none" data-path="chess-screenshot-to-fen/"></div>
+<main class="doc">
 <p class="crumb"><a href="/">fenshot</a> / Chess screenshot to FEN</p>
 <h1>Chess screenshot to FEN</h1>
 <p class="lead">The fastest way to get a FEN string out of a screenshot: paste the image, copy the FEN. No account, no upload, no manual square-by-square editor unless you want to fine-tune.</p>
-<p><a class="cta" href="/">Try it now, paste your image →</a></p>
+<p class="cta-row"><a class="cta" href="/">Try it now, paste your image →</a></p>
 
 <h2>From chess screenshot to board, not just to text</h2>
 <p>The FEN string is the portable part, but most of the time what you really want is the board itself. fenshot gives you both at once: the moment the screenshot is read, the position is standing on a live board you can play on. Screenshot to board in one paste, FEN included for wherever you take it next.</p>
@@ -54,5 +40,7 @@ footer { color:#64748b; font-size:13px; margin-top:44px; border-top:1px solid #1
 
 <footer>fenshot is MIT open source. The analysis board is powered by <a href="https://kibitzo.com/?utm_source=fenshot&amp;utm_medium=web&amp;utm_campaign=seo">kibitzo.com</a>, where a coach can also review your full games.</footer>
 </main>
+</div>
+<script type="module" src="/src/pages.tsx"></script>
 </body>
 </html>

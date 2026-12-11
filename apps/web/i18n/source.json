@@ -1663,6 +1663,13 @@
       "/extension/"
     ]
   },
+  "0772ee6d8c": {
+    "text": "Any chess board on your screen to Lichess or FEN, in one click",
+    "kind": "text",
+    "pages": [
+      "/extension/"
+    ]
+  },
   "5da52801fd": {
     "text": "Add to {browser}",
     "kind": "text",
@@ -1686,13 +1693,6 @@
   },
   "52bd9883f3": {
     "text": "prefer no install? <a href=\"/\">use the web version</a> · <a href=\"https://github.com/scoriiu/fenshot\" target=\"_blank\" rel=\"noreferrer\">source on github</a>",
-    "kind": "text",
-    "pages": [
-      "/extension/"
-    ]
-  },
-  "0772ee6d8c": {
-    "text": "Any chess board on your screen to Lichess or FEN, in one click",
     "kind": "text",
     "pages": [
       "/extension/"

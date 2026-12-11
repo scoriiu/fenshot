@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { useT } from "./i18n";
+import { READER_NEW_UNTIL } from "./header";
 
 /**
  * A demo video that plays by itself only until it has been watched once, then waits behind its poster with a
@@ -26,8 +27,6 @@ export function DemoVideo({ src, poster, seenKey, ratio }: { src: string; poster
   );
 }
 
-/** Until when the book reader is marked "New" (founder 2026-12-05). A "New" that never goes away means nothing. */
-const READER_NEW_UNTIL = Date.UTC(2027, 0, 31);
 export const readerIsNew = () => Date.now() < READER_NEW_UNTIL;
 
 /** The small amber "New" tag with a star. */

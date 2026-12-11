@@ -3,7 +3,6 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script>try{var t=localStorage.getItem("fenshot-theme");document.documentElement.dataset.theme=t==="dark"||t==="light"?t:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}catch(e){}</script>
     <meta name="msvalidate.01" content="E4C347375D004694891D8468FC4F5ECF" />
     <title>Chess Image to FEN: screenshot or photo to a playable board | fenshot</title>
     <meta
@@ -76,44 +75,60 @@
     <!-- min-height reserves the app's first screen before React mounts.
          Without it #seo-content painted at the top and was pushed a full
          screen down on mount: CLS 1.0 (PageSpeed, 2026-10-16). -->
+    <div class="site-top"><div id="site-header" data-on="scanner" data-path=""></div></div>
     <div id="root" style="min-height:100vh"></div>
 
-    <section id="seo-content" class="seo">
-      <h1>Chess image to FEN, in your browser</h1>
-      <p><strong>A free, open-source alternative to chessvision.ai:</strong> fenshot runs entirely in your browser, with no upload, no account and no scan limit.</p>
-      <p>fenshot reads the position out of a chess screenshot, diagram or photo and gives you a live, analyzable board. Paste a screenshot from chess.com or Lichess, a photo of a chess book diagram, or a position someone posted on Reddit or sent you in a chat. One click later you have the FEN string and a board you can actually move pieces on, with a free Stockfish engine.</p>
-      <p>Everything runs in your browser. The image is never uploaded anywhere: a small neural network reads the board locally, which is why the scan finishes in about a second. The whole tool is free and <a href="https://github.com/scoriiu/fenshot">open source</a>.</p>
+    <section id="seo-content" class="seo doc home-doc">
+      <section class="home-intro">
+        <div>
+          <h1>Chess image to FEN, in your browser</h1>
+          <p class="lead"><strong>A free, open-source alternative to chessvision.ai:</strong> fenshot runs entirely in your browser, with no upload, no account and no scan limit.</p>
+        </div>
+        <div class="home-intro-more">
+          <p>fenshot reads the position out of a chess screenshot, diagram or photo and gives you a live, analyzable board. Paste a screenshot from chess.com or Lichess, a photo of a chess book diagram, or a position someone posted on Reddit or sent you in a chat. One click later you have the FEN string and a board you can actually move pieces on, with a free Stockfish engine.</p>
+          <p>Everything runs in your browser. The image is never uploaded anywhere: a small neural network reads the board locally, which is why the scan finishes in about a second. The whole tool is free and <a href="https://github.com/scoriiu/fenshot">open source</a>.</p>
+        </div>
+      </section>
 
-      <h2>How to convert a chess screenshot to FEN</h2>
-      <ol>
-        <li>Copy any chess image: press <strong>Ctrl+V</strong> right on this page, drag a file in, or click the box to choose one.</li>
-        <li>fenshot finds the board in the image and reads every piece, in your browser.</li>
-        <li>Copy the FEN string, or open the position on a playable analysis board with an engine.</li>
-      </ol>
-      <p>If you analyze positions often, the <a href="/extension/">browser extension</a> reads the board straight off any webpage without screenshots: chess.com games, Lichess studies, YouTube videos, articles.</p>
+      <section class="home-how">
+        <h2>How to convert a chess screenshot to FEN</h2>
+        <ol class="steps">
+          <li>Copy any chess image: press <strong>Ctrl+V</strong> right on this page, drag a file in, or click the box to choose one.</li>
+          <li>fenshot finds the board in the image and reads every piece, in your browser.</li>
+          <li>Copy the FEN string, or open the position on a playable analysis board with an engine.</li>
+        </ol>
+        <aside class="margin-note">If you analyze positions often, the <a href="/extension/">browser extension</a> reads the board straight off any webpage without screenshots: chess.com games, Lichess studies, YouTube videos, articles.</aside>
+      </section>
 
-      <h2>Whole games, not just positions</h2>
-      <p>On a page that shows a game as a move list, such as chessgames.com, a Lichess study or a chess blog, the <a href="/extension/">fenshot extension</a> imports the whole game in one click, checks that every move is legal, and opens it on Lichess or on Kibitzo for a full review.</p>
+      <section class="home-games">
+        <h2>Whole games, not just positions</h2>
+        <blockquote class="works-note">On a page that shows a game as a move list, such as chessgames.com, a Lichess study or a chess blog, the <a href="/extension/">fenshot extension</a> imports the whole game in one click, checks that every move is legal, and opens it on Lichess or on Kibitzo for a full review.</blockquote>
+      </section>
 
-      <h2>Common questions</h2>
-      <h3>What is a FEN?</h3>
-      <p>FEN (Forsyth–Edwards Notation) is the standard one-line text format for a chess position. Every chess site and engine understands it: paste a FEN into Lichess, chess.com or any analysis tool and the exact position appears. fenshot creates the FEN for you so you never have to type a position square by square.</p>
-      <h3>Does it work with photos of a real chess board?</h3>
-      <p>It works best with top-down 2D boards: screenshots, book diagrams, app captures. Photos of physical boards taken at an angle are hit and miss; a straight-overhead photo has the best chance. When a scan is imperfect you can fix individual squares by hand before analyzing.</p>
-      <h3>Can it read chess book diagrams?</h3>
-      <p>Yes. Printed books and PDF books are one of the main uses: take a screenshot of the diagram in your PDF reader, or photograph or scan the printed page, paste the image, and the position becomes a live board. Reading a gambit book with a phone next to it stops being a memory exercise.</p>
-      <h3>Is my image uploaded to a server?</h3>
-      <p>No. The recognition model runs entirely in your browser via WebAssembly. Nothing is transmitted, which you can verify in the network tab or the source code.</p>
-      <h3>How do I analyze the position after scanning?</h3>
-      <p>Click "Analyze" and the position opens on a free analysis board with Stockfish running locally: best moves, evaluation, and full piece movement. You can also copy the FEN and take it to any site you prefer.</p>
-      <h3>Which sites and formats does it recognize?</h3>
-      <p>chess.com and Lichess screenshots in any theme, most chess apps, book and PDF diagrams, and the common piece sets used by chess websites and publications. If a particular set fails, the manual editor lets you correct it in seconds.</p>
+      <section class="home-faq">
+        <h2>Common questions</h2>
+        <div class="qas">
+        <div class="qa"><h3>What is a FEN?</h3>
+          <p>FEN (Forsyth–Edwards Notation) is the standard one-line text format for a chess position. Every chess site and engine understands it: paste a FEN into Lichess, chess.com or any analysis tool and the exact position appears. fenshot creates the FEN for you so you never have to type a position square by square.</p></div>
+        <div class="qa"><h3>Does it work with photos of a real chess board?</h3>
+          <p>It works best with top-down 2D boards: screenshots, book diagrams, app captures. Photos of physical boards taken at an angle are hit and miss; a straight-overhead photo has the best chance. When a scan is imperfect you can fix individual squares by hand before analyzing.</p></div>
+        <div class="qa"><h3>Can it read chess book diagrams?</h3>
+          <p>Yes. Printed books and PDF books are one of the main uses: take a screenshot of the diagram in your PDF reader, or photograph or scan the printed page, paste the image, and the position becomes a live board. Reading a gambit book with a phone next to it stops being a memory exercise.</p></div>
+        <div class="qa"><h3>Is my image uploaded to a server?</h3>
+          <p>No. The recognition model runs entirely in your browser via WebAssembly. Nothing is transmitted, which you can verify in the network tab or the source code.</p></div>
+        <div class="qa"><h3>How do I analyze the position after scanning?</h3>
+          <p>Click "Analyze" and the position opens on a free analysis board with Stockfish running locally: best moves, evaluation, and full piece movement. You can also copy the FEN and take it to any site you prefer.</p></div>
+        <div class="qa"><h3>Which sites and formats does it recognize?</h3>
+          <p>chess.com and Lichess screenshots in any theme, most chess apps, book and PDF diagrams, and the common piece sets used by chess websites and publications. If a particular set fails, the manual editor lets you correct it in seconds.</p></div>
+        <div class="qa"><h3>Is fenshot an alternative to chessvision.ai?</h3>
+          <p>Yes. Both read a chess position from an image. fenshot is free and open source (MIT), runs entirely in your browser without uploading the image, needs no account and has no scan limit. Its browser extension also reads the board on any page in one click, and imports whole games from move lists.</p></div>
+        </div>
+      </section>
 
-      <h3>Is fenshot an alternative to chessvision.ai?</h3>
-      <p>Yes. Both read a chess position from an image. fenshot is free and open source (MIT), runs entirely in your browser without uploading the image, needs no account and has no scan limit. Its browser extension also reads the board on any page in one click, and imports whole games from move lists.</p>
-
-      <h2>More ways to use fenshot</h2>
-      <ul><li><a href="/best-move-from-chess-screenshot/">Best move from a chess screenshot</a>: scan the position, then ask the engine</li><li><a href="/chess-board-scanner/">Chess board scanner</a>: analyze any position from a picture</li><li><a href="/chess-screenshot-to-fen/">Chess screenshot to FEN</a>: chess.com, Lichess or video screenshots</li><li><a href="/chess-image-to-board/">Chess image to board</a>: any picture of a position</li><li><a href="/photo-of-chess-board-to-fen/">Photo of a chess board to FEN</a>: a real board or a printed page</li><li><a href="/chess-book-diagram-to-fen/">Chess book diagram to FEN</a>: diagrams from books and PDFs</li><li><a href="/chesscom-screenshot-to-lichess/">Chess.com screenshot to Lichess</a>: move a position between sites</li><li><a href="/extension/">The fenshot browser extension</a>: read the board straight off any page, and whole games</li><li><a href="/accuracy/">How accurate is fenshot</a>: an open benchmark on real chess.com, Lichess and Reddit images</li></ul>
+      <section class="home-more">
+        <h2>More ways to use fenshot</h2>
+        <ul class="guides"><li><a href="/best-move-from-chess-screenshot/">Best move from a chess screenshot</a>: scan the position, then ask the engine</li><li><a href="/chess-board-scanner/">Chess board scanner</a>: analyze any position from a picture</li><li><a href="/chess-screenshot-to-fen/">Chess screenshot to FEN</a>: chess.com, Lichess or video screenshots</li><li><a href="/chess-image-to-board/">Chess image to board</a>: any picture of a position</li><li><a href="/photo-of-chess-board-to-fen/">Photo of a chess board to FEN</a>: a real board or a printed page</li><li><a href="/chess-book-diagram-to-fen/">Chess book diagram to FEN</a>: diagrams from books and PDFs</li><li><a href="/chesscom-screenshot-to-lichess/">Chess.com screenshot to Lichess</a>: move a position between sites</li><li><a href="/extension/">The fenshot browser extension</a>: read the board straight off any page, and whole games</li><li><a href="/accuracy/">How accurate is fenshot</a>: an open benchmark on real chess.com, Lichess and Reddit images</li></ul>
+      </section>
     </section>
 
     <script type="module" src="/src/main.tsx"></script>

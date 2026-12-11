@@ -8,13 +8,16 @@ import ortWasmUrl from "../ort/ort-wasm-simd-threaded.wasm?url";
 import modelUrl from "../../../../packages/fenshot/model/chess-tiles-v2.onnx?url";
 import { DemoVideo } from "../Demo";
 import { currentLang, loadStrings, StringsContext, type Strings } from "../i18n";
-import { SiteHeader } from "../Home";
+import { wireHeader } from "../header-wire";
 import { BoardPanel } from "./BoardPanel";
 import "../paper.css";
+import "../site.css";
 import "../app.css";
+import "../pages.css";
 import "./read.css";
 
 /** fenshot.com/read: the reader (@kibitzo/chess-book-reader) with fenshot's header, words, board and counting. */
+wireHeader();
 const lang = currentLang();
 const fill = (s: string, vars?: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (m, v: string) => (vars && v in vars ? String(vars[v]) : m));
 
@@ -26,7 +29,6 @@ void loadStrings(lang).then((strings: Strings) => {
     t: (key, vars) => fill(strings[key], vars),
     track: (event, data) => (window as unknown as { fenshotTrack?: (name: string, data?: object) => void }).fenshotTrack?.(event, data),
     BoardPanel,
-    header: <SiteHeader lang={lang} on="reader" path="read/" />,
     // On the shelf at the first visit, read already (scripts/sample-diagrams.mjs writes the .json beside it).
     // Capablanca's Chess Fundamentals (1921, public domain): the Preface and the first 13 examples of Chapter I, set
     // from the 1921 edition's text and diagrams. Every one of its 13 diagrams reads right (checked square by square,

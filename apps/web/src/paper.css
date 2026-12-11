@@ -164,6 +164,15 @@ body::before {
   stroke-width: 1.8;
 }
 
+.theme-switch .to-light,
+html[data-theme="dark"] .theme-switch .to-dark {
+  display: none;
+}
+
+html[data-theme="dark"] .theme-switch .to-light {
+  display: block;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

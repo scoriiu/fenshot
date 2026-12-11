@@ -1,9 +1,9 @@
 // After `vite build`: every page in every language, from the English
 // pages in dist and the translations in i18n/content/<code>.json.
 //
-//   dist/<page>              English, plus hreflang + language picker
+//   dist/<page>              English, plus hreflang
 //   dist/<code>/<page>       translated: lang/dir, canonical, internal
-//                            links into the same language, picker
+//                            links into the same language
 //   dist/sitemap.xml         every URL with its hreflang alternates
 //
 // A missing translation fails the build (I18N_ALLOW_MISSING=1 falls back
@@ -11,6 +11,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { LOCALES, flushJsonLd, parseHtml, walk } from "./i18n-lib.mjs";
+import { siteHeaderHtml, withHeader } from "../src/header.ts";
 
 const WEB = new URL("..", import.meta.url).pathname;
 const DIST = join(WEB, "dist");
@@ -23,37 +24,20 @@ const pages = ["/"];
 for (const d of readdirSync(DIST, { withFileTypes: true })) {
   if (d.isDirectory() && !codes.includes(d.name) && existsSync(join(DIST, d.name, "index.html"))) pages.push(`/${d.name}/`);
 }
-/** Pages that are a React app with its own language picker: the scanner and the book reader. */
-const APP_PAGES = ["/", "/read/"];
 const urlOf = (code, page) => (code === "en" ? page : `/${code}${page}`);
 const fileOf = (code, page) => join(DIST, urlOf(code, page), "index.html");
+
+const uiEn = JSON.parse(readFileSync(join(WEB, "i18n/ui/en.json"), "utf8"));
+/** The header's words in a language: its own, English where one is missing (as the apps do). */
+function headerWords(code) {
+  const f = join(WEB, "i18n/ui", `${code}.json`);
+  return code === "en" || !existsSync(f) ? uiEn : { ...uiEn, ...JSON.parse(readFileSync(f, "utf8")) };
+}
 
 function translations(code) {
   if (code === "en") return null;
   const f = join(WEB, "i18n/content", `${code}.json`);
   return existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : {};
-}
-
-const PICKER_CSS = `<style id="fs-lang-css">
-.fs-lang{position:absolute;top:16px;inset-inline-end:16px;z-index:20;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
-.fs-lang summary{list-style:none;cursor:pointer;color:#94a3b8;font-size:14px;border:1px solid #263243;padding:6px 12px;border-radius:8px;background:#0c1117;user-select:none}
-.fs-lang summary::-webkit-details-marker{display:none}
-.fs-lang summary:hover,.fs-lang[open] summary{color:#e2e8f0;border-color:#94a3b8}
-.fs-lang ul{position:absolute;inset-inline-end:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;min-width:190px;max-height:70vh;overflow-y:auto;background:#131923;border:1px solid #263243;border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.45)}
-.fs-lang li{margin:0}
-.fs-lang a{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:7px;color:#e2e8f0;font-size:14px;text-decoration:none}
-.fs-lang a:hover{background:rgba(148,163,184,.12)}
-.fs-lang a[aria-current=true]{color:#f59e0b}
-[dir=rtl] ul,[dir=rtl] ol{padding-left:0;padding-right:20px}
-</style>
-<script id="fs-lang-js">(function(){var q="details.fs-lang[open],details.lang-picker[open]";document.addEventListener("pointerdown",function(e){document.querySelectorAll(q).forEach(function(d){if(!d.contains(e.target))d.open=false})});document.addEventListener("keydown",function(e){if(e.key==="Escape")document.querySelectorAll(q).forEach(function(d){d.open=false;var s=d.querySelector("summary");if(s)s.focus()})})})()</script>`;
-
-function picker(code, page) {
-  const here = LOCALES.find((l) => l.code === code);
-  const items = LOCALES.map((l) =>
-    `<li><a href="${urlOf(l.code, page)}" hreflang="${l.code}" lang="${l.code}"${l.code === code ? ' aria-current="true"' : ""}><span aria-hidden="true">${l.flag}</span> ${l.name}</a></li>`,
-  ).join("");
-  return `<details class="fs-lang" translate="no"><summary><span aria-hidden="true">${here.flag}</span> ${code.toUpperCase()}</summary><ul>${items}</ul></details>`;
 }
 
 function hreflang(page) {
@@ -107,12 +91,11 @@ function render(code, page, englishHtml) {
   html.setAttribute("dir", loc.dir);
   const head = root.querySelector("head");
   head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((n) => n.remove());
-  head.querySelector("#fs-lang-css")?.remove();
   head.querySelector('link[rel="canonical"]')?.setAttribute("href", `${SITE}${urlOf(code, page)}`);
   head.querySelector('meta[property="og:url"]')?.setAttribute("content", `${SITE}${urlOf(code, page)}`);
   head.querySelectorAll('meta[property="og:locale"], meta[property="og:locale:alternate"]').forEach((n) => n.remove());
   const ogAlternates = LOCALES.filter((l) => l.code !== code).map((l) => `<meta property="og:locale:alternate" content="${l.og}" />`).join("\n");
-  head.insertAdjacentHTML("beforeend", `\n<meta property="og:locale" content="${loc.og}" />\n${ogAlternates}\n${hreflang(page)}\n${PICKER_CSS}\n`);
+  head.insertAdjacentHTML("beforeend", `\n<meta property="og:locale" content="${loc.og}" />\n${ogAlternates}\n${hreflang(page)}\n`);
 
   if (code !== "en") {
     root.querySelectorAll("a[href]").forEach((a) => {
@@ -120,19 +103,13 @@ function render(code, page, englishHtml) {
       if (href.startsWith("/") && !href.startsWith("//") && isPagePath(href)) a.setAttribute("href", `/${code}${href}`);
     });
   }
-  const body = root.querySelector("body");
-  body.querySelector(".fs-lang")?.remove();
-  if (APP_PAGES.includes(page)) {
-    // A React app renders its own picker; it learns its language here.
-    // Its assets are relative (vite base "./": "./" on the home page,
-    // "../" on /read/), which breaks one directory down, so they become
-    // root-relative.
-    head.insertAdjacentHTML("afterbegin", `<script>window.__FENSHOT_LANG__=${JSON.stringify(code)}</script>`);
-  } else {
-    body.insertAdjacentHTML("afterbegin", picker(code, page));
-  }
+  // Every page draws its own header with the language picker (SiteHeader.tsx) and learns its language here. Its
+  // assets are relative (vite base "./": "./" on the home page, "../" one folder down), which breaks one folder
+  // further down, so they become root-relative.
+  head.insertAdjacentHTML("afterbegin", `<script>window.__FENSHOT_LANG__=${JSON.stringify(code)}</script>`);
   let out = root.toString();
-  if (code !== "en" && APP_PAGES.includes(page)) out = out.replace(/(src|href)="\.\.?\//g, '$1="/');
+  if (code !== "en") out = out.replace(/(src|href|poster)="\.\.?\//g, '$1="/');
+  out = withHeader(out, (on, path) => siteHeaderHtml({ words: headerWords(code), lang: code, on, path, locales: LOCALES }));
   return out;
 }
 
