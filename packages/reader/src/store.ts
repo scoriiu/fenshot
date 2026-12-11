@@ -134,6 +134,12 @@ export async function allDiagrams(id: string): Promise<Map<number, PageDiagrams>
 }
 
 /** How many diagrams are known in each book, by book. */
+/** The shelf at once: the books and their diagram counts (host.tsx, ReaderHost.shelf). */
+export async function readShelf(): Promise<{ books: Book[]; counts: Map<string, number> }> {
+  const [books, counts] = await Promise.all([listBooks(), diagramCounts().catch(() => new Map<string, number>())]);
+  return { books, counts };
+}
+
 export async function diagramCounts(): Promise<Map<string, number>> {
   const store = (await db()).transaction("diagrams").objectStore("diagrams");
   const [keys, values] = await Promise.all([done(store.getAllKeys()), done(store.getAll() as IDBRequest<PageDiagrams[]>)]);

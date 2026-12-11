@@ -228,7 +228,20 @@
   white-space: nowrap;
 }
 
-.store-link.mine {
+/* The visitor's own browser's store, and his keys (⌘V on a Mac): the head of the page names both before the first
+   paint (vite.config.ts, BEFORE_PAINT), so the page draws them right at once and its copy (snapshot.ts) holds. */
+.keys-mac,
+html[data-mac] .keys-other {
+  display: none;
+}
+
+html[data-mac] .keys-mac {
+  display: inline;
+}
+
+html[data-browser="chrome"] .store-link[data-store="chrome"],
+html[data-browser="firefox"] .store-link[data-store="firefox"],
+html[data-browser="edge"] .store-link[data-store="edge"] {
   color: var(--ink);
   text-decoration: underline;
   text-decoration-color: color-mix(in srgb, var(--accent) 60%, transparent);
@@ -1076,5 +1089,105 @@ body:has(.ls-layer > .ls-piece.ls-dragging) .spare {
     padding: 0 8px;
     font-size: 12px;
     white-space: nowrap;
+  }
+}
+
+/* ── The result: the picture on paper, as on the home page ── */
+
+.shot-paper {
+  position: relative;
+  background: var(--sheet);
+  border: 0;
+  border-radius: 0;
+  padding: 16px 16px 12px;
+  transform: rotate(-2deg);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08), 0 20px 36px -16px var(--shadow);
+}
+
+.shot-paper .tape {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  z-index: 2;
+  width: 96px;
+  height: 28px;
+  margin-left: -48px;
+  background: rgba(230, 214, 160, 0.78);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  transform: rotate(3deg);
+}
+
+.shot-paper .shot-frame {
+  position: relative;
+  overflow: visible;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+
+.shot-paper img {
+  border-radius: 2px;
+}
+
+/* The red pencil ring round the picture, wider than it, as a hand draws it. */
+.shot-ring {
+  position: absolute;
+  inset: -7% -6% -6% -7%;
+  width: 113%;
+  height: 113%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.shot-ring .ink {
+  stroke-width: 2.6;
+  vector-effect: non-scaling-stroke;
+}
+
+.shot-paper figcaption {
+  margin-top: 4px;
+  font-size: 22px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #4a4640;
+}
+
+/* The pencil arrow from the picture to its board. Still: nothing moves at rest. */
+.transform-arrow svg {
+  width: 64px;
+  height: 40px;
+  overflow: visible;
+  animation: none;
+}
+
+.transform-arrow .ink {
+  stroke-width: 2.4;
+}
+
+/* The board's card: the working side, plain. */
+.board-card {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.board-card figcaption {
+  font-family: var(--type);
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 700px) {
+  .shot-paper {
+    padding: 10px 10px 6px;
+  }
+  .shot-paper .tape {
+    width: 64px;
+    height: 20px;
+    margin-left: -32px;
+    top: -9px;
+  }
+  .transform-arrow svg {
+    width: 40px;
+    height: 26px;
   }
 }

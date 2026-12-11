@@ -28,15 +28,6 @@ const STORES = {
 
 type StoreName = keyof typeof STORES;
 
-/** Edge ships "Edg/" in the UA; Firefox ships "Firefox". Everything else
- *  (Chrome, Brave, Opera, Vivaldi, Arc) installs from the Chrome store. */
-function detectBrowser(): StoreName {
-  const ua = navigator.userAgent;
-  if (ua.includes("Edg/")) return "Edge";
-  if (ua.includes("Firefox")) return "Firefox";
-  return "Chrome";
-}
-
 // Monochrome brand marks (simple-icons, CC0), rendered in currentColor.
 const ICON_PATHS: Record<StoreName, string> = {
   Chrome:
@@ -93,7 +84,6 @@ export default function App({ lang }: { lang: string }) {
   const boardRef = useRef<BoardHandle>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
-  const browser = useMemo(detectBrowser, []);
   /** Which film the panel beside the scanner shows: the book reader while it is new, then the extension. */
 
   const recognizer = useMemo(
@@ -248,7 +238,6 @@ export default function App({ lang }: { lang: string }) {
       {!result && (
         <Hero
           lang={lang}
-          browser={browser}
           stores={STORES}
           icon={(name) => <BrowserIcon name={name} />}
           dragging={dragging}
@@ -268,17 +257,18 @@ export default function App({ lang }: { lang: string }) {
           <div className={`media-row ${result.imageUrl ? "" : "media-solo"}`}>
             {result.imageUrl && (
               <>
-                <figure className="shot-card">
+                {/* The picture as on the home page: taped on a sheet of paper, the board in it circled in red pencil,
+                    and a pencil arrow to the board it became. */}
+                <figure className="shot-card shot-paper">
+                  <i className="tape" aria-hidden />
                   <div className="shot-frame">
                     <img src={result.imageUrl} alt={t("yourScreenshot")} />
+                    <svg className="shot-ring" viewBox="0 0 306 296" preserveAspectRatio="none" aria-hidden><path className="ink red" d="M40 22 C 120 2, 250 6, 286 60 C 312 120, 300 230, 250 268 C 180 300, 60 292, 24 240 C -6 180, 2 70, 44 20 C 60 8, 96 6, 120 10" /></svg>
                   </div>
-                  <figcaption>{t("yourScreenshot")}</figcaption>
+                  <figcaption className="hand">{t("yourScreenshot")}</figcaption>
                 </figure>
                 <div className="transform-arrow" aria-hidden>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M5 12h14" />
-                    <path d="m13 6 6 6-6 6" />
-                  </svg>
+                  <svg viewBox="0 0 64 40"><path className="ink pencil" d="M4 26 C 18 8, 40 6, 56 18" /><path className="ink pencil" d="M45 11 L 57 19 L 44 25" /></svg>
                 </div>
               </>
             )}

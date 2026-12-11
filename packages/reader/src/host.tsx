@@ -45,6 +45,17 @@ export interface ReaderHost {
    * `diagramsUrl`: the book already read, as SampleDiagrams, so it opens with its diagrams found.
    */
   sampleBook?: { url: string; fileName: string; diagramsUrl?: string };
+  /**
+   * The shelf, read before the reader is drawn (readShelf): its first drawing is then the whole library, so a site
+   * that shows the page as it last was (a copy taken on leaving) can take it over without a frame of change.
+   */
+  shelf?: Shelf;
+}
+
+/** The books on this device and how many diagrams each holds. */
+export interface Shelf {
+  books: import("./store").Book[];
+  counts: Map<string, number>;
 }
 
 export const READER_EN = {

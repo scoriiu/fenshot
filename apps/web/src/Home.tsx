@@ -1,5 +1,5 @@
 import type { ReactNode, RefObject } from "react";
-import { Lightsquare } from "@kibitzo/lightsquare/react";
+import { StaticBoard } from "./StaticBoard";
 import { homeOf, useT } from "./i18n";
 import { BoardDoodle, DrawnFrame, Underline } from "./Ink";
 
@@ -39,7 +39,7 @@ function BookToBoard() {
       <span className="note1 hand">{t("artThisOne")}</span>
       <svg className="arrow" viewBox="0 0 170 120" aria-hidden><path className="ink pencil" d="M8 18 C 60 4, 124 20, 150 96" /><path className="ink pencil" d="M134 84 L 151 99 L 158 76" /></svg>
       <div className="result-art">
-        <Lightsquare className="art-board" position={EXAMPLE} movable="none" coordinates={false} />
+        <StaticBoard className="art-board" placement={EXAMPLE} />
         <p className="art-fen" dir="ltr">{EXAMPLE} w - - 0 1</p>
       </div>
       <span className="note2 hand">{t("artLater")}</span>
@@ -49,7 +49,6 @@ function BookToBoard() {
 
 export interface HeroProps<Store extends string> {
   lang: string;
-  browser: Store;
   stores: Record<Store, string>;
   icon(name: Store): ReactNode;
   dragging: boolean;
@@ -62,8 +61,6 @@ export interface HeroProps<Store extends string> {
   onFile(file: File): void;
   onSetUp(): void;
 }
-
-const isMac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 
 function PictureForm<Store extends string>(p: HeroProps<Store>) {
   const t = useT();
@@ -92,7 +89,7 @@ function PictureForm<Store extends string>(p: HeroProps<Store>) {
               <div className="drop-title">{t("dropTitle")}</div>
               <div className="drop-sub">
                 {t("dropSub").split("{keys}").map((part, i) => (
-                  <span key={i}>{i > 0 && (<span dir="ltr">{isMac ? <kbd>⌘V</kbd> : <><kbd>Ctrl</kbd>+<kbd>V</kbd></>}</span>)}{part}</span>
+                  <span key={i}>{i > 0 && (<span dir="ltr"><span className="keys-mac"><kbd>⌘V</kbd></span><span className="keys-other"><kbd>Ctrl</kbd>+<kbd>V</kbd></span></span>)}{part}</span>
                 ))}
               </div>
               {p.noBoard && <div className="noboard">{t("noBoard")}</div>}
@@ -133,7 +130,7 @@ export function Hero<Store extends string>(p: HeroProps<Store>) {
             {names.map((name, i) => (
               <span key={name}>
                 {i > 0 && <span aria-hidden> · </span>}
-                <a className={`store-link ${name === p.browser ? "mine" : ""}`} href={p.stores[name]} target="_blank" rel="noreferrer" data-track="store-click" data-track-store={name.toLowerCase()}>
+                <a className="store-link" data-store={name.toLowerCase()} href={p.stores[name]} target="_blank" rel="noreferrer" data-track="store-click" data-track-store={name.toLowerCase()}>
                   {p.icon(name)}{name}
                 </a>
               </span>

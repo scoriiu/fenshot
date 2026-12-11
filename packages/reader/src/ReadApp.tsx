@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ReaderHostProvider, useReaderHost, useT, useTrack, type ReaderHost } from "./host";
 import { Library } from "./Library";
-import { addBook, diagramCounts, fileOf, listBooks, markSampleShelved, removeBook, sampleShelved, saveBook, saveDiagrams, takeIncoming, type Book, type SampleDiagrams } from "./store";
+import { addBook, diagramCounts, fileOf, listBooks, markSampleShelved, readShelf, removeBook, sampleShelved, saveBook, saveDiagrams, takeIncoming, type Book, type SampleDiagrams } from "./store";
 import { FINDER } from "./protocol";
 import { configurePdf, coverOf, openPdf, type Doc } from "./pdf";
 import { Reader } from "./Reader";
@@ -39,14 +39,15 @@ export function BookReader({ host }: { host: ReaderHost }) {
 function ReadApp() {
   const t = useT();
   const count = useTrack();
-  const { header, sampleBook } = useReaderHost();
-  // null until the shelf has been read from this device: the library is drawn once, whole, never empty first.
-  const [books, setBooks] = useState<Book[] | null>(null);
+  const { header, sampleBook, shelf } = useReaderHost();
+  // null until the shelf has been read from this device: the library is drawn once, whole, never empty first. A site
+  // that read it already (ReaderHost.shelf) has it drawn in the first frame.
+  const [books, setBooks] = useState<Book[] | null>(shelf?.books ?? null);
   const [open, setOpen] = useState<{ book: Book; doc: Doc } | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const [counts, setCounts] = useState<Map<string, number>>(new Map());
+  const [counts, setCounts] = useState<Map<string, number>>(shelf?.counts ?? new Map());
   const refresh = useCallback(() => {
     void diagramCounts().then(setCounts).catch(() => setCounts(new Map()));
     return listBooks().then(setBooks).catch(() => setBooks([]));
@@ -127,7 +128,7 @@ function ReadApp() {
   useEffect(() => {
     if (arrived.current) return;
     arrived.current = true;
-    void Promise.all([listBooks(), diagramCounts().catch(() => new Map<string, number>())]).then(async ([all, found]) => {
+    void (shelf ? Promise.resolve(shelf) : readShelf()).then(async ({ books: all, counts: found }) => {
       setCounts(found);
       setBooks(all);
       if (!all.length) void shelveSample();
@@ -139,7 +140,7 @@ function ReadApp() {
       const book = id ? all.find((b) => b.id === id) : undefined;
       if (book) void openBook(book);
     }).catch(() => setBooks([]));
-  }, [openBook, openFile, shelveSample]);
+  }, [openBook, openFile, shelveSample, shelf]);
 
   // A PDF dropped anywhere on the page, in the library or over a book.
   useEffect(() => {
