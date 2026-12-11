@@ -355,7 +355,8 @@ export default function App({ lang }: { lang: string }) {
                               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                                 <path d="M20 6 9 17l-5-5" />
                               </svg>
-                              {where}
+                              <span className="cr-long">{where}</span>
+                              <span className="cr-short" aria-hidden>{right.toLowerCase() === "k" ? "O-O" : "O-O-O"}</span>
                             </button>
                           );
                         })}
@@ -363,15 +364,23 @@ export default function App({ lang }: { lang: string }) {
                     ))}
                   </div>
                 </div>
+                {/* The board as read and the starting position exclude each other: one switch, lit on the one the
+                    board is on (neither, once edited). */}
                 <div className="control-group presets">
-                  {result.read && (
-                    <button className="btn btn-quiet" onClick={backToRead} disabled={!changedSinceRead} data-testid="back-to-read">
-                      {t("scannedPosition")}
+                  {result.read ? (
+                    <div className="toggle preset-toggle" role="group">
+                      <button className={changedSinceRead ? "" : "on"} aria-pressed={!changedSinceRead} onClick={backToRead} data-testid="back-to-read">
+                        {t("scannedPosition")}
+                      </button>
+                      <button className={changedSinceRead && result.placement === START ? "on" : ""} aria-pressed={changedSinceRead && result.placement === START} onClick={() => edit(START)}>
+                        {t("startPosition")}
+                      </button>
+                    </div>
+                  ) : (
+                    <button className="btn btn-quiet" onClick={() => edit(START)}>
+                      {t("startPosition")}
                     </button>
                   )}
-                  <button className="btn btn-quiet" onClick={() => edit(START)}>
-                    {t("startPosition")}
-                  </button>
                   <button className="btn btn-quiet" onClick={() => edit(EMPTY)}>
                     {t("clearBoard")}
                   </button>

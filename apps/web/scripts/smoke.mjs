@@ -48,13 +48,13 @@ for (const [path, screen] of [...PAGES.map((p) => [p, PHONE]), ["/de/", DESKTOP]
     await page.waitForTimeout(400);
     edited = (await page.locator(".board-host .ls-piece").count()) === before - 1 && (await page.locator("code.fen").textContent()) !== fenBefore;
   }
-  // "Scanned position" puts back the board as it was read, and is then off again.
+  // "Scanned position" puts back the board as it was read, and its switch is then lit.
   let reverted = false;
   if (edited) {
     const back = page.locator('[data-testid="back-to-read"]');
     await back.click();
     await page.waitForTimeout(300);
-    reverted = (await page.locator("code.fen").textContent()) === fenBefore && (await back.isDisabled());
+    reverted = (await page.locator("code.fen").textContent()) === fenBefore && (await back.getAttribute("aria-pressed")) === "true";
   }
   if (!reverted) failed.push("Scanned position did not put the read board back");
   // Castling: a line per colour, each with its king and two switches.

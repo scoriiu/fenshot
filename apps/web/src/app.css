@@ -991,6 +991,10 @@ body:has(.ls-layer > .ls-piece.ls-dragging) .spare {
   visibility: visible;
 }
 
+.cr-short {
+  display: none;
+}
+
 .castling-right:disabled {
   opacity: 0.35;
   cursor: default;
@@ -1082,6 +1086,109 @@ body:has(.ls-layer > .ls-piece.ls-dragging) .spare {
     padding: 0 8px;
     font-size: 12px;
     white-space: nowrap;
+  }
+}
+
+/* Scanned or start position: one switch, its two halves sharing the width with Clear. */
+.presets {
+  align-items: stretch;
+}
+.preset-toggle {
+  flex: 2 1 0;
+  min-width: 0;
+}
+.preset-toggle button {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  padding: 0 8px;
+  font-size: 13px;
+  line-height: 1.15;
+}
+@media (min-width: 1180px) {
+  .preset-toggle button {
+    font-size: 12px;
+  }
+}
+.preset-toggle button:not(.on):hover {
+  background: var(--accent-soft);
+}
+.presets > .btn {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* A phone (founder 2026-12-11: "more compact, side to move and at the bottom one row, more padding for the
+   buttons"): the two switches side by side, each its label over it; every button a full finger high. */
+@media (max-width: 700px) {
+  .controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 12px;
+  }
+  .control-group:not(.castling-group):not(.presets) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    min-width: 0;
+  }
+  .control-group .toggle button {
+    flex: 1 1 0;
+    width: auto;
+    height: 44px;
+  }
+  .castling-group,
+  .presets {
+    grid-column: 1 / -1;
+  }
+  .castling-group {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+  /* Both colours on one row, the switches in notation: lit means the right is still there. */
+  .castling {
+    flex-direction: row;
+    gap: 12px;
+  }
+  .castling-side {
+    flex: 1 1 0;
+    min-width: 0;
+    grid-template-columns: 26px 1fr 1fr;
+    gap: 5px;
+  }
+  .castling-king {
+    width: 26px;
+    height: 26px;
+  }
+  .castling-right {
+    min-width: 0;
+    height: 44px;
+    padding: 0 4px;
+    font-family: var(--type);
+    font-size: 13px;
+  }
+  .castling-right svg,
+  .cr-long {
+    display: none;
+  }
+  .cr-short {
+    display: inline;
+  }
+  .presets {
+    gap: 8px;
+  }
+  .presets .btn,
+  .preset-toggle button {
+    height: 48px;
+    font-size: 13px;
+  }
+  .actions {
+    gap: 8px;
+  }
+  .actions .btn {
+    flex: 1 1 auto;
+    height: 48px;
   }
 }
 
