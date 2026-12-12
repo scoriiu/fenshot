@@ -822,12 +822,45 @@ body:has(.ls-layer > .ls-piece.ls-dragging) .spare {
   .transform-arrow {
     display: none;
   }
-  /* The picture's slide: the paper, large, in the middle of the board's height. */
+  .media-row:not(.media-solo) {
+    align-items: flex-start;
+  }
+  /* The picture's slide: exactly as high as the board's, the paper in its middle, the picture inside it as large as
+     the slide's height and the screen's width allow, kept in its shape. */
   .media-row:not(.media-solo) > .shot-paper {
-    align-self: center;
-    flex-basis: calc(100% - 56px);
-    margin: 0 28px;
-    padding: 12px 12px 8px;
+    flex: 0 0 100%;
+    height: var(--slide-h, auto);
+    min-width: 0;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    transform: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .media-row > .shot-paper > .tape,
+  .media-row > .shot-paper > figcaption {
+    display: none;
+  }
+  .media-row > .shot-paper .shot-frame {
+    position: relative;
+    aspect-ratio: auto;
+    padding: 10px;
+    background: var(--sheet);
+    transform: rotate(-1.5deg);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08), 0 18px 32px -16px var(--shadow);
+  }
+  .media-row > .shot-paper .shot-frame img {
+    width: auto;
+    height: auto;
+    max-width: calc(100vw - 92px);
+    max-height: calc(var(--slide-h, 100vh) - 64px);
+  }
+  .media-row > .shot-paper .shot-ring {
+    inset: -3%;
+    width: 106%;
+    height: 106%;
   }
   .shot-card {
     padding: 8px;
@@ -878,11 +911,11 @@ body:has(.ls-layer > .ls-piece.ls-dragging) .spare {
     width: 70px;
     flex-shrink: 0;
   }
-  /* Back to the board, on the paper's corner. */
+  /* Back to the board: at the slide's right edge, where the board waits. */
   .shot-paper .to-board {
     position: absolute;
-    right: -6px;
-    bottom: -10px;
+    right: 14px;
+    bottom: 10px;
     z-index: 3;
     padding: 0 4px 0 8px;
     box-shadow: 0 6px 16px -6px var(--shadow);

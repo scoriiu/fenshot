@@ -247,7 +247,15 @@ export default function App({ lang }: { lang: string }) {
   const imageUrl = result?.imageUrl;
   useLayoutEffect(() => {
     const track = trackRef.current, slide = boardSlideRef.current;
-    if (track && slide && imageUrl) track.scrollLeft = slide.offsetLeft - track.offsetLeft;
+    if (!track || !slide || !imageUrl) return;
+    track.scrollLeft = slide.offsetLeft - track.offsetLeft;
+    // The board's slide sets the height of both: the picture is fitted into it, whatever its shape (an iPhone
+    // screenshot made the slides as tall as itself, the board floating in the middle, founder 2026-12-11).
+    const fit = () => track.style.setProperty("--slide-h", `${slide.offsetHeight}px`);
+    fit();
+    const watch = new ResizeObserver(fit);
+    watch.observe(slide);
+    return () => watch.disconnect();
   }, [imageUrl]);
   const slideTo = (to: "picture" | "board") => {
     const track = trackRef.current, slide = boardSlideRef.current;
