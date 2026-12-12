@@ -1,10 +1,31 @@
 /* fenshot.com's board beside the page (src/read/BoardPanel.tsx); the reader's own styles are in @kibitzo/chess-book-reader. */
 
+/* Pinned at the top of the side while what is under it scrolls (founder 2026-12-12: scrolled, the page, the
+   checkmate and the close went up against the edge). It carries the side's top padding as its own. */
+.rd-side > .rd-side-head {
+  position: sticky;
+  /* Minus the side's own top padding: a sticky box stops at the padding's edge, not the side's. */
+  top: -14px;
+  z-index: 3;
+  margin: -14px -14px 0;
+  padding: 14px 14px 6px;
+  background: var(--fsr-bg);
+}
+
 .rd-side-head {
   display: flex;
   align-items: center;
   gap: 10px;
   min-height: 36px;
+}
+
+@media (max-width: 900px) {
+  .rd-side > .rd-side-head {
+    top: -6px;
+    margin: -6px -12px 0;
+    padding: 12px 12px 6px;
+    border-radius: 16px 16px 0 0;
+  }
 }
 
 .rd-side-from {
