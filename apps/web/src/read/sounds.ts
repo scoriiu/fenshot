@@ -12,6 +12,12 @@
 import type { Move } from "chess.js";
 
 const BASE = "https://kibitzo.com/sounds/";
+/**
+ * The address the decoder fetches: a new one, so that neither Cloudflare nor a browser answers with a copy cached
+ * before kibitzo.com sent the header (the files are immutable for a year). Never asked for before that release is
+ * live: Cloudflare would keep this address without the header too.
+ */
+const DECODE_VERSION = "?v=cors1";
 const FILES = { move: "Move.mp3", capture: "Capture.mp3", castle: "Castle.mp3", check: "Check.mp3", mate: "Checkmate.mp3" } as const;
 type Kind = keyof typeof FILES;
 
@@ -44,7 +50,7 @@ function decodeAll(): void {
   context = ctx;
   wakeOnPress(ctx);
   for (const kind of Object.keys(FILES) as Kind[]) {
-    fetch(BASE + FILES[kind], { mode: "cors" })
+    fetch(BASE + FILES[kind] + DECODE_VERSION, { mode: "cors" })
       .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status)))))
       .then((data) => ctx.decodeAudioData(data))
       .then((buffer) => decoded.set(kind, buffer))
