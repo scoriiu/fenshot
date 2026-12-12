@@ -23,11 +23,17 @@ function useDismiss(open: boolean, close: () => void, holder: RefObject<HTMLElem
   }, [open]);
 }
 
+type Chapter = { title: string; page: number; depth: number };
+function useChapters(doc: Doc): Chapter[] {
+  const [chapters, setChapters] = useState<Chapter[]>([]);
+  useEffect(() => { void chaptersOf(doc).then(setChapters); }, [doc]);
+  return chapters;
+}
+
 function Contents({ doc, onPage }: { doc: Doc; onPage(n: number): void }) {
   const t = useT();
-  const [chapters, setChapters] = useState<{ title: string; page: number; depth: number }[]>([]);
+  const chapters = useChapters(doc);
   const [open, setOpen] = useState(false);
-  useEffect(() => { void chaptersOf(doc).then(setChapters); }, [doc]);
   const holder = useRef<HTMLDivElement>(null);
   useDismiss(open, () => setOpen(false), holder);
   if (!chapters.length) return null;
@@ -110,6 +116,75 @@ function DiagramNav({ total, index, searched, pages, busy, onStep }: DiagramNavP
   );
 }
 
+const PAGE_ICON = "M7 3h7l4 4v14H7zM14 3v4h4";
+
+/**
+ * A phone's bar keeps what is used page after page: back, the diagrams, the page. The rest is one press away, in a
+ * sheet from the bottom with rows a thumb can hit (founder 2026-12-12: "the header is cramped, the controls too small
+ * and crowded").
+ */
+function MoreSheet({ doc, exported, select, search, onPage }: {
+  doc: Doc; exported: ExportProps; select: { on: boolean; toggle(): void }; search: { on: boolean; toggle(): void }; onPage(n: number): void;
+}) {
+  const t = useT();
+  const chapters = useChapters(doc);
+  const [open, setOpen] = useState(false);
+  const [view, setView] = useState<"menu" | "contents">("menu");
+  const holder = useRef<HTMLDivElement>(null);
+  const close = () => { setOpen(false); setView("menu"); };
+  useDismiss(open, close, holder);
+  const then = (act: () => void) => () => { act(); close(); };
+  return (
+    <div className="rd-more" ref={holder}>
+      <button type="button" className={`rd-icon ${open ? "on" : ""}`} onClick={() => (open ? close() : setOpen(true))} aria-expanded={open} aria-label={t("readMore")} data-testid="read-more">
+        <svg viewBox="0 0 24 24" aria-hidden><circle cx="5" cy="12" r="1.9" fill="currentColor" /><circle cx="12" cy="12" r="1.9" fill="currentColor" /><circle cx="19" cy="12" r="1.9" fill="currentColor" /></svg>
+      </button>
+      {open && (
+        <div className="rd-sheet" role="menu" data-testid="read-more-sheet">
+          <span className="rd-sheet-grip" aria-hidden />
+          {view === "menu" ? (
+            <>
+              <button type="button" role="menuitem" className={search.on ? "on" : ""} onClick={then(search.toggle)} data-testid="read-more-search">
+                <Icon d="M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14zM21 21l-4.35-4.35" /><span>{t("readSearch")}</span>
+              </button>
+              <button type="button" role="menuitem" className={select.on ? "on" : ""} onClick={then(select.toggle)} data-testid="read-more-select">
+                <Icon d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M12 9v6M9 12h6" />
+                <span>{select.on ? t("readCancel") : t("readSelect")}</span>
+              </button>
+              {chapters.length > 0 && (
+                <button type="button" role="menuitem" onClick={() => setView("contents")}>
+                  <Icon d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" /><span>{t("readContents")}</span>
+                  <Icon d="M9 6l6 6-6 6" />
+                </button>
+              )}
+              <div className="rd-sheet-head">{t("readExport")}<small>{exported.about}</small></div>
+              <button type="button" role="menuitem" disabled={!exported.total} onClick={then(exported.onPgn)} data-testid="read-export-pgn">
+                <Icon d="M12 4v11M7 11l5 5 5-5M5 20h14" /><span>{t("readExportPgn")}</span><small>.pgn</small>
+              </button>
+              <button type="button" role="menuitem" disabled={!exported.total} onClick={then(exported.onFens)} data-testid="read-export-fen">
+                <Icon d="M12 4v11M7 11l5 5 5-5M5 20h14" /><span>{t("readExportFen")}</span><small>.txt</small>
+              </button>
+            </>
+          ) : (
+            <>
+              <button type="button" className="rd-sheet-back" onClick={() => setView("menu")}>
+                <Icon d="M15 6l-6 6 6 6" /><span>{t("readContents")}</span>
+              </button>
+              <div className="rd-sheet-list">
+                {chapters.map((c, i) => (
+                  <button key={i} type="button" role="menuitem" style={{ paddingInlineStart: 16 + c.depth * 14 }} onClick={then(() => onPage(c.page))}>
+                    <span>{c.title}</span><small>{c.page}</small>
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function ReaderBar({ doc, name, page, nav, exported, select, zoom, search, onLibrary, onPage }: {
   doc: Doc; name: string; page: number; nav: DiagramNavProps; exported: ExportProps;
   /** The search of the book's words is open (BookSearch.tsx); the button opens and closes it. */
@@ -138,10 +213,12 @@ export function ReaderBar({ doc, name, page, nav, exported, select, zoom, search
         <Icon d="M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14zM21 21l-4.35-4.35" />
       </button>
       <Export {...exported} />
-      <label className="rd-pagebox" title={t("readGoToPage")}>
-        <input type="number" min={1} max={doc.numPages} value={page} aria-label={t("readGoToPage")} onChange={(e) => onPage(Number(e.target.value))} data-testid="read-page" />
+      <label className="rd-pagebox" title={t("readGoToPage")} style={{ ["--digits" as string]: String(doc.numPages).length }}>
+        <svg className="rd-pagebox-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden><path d={PAGE_ICON} /></svg>
+        <input type="number" inputMode="numeric" min={1} max={doc.numPages} value={page} aria-label={t("readGoToPage")} onFocus={(e) => e.target.select()} onChange={(e) => onPage(Number(e.target.value))} data-testid="read-page" />
         <span>/ {doc.numPages}</span>
       </label>
+      <MoreSheet doc={doc} exported={exported} select={select} search={search} onPage={onPage} />
       <div className="rd-zoom">
         <button type="button" className="rd-icon" onClick={() => zoom.by(-1)} disabled={!zoom.canOut} aria-label={t("readZoomOut")} title={t("readZoomOut")} data-testid="read-zoom-out"><Icon d="M5 12h14" width={2.2} /></button>
         <button type="button" className="rd-zoom-now" onClick={() => zoom.by(0)} disabled={zoom.percent === 100} title={t("readZoomReset")} aria-label={t("readZoomReset")} data-testid="read-zoom">{zoom.percent}%</button>

@@ -1204,3 +1204,200 @@ body.reading #seo-content {
     padding: 0;
   }
 }
+
+/* The bar's "more" and the page's sign: a phone's only (below). */
+.rd-more,
+.rd-pagebox-icon {
+  display: none;
+}
+
+/* A phone (founder 2026-12-12: "the header is cramped, the controls too small and crowded"): one row of what is
+   used page after page, every control a thumb high (44px): back, the diagrams, the page, and "more". Search, the
+   box to draw, the contents and the export are in a sheet from the bottom. */
+@media (max-width: 520px) {
+  .rd-bar {
+    height: 60px;
+    gap: 8px;
+    padding: 0 max(8px, env(safe-area-inset-right)) 0 max(6px, env(safe-area-inset-left));
+  }
+  .rd-bar > .rd-title,
+  .rd-bar > .rd-contents:not(.rd-export),
+  .rd-bar > .rd-select,
+  .rd-bar > .rd-search-btn,
+  .rd-bar > .rd-export {
+    display: none;
+  }
+  .rd-back {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+  }
+  .rd-back svg,
+  .rd-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+  .rd-nav {
+    height: 44px;
+    border-radius: 12px;
+  }
+  .rd-nav .rd-icon {
+    width: 44px;
+    height: 44px;
+  }
+  .rd-nav-count {
+    font-size: 15px;
+    gap: 7px;
+  }
+  .rd-nav-count svg {
+    width: 17px;
+    height: 17px;
+  }
+  /* The page: a slim pill, its number typed in place when pressed. */
+  .rd-pagebox {
+    margin-inline-start: auto;
+    height: 44px;
+    gap: 4px;
+    padding: 0 10px;
+    border: 1px solid var(--fsr-border);
+    border-radius: 12px;
+    background: var(--fsr-card);
+    font-size: 15px;
+  }
+  .rd-pagebox-icon {
+    display: block;
+    width: 16px;
+    height: 16px;
+    margin-inline-end: 2px;
+  }
+  .rd-pagebox input {
+    width: calc(var(--digits, 2) * 1ch + 6px);
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: end;
+  }
+  .rd-pagebox input:focus {
+    outline: 2px solid var(--fsr-accent);
+    outline-offset: 1px;
+  }
+  .rd-more {
+    display: block;
+    flex: none;
+  }
+  .rd-more > .rd-icon {
+    width: 44px;
+    height: 44px;
+  }
+  .rd-more > .rd-icon.on {
+    background: var(--fsr-hover);
+  }
+
+  .rd-sheet {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    max-height: 78dvh;
+    padding: 6px 10px calc(12px + env(safe-area-inset-bottom));
+    background: var(--fsr-card);
+    border-top: 1px solid var(--fsr-border);
+    border-radius: 18px 18px 0 0;
+    /* The page dims behind it; a press there closes it. */
+    box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.45), 0 -16px 40px rgba(0, 0, 0, 0.4);
+    animation: rd-sheet-up 0.18s ease-out;
+  }
+  .rd-sheet-grip {
+    align-self: center;
+    width: 38px;
+    height: 4px;
+    margin: 2px 0 8px;
+    border-radius: 2px;
+    background: var(--fsr-border);
+  }
+  .rd-sheet button {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-height: 52px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 12px;
+    background: none;
+    color: var(--fsr-strong);
+    font-size: 16px;
+    text-align: start;
+    cursor: pointer;
+  }
+  .rd-sheet button > span {
+    flex: 1;
+    min-width: 0;
+  }
+  .rd-sheet button svg {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    color: var(--fsr-muted);
+  }
+  .rd-sheet button small {
+    color: var(--fsr-muted);
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .rd-sheet button:active:not(:disabled) {
+    background: var(--fsr-hover);
+  }
+  .rd-sheet button.on {
+    color: var(--fsr-accent);
+  }
+  .rd-sheet button.on svg {
+    color: var(--fsr-accent);
+  }
+  .rd-sheet button:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+  .rd-sheet-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 8px 14px 2px;
+    padding-top: 10px;
+    border-top: 1px solid var(--fsr-border);
+    color: var(--fsr-muted);
+    font-size: 13px;
+  }
+  .rd-sheet-head small {
+    font-size: 12px;
+  }
+  .rd-sheet .rd-sheet-back {
+    font-weight: 600;
+  }
+  .rd-sheet-list {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+@keyframes rd-sheet-up {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rd-sheet {
+    animation: none;
+  }
+}

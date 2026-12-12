@@ -96,9 +96,12 @@ async function check(path, screen, book) {
     await page.getByTestId("read-search").waitFor({ state: "detached", timeout: 3000 });
   });
   // The book's diagrams as a file (export.ts): the one diagram, set up from its FEN, Black to move as the page says.
+  // On a phone the export is in the bar's "more" sheet (ReaderBar.tsx, MoreSheet).
+  const narrow = screen.viewport.width <= 520;
+  const exportOpen = narrow ? "read-more" : "read-export-open", exportList = narrow ? "read-more-sheet" : "read-export";
   await step("the diagrams were not exported", async () => {
     const fileFrom = async (testId) => {
-      await page.getByTestId("read-export-open").click();
+      await page.getByTestId(exportOpen).click();
       const [got] = await Promise.all([page.waitForEvent("download", { timeout: 5000 }), page.getByTestId(testId).click()]);
       return { name: got.suggestedFilename(), text: readFileSync(await got.path(), "utf8") };
     };
@@ -108,12 +111,12 @@ async function check(path, screen, book) {
     if (fens.length !== 1 || !/ b - - 0 1$/.test(fens[0]) || !pgn.text.includes('[Site "Page 2"]') || !pgn.text.trimEnd().endsWith("*")) throw new Error(`PGN: ${pgn.text.slice(0, 200)}`);
     const list = await fileFrom("read-export-fen");
     if (list.name !== "smoke-book FEN.txt" || list.text !== fens[0] + "\n") throw new Error(`FEN list: ${list.name} ${list.text.slice(0, 120)}`);
-    await page.getByTestId("read-export").waitFor({ state: "detached", timeout: 3000 });
+    await page.getByTestId(exportList).waitFor({ state: "detached", timeout: 3000 });
     // Open, then a press outside the list closes it.
-    await page.getByTestId("read-export-open").click();
-    await page.getByTestId("read-export").waitFor({ timeout: 3000 });
+    await page.getByTestId(exportOpen).click();
+    await page.getByTestId(exportList).waitFor({ timeout: 3000 });
     await page.getByTestId("read-nav-count").click();
-    await page.getByTestId("read-export").waitFor({ state: "detached", timeout: 3000 });
+    await page.getByTestId(exportList).waitFor({ state: "detached", timeout: 3000 });
   });
   await step("the diagram did not open a board", async () => {
     await diagram.click();
