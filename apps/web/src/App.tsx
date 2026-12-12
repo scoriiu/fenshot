@@ -257,6 +257,32 @@ export default function App({ lang }: { lang: string }) {
     watch.observe(slide);
     return () => watch.disconnect();
   }, [imageUrl]);
+  // The board just read is brought into view, whole, however far the page was scrolled before (founder 2026-12-12).
+  const landed = result ? (result.imageUrl ?? "set-up") : null;
+  useEffect(() => {
+    const card = boardSlideRef.current;
+    if (!landed || !card) return;
+    let check = 0;
+    // A frame later, on the settled page: Safari drops a smooth scroll begun while the page is still changing size.
+    const frame = requestAnimationFrame(() => {
+      const board = card.querySelector(".ls-board") ?? card;
+      const top = card.getBoundingClientRect().top + scrollY;
+      // Judged by the board itself: the card's palette rows and caption may run below the screen.
+      const fits = board.getBoundingClientRect().bottom + scrollY + 12 <= innerHeight;
+      const target = fits ? 0 : Math.max(0, Math.round(top - 8));
+      const far = Math.abs(scrollY - target) > innerHeight;
+      const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      scrollTo({ top: target, behavior: calm || far ? "auto" : "smooth" });
+      check = window.setTimeout(() => {
+        if (Math.abs(scrollY - target) > 2) scrollTo({ top: target, behavior: "auto" });
+      }, 800);
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(check);
+    };
+  }, [landed]);
+
   const slideTo = (to: "picture" | "board") => {
     const track = trackRef.current, slide = boardSlideRef.current;
     if (!track || !slide) return;
