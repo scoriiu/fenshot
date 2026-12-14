@@ -1241,16 +1241,56 @@ body:has(.ls-layer > .ls-piece.ls-dragging) .spare {
 /* A phone (founder 2026-12-11: "more compact, side to move and at the bottom one row, more padding for the
    buttons"): the two switches side by side, each its label over it; every button a full finger high. */
 @media (max-width: 700px) {
-  .controls {
+  /* Right under the board, with no scroll (founder 2026-12-14): the two switches, then Analyze on Kibitzo, then the
+     rest (the warnings, the FEN, castling, the whole-board buttons, Scan another and Lichess side by side). */
+  .result {
+    gap: 14px;
+  }
+  .result-panel {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 14px 12px;
   }
+  .panel-bottom,
+  .controls,
+  .actions {
+    display: contents;
+  }
+  .result-panel > *,
+  .controls > *,
+  .actions > * {
+    grid-column: 1 / -1;
+  }
   .control-group:not(.castling-group):not(.presets) {
+    order: 1;
+    grid-column: auto;
     flex-direction: column;
     align-items: stretch;
     gap: 6px;
     min-width: 0;
+  }
+  .actions > .btn-primary {
+    order: 2;
+  }
+  .result-panel > .warning {
+    order: 3;
+  }
+  .fen-label {
+    order: 4;
+    margin-bottom: -8px;
+  }
+  .fen-row {
+    order: 5;
+  }
+  .castling-group {
+    order: 6;
+  }
+  .presets {
+    order: 7;
+  }
+  .actions > .btn:not(.btn-primary) {
+    order: 8;
+    grid-column: auto;
   }
   .control-group .toggle button {
     flex: 1 1 0;
