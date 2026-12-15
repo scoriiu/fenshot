@@ -5,6 +5,7 @@ import type { Box } from "./protocol";
 import type { Doc } from "./pdf";
 import { ReaderBar } from "./ReaderBar";
 import { SearchRow, useBookSearch } from "./BookSearch";
+import { BoardDrawer } from "./BoardDrawer";
 import { SideGrip, storedSide } from "./SideGrip";
 import { download, exportable, fenListOf, fileNameFor, pgnOf } from "./export";
 import type { Book, Diagram } from "./store";
@@ -139,7 +140,7 @@ export function Reader({ book, doc, onLibrary, onProgress }: { book: Book; doc: 
         </div>
         <SideGrip width={sideW} label={t("readResize")} onWidth={setSideW} />
         {picked ? (
-          <aside className="rd-side" data-testid="read-board-panel"><BoardPanel picked={picked} onClose={() => setPicked(null)} /></aside>
+          <BoardDrawer label={t("readResize")} opened={picked}><BoardPanel picked={picked} onClose={() => setPicked(null)} /></BoardDrawer>
         ) : (
           <aside className="rd-side rd-side-empty">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden><rect x="3.5" y="3.5" width="17" height="17" rx="2" /><path d="M3.5 12h17M12 3.5v17" /></svg>
