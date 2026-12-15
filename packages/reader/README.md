@@ -34,4 +34,10 @@ the book.
 The look follows the `--fsr-*` CSS variables (colours), `--fsr-inset` and `--fsr-z` (where an open book sits),
 and `--fsr-sheet-left` (the board's sheet on narrow screens).
 
+On a narrow screen the board is a drawer over the pages (`.rd-drawer`, `BoardDrawer.tsx`), dragged by its grip
+or by your panel's `.rd-side-head` to three places: open, half the screen, and down (the grip alone; the board
+and its moves are kept). At half, `--rd-drawer-board` is the room left for your board: size it with
+`width: min(100%, var(--rd-drawer-board, <your default>))`. Your panel is still the child of `aside.rd-side`,
+now inside `.rd-drawer` under its grip.
+
 MIT.

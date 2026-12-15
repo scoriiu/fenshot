@@ -1189,6 +1189,116 @@ body.reading #seo-content {
     box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.55);
     padding: 6px 12px calc(10px + env(safe-area-inset-bottom));
   }
+
+  /* The board's drawer (BoardDrawer.tsx): the box that moves, its grip on top, the side inside it, scrolling. Three
+     places: open (as tall as what it holds, at most 82%), half the screen, and down (the grip alone). */
+  .rd-drawer {
+    --rd-drawer-grip: 28px;
+    position: fixed;
+    left: var(--fsr-sheet-left, 0);
+    right: 0;
+    bottom: 0;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    max-height: 82dvh;
+    overflow: hidden;
+    background: var(--fsr-bg);
+    border-top: 1px solid var(--fsr-border);
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.55);
+    transition: height 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .rd-drawer[data-sheet="half"] {
+    height: 50dvh;
+    /* For the site's board (ReaderHost.BoardPanel): as large as leaves its head and its moves in the half. */
+    --rd-drawer-board: max(160px, calc(50dvh - 170px));
+  }
+  .rd-drawer[data-sheet="down"] {
+    height: calc(var(--rd-drawer-grip) + env(safe-area-inset-bottom));
+  }
+  .rd-drawer.rd-drawer-dragging {
+    transition: none;
+  }
+  .rd-drawer > .rd-side {
+    position: static;
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+    padding-top: 0;
+  }
+  .rd-drawer[data-sheet="down"] > .rd-side {
+    visibility: hidden;
+  }
+  .rd-drawer-grip {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: var(--rd-drawer-grip);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: grab;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .rd-drawer-grip > span {
+    width: 44px;
+    height: 5px;
+    border-radius: 3px;
+    background: var(--fsr-muted);
+    opacity: 0.55;
+  }
+  .rd-drawer-dragging .rd-drawer-grip {
+    cursor: grabbing;
+  }
+  .rd-drawer-dragging .rd-drawer-grip > span,
+  .rd-drawer[data-sheet="down"] .rd-drawer-grip > span {
+    background: var(--fsr-accent);
+    opacity: 0.9;
+  }
+  /* The head drags the drawer too (its buttons stay buttons): a finger on it must not scroll the side. */
+  .rd-drawer .rd-side-head {
+    touch-action: none;
+  }
+
+  /* While the drawer is dragged: where it can go, in thin lines, and where it will go if let go now, lit. */
+  .rd-snaps {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    pointer-events: none;
+  }
+  .rd-snap {
+    position: absolute;
+    left: 0;
+    right: 0;
+    border-top: 2px dashed color-mix(in srgb, var(--fsr-accent) 45%, transparent);
+  }
+  .rd-snap.on {
+    bottom: 0;
+    border-top: 3px solid var(--fsr-accent);
+    border-radius: 16px 16px 0 0;
+    background: color-mix(in srgb, var(--fsr-accent) 16%, transparent);
+    transition: top 0.12s ease-out;
+  }
+}
+
+/* A wide screen: the side beside the pages, as it always was; the drawer is no box. */
+@media (min-width: 901px) {
+  .rd-drawer {
+    display: contents;
+  }
+  .rd-drawer-grip,
+  .rd-snaps {
+    display: none;
+  }
 }
 
 /* A phone: the bar keeps the diagrams, the box to draw (its sign alone) and the page. The size of the pages
