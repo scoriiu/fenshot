@@ -819,7 +819,7 @@ body:has(.ls-layer > .ls-piece.ls-dragging) .spare {
     direction: rtl;
   }
   .media-row:not(.media-solo) > .board-card {
-    padding: 8px 18px;
+    padding: 4px 18px 6px;
   }
   .transform-arrow {
     display: none;
@@ -1246,12 +1246,24 @@ body:has(.ls-layer > .ls-piece.ls-dragging) .spare {
   /* Right under the board, with no scroll (founder 2026-12-14): the two switches, then Analyze on Kibitzo, then the
      rest (the warnings, the FEN, castling, the whole-board buttons, Scan another and Lichess side by side). */
   .result {
-    gap: 14px;
+    gap: 8px;
+  }
+  /* The board as large as the width allows, and no larger than leaves room for the switches and Analyze on Kibitzo
+     under it, on every screen (founder 2026-12-15); never under 264px (33px squares). The palette rows follow it,
+     their squares the board's. --bars: the phone's bars in the store app (site.css), 0 on the website. */
+  .board-card {
+    --board: clamp(264px, calc((100dvh - var(--bars, 0px) - 296px) * 0.8), 100%);
+    gap: 4px;
+  }
+  .board-card > .spares,
+  .board-card > .board-frame {
+    width: var(--board);
+    margin-inline: auto;
   }
   .result-panel {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 14px 12px;
+    gap: 10px 12px;
   }
   .panel-bottom,
   .controls,
@@ -1268,7 +1280,7 @@ body:has(.ls-layer > .ls-piece.ls-dragging) .spare {
     grid-column: auto;
     flex-direction: column;
     align-items: stretch;
-    gap: 6px;
+    gap: 4px;
     min-width: 0;
   }
   .actions > .btn-primary {
