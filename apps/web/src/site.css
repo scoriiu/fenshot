@@ -337,6 +337,8 @@ html.native-app body::after {
 
 html.native-app {
   --fsr-inset: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+  /* What the bars take from the screen's height (app.css sizes the result's board with it). */
+  --bars: calc(env(safe-area-inset-top) + env(safe-area-inset-bottom));
 }
 
 html.native-app .site-nav a[href$="/extension/"],
