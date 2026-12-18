@@ -134,6 +134,8 @@
   "heroLede": "Zrzut ekranu, zdjęcie, diagram w książce. fenshot odczytuje go w przeglądarce i daje ci pozycję, gotową do rozegrania lub otwarcia na Kibitzo.",
   "startHere": "zacznij tutaj",
   "takePhoto": "Zrób zdjęcie",
+  "pastePicture": "Wklej obraz",
+  "pasteNothing": "Nie ma obrazu do wklejenia. Najpierw skopiuj zrzut ekranu.",
   "heroExtension": "Czytasz szachownice na stronach? Rozszerzenie robi to jednym kliknięciem:",
   "artLabel": "Diagram z Chess Fundamentals Capablanki (1921), odczytany jako szachownica",
   "artThisOne": "ten",

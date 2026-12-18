@@ -11,6 +11,7 @@ import { BLACK, Board, SpareRow, WHITE, type BoardHandle, type Tool } from "./Bo
 import { homeOf, useT } from "./i18n";
 import { handOver } from "@kibitzo/chess-book-reader";
 import { Hero } from "./Home";
+import { copyText, haptic, pastedPicture } from "./native-app";
 // src/ort/ is synced from onnxruntime-web by scripts/sync-ort.mjs
 // (predev/prebuild); ?url makes Vite emit the files as hashed assets.
 import ortMjsUrl from "./ort/ort-wasm-simd-threaded.mjs?url";
@@ -51,6 +52,8 @@ type Phase =
   | { kind: "idle" }
   | { kind: "scanning" }
   | { kind: "noboard" }
+  /** The app's Paste button found no picture on the clipboard. */
+  | { kind: "nopaste" }
   | {
       kind: "result";
       /** What the recognizer read, or null for a position the visitor sets up by hand. */
@@ -122,6 +125,7 @@ export default function App({ lang }: { lang: string }) {
           read: { placement: oriented.placement, flipped: oriented.orientation === "black" },
         });
         count("scan", { reliable: result.reliable });
+        haptic();
       } catch (err) {
         console.error(err);
         setPhase({ kind: "noboard" });
@@ -163,6 +167,13 @@ export default function App({ lang }: { lang: string }) {
     },
     [scan, lang],
   );
+
+  /** The app's Paste button: a phone has no Ctrl+V. */
+  const pasteNow = useCallback(async () => {
+    const picture = await pastedPicture();
+    if (picture) take([picture]);
+    else setPhase({ kind: "nopaste" });
+  }, [take]);
 
   useEffect(() => {
     const onPaste = (e: ClipboardEvent) => {
@@ -240,7 +251,8 @@ export default function App({ lang }: { lang: string }) {
   const copyFen = async () => {
     if (!fen) return;
     count("copy-fen");
-    await navigator.clipboard.writeText(fen);
+    await copyText(fen);
+    haptic();
     setCopied(true);
     setTimeout(() => setCopied(false), 1500);
   };
@@ -304,11 +316,13 @@ export default function App({ lang }: { lang: string }) {
           dragging={dragging}
           scanning={phase.kind === "scanning"}
           noBoard={phase.kind === "noboard"}
+          noPaste={phase.kind === "nopaste"}
           fileInputRef={fileInputRef}
           onDragging={setDragging}
           onDrop={onDrop}
           onWarm={() => recognizer.warmUp()}
           onFile={(f) => take([f])}
+          onPaste={pasteNow}
           onSetUp={setUp}
         />
       )}

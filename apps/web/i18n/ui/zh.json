@@ -134,6 +134,8 @@
   "heroLede": "截图、照片、书里的棋图。fenshot 在你的浏览器里读取它，给你局面，可以直接下，也可以在 Kibitzo 打开。",
   "startHere": "从这里开始",
   "takePhoto": "拍照",
+  "pastePicture": "粘贴图片",
+  "pasteNothing": "剪贴板里没有图片。请先复制一张截图。",
   "heroExtension": "在网页上读棋盘？扩展一键搞定：",
   "artLabel": "卡帕布兰卡《国际象棋基础》(1921) 中的一幅棋图，被读成棋盘",
   "artThisOne": "这个",

@@ -134,6 +134,8 @@
   "heroLede": "Una captura, una foto, un diagrama de un libro. fenshot lo lee en tu navegador y te da la posición, lista para jugarla o abrirla en Kibitzo.",
   "startHere": "empieza aquí",
   "takePhoto": "Hacer una foto",
+  "pastePicture": "Pegar una imagen",
+  "pasteNothing": "No hay ninguna imagen para pegar. Copia antes una captura de pantalla.",
   "heroExtension": "¿Lees tableros en páginas web? La extensión lo hace con un clic:",
   "artLabel": "Un diagrama de Chess Fundamentals de Capablanca (1921), convertido en tablero",
   "artThisOne": "este",

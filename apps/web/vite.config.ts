@@ -6,6 +6,7 @@ import en from "./i18n/ui/en.json";
 import locales from "./i18n/locales.json";
 import { siteFooterHtml, siteHeaderHtml, withFooter, withHeader } from "./src/header";
 import { restoreScript } from "./src/snapshot";
+import { NATIVE_APP_MARK_SCRIPT, NATIVE_APP_VIEWPORT_SCRIPT } from "./src/native-app";
 
 const page = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 
@@ -33,6 +34,9 @@ const themeBeforePaint: Plugin = {
     { tag: "script", children: THEME, injectTo: "head-prepend" },
     { tag: "script", children: DEVICE, injectTo: "head-prepend" },
     { tag: "style", children: PAGE_COLOUR, injectTo: "head-prepend" },
+    // The store apps (mobile/): the mark first, the viewport once its meta has been read (src/native-app.ts).
+    { tag: "script", children: NATIVE_APP_MARK_SCRIPT, injectTo: "head-prepend" },
+    { tag: "script", children: NATIVE_APP_VIEWPORT_SCRIPT, injectTo: "head" },
     // The page is painted once it has been read to its footer (#site-end), never half read (Chrome, Edge).
     { tag: "link", attrs: { rel: "expect", href: "#site-end", blocking: "render" }, injectTo: "head" },
   ],

@@ -134,6 +134,8 @@
   "heroLede": "Une capture d'écran, une photo, un diagramme dans un livre. fenshot le lit dans votre navigateur et vous donne la position, prête à être jouée ou ouverte sur Kibitzo.",
   "startHere": "commencez ici",
   "takePhoto": "Prendre une photo",
+  "pastePicture": "Coller une image",
+  "pasteNothing": "Il n'y a pas d'image à coller. Copiez d'abord une capture d'écran.",
   "heroExtension": "Vous lisez des échiquiers sur des pages web ? L'extension le fait en un clic :",
   "artLabel": "Un diagramme de Chess Fundamentals de Capablanca (1921), lu en échiquier",
   "artThisOne": "celui-ci",

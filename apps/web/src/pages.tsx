@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { Lightsquare } from "@kibitzo/lightsquare/react";
 import "@kibitzo/lightsquare/lightsquare.css";
 import { wireHeader } from "./header-wire";
+import { wireNativeApp } from "./native-app";
 import { currentLang, loadStrings, StringsContext, type Strings } from "./i18n";
 import "./paper.css";
 import "./site.css";
@@ -54,6 +55,7 @@ function mount(id: string, strings: Strings, node: ReactNode) {
 }
 
 wireHeader();
+wireNativeApp();
 
 // The film waits on its still, in the page from the first frame, and plays when asked (founder 2026-12-11: a film
 // that started by itself changed the page under the reader's eyes).
