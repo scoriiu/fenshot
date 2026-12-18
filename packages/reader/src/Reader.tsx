@@ -31,7 +31,7 @@ export function stepFrom(all: Spot[], index: number, page: number, step: -1 | 1)
 export function Reader({ book, doc, onLibrary, onProgress }: { book: Book; doc: Doc; onLibrary(): void; onProgress(page: number): void }) {
   const t = useT();
   const count = useTrack();
-  const { BoardPanel } = useReaderHost();
+  const { BoardPanel, boardDrawer } = useReaderHost();
   const view = usePages(doc, book.page);
   const { page, goToDiagram } = view;
   const { found, all, searched, busy: searching, readPoint, readIn } = useDiagrams(doc, book.id, page, view.pane);
@@ -141,7 +141,11 @@ export function Reader({ book, doc, onLibrary, onProgress }: { book: Book; doc: 
         </div>
         <SideGrip width={sideW} label={t("readResize")} onWidth={setSideW} />
         {picked ? (
-          <BoardDrawer label={t("readResize")} opened={picked}><BoardPanel picked={picked} onClose={() => setPicked(null)} /></BoardDrawer>
+          boardDrawer ? (
+            <BoardDrawer label={t("readResize")} opened={picked}><BoardPanel picked={picked} onClose={() => setPicked(null)} /></BoardDrawer>
+          ) : (
+            <aside className="rd-side" data-testid="read-board-panel"><BoardPanel picked={picked} onClose={() => setPicked(null)} /></aside>
+          )
         ) : (
           <aside className="rd-side rd-side-empty">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden><rect x="3.5" y="3.5" width="17" height="17" rx="2" /><path d="M3.5 12h17M12 3.5v17" /></svg>

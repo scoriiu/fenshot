@@ -53,6 +53,12 @@ export interface ReaderHost {
    * that shows the page as it last was (a copy taken on leaving) can take it over without a frame of change.
    */
   shelf?: Shelf;
+  /**
+   * On a narrow screen, the board as a drawer the reader drags to three places (open, half the screen, down to its
+   * grip; BoardDrawer.tsx) instead of the fixed sheet. Off unless the site turns it on: a site keeps the sheet it
+   * has until it chooses the drawer.
+   */
+  boardDrawer?: boolean;
 }
 
 /** The books on this device and how many diagrams each holds. */
