@@ -42,6 +42,8 @@ void Promise.all([loadStrings(lang), readShelf().catch(() => undefined)]).then((
     // 2026-12-10); the examples after the 13th were left out because their scans read wrong.
     sampleBook: { url: "/read/capablanca-chess-fundamentals-sample.pdf", fileName: "Chess Fundamentals, Capablanca (sample).pdf", diagramsUrl: "/read/capablanca-chess-fundamentals-sample.json" },
     shelf,
+    // On a phone the board is a drawer the reader drags (founder 2026-12-15); fenshot only, Kibitzo keeps its sheet.
+    boardDrawer: true,
   };
   const app = (
     <StrictMode>
