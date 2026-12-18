@@ -377,13 +377,7 @@
   .rd-boardbox {
     width: min(100%, var(--rd-drawer-board, 44dvh));
   }
-  /* Under the sheet's grip, the head needs no room of its own above it. */
-  .rd-drawer > .rd-side > .rd-side-head {
-    top: 0;
-    margin-top: 0;
-    padding-top: 0;
-    border-radius: 0;
-  }
+
 
 
 }

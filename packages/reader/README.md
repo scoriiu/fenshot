@@ -36,8 +36,9 @@ and `--fsr-sheet-left` (the board's sheet on narrow screens).
 
 On a narrow screen the board is a drawer over the pages (`.rd-drawer`, `BoardDrawer.tsx`), dragged by its grip
 or by your panel's `.rd-side-head` to three places: open, half the screen, and down (the grip alone; the board
-and its moves are kept). At half, `--rd-drawer-board` is the room left for your board: size it with
-`width: min(100%, var(--rd-drawer-board, <your default>))`. Your panel is still the child of `aside.rd-side`,
-now inside `.rd-drawer` under its grip.
+and its moves are kept). **Nothing changes for your panel:** it is still the child of `aside.rd-side`, with the
+side's padding as before, now under the grip. Optional: at half, `--rd-drawer-board` is the room left for your
+board; with `width: min(100%, var(--rd-drawer-board, <your default>))` it shrinks to fit, without it the side
+scrolls inside the drawer.
 
 MIT.
