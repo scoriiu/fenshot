@@ -6,6 +6,8 @@
  * repository: its shell, store setup and signing live there, never here.
  */
 
+import { setTheme } from "./header-wire";
+
 /** Appended by the shell to the web view's user agent (its capacitor.config.ts: appendUserAgent). */
 export const APP_USER_AGENT = "FenShotApp/";
 
@@ -41,6 +43,7 @@ export const canPastePicture = (): boolean => appPlatform() === "ios";
  */
 export function wireNativeApp(): void {
   if (!isNativeApp()) return;
+  wireTabs();
   document.addEventListener("click", (e) => {
     if (e.defaultPrevented) return;
     const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
@@ -109,4 +112,53 @@ export async function pastedPicture(): Promise<File | null> {
   } catch {
     return null;
   }
+}
+
+/**
+ * The tab bar and its settings (header.ts writes them into every page; site.css shows them in the app only): a tap
+ * on Settings opens the sheet, the backdrop, the close and Escape (Android's back too) close it; the light and the
+ * language are set there; the app's version is read from the shell.
+ */
+function wireTabs(): void {
+  const sheet = document.querySelector<HTMLElement>(".app-settings");
+  const opener = document.querySelector<HTMLElement>("[data-app-settings]");
+  if (!sheet || !opener) return;
+  const isOpen = () => sheet.classList.contains("open");
+  const pressed = () => {
+    const theme = document.documentElement.dataset.theme;
+    sheet.querySelectorAll<HTMLElement>("[data-set-theme]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.setTheme === theme)));
+  };
+  const open = () => {
+    pressed();
+    sheet.hidden = false;
+    opener.setAttribute("aria-expanded", "true");
+    requestAnimationFrame(() => requestAnimationFrame(() => sheet.classList.add("open")));
+    haptic();
+  };
+  const close = () => {
+    if (!isOpen()) return;
+    sheet.classList.remove("open");
+    opener.setAttribute("aria-expanded", "false");
+    setTimeout(() => { if (!isOpen()) sheet.hidden = true; }, 300);
+  };
+  opener.addEventListener("click", () => (isOpen() ? close() : open()));
+  sheet.addEventListener("click", (e) => {
+    const t = e.target as Element;
+    if (t.closest("[data-app-settings-close]")) return close();
+    const theme = t.closest<HTMLElement>("[data-set-theme]")?.dataset.setTheme;
+    if (theme === "light" || theme === "dark") { setTheme(theme); pressed(); haptic(); }
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+  document.querySelectorAll(".app-tab").forEach((tab) => tab.addEventListener("click", () => haptic()));
+
+  void import("@capacitor/app").then(({ App }) => {
+    const shown = sheet.querySelector<HTMLElement>("[data-app-version]");
+    if (shown) void App.getInfo().then((info) => { shown.textContent = (shown.dataset.appVersion ?? "{v}").replace("{v}", `${info.version} (${info.build})`); }).catch(() => {});
+    // Android's back: the sheet first, then the page before, then out of the app (what the shell does without a listener).
+    void App.addListener("backButton", ({ canGoBack }) => {
+      if (isOpen()) close();
+      else if (canGoBack) history.back();
+      else void App.exitApp();
+    });
+  }).catch(() => {});
 }

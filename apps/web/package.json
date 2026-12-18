@@ -14,6 +14,7 @@
     "smoke": "node scripts/smoke.mjs && node scripts/smoke-read.mjs"
   },
   "dependencies": {
+    "@capacitor/app": "9.0.2",
     "@capacitor/browser": "9.0.2",
     "@capacitor/clipboard": "9.0.2",
     "@capacitor/core": "9.2.0",
