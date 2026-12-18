@@ -1211,7 +1211,8 @@ body.reading #seo-content {
   }
   .rd-drawer[data-sheet="half"] {
     height: 50dvh;
-    /* For the site's board (ReaderHost.BoardPanel): as large as leaves its head and its moves in the half. */
+    /* For the site's board (ReaderHost.BoardPanel), if it wants it: as large as leaves its head and its moves in the
+       half. A board that ignores it keeps its size, and the side scrolls inside the drawer. */
     --rd-drawer-board: max(160px, calc(50dvh - 170px));
   }
   .rd-drawer[data-sheet="down"] {
@@ -1220,6 +1221,8 @@ body.reading #seo-content {
   .rd-drawer.rd-drawer-dragging {
     transition: none;
   }
+  /* The side keeps its own padding, top included: a site's panel is laid out inside it as it always was (its head
+     pinned against the side's top edge), now under the grip, with nothing to change on the site's side. */
   .rd-drawer > .rd-side {
     position: static;
     flex: 1 1 auto;
@@ -1229,7 +1232,6 @@ body.reading #seo-content {
     border-radius: 0;
     box-shadow: none;
     background: transparent;
-    padding-top: 0;
   }
   .rd-drawer[data-sheet="down"] > .rd-side {
     visibility: hidden;
