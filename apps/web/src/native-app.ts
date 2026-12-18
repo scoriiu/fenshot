@@ -149,6 +149,7 @@ function wireTabs(): void {
     if (theme === "light" || theme === "dark") { setTheme(theme); pressed(); haptic(); }
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+  dragToClose(sheet, close);
   document.querySelectorAll(".app-tab").forEach((tab) => tab.addEventListener("click", () => haptic()));
 
   void import("@capacitor/app").then(({ App }) => {
@@ -161,4 +162,65 @@ function wireTabs(): void {
       else void App.exitApp();
     });
   }).catch(() => {});
+}
+
+/**
+ * The settings sheet follows a finger pulling it down, from its head or from anywhere once its list is at the top,
+ * and closes when let go far enough down (a third of its height, at most 140px) or flung; otherwise it goes back.
+ */
+function dragToClose(sheet: HTMLElement, close: () => void): void {
+  const panel = sheet.querySelector<HTMLElement>(".app-settings-sheet");
+  const backdrop = sheet.querySelector<HTMLElement>(".app-settings-backdrop");
+  if (!panel || !backdrop) return;
+  let startY = 0, dy = 0, lastY = 0, lastT = 0, speed = 0, dragging = false, fromHead = false, tracking = false;
+  panel.addEventListener("touchstart", (e) => {
+    if (e.touches.length !== 1) return;
+    const y = e.touches[0].clientY;
+    tracking = true;
+    fromHead = !!(e.target as Element).closest(".app-settings-head") || y - panel.getBoundingClientRect().top < 24;
+    startY = lastY = y;
+    lastT = e.timeStamp;
+    dy = speed = 0;
+    dragging = false;
+  }, { passive: true });
+  panel.addEventListener("touchmove", (e) => {
+    if (!tracking) return;
+    const y = e.touches[0].clientY, d = y - startY;
+    if (!dragging) {
+      // Down from the head, or down while the list cannot scroll further up: the sheet moves. Anything else scrolls.
+      if (d > 6 && (fromHead || panel.scrollTop <= 0)) {
+        dragging = true;
+        sheet.classList.add("dragging");
+      } else if (Math.abs(d) > 6) {
+        tracking = false;
+        return;
+      } else return;
+    }
+    e.preventDefault();
+    dy = Math.max(0, d);
+    panel.style.transform = `translateY(${dy}px)`;
+    backdrop.style.opacity = String(Math.max(0, 1 - dy / panel.offsetHeight));
+    speed = (y - lastY) / Math.max(1, e.timeStamp - lastT);
+    lastY = y;
+    lastT = e.timeStamp;
+  }, { passive: false });
+  const end = () => {
+    tracking = false;
+    if (!dragging) return;
+    dragging = false;
+    sheet.classList.remove("dragging");
+    const shut = dy > Math.min(140, panel.offsetHeight / 3) || speed > 0.5;
+    if (shut) {
+      // On from where the finger left it, down and out.
+      panel.style.transform = "translateY(100%)";
+      backdrop.style.opacity = "0";
+      close();
+      setTimeout(() => { panel.style.transform = ""; backdrop.style.opacity = ""; }, 320);
+    } else {
+      panel.style.transform = "";
+      backdrop.style.opacity = "";
+    }
+  };
+  panel.addEventListener("touchend", end);
+  panel.addEventListener("touchcancel", end);
 }
