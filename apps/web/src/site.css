@@ -515,6 +515,17 @@ html.native-app .app-settings.open {
   transform: none;
 }
 
+/* While a finger pulls it down, the sheet and the dimming follow the finger, with no easing. */
+.app-settings.dragging .app-settings-sheet,
+.app-settings.dragging .app-settings-backdrop {
+  transition: none;
+}
+
+/* Its head is where it is pulled: a finger there moves the sheet, never the page. */
+.app-settings-head {
+  touch-action: none;
+}
+
 /* The grip, as on the reader's board drawer. */
 .app-settings-sheet::before {
   content: "";
