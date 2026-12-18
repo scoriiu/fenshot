@@ -1,11 +1,12 @@
 /**
- * The store apps (mobile/) carry this site, built, inside a native shell (Capacitor). The shell appends
+ * The store apps carry this site, built, inside a native shell (Capacitor). The shell appends
  * FenShotApp/1 to the web view's user agent; every app-only behaviour is keyed on the mark it sets,
  * `html.native-app`, never on a second copy of the code. The plugins are imported only in the app, so the
- * website never loads them. docs: mobile/README.md.
+ * website never loads them. The apps are built from this repo at a pinned commit, in Danubian's private app
+ * repository: its shell, store setup and signing live there, never here.
  */
 
-/** Appended by the shell to the web view's user agent (mobile/capacitor.config.ts). */
+/** Appended by the shell to the web view's user agent (its capacitor.config.ts: appendUserAgent). */
 export const APP_USER_AGENT = "FenShotApp/";
 
 /**

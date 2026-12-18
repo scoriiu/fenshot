@@ -315,7 +315,7 @@ a {
   color: var(--pencil);
 }
 
-/* The store apps (mobile/, src/native-app.ts): the page reaches under the phone's bars and keeps clear of them, a
+/* The store apps (src/native-app.ts): the page reaches under the phone's bars and keeps clear of them, a
    strip of the page's colour under the clock. A phone cannot add a browser extension, and a store app may not send
    to another store: the extension's links go, and a link inside a sentence stays as its words. No Ctrl+V on a phone:
    the app's Paste button says it instead. */
