@@ -14,6 +14,13 @@ function label(button: HTMLElement) {
   button.title = text;
 }
 
+/** The light or the dark, kept on this device: the header's switch and the app's settings both set it. */
+export function setTheme(next: "light" | "dark") {
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem(THEME_KEY, next); } catch { /* a private window keeps nothing */ }
+  document.querySelectorAll<HTMLElement>(".theme-switch").forEach(label);
+}
+
 export function wireHeader() {
   // The page was built before the reader stopped being new.
   if (Date.now() >= READER_NEW_UNTIL) document.querySelectorAll(".header .new-badge").forEach((b) => b.remove());
@@ -21,10 +28,7 @@ export function wireHeader() {
   document.addEventListener("click", (e) => {
     const button = (e.target as Element).closest<HTMLElement>(".theme-switch");
     if (!button) return;
-    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
-    try { localStorage.setItem(THEME_KEY, next); } catch { /* a private window keeps nothing */ }
-    document.querySelectorAll<HTMLElement>(".theme-switch").forEach(label);
+    setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
   });
   const open = () => document.querySelectorAll<HTMLDetailsElement>("details.lang-picker[open]");
   document.addEventListener("pointerdown", (e) => {
