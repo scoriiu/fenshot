@@ -34,7 +34,7 @@ const themeBeforePaint: Plugin = {
     { tag: "script", children: THEME, injectTo: "head-prepend" },
     { tag: "script", children: DEVICE, injectTo: "head-prepend" },
     { tag: "style", children: PAGE_COLOUR, injectTo: "head-prepend" },
-    // The store apps (mobile/): the mark first, the viewport once its meta has been read (src/native-app.ts).
+    // The store apps (src/native-app.ts): the mark first, the viewport once its meta has been read (src/native-app.ts).
     { tag: "script", children: NATIVE_APP_MARK_SCRIPT, injectTo: "head-prepend" },
     { tag: "script", children: NATIVE_APP_VIEWPORT_SCRIPT, injectTo: "head" },
     // The page is painted once it has been read to its footer (#site-end), never half read (Chrome, Edge).

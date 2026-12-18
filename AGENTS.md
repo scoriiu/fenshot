@@ -9,6 +9,7 @@ This repo holds the open-source fenshot projects (MIT):
 | `apps/web` | fenshot.com, in 16 languages: the scanner (`/`) and the chess-book reader (`/read/`: the package with fenshot's header, words and board, `src/read/`) |
 | `apps/extension` | The browser extension (Chrome, Firefox, Edge) |
 | `tools/benchmark` | The public accuracy benchmark behind fenshot.com/accuracy/ |
+| `apps/web/src/native-app.ts` | What the site does inside the iOS and Android apps (Capacitor glue, keyed on `html.native-app`). The apps are built from this repo at a pinned commit by Danubian's private app repository; their shell, store setup, signing, payments and premium code live there, never here |
 
 ## Hard rules
 
