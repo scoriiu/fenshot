@@ -134,6 +134,8 @@
   "heroLede": "Bir ekran görüntüsü, bir fotoğraf, bir kitaptaki diyagram. fenshot onu tarayıcında okur ve sana konumu verir; oynamaya ya da Kibitzo'da açmaya hazır.",
   "startHere": "buradan başla",
   "takePhoto": "Fotoğraf çek",
+  "pastePicture": "Resim yapıştır",
+  "pasteNothing": "Yapıştırılacak resim yok. Önce bir ekran görüntüsü kopyalayın.",
   "heroExtension": "Web sayfalarındaki tahtaları mı okuyorsun? Eklenti bunu tek tıkla yapar:",
   "artLabel": "Capablanca'nın Chess Fundamentals (1921) kitabından bir diyagram, tahtaya okunmuş",
   "artThisOne": "bu",

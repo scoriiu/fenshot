@@ -314,3 +314,44 @@ a {
   font-size: 21px;
   color: var(--pencil);
 }
+
+/* The store apps (mobile/, src/native-app.ts): the page reaches under the phone's bars and keeps clear of them, a
+   strip of the page's colour under the clock. A phone cannot add a browser extension, and a store app may not send
+   to another store: the extension's links go, and a link inside a sentence stays as its words. No Ctrl+V on a phone:
+   the app's Paste button says it instead. */
+html.native-app body {
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+html.native-app body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: env(safe-area-inset-top);
+  z-index: 59;
+  background: var(--bg);
+  pointer-events: none;
+}
+
+html.native-app {
+  --fsr-inset: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+}
+
+html.native-app .site-nav a[href$="/extension/"],
+html.native-app li:has(> a[href$="/extension/"]),
+html.native-app .margin-note:has(a[href$="/extension/"]),
+html.native-app .home-games:has(a[href$="/extension/"]),
+html.native-app .hero-ext,
+html.native-app .store-link,
+html.native-app .btn.store,
+html.native-app .drop-sub {
+  display: none !important;
+}
+
+html.native-app a[href$="/extension/"] {
+  pointer-events: none;
+  color: inherit;
+  text-decoration: none;
+}

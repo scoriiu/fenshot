@@ -2,6 +2,7 @@ import type { ReactNode, RefObject } from "react";
 import { StaticBoard } from "./StaticBoard";
 import { homeOf, useT } from "./i18n";
 import { BoardDoodle, DrawnFrame, Underline } from "./Ink";
+import { canPastePicture } from "./native-app";
 
 /**
  * fenshot's home (founder 2026-12-11, the concept he chose): the picture form first, large, with a hand-drawn
@@ -54,11 +55,14 @@ export interface HeroProps<Store extends string> {
   dragging: boolean;
   scanning: boolean;
   noBoard: boolean;
+  noPaste: boolean;
   fileInputRef: RefObject<HTMLInputElement | null>;
   onDragging(on: boolean): void;
   onDrop(e: React.DragEvent): void;
   onWarm(): void;
   onFile(file: File): void;
+  /** The app's Paste button (in the store apps only: a phone has no Ctrl+V). */
+  onPaste(): void;
   onSetUp(): void;
 }
 
@@ -93,15 +97,19 @@ function PictureForm<Store extends string>(p: HeroProps<Store>) {
                 ))}
               </div>
               {p.noBoard && <div className="noboard">{t("noBoard")}</div>}
+              {p.noPaste && <div className="noboard">{t("pasteNothing")}</div>}
               <div className="drop-buttons">
                 <button type="button" className="btn btn-primary" onClick={(e) => { e.stopPropagation(); pick(p.fileInputRef.current); }}>{t("chooseFile")}</button>
                 <button type="button" className="btn take-photo" onClick={(e) => { e.stopPropagation(); pick(camera); }}>{t("takePhoto")}</button>
+                {canPastePicture() && <button type="button" className="btn paste-picture" onClick={(e) => { e.stopPropagation(); p.onPaste(); }} data-track="paste-button">{t("pastePicture")}</button>}
               </div>
             </div>
           </>
         )}
-        <input ref={p.fileInputRef} type="file" accept="image/*,application/pdf,.pdf" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) p.onFile(f); e.target.value = ""; }} />
-        <input ref={(el) => { camera = el; }} type="file" accept="image/*" capture="environment" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) p.onFile(f); e.target.value = ""; }} />
+        {/* An input's own click stops here: come up to the dropzone, the camera's opened the file picker as well, and on
+            Android the file picker won. */}
+        <input ref={p.fileInputRef} type="file" accept="image/*,application/pdf,.pdf" hidden onClick={(e) => e.stopPropagation()} onChange={(e) => { const f = e.target.files?.[0]; if (f) p.onFile(f); e.target.value = ""; }} />
+        <input ref={(el) => { camera = el; }} type="file" accept="image/*" capture="environment" hidden onClick={(e) => e.stopPropagation()} onChange={(e) => { const f = e.target.files?.[0]; if (f) p.onFile(f); e.target.value = ""; }} />
       </div>
     </div>
   );

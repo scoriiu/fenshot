@@ -2,6 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App";
 import { wireHeader } from "./header-wire";
+import { wireNativeApp } from "./native-app";
 import { keepCopy } from "./snapshot";
 import { currentLang, loadStrings, StringsContext } from "./i18n";
 import "./paper.css";
@@ -10,6 +11,7 @@ import "./app.css";
 import "./pages.css";
 
 wireHeader();
+wireNativeApp();
 const lang = currentLang();
 
 const root = document.getElementById("root")!;

@@ -8,6 +8,7 @@ import ortWasmUrl from "../ort/ort-wasm-simd-threaded.wasm?url";
 import modelUrl from "../../../../packages/fenshot/model/chess-tiles-v2.onnx?url";
 import { currentLang, loadStrings, StringsContext, type Strings } from "../i18n";
 import { wireHeader } from "../header-wire";
+import { wireNativeApp } from "../native-app";
 import { keepCopy } from "../snapshot";
 import { BoardPanel } from "./BoardPanel";
 import "../paper.css";
@@ -18,6 +19,7 @@ import "./read.css";
 
 /** fenshot.com/read: the reader (@kibitzo/chess-book-reader) with fenshot's header, words, board and counting. */
 wireHeader();
+wireNativeApp();
 const lang = currentLang();
 const fill = (s: string, vars?: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (m, v: string) => (vars && v in vars ? String(vars[v]) : m));
 
