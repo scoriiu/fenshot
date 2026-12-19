@@ -52,8 +52,8 @@ const MOON = `<svg class="to-dark" width="22" height="22" viewBox="0 0 22 22" ar
 const SUN = `<svg class="to-light" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle class="ink" cx="11" cy="11" r="4.2"/><path class="ink" d="M11 1.5v3M11 17.5v3M1.5 11h3M17.5 11h3M4.3 4.3l2.1 2.1M15.6 15.6l2.1 2.1M4.3 17.7l2.1-2.1M15.6 6.4l2.1-2.1"/></svg>`;
 const UNDERLINE = `<svg width="104" height="10" viewBox="0 0 104 10" aria-hidden="true"><path class="ink red" d="M2 6 C 18 1, 30 9, 46 5 S 78 2, 102 6"/></svg>`;
 
-/** The store app's tab bar and its settings (src/native-app.ts): in every page, shown only inside the app
- *  (html.native-app, site.css). Its icons draw in the text's colour. */
+/** The tab bar and its settings (src/native-app.ts): in every page, shown in the store app and in a phone's browser
+ *  (html.native-app, html[data-phone]: site.css). Its icons draw in the text's colour. */
 const TAB_SCAN = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8V5.5a2 2 0 0 1 2-2H8M16 3.5h2.5a2 2 0 0 1 2 2V8M20.5 16v2.5a2 2 0 0 1-2 2H16M8 20.5H5.5a2 2 0 0 1-2-2V16"/><rect x="7.5" y="7.5" width="9" height="9" rx="1"/><path d="M12 7.5v9M7.5 12h9"/></svg>`;
 const TAB_BOOK = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.2 5 7.6 4.3 4 4.5v13c3.6-.2 6.2.5 8 2 1.8-1.5 4.4-2.2 8-2v-13c-3.6-.2-6.2.5-8 2z"/><path d="M12 6.5v13"/></svg>`;
 // Kibitzo's mark: its six squares (kibitzo.com's favicon).
@@ -71,7 +71,8 @@ function appTabsHtml(w: HeaderWords, home: string, on: SitePage, path: string, l
   return `<nav class="app-tabbar" aria-label="fenshot">`
     + tab("scanner", home, TAB_SCAN, w.navScanner)
     + tab("reader", `${home}read/`, TAB_BOOK, w.navBooks)
-    + tab("none", "https://kibitzo.com/?utm_source=fenshot&amp;utm_medium=app&amp;utm_campaign=tabbar", TAB_KIBITZO, "Kibitzo", ' data-track="app-tab-kibitzo"')
+    // In the app it opens in the browser sheet (native-app.ts); on a phone's browser, in a tab of its own.
+    + tab("none", "https://kibitzo.com/?utm_source=fenshot&amp;utm_medium=tabbar&amp;utm_campaign=tabbar", TAB_KIBITZO, "Kibitzo", ' target="_blank" rel="noopener" data-track="app-tab-kibitzo"')
     + `<button type="button" class="app-tab" data-app-settings aria-haspopup="dialog">${TAB_SETTINGS}<span>${esc(w.navSettings)}</span></button>`
     + `</nav>`
     + `<div class="app-settings" role="dialog" aria-modal="true" aria-labelledby="app-settings-title" hidden>`

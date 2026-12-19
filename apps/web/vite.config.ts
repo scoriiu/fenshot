@@ -23,8 +23,9 @@ const contentPages = readdirSync(page("."), { withFileTypes: true })
 const THEME = 'try{document.documentElement.dataset.theme=localStorage.getItem("fenshot-theme")==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}';
 /** The visitor's browser (its store is the one marked) and whether his keys are a Mac's (⌘V): named here, before the
  *  first paint, so the page is drawn right at once and its kept copy (src/snapshot.ts) matches the app. A phone
- *  (data-mobile) has no extension to add, unless it runs Firefox, which takes extensions on Android. */
-const DEVICE = 'try{var d=document.documentElement,u=navigator.userAgent,f=u.indexOf("Firefox")>=0;d.dataset.browser=u.indexOf("Edg/")>=0?"edge":f?"firefox":"chrome";if(/Mac|iPhone|iPad/.test(navigator.platform||u))d.dataset.mac="";if(/Android|iPhone|iPad|iPod|Mobile/i.test(u)&&!f)d.dataset.mobile=""}catch(e){}';
+ *  (data-phone) gets the tab bar (site.css); data-mobile: a phone that has no extension to add, so not Firefox,
+ *  which takes extensions on Android. */
+const DEVICE = 'try{var d=document.documentElement,u=navigator.userAgent,f=u.indexOf("Firefox")>=0;d.dataset.browser=u.indexOf("Edg/")>=0?"edge":f?"firefox":"chrome";if(/Mac|iPhone|iPad/.test(navigator.platform||u))d.dataset.mac="";if(/Android|iPhone|iPad|iPod|Mobile/i.test(u)){d.dataset.phone="";if(!f)d.dataset.mobile=""}}catch(e){}';
 /** The page's colour before any stylesheet has come: no white frame between two pages. */
 const PAGE_COLOUR = 'html{background:#1b2320}html[data-theme="light"]{background:#f2eadb}';
 

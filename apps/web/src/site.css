@@ -320,7 +320,7 @@ a {
    to another store: the extension's links go, and a link inside a sentence stays as its words. No Ctrl+V on a phone:
    the app's Paste button says it instead. */
 html.native-app body {
-  padding: env(safe-area-inset-top) env(safe-area-inset-right) calc(env(safe-area-inset-bottom) + var(--app-tabbar-h)) env(safe-area-inset-left);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) var(--app-tabbar-total) env(safe-area-inset-left);
 }
 
 /* An open book takes the whole screen and has its own bar: no tab bar under it. */
@@ -342,9 +342,9 @@ html.native-app body::after {
 
 html.native-app {
   --fsr-inset: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
-  --app-tabbar-h: 58px;
-  /* What the bars take from the screen's height (app.css sizes the result's board with it): the phone's and the tabs. */
-  --bars: calc(env(safe-area-inset-top) + env(safe-area-inset-bottom) + var(--app-tabbar-h));
+  /* What the bars take from the screen's height (app.css sizes the result's board with it): the clock's and the tabs
+     (the tabs reach over the home bar). */
+  --bars: calc(env(safe-area-inset-top) + var(--app-tabbar-total));
 }
 
 html.native-app .site-nav a[href$="/extension/"],
@@ -365,34 +365,55 @@ html.native-app a[href$="/extension/"] {
 }
 
 /* The app's header is the mark alone: the pages, the language and the light are in the tab bar and its settings. */
-html.native-app .site-nav,
-html.native-app .header-end,
+html:is(.native-app, [data-phone]) .site-nav,
+html:is(.native-app, [data-phone]) .header-end,
 html.native-app .site-footer {
   display: none !important;
 }
 
-/* The store app's tab bar (header.ts, src/native-app.ts): the scanner, the books, Kibitzo, the settings. Website pages
-   carry it hidden. */
+/* The tab bar's size: a thumb high, and under it only part of the home bar's strip (founder 2026-12-19: there was
+   too much room under the buttons). The page keeps clear of the whole of it. */
+html:is(.native-app, [data-phone]) {
+  --app-tabbar-h: 50px;
+  --app-tabbar-pad: max(6px, calc(env(safe-area-inset-bottom) - 14px));
+  --app-tabbar-total: calc(var(--app-tabbar-h) + var(--app-tabbar-pad));
+}
+
+/* A phone's browser (fenshot.com, not the app): the page keeps clear of the tabs, the board's room counts them. */
+html[data-phone]:not(.native-app) {
+  --bars: var(--app-tabbar-total);
+}
+
+html[data-phone]:not(.native-app) body {
+  padding-bottom: var(--app-tabbar-total);
+}
+
+html[data-phone]:not(.native-app) body.reading {
+  padding-bottom: 0;
+}
+
+/* The tab bar (header.ts, src/native-app.ts): the scanner, the books, Kibitzo, the settings. In the store app and in a
+   phone's browser (founder 2026-12-19); a computer's pages carry it hidden. */
 .app-tabbar,
 .app-settings {
   display: none;
 }
 
-html.native-app .app-tabbar {
+html:is(.native-app, [data-phone]) .app-tabbar {
   position: fixed;
   left: 0;
   right: 0;
   bottom: 0;
   z-index: 61;
   display: flex;
-  padding: 0 max(6px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(6px, env(safe-area-inset-left));
+  padding: 0 max(6px, env(safe-area-inset-right)) var(--app-tabbar-pad) max(6px, env(safe-area-inset-left));
   background: color-mix(in srgb, var(--card) 92%, transparent);
   -webkit-backdrop-filter: blur(14px) saturate(1.4);
   backdrop-filter: blur(14px) saturate(1.4);
   border-top: 1px solid var(--border);
 }
 
-html.native-app body.reading .app-tabbar {
+html:is(.native-app, [data-phone]) body.reading .app-tabbar {
   display: none;
 }
 
@@ -464,7 +485,7 @@ html.native-app body.reading .app-tabbar {
 }
 
 /* The settings: a sheet from the bottom over a dimmed page. */
-html.native-app .app-settings {
+html:is(.native-app, [data-phone]) .app-settings {
   position: fixed;
   inset: 0;
   z-index: 80;
@@ -473,11 +494,11 @@ html.native-app .app-settings {
   pointer-events: none;
 }
 
-html.native-app .app-settings[hidden] {
+html:is(.native-app, [data-phone]) .app-settings[hidden] {
   display: none;
 }
 
-html.native-app .app-settings.open {
+html:is(.native-app, [data-phone]) .app-settings.open {
   visibility: visible;
   pointer-events: auto;
 }
@@ -679,6 +700,10 @@ html.native-app .app-settings.open {
 
 .app-langs a[aria-current="true"] .app-check {
   display: block;
+}
+
+.app-version:empty {
+  display: none;
 }
 
 .app-version {

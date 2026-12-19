@@ -42,8 +42,9 @@ export const canPastePicture = (): boolean => appPlatform() === "ios";
  * web view saves a download. It is written to the app's cache first, on the phone, and shared from there.
  */
 export function wireNativeApp(): void {
+  // The tab bar is a phone's, in the app and in a phone's browser alike.
+  if (document.documentElement.matches(".native-app, [data-phone]")) wireTabs();
   if (!isNativeApp()) return;
-  wireTabs();
   document.addEventListener("click", (e) => {
     if (e.defaultPrevented) return;
     const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
@@ -152,6 +153,7 @@ function wireTabs(): void {
   dragToClose(sheet, close);
   document.querySelectorAll(".app-tab").forEach((tab) => tab.addEventListener("click", () => haptic()));
 
+  if (!isNativeApp()) return;
   void import("@capacitor/app").then(({ App }) => {
     const shown = sheet.querySelector<HTMLElement>("[data-app-version]");
     if (shown) void App.getInfo().then((info) => { shown.textContent = (shown.dataset.appVersion ?? "{v}").replace("{v}", `${info.version} (${info.build})`); }).catch(() => {});
