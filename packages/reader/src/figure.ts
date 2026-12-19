@@ -10,13 +10,16 @@ import type { Diagram } from "./store";
  *    an old print does that), so it is slid back inside, and its neighbours a square away are weighed too;
  *  - what looks most like a board (the squares' own colours, no model) is read first, so a photograph or an
  *    ornament costs no read at all;
- *  - the model's likelihoods are kept for every square, so a position with two kings of one colour, or none, is
- *    set right from what the model saw second.
+ *  - the model's likelihoods are kept for every square, so a position with two kings of one colour that the
+ *    model was not sure of, or with none, is set right from what the model saw second.
  *
- * Measured 2026-12-19 on Capablanca's Chess Fundamentals from Project Gutenberg (a print of 1921 with hatched
- * squares, 150 diagrams whose positions are known from Lichess studies of the book): 148 read, 133 exactly, 12
- * with one square wrong, 3 with more, in 6 s. Reading each picture as a page of a PDF (find.ts, the first way
- * tried) gave 143 read and 126 exact in 147 s: its five looks at a picture on white paper all saw the same.
+ * Measured 2026-12-19, four workers on a computer:
+ *  - Capablanca's Chess Fundamentals from Project Gutenberg (a print of 1921 with hatched squares, 150 diagrams
+ *    whose positions are known from Lichess studies of the book): 148 read, 133 exactly, 12 with one square
+ *    wrong, 3 with more, in 6 s. Reading each picture as a page of a PDF (find.ts, the first way tried) gave 143
+ *    read and 126 exact in 147 s: its five looks at a picture on white paper all saw the same.
+ *  - six books set anew by chessage.com (clean diagrams; each picture's `alt` states its position, which the
+ *    reader does not use): 2,674 of 2,675 exact, in 41 s together.
  */
 /** The model alone: the 13 likelihoods of each of the 64 squares, a1 first and by rank, in the order of LABELS. */
 export type Classify = (greys: GrayImage, corners: BoardCorners) => Promise<Float32Array>;
@@ -30,12 +33,17 @@ const OVER_EDGE = 0.03, LEAST_OF_PICTURE = 0.6;
 const BOARDLIKE = 0.6;
 /** The places most like a board that the model reads. */
 const READS = 6;
+/** The first answer settles it when every square is this sure and its place looks this much like a board
+ *  (the recognizer's own first look stops on the same two: CONFIDENCE_FLOOR and SETTLED_BOARDNESS). */
+const SETTLED = 0.7, SETTLED_LIKE = 0.8;
 /** A look whose squares are on average this much less sure than the surest look at the same board has no say. */
 const CLOSE = 0.03;
 /** A read below these is not shown as the book's position (find.ts, READABLE_MIN and READABLE_MEAN). */
 const READABLE_MIN = 0.45, READABLE_MEAN = 0.85;
 /** A square the model also saw a king on, this likely, becomes the king its colour lacks. */
 const KING_SEEN = 0.1;
+/** A second king of one colour read less surely than this is taken for the piece the model saw next. */
+const KING_SURE = 0.9;
 /** A queen the model also saw in the other colour, this likely, is the one turned when a side has two and the other none. */
 const QUEEN_SEEN = 0.1;
 
@@ -57,11 +65,14 @@ function inside(c: BoardCorners, pic: BoardCorners): BoardCorners | null {
   return dx === null || dy === null ? null : { x0: c.x0 + dx, y0: c.y0 + dy, x1: c.x1 + dx, y1: c.y1 + dy };
 }
 
-/** Where the board may be in the picture, the most board-like first. */
-function places(greys: GrayImage, pic: BoardCorners): BoardCorners[] {
+/** The detector's first answer, as it stands and set on the grid's lines. */
+function firstLook(greys: GrayImage): BoardCorners[] {
   const raw = findChessboardCorners(greys);
-  const seen = raw ? [raw, snapCorners(greys, raw)] : [];
-  seen.push(...findBlurredBoardCandidates(greys, seen));
+  return raw ? [raw, snapCorners(greys, raw)] : [];
+}
+
+/** Where the board may be in the picture, the most board-like first: every place seen, and those a square away. */
+function places(greys: GrayImage, pic: BoardCorners, seen: BoardCorners[]): BoardCorners[] {
   const out: { box: BoardCorners; like: number }[] = [];
   const weigh = (box: BoardCorners | null) => {
     if (!box || out.some((o) => alike(o.box, box))) return;
@@ -90,8 +101,10 @@ function decode(probs: Float32Array): Read {
     const likely = (i: number) => probs[i * 13 + king];
     const on = best.map((c, i) => (c === king ? i : -1)).filter((i) => i >= 0);
     if (on.length > 1) {
+      // A second king the model is sure of stays: a book may show a king on two squares to say "here or there"
+      // (Nimzowitsch's My System does, on seven diagrams).
       const keep = on.reduce((a, b) => (likely(b) > likely(a) ? b : a));
-      for (const i of on) if (i !== keep) best[i] = pick(i, king);
+      for (const i of on) if (i !== keep && likely(i) < KING_SURE) best[i] = pick(i, king);
     } else if (!on.length) {
       // Only on a square that holds a piece: an empty square the model half-saw a king on is print, not a king.
       const seat = best.map((c, i) => (c !== 0 && LABELS[c].toLowerCase() !== "k" ? i : -1)).filter((i) => i >= 0).reduce((a, b) => (a < 0 || likely(b) > likely(a) ? b : a), -1);
@@ -113,6 +126,41 @@ function decode(probs: Float32Array): Read {
 /** A placement (the eighth rank first) from pieces told a1 first. */
 const placementOf = (pieces: string[]) => Array.from({ length: 8 }, (_, r) => pieces.slice((7 - r) * 8, (8 - r) * 8).join("").replace(/1+/g, (m) => String(m.length))).join("/");
 
+/** A read as the diagram it is, its box in fractions of the page; Black to move when a mark beside it says so. */
+function diagramOf(page: OffscreenCanvas, x: number, y: number, box: BoardCorners, read: Read): Diagram {
+  const { width: w, height: h } = page;
+  const d: Diagram = { x0: (x + box.x0) / w, y0: (y + box.y0) / h, x1: (x + box.x1) / w, y1: (y + box.y1) / h, placement: placementOf(read.pieces), flipped: false, min: Math.min(...read.sure), mean: read.mean };
+  return blackMarked(page, x + box.x0, y + box.y0, x + box.x1, y + box.y1) ? { ...d, turn: "b" } : d;
+}
+
+/**
+ * What the reads of several places say together. Places a quarter of a square apart are the same board seen
+ * twice: what the model saw in each is added up, so a square one look got wrong is outvoted. Of several boards, a
+ * possible position goes first, then the board more looks agree on, then the surer one (find.ts, agreed: the same
+ * order).
+ */
+async function agreed(where: BoardCorners[], ask: (box: BoardCorners) => Promise<Float32Array>): Promise<{ read: Read; box: BoardCorners } | null> {
+  const groups: { box: BoardCorners; probs: Float32Array[] }[] = [];
+  for (const box of where) {
+    const probs = await ask(box), near = (box.x1 - box.x0) / 32;
+    const group = groups.find((g) => Math.abs(g.box.x0 - box.x0) < near && Math.abs(g.box.y0 - box.y0) < near && Math.abs(g.box.x1 - box.x1) < near && Math.abs(g.box.y1 - box.y1) < near);
+    if (group) group.probs.push(probs); else groups.push({ box, probs: [probs] });
+  }
+  let best: { read: Read; box: BoardCorners } | null = null, bestOrder: number[] = [];
+  for (const { box, probs } of groups) {
+    // Of the looks at one board, only those about as sure as the surest have a say: a look a little out of place
+    // reads pieces half off their squares, and its doubt is not a second opinion.
+    const reads = probs.map((p) => ({ p, read: decode(p) })), top = Math.max(...reads.map((r) => r.read.mean));
+    const voters = reads.filter((r) => r.read.mean >= top - CLOSE);
+    const sum = new Float32Array(64 * 13);
+    for (const { p } of voters) for (let i = 0; i < sum.length; i++) sum[i] += p[i] / voters.length;
+    const read = decode(sum), order = [Number(possible(placementOf(read.pieces))), probs.length, read.mean];
+    const i = order.findIndex((v, n) => v !== bestOrder[n]);
+    if (!best || (i >= 0 && order[i] > bestOrder[i])) { best = { read, box }; bestOrder = order; }
+  }
+  return best;
+}
+
 /**
  * The diagram a picture is, the picture standing at `at` (fractions) on the page handed over; null when the
  * picture is no diagram or cannot be read. Its box is in fractions of the page.
@@ -129,32 +177,22 @@ export async function readFigure(classify: Classify, page: OffscreenCanvas, at: 
   pen.drawImage(page, x, y, cw, ch, 0, 0, cw, ch);
   const greys = rgbaToGray(pen.getImageData(0, 0, cw, ch).data, cw, ch);
   const pic = { x0: at.x0 * w - x, y0: at.y0 * h - y, x1: at.x1 * w - x, y1: at.y1 * h - y };
-  const where = places(greys, pic);
-  // Places a quarter of a square apart are the same board seen twice: what the model saw in each is added up, so
-  // a square one look got wrong is outvoted. Of several boards, a possible position goes first, then the board
-  // more looks agree on, then the surer one (find.ts, agreed: the same order).
-  const groups: { box: BoardCorners; probs: Float32Array[] }[] = [];
-  for (const box of where.slice(0, READS)) {
-    const probs = await classify(greys, box), near = (box.x1 - box.x0) / 32;
-    const group = groups.find((g) => Math.abs(g.box.x0 - box.x0) < near && Math.abs(g.box.y0 - box.y0) < near && Math.abs(g.box.x1 - box.x1) < near && Math.abs(g.box.y1 - box.y1) < near);
-    if (group) group.probs.push(probs); else groups.push({ box, probs: [probs] });
+  const asked = new Map<BoardCorners, Float32Array>();
+  const ask = async (box: BoardCorners) => asked.get(box) ?? asked.set(box, await classify(greys, box)).get(box)!;
+  // A clean print is settled by the detector's first answer: where it lies in the picture as found, looks like a
+  // board and reads as a position a game can hold with every square sure, nothing more is asked.
+  const first = firstLook(greys);
+  for (const box of first) {
+    const kept = inside(box, pic);
+    if (!kept || !alike(kept, box) || boardness(greys, box) < SETTLED_LIKE) continue;
+    const read = decode(await ask(box));
+    if (Math.min(...read.sure) >= SETTLED && possible(placementOf(read.pieces))) return diagramOf(page, x, y, box, read);
   }
-  let best: { read: Read; box: BoardCorners } | null = null, bestOrder: number[] = [];
-  for (const { box, probs } of groups) {
-    // Of the looks at one board, only those about as sure as the surest have a say: a look a little out of place
-    // reads pieces half off their squares, and its doubt is not a second opinion.
-    const reads = probs.map((p) => ({ p, read: decode(p) })), top = Math.max(...reads.map((r) => r.read.mean));
-    const voters = reads.filter((r) => r.read.mean >= top - CLOSE);
-    const sum = new Float32Array(64 * 13);
-    for (const { p } of voters) for (let i = 0; i < sum.length; i++) sum[i] += p[i] / voters.length;
-    const read = decode(sum), order = [Number(possible(placementOf(read.pieces))), probs.length, read.mean];
-    const i = order.findIndex((v, k) => v !== bestOrder[k]);
-    if (!best || (i >= 0 && order[i] > bestOrder[i])) { best = { read, box }; bestOrder = order; }
-  }
+  const where = places(greys, pic, [...first, ...findBlurredBoardCandidates(greys, first)]).slice(0, READS).map((box) => first.find((f) => alike(f, box)) ?? box);
+  const best = await agreed(where, ask);
   if (!best) return null;
-  const { read, box } = best, placement = placementOf(read.pieces), min = Math.min(...read.sure);
+  const { read, box } = best, placement = placementOf(read.pieces);
   // Not a position no game can hold that the model is also unsure of (find.ts, readPicture: the same rule).
-  if (placement === "8/8/8/8/8/8/8/8" || read.mean < READABLE_MEAN || (min < READABLE_MIN && !possible(placement))) return null;
-  const d: Diagram = { x0: (x + box.x0) / w, y0: (y + box.y0) / h, x1: (x + box.x1) / w, y1: (y + box.y1) / h, placement, flipped: false, min, mean: read.mean };
-  return blackMarked(page, x + box.x0, y + box.y0, x + box.x1, y + box.y1) ? { ...d, turn: "b" } : d;
+  if (placement === "8/8/8/8/8/8/8/8" || read.mean < READABLE_MEAN || (Math.min(...read.sure) < READABLE_MIN && !possible(placement))) return null;
+  return diagramOf(page, x, y, box, read);
 }
