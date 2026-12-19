@@ -166,6 +166,8 @@
   line-height: 1.12;
   font-weight: 600;
   color: var(--ink);
+  /* On a phone the title takes two lines: of even length, not one word alone on the second. */
+  text-wrap: balance;
 }
 
 .drop-sub {

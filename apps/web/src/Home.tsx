@@ -100,7 +100,7 @@ function PictureForm<Store extends string>(p: HeroProps<Store>) {
             </div>
           </>
         )}
-        <input ref={p.fileInputRef} type="file" accept="image/*,application/pdf,.pdf" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) p.onFile(f); e.target.value = ""; }} />
+        <input ref={p.fileInputRef} type="file" accept="image/*,application/pdf,.pdf,application/epub+zip,.epub" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) p.onFile(f); e.target.value = ""; }} />
         <input ref={(el) => { camera = el; }} type="file" accept="image/*" capture="environment" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) p.onFile(f); e.target.value = ""; }} />
       </div>
     </div>

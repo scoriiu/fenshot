@@ -294,7 +294,7 @@ function makeEpub(drm = false) {
   return file;
 }
 
-/** An EPUB opens (epub.ts): its picture is found as a diagram by itself, Black to move as its caption says, under
+/** An EPUB opens (epub.ts), also when it is given to the scanner's page: its picture is found as a diagram by itself, Black to move as its caption says, under
  *  its chapter's name, exported, opened on a board, none of the book's scripts run; one with DRM is refused by name. */
 async function checkEpub(screen) {
   const page = await (await quietContext(screen)).newPage();
@@ -303,7 +303,10 @@ async function checkEpub(screen) {
     await page.goto(origin + "/read/");
     await page.setInputFiles("input[type=file]", makeEpub(true));
     await page.getByText("copy protected").waitFor({ timeout: 15000 });
+    // Given to the scanner's page, a book goes to the reader (App.tsx, take), an EPUB as a PDF does.
+    await page.goto(origin + "/");
     await page.setInputFiles("input[type=file]", makeEpub());
+    await page.waitForURL(/\/read\/#/, { timeout: 15000 });
     await page.getByTestId("reader").waitFor({ timeout: 30000 });
     const diagram = page.getByTestId("read-diagram").first();
     await diagram.waitFor({ timeout: 30000 });

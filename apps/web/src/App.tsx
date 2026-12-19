@@ -18,6 +18,8 @@ import ortWasmUrl from "./ort/ort-wasm-simd-threaded.wasm?url";
 import modelUrl from "../../../packages/fenshot/model/chess-tiles-v2.onnx?url";
 
 const BASE = import.meta.env.BASE_URL;
+/** The books the reader opens (fenshot.com/read/). */
+const BOOK_TYPES = ["application/pdf", "application/epub+zip"];
 
 const STORES = {
   Chrome:
@@ -149,11 +151,12 @@ export default function App({ lang }: { lang: string }) {
     return () => window.removeEventListener("hashchange", open);
   }, [setUp]);
 
-  /** What the page was given, however it came (dropped, chosen, pasted): a PDF goes to the reader, which opens it
-   *  on arrival; a picture is read here (founder 2026-12-11: "it should automatically recognize"). */
+  /** What the page was given, however it came (dropped, chosen, pasted): a book (a PDF or an EPUB) goes to the
+   *  reader, which opens it on arrival; a picture is read here (founder 2026-12-11: "it should automatically
+   *  recognize"). */
   const take = useCallback(
     (files: File[]) => {
-      const book = files.find((f) => f.type === "application/pdf" || /\.pdf$/i.test(f.name));
+      const book = files.find((f) => BOOK_TYPES.includes(f.type) || /\.(pdf|epub)$/i.test(f.name));
       if (book) return void handOver(book).then(() => location.assign(`${homeOf(lang)}read/#incoming`));
       const picture = files.find((f) => f.type.startsWith("image/"));
       if (picture) void scan(picture);
@@ -164,7 +167,7 @@ export default function App({ lang }: { lang: string }) {
   useEffect(() => {
     const onPaste = (e: ClipboardEvent) => {
       const files = Array.from(e.clipboardData?.items ?? [])
-        .filter((i) => i.kind === "file" && (i.type.startsWith("image/") || i.type === "application/pdf"))
+        .filter((i) => i.kind === "file" && (i.type.startsWith("image/") || BOOK_TYPES.includes(i.type)))
         .map((i) => i.getAsFile())
         .filter((f): f is File => !!f);
       if (files.length) {
