@@ -18,38 +18,52 @@ import { useEpubView } from "./useEpubView";
  */
 type Unread = { part: number; figure: Figure };
 
-/** The marks of the diagrams found in the column's pictures, and the one open; drawn into the book's own elements. */
+/**
+ * The marks of the diagrams found in the column's pictures, and the one open; drawn into the book's own elements.
+ * A mark is made once, when its diagram is found: a book of 900 diagrams found one by one does not have its
+ * marks made again 900 times.
+ */
 function useMarks(figures: Figure[][], found: Map<number, Diagram[]>, picked: Picked | null, busy: Figure | null) {
   const marks = useRef(new Map<HTMLElement, { part: number; diagram: Diagram }>());
+  const made = useRef(new Map<Diagram, HTMLElement>());
+  const isOpen = (part: number, d: Diagram) => !!picked && !picked.byHand && picked.page === part && same(picked.diagram, d);
+  const open = useRef(isOpen);
+  open.current = isOpen;
   useEffect(() => {
-    const made: HTMLElement[] = [];
-    marks.current.clear();
-    const box = (el: HTMLElement, d: Diagram) => Object.assign(el.style, { left: `${d.x0 * 100}%`, top: `${d.y0 * 100}%`, width: `${(d.x1 - d.x0) * 100}%`, height: `${(d.y1 - d.y0) * 100}%` });
+    const live = new Set<Diagram>();
     for (const [n, list] of found) {
       list.forEach((d, i) => {
+        live.add(d);
         const holder = figures[n - 1]?.[d.image ?? 0]?.el;
-        if (!holder) return;
-        const on = !!picked && !picked.byHand && picked.page === n && same(picked.diagram, d);
+        if (!holder || made.current.has(d)) return;
         const b = document.createElement("button");
         b.type = "button";
-        b.className = `rd-diagram${on ? " on" : ""}`;
+        b.className = `rd-diagram${open.current(n, d) ? " on" : ""}`;
         b.setAttribute("aria-label", `Diagram ${i + 1}`);
         b.dataset.testid = "read-diagram";
-        box(b, d);
+        Object.assign(b.style, { left: `${d.x0 * 100}%`, top: `${d.y0 * 100}%`, width: `${(d.x1 - d.x0) * 100}%`, height: `${(d.y1 - d.y0) * 100}%` });
         holder.append(b);
-        made.push(b);
+        made.current.set(d, b);
         marks.current.set(b, { part: n, diagram: d });
       });
     }
-    if (busy) {
-      const spin = document.createElement("span");
-      spin.className = "rd-busy";
-      Object.assign(spin.style, { left: "50%", top: "50%" });
-      busy.el.append(spin);
-      made.push(spin);
+    for (const [d, el] of made.current) {
+      if (live.has(d)) continue;
+      el.remove();
+      marks.current.delete(el);
+      made.current.delete(d);
     }
-    return () => { for (const el of made) el.remove(); };
-  }, [figures, found, picked, busy]);
+  }, [figures, found]);
+  useEffect(() => { for (const [el, m] of marks.current) el.classList.toggle("on", open.current(m.part, m.diagram)); }, [picked]);
+  useEffect(() => {
+    if (!busy) return;
+    const spin = document.createElement("span");
+    spin.className = "rd-busy";
+    Object.assign(spin.style, { left: "50%", top: "50%" });
+    busy.el.append(spin);
+    return () => spin.remove();
+  }, [busy]);
+  useEffect(() => () => { for (const el of made.current.values()) el.remove(); made.current.clear(); marks.current.clear(); }, []);
   return marks;
 }
 

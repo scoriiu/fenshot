@@ -48,6 +48,18 @@ This repo holds the open-source fenshot projects (MIT):
   in one: every diagram must have a mate for the side given the move. `scripts/sync-pdfjs.mjs`
   copies pdf.js's decoders into `public/pdfjs/`: without them a scanned book
   draws as blank pages. `npm run smoke -w web` also opens a book.
+- **An EPUB is read by the same reader, its own way** (2026-12-19; `epub.ts`, `epubDom.ts`, `EpubReader.tsx`,
+  `useEpubView.ts`, `useEpubDiagrams.ts`, `figure.ts` in `packages/reader/src`). The book's text is copied
+  element by element into the page from a short list of tags: never set a book's HTML into the page as it is, and
+  never let its scripts, styles, forms or frames through (`npm run smoke -w web` opens an EPUB with a script in
+  it and fails if it runs). A book with DRM is refused by name. Its diagrams are its pictures: a picture IS the
+  diagram, so it is read by `figure.ts`, not searched like a page (`find.ts` is the PDF's and was not changed).
+  Check a change of `figure.ts` on books whose positions are known, before and after, nothing that was right
+  becoming wrong: the six books chessage.com set anew state each diagram's position in its picture's `alt`
+  (2,675 diagrams: 2,674 exact on 2026-12-19, in 41 s with four workers), and Capablanca's Chess Fundamentals
+  from Project Gutenberg has 150 known from Lichess studies (133 exact). The reader never uses that `alt` itself
+  while it is the measure. Not done yet: diagrams set as text or as a table of small pictures, the search of the
+  book's words (the browser's own finds them), a box drawn around a missed diagram.
 - **The chessboard is not in this repo.** Lightsquare, our own board, lives at
   `github.com/kibitzo/lightsquare` (local clone `~/git/lightsquare`). Never
   copy it in here: one home per project.

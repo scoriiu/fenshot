@@ -1446,11 +1446,15 @@ body.reading #seo-content {
 .rd-ep-book hr { border: 0; border-top: 1px solid #e5e7eb; margin: 1.5em 0; }
 .rd-ep-book pre { white-space: pre-wrap; }
 .rd-ep-center { text-align: center; }
+.rd-ep-book figure { margin: 1.2em 0; text-align: center; }
+.rd-ep-book figcaption { margin-top: 0.4em; color: #475569; font-size: 0.85em; }
 
 .rd-ep-fig {
   position: relative;
   display: inline-block;
-  max-width: 100%;
+  /* A diagram drawn 900 px wide is not shown wider than a diagram is in print. The limit is the holder's, so the
+     marks of the diagrams found, placed in shares of the holder, stay on the picture. */
+  max-width: min(100%, 26em);
   vertical-align: middle;
   cursor: pointer;
 }

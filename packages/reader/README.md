@@ -1,6 +1,6 @@
 # @kibitzo/chess-book-reader
 
-A chess-book reader for the browser, in React: open a PDF, every diagram in it is found and read
+A chess-book reader for the browser, in React: open a PDF or an EPUB, every diagram in it is found and read
 ([@scoriiu/fenshot](https://www.npmjs.com/package/@scoriiu/fenshot)), and a click puts the position on a board
 beside the page. The book is read in the browser and kept on the device (IndexedDB); nothing is uploaded.
 
