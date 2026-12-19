@@ -8,7 +8,10 @@ import type { Diagram } from "./store";
  * reader itself (finding diagrams, the pages, the library) is this one package, so the two can never drift.
  */
 export interface Picked {
+  /** The page the diagram is on (in an EPUB, the part of the book). */
   page: number;
+  /** In an EPUB, which has no pages: the title of the part the diagram is in, for the board to say where it is from. */
+  chapter?: string;
   diagram: Diagram;
   /** Nothing could be read where the reader pointed: an empty board to set up, the book beside it. */
   byHand?: boolean;
@@ -63,37 +66,42 @@ export const READER_EN = {
   "readWhy1Sub": "fenshot goes through the whole book as you read. The bar says how many diagrams it holds, and its arrows take you from one to the next.",
   "readWhy2": "Play it, or play Boris",
   "readWhy2Sub": "A click puts a diagram on a board next to the page: legal moves, Stockfish if you ask for it, and a game against Kibitzo's coach from that position.",
-  "readWhy3": "Your PDF stays with you",
+  "readWhy3": "Your book stays with you",
   "readWhy3Sub": "The book is read by your browser and kept on this computer, never uploaded. It opens again on the page where you left it.",
   "readAddBook": "Add a book",
   "readByHand": "Set it up by hand",
   "readCancel": "Cancel",
-  "readCantOpen": "This PDF could not be opened.",
-  "readChoose": "Open a PDF",
+  "readCantOpen": "This book could not be opened.",
+  "readChoose": "Open a book",
   "readContents": "Contents",
   "readDiagramNext": "Next diagram",
   "readDiagramPrev": "Previous diagram",
   "readDiagrams": "{n} diagrams in this book",
   "readDiagramsShort": "{n} diagrams",
   "readDropSub": "or drop it anywhere on this page",
+  "readDrm": "This EPUB is copy protected (DRM), so it cannot be read here. Books without DRM open.",
   "readDropTitle": "Open a chess book",
   "readExport": "Export the diagrams",
   "readExportFen": "FEN list",
   "readExportPgn": "PGN file",
   "readFinding": "Finding the diagrams: {done} of {pages} pages",
+  "readFindingPictures": "Finding the diagrams: {done} of {pages} pictures",
   "readGoToPage": "Go to page",
   "readHint": "Double-click a diagram",
   "readHintSub": "It opens here as a board you can play on. The arrows at the top go from one diagram to the next.",
+  "readHintEpub": "Click a diagram",
   "readLibrary": "Library",
   "readLocked": "This PDF is locked with a password, so it cannot be read here.",
   "readMore": "More",
   "readNoDiagram": "No diagram could be read there.",
   "readNoRoom": "This browser has no room left to keep the book. Remove a book from your library and try again.",
-  "readNotPdf": "That file is not a PDF.",
+  "readNotPdf": "That file is not a PDF or an EPUB.",
   "readOpen": "Open",
   "readOpenAt": "Open at page {page}",
+  "readPart": "Part {n}",
   "readOpening": "Opening your book…",
   "readPageOf": "Page {page} of {pages}",
+  "readPercent": "{percent}% read",
   "readPrivate": "Read inside your browser. Your book is never uploaded.",
   "readRemove": "Remove",
   "readRemoveAsk": "Remove this book from this device?",
@@ -108,7 +116,7 @@ export const READER_EN = {
   "readSearchPrev": "Previous place",
   "readSearchReading": "Reading the text: {done} of {pages} pages",
   "readSearchScan": "This book is a scan: it has no text to search",
-  "readSample": "No PDF at hand? Open a sample book",
+  "readSample": "No book at hand? Open a sample book",
   "readSelect": "Select diagram",
   "readSelectHint": "Drag a box around the diagram.",
   "readSelectTitle": "Draw a box around a diagram that was not found",

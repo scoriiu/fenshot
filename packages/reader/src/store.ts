@@ -5,13 +5,17 @@
  */
 export interface Book {
   id: string;
-  /** The file's name without ".pdf", until the reader gives the book another (`renamed`). */
+  /** The file's name without ".pdf" or ".epub", until the reader gives the book another (`renamed`). */
   name: string;
+  /** An EPUB book; a book without it is a PDF. */
+  kind?: "epub";
   renamed?: boolean;
   size: number;
   pages: number;
-  /** The page last read, 1-based. */
+  /** The page last read, 1-based (in an EPUB, the part of the book). */
   page: number;
+  /** In an EPUB, how far into that part the reader was, 0..1. */
+  at?: number;
   added: number;
   opened: number;
   /** The first page as a small picture (a data URL). */
@@ -28,6 +32,8 @@ export interface Diagram {
   mean: number;
   /** Who is to move, when the book says so beside the diagram. */
   turn?: "w" | "b";
+  /** In an EPUB, the picture of its part the diagram is in (0-based); the box is then in fractions of that picture. */
+  image?: number;
 }
 
 const DB = "fenshot-read", VERSION = 1;
@@ -61,15 +67,15 @@ export async function listBooks(): Promise<Book[]> {
   return books.map((b) => (b.renamed ? b : { ...b, name: titleOf(fileNameOf(b)) })).sort((a, b) => b.opened - a.opened);
 }
 
-/** A file's name without ".pdf", as the book's first name. */
-export const titleOf = (fileName: string) => fileName.replace(/\.pdf$/i, "").replace(/[_]+/g, " ").trim() || "Book";
+/** A file's name without ".pdf" or ".epub", as the book's first name. */
+export const titleOf = (fileName: string) => fileName.replace(/\.(pdf|epub)$/i, "").replace(/[_]+/g, " ").trim() || "Book";
 
 /** Keep a file in the library. The same file (name and size) dropped again is the book already there. */
-export async function addBook(file: File, pages: number, about: { cover?: string } = {}): Promise<Book> {
+export async function addBook(file: File, pages: number, about: { cover?: string; kind?: "epub" } = {}): Promise<Book> {
   const known = (await listBooks()).find((b) => b.size === file.size && b.id.endsWith(`:${file.name}`));
   if (known) return known;
   const now = Date.now();
-  const book: Book = { id: `${now.toString(36)}:${file.name}`, name: titleOf(file.name), size: file.size, pages, page: 1, added: now, opened: now, cover: about.cover };
+  const book: Book = { id: `${now.toString(36)}:${file.name}`, name: titleOf(file.name), size: file.size, pages, page: 1, added: now, opened: now, cover: about.cover, ...(about.kind ? { kind: about.kind } : {}) };
   const tx = (await db()).transaction(["books", "files"], "readwrite");
   tx.objectStore("books").put(book);
   tx.objectStore("files").put(file, book.id);
@@ -95,7 +101,7 @@ export async function removeBook(id: string): Promise<void> {
   await ended(tx);
 }
 
-/** A PDF dropped on the scanner's page goes to the reader through here: kept under one name, taken once. */
+/** A book dropped on the scanner's page goes to the reader through here: kept under one name, taken once. */
 const INCOMING = "incoming";
 
 export async function handOver(file: File): Promise<void> {

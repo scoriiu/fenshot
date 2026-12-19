@@ -3,7 +3,7 @@ import { useReaderHost, useT, useTrack, type Picked } from "./host";
 import { PageView, type Point } from "./PageView";
 import type { Box } from "./protocol";
 import type { Doc } from "./pdf";
-import { ReaderBar } from "./ReaderBar";
+import { ReaderBar, useChapters } from "./ReaderBar";
 import { SearchRow, useBookSearch } from "./BookSearch";
 import { SideGrip, storedSide } from "./SideGrip";
 import { download, exportable, fenListOf, fileNameFor, pgnOf } from "./export";
@@ -16,10 +16,10 @@ import { usePages } from "./usePages";
  * a board beside the pages for the diagram the reader opened: with a click on it, with the bar's "next diagram",
  * or with a double-click where the search found none.
  */
-const EMPTY = "8/8/8/8/8/8/8/8";
+export const EMPTY = "8/8/8/8/8/8/8/8";
 
 /** The diagram to go to from where the reader is: from the open one, else from the page he is reading. */
-function stepFrom(all: Spot[], index: number, page: number, step: -1 | 1): Spot | undefined {
+export function stepFrom(all: Spot[], index: number, page: number, step: -1 | 1): Spot | undefined {
   // Round the book: before the first is the last, after the last the first.
   if (index >= 0) return all[(index + step + all.length) % all.length];
   if (step > 0) return all.find((s) => s.page >= page) ?? all[0];
@@ -88,6 +88,7 @@ export function Reader({ book, doc, onLibrary, onProgress }: { book: Book; doc: 
   }, [all, index, page, goToDiagram]);
 
   const search = useBookSearch(doc, goToDiagram);
+  const chapters = useChapters(doc);
   const { setOpen: openSearch } = search;
   // Ctrl or ⌘+F searches the book: the browser's own search sees nothing on a page, which is a picture.
   useEffect(() => {
@@ -123,7 +124,7 @@ export function Reader({ book, doc, onLibrary, onProgress }: { book: Book; doc: 
 
   return (
     <div className={`rd ${picked ? "rd-has-board" : ""}`} style={{ "--rd-side": `${sideW}px` } as React.CSSProperties} data-testid="reader">
-      <ReaderBar doc={doc} name={book.name} page={page} onLibrary={onLibrary} onPage={view.goTo}
+      <ReaderBar chapters={chapters} pages={view.pages} name={book.name} page={page} onLibrary={onLibrary} onPage={view.goTo} onChapter={(c) => view.goTo(c.page)}
         nav={{ total: all.length, index, searched, pages: view.pages, busy: searching, onStep: step }} exported={exported} select={{ on: selecting, toggle: () => setSelecting(!selecting) }}
         zoom={{ percent: view.zoom, by: zoomBy, canOut: view.canZoomOut, canIn: view.canZoomIn }}
         search={{ on: search.open, toggle: () => (search.open ? search.close() : openSearch(true)) }} />

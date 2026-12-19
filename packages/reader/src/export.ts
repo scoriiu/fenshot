@@ -12,16 +12,16 @@ import type { Spot } from "./useDiagrams";
 /** Under this, the least sure square of a diagram makes the board say "check it" (BoardPanel's own limit). */
 const UNSURE = 0.7;
 
-export interface Exported { page: number; number: number; fen: string; unsure: boolean }
+export interface Exported { page: number; number: number; fen: string; unsure: boolean; where: string }
 
 const count = (placement: string, piece: string) => placement.split(piece).length - 1;
 
 /** The diagrams a file can hold, each with its number in the book (1-based, as the bar counts them). */
 export function exportable(spots: readonly Spot[]): Exported[] {
   return spots
-    .map(({ page, diagram }, i) => ({ page, number: i + 1, placement: diagram.placement, fen: placementToFen(diagram.placement, diagram.turn ?? "w"), unsure: diagram.min < UNSURE }))
+    .map(({ page, diagram, where }, i) => ({ page, number: i + 1, placement: diagram.placement, fen: placementToFen(diagram.placement, diagram.turn ?? "w"), unsure: diagram.min < UNSURE, where: where ?? `page ${page}` }))
     .filter((d) => count(d.placement, "K") === 1 && count(d.placement, "k") === 1)
-    .map(({ page, number, fen, unsure }) => ({ page, number, fen, unsure }));
+    .map(({ page, number, fen, unsure, where }) => ({ page, number, fen, unsure, where }));
 }
 
 const tag = (name: string, value: string) => `[${name} "${value.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"]`;
@@ -29,7 +29,7 @@ const tag = (name: string, value: string) => `[${name} "${value.replace(/\\/g, "
 export function pgnOf(book: string, spots: readonly Spot[]): string {
   return exportable(spots).map((d) => [
     tag("Event", book),
-    tag("Site", `Page ${d.page}`),
+    tag("Site", d.where.charAt(0).toUpperCase() + d.where.slice(1)),
     tag("Round", String(d.number)),
     tag("White", "?"),
     tag("Black", "?"),
@@ -37,7 +37,7 @@ export function pgnOf(book: string, spots: readonly Spot[]): string {
     tag("SetUp", "1"),
     tag("FEN", d.fen),
     "",
-    `{ Diagram ${d.number}, page ${d.page}.${d.unsure ? " fenshot was not sure of this diagram: check it against the book." : ""} } *`,
+    `{ Diagram ${d.number}, ${d.where.replace(/[{}]/g, "")}.${d.unsure ? " fenshot was not sure of this diagram: check it against the book." : ""} } *`,
     "",
   ].join("\n")).join("\n");
 }

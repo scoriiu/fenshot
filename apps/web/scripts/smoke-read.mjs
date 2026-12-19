@@ -4,12 +4,13 @@
 // and in a language page, at phone and desktop size, and fails when the
 // diagram is not found by itself, the search is not in a worker, its board has no pieces, a move cannot be
 // played, the book's words cannot be searched, its diagrams cannot be exported as a PGN and a FEN list, a board set in a chess font is not read exactly from the text, the place of a picture in the PDF is not handed to the search, the sample book is not on the shelf already read, or comes back once removed, a PDF locked with a password is not named as such and counted with its reason, the engine's bar is missing or misplaced, the book is not in the library after a reload, a request fails or
-// the page grew wider than the screen.
+// the page grew wider than the screen, or an EPUB does not open, find its diagram and keep its scripts out.
 import { readFileSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { chromium } from "playwright";
 import { serveDist } from "./smoke-lib.mjs";
+import { strToU8, zipSync } from "fflate";
 
 const IMAGE = new URL("../../extension/tests/e2e/fixtures/lichess-endgame-black.png", import.meta.url).pathname;
 const PHONE = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true };
@@ -275,9 +276,57 @@ async function checkSample() {
   } finally { await page.close(); }
 }
 
+/** An EPUB of one chapter: words, the diagram as a picture with "Black to move" under it; with `drm`, encrypted. */
+function makeEpub(drm = false) {
+  const xhtml = (body) => `<?xml version="1.0" encoding="utf-8"?><html xmlns="http://www.w3.org/1999/xhtml"><head><title>t</title><script>window.__ran = 1</script></head><body>${body}</body></html>`;
+  const files = {
+    mimetype: [strToU8("application/epub+zip"), { level: 0 }],
+    "META-INF/container.xml": strToU8(`<?xml version="1.0"?><container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/></rootfiles></container>`),
+    "OEBPS/content.opf": strToU8(`<?xml version="1.0"?><package xmlns="http://www.idpf.org/2007/opf" version="3.0"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>Smoke EPUB</dc:title></metadata>
+      <manifest><item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/><item id="c1" href="text/one.xhtml" media-type="application/xhtml+xml"/><item id="d" href="images/d.png" media-type="image/png"/></manifest><spine><itemref idref="c1"/></spine></package>`),
+    "OEBPS/nav.xhtml": strToU8(xhtml(`<nav epub:type="toc" xmlns:epub="http://www.idpf.org/2007/ops"><ol><li><a href="text/one.xhtml">Chapter One</a></li></ol></nav>`)),
+    "OEBPS/text/one.xhtml": strToU8(xhtml(`<h2>Chapter One</h2><p>Its words come first.</p><p onclick="window.__ran = 2"><img src="../images/d.png" alt="diagram"/></p><p>Black to move</p>`)),
+    "OEBPS/images/d.png": readFileSync(IMAGE),
+  };
+  if (drm) files["META-INF/encryption.xml"] = strToU8(`<encryption xmlns="urn:oasis:names:tc:opendocument:xmlns:container" xmlns:enc="http://www.w3.org/2001/04/xmlenc#"><enc:EncryptedData><enc:EncryptionMethod Algorithm="http://www.w3.org/2001/04/xmlenc#aes128-cbc"/></enc:EncryptedData></encryption>`);
+  const file = join(mkdtempSync(join(tmpdir(), "fenshot-smoke-")), drm ? "locked.epub" : "smoke-epub.epub");
+  writeFileSync(file, zipSync(files));
+  return file;
+}
+
+/** An EPUB opens (epub.ts): its picture is found as a diagram by itself, Black to move as its caption says, under
+ *  its chapter's name, exported, opened on a board, none of the book's scripts run; one with DRM is refused by name. */
+async function checkEpub(screen) {
+  const page = await (await quietContext(screen)).newPage();
+  const w = screen.viewport.width;
+  try {
+    await page.goto(origin + "/read/");
+    await page.setInputFiles("input[type=file]", makeEpub(true));
+    await page.getByText("copy protected").waitFor({ timeout: 15000 });
+    await page.setInputFiles("input[type=file]", makeEpub());
+    await page.getByTestId("reader").waitFor({ timeout: 30000 });
+    const diagram = page.getByTestId("read-diagram").first();
+    await diagram.waitFor({ timeout: 30000 });
+    const narrow = w <= 520;
+    await page.getByTestId(narrow ? "read-more" : "read-export-open").click();
+    const [got] = await Promise.all([page.waitForEvent("download", { timeout: 5000 }), page.getByTestId("read-export-pgn").click()]);
+    const pgn = readFileSync(await got.path(), "utf8");
+    if (!/\[FEN "[^"]+ b - - 0 1"\]/.test(pgn) || !pgn.includes('[Site "Chapter One"]')) throw new Error(`PGN: ${pgn.slice(0, 200)}`);
+    await page.getByTestId(narrow ? "read-more-sheet" : "read-export").waitFor({ state: "detached", timeout: 3000 }).catch(() => page.keyboard.press("Escape"));
+    await diagram.click();
+    await page.locator('[data-testid="read-board"] .ls-piece').first().waitFor({ timeout: 10000 });
+    if (await page.evaluate(() => window.__ran)) throw new Error("a script of the book ran");
+    console.log(`epub       ${String(w).padEnd(5)} ok`);
+    return [];
+  } catch (e) {
+    console.log(`epub       ${String(w).padEnd(5)} FAIL`);
+    return [`epub ${w}: ${String(e.message ?? e).split("\n")[0].slice(0, 160)}`];
+  } finally { await page.close(); }
+}
+
 const book = await makeBook();
 const problems = [];
-problems.push(...(await checkTypeset()), ...(await checkLocked()), ...(await checkSample()));
+problems.push(...(await checkTypeset()), ...(await checkLocked()), ...(await checkSample()), ...(await checkEpub(DESKTOP)), ...(await checkEpub(PHONE)));
 for (const [path, screen] of [["/read/", DESKTOP], ["/read/", PHONE], ["/de/read/", PHONE], ["/ar/read/", DESKTOP]]) problems.push(...(await check(path, screen, book)));
 await browser.close();
 close();

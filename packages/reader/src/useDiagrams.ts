@@ -27,15 +27,16 @@ const PHONE_AHEAD = 20, PHONE_BEHIND = 2;
 /** This many pages in a row that could not be searched: the search is not working (the worker, the model), and stops. */
 const GIVE_UP = 5;
 
-/** A diagram and the page it is on. */
-export interface Spot { page: number; diagram: Diagram }
+/** A diagram and the page it is on (in an EPUB, the part of the book, and `where`: that part's title). */
+export interface Spot { page: number; diagram: Diagram; where?: string }
 
-/** The same diagram, found twice. */
-export const same = (a: Diagram, b: Diagram) => Math.abs(a.x0 - b.x0) < 0.03 && Math.abs(a.y0 - b.y0) < 0.03;
+/** The same diagram, found twice (in an EPUB, in the same picture). */
+export const same = (a: Diagram, b: Diagram) => a.image === b.image && Math.abs(a.x0 - b.x0) < 0.03 && Math.abs(a.y0 - b.y0) < 0.03;
 /** A diagram lying over another: its middle is inside the other's box. */
 const covers = (box: Diagram, d: Diagram) => { const x = (d.x0 + d.x1) / 2, y = (d.y0 + d.y1) / 2; return x > box.x0 && x < box.x1 && y > box.y0 && y < box.y1; };
-/** The order they are read in: row by row, each row from the left. */
-const inReadingOrder = (a: Diagram, b: Diagram) => (Math.abs(a.y0 - b.y0) > (a.y1 - a.y0) / 2 ? a.y0 - b.y0 : a.x0 - b.x0);
+/** The order they are read in: row by row, each row from the left (in an EPUB, picture by picture). */
+export const inReadingOrder = (a: Diagram, b: Diagram) =>
+  a.image !== b.image ? (a.image ?? 0) - (b.image ?? 0) : Math.abs(a.y0 - b.y0) > (a.y1 - a.y0) / 2 ? a.y0 - b.y0 : a.x0 - b.x0;
 
 async function pictureOf(doc: Doc, n: number, width: number, canvas: HTMLCanvasElement): Promise<ImageBitmap> {
   await (await drawPage(doc, n, width, canvas)).promise;

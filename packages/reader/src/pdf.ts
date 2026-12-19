@@ -68,6 +68,14 @@ const caption = (words: string) => new RegExp(`(${words})[\\s.!:]*$`);
 const BLACK_MOVES = caption("black to (move|play)|black'?s move|schwarz am zug|schwarz zieht|trait aux noirs|les noirs jouent|juegan (las )?negras|negras juegan|mueven (las )?negras|negrul (muta|la mutare)|mut[aă] negrul|il nero muove|muove il nero|tocca al nero|zwart aan zet|pretas jogam|jogam as pretas|ход ч[её]рных|ч[её]рные начинают");
 const WHITE_MOVES = caption("white to (move|play)|white'?s move|wei(ss|ß) am zug|wei(ss|ß) zieht|trait aux blancs|les blancs jouent|juegan (las )?blancas|blancas juegan|mueven (las )?blancas|albul (muta|la mutare)|mut[aă] albul|il bianco muove|muove il bianco|tocca al bianco|wit aan zet|brancas jogam|jogam as brancas|ход белых|белые начинают");
 
+/** Who is to move, when a line of the book's text is such a caption ("Black to play."); null when it is not one. */
+export function turnSaid(line: string): "w" | "b" | null {
+  const text = line.toLowerCase().normalize("NFC").trim();
+  if (BLACK_MOVES.test(text)) return "b";
+  if (WHITE_MOVES.test(text)) return "w";
+  return null;
+}
+
 /** A piece of a page's text and where it starts, in fractions of the page. */
 export interface Word { text: string; fx: number; fy: number }
 
@@ -99,9 +107,8 @@ export function turnNear(words: Word[], box: { x0: number; y0: number; x1: numbe
   }
   near.sort((a, b) => a.gap - b.gap);
   for (const { text } of near) {
-    const line = text.toLowerCase().normalize("NFC").trim();
-    if (BLACK_MOVES.test(line)) return "b";
-    if (WHITE_MOVES.test(line)) return "w";
+    const said = turnSaid(text);
+    if (said) return said;
   }
   return null;
 }

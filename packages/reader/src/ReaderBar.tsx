@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { useT } from "./host";
 import { chaptersOf, type Doc } from "./pdf";
+import type { EpubChapter } from "./epub";
 
 /**
  * The bar over an open book: back to the library, the book's name, its contents, its diagrams (how many, which
@@ -23,16 +24,18 @@ function useDismiss(open: boolean, close: () => void, holder: RefObject<HTMLElem
   }, [open]);
 }
 
-type Chapter = { title: string; page: number; depth: number };
-function useChapters(doc: Doc): Chapter[] {
+/** A chapter in the book's contents: the page it starts on (in an EPUB, its part, and the place in it). */
+export type Chapter = EpubChapter;
+/** A PDF's contents, as its outline gives them. */
+export function useChapters(doc: Doc): Chapter[] {
   const [chapters, setChapters] = useState<Chapter[]>([]);
   useEffect(() => { void chaptersOf(doc).then(setChapters); }, [doc]);
   return chapters;
 }
 
-function Contents({ doc, onPage }: { doc: Doc; onPage(n: number): void }) {
+/** `showPage`: a chapter's page beside its title (an EPUB has no pages a reader knows). */
+function Contents({ chapters, showPage, onChapter }: { chapters: Chapter[]; showPage: boolean; onChapter(c: Chapter): void }) {
   const t = useT();
-  const chapters = useChapters(doc);
   const [open, setOpen] = useState(false);
   const holder = useRef<HTMLDivElement>(null);
   useDismiss(open, () => setOpen(false), holder);
@@ -46,7 +49,7 @@ function Contents({ doc, onPage }: { doc: Doc; onPage(n: number): void }) {
       {open && (
         <ul className="rd-contents-list" data-testid="read-contents">
           {chapters.map((c, i) => (
-            <li key={i}><button type="button" style={{ paddingInlineStart: 12 + c.depth * 14 }} onClick={() => { onPage(c.page); setOpen(false); }}><span>{c.title}</span><span className="rd-contents-page">{c.page}</span></button></li>
+            <li key={i}><button type="button" style={{ paddingInlineStart: 12 + c.depth * 14 }} onClick={() => { onChapter(c); setOpen(false); }}><span>{c.title}</span>{showPage && <span className="rd-contents-page">{c.page}</span>}</button></li>
           ))}
         </ul>
       )}
@@ -95,13 +98,15 @@ export interface DiagramNavProps {
   pages: number;
   /** A search is going on or waiting (on a phone the book is searched some pages ahead of the reader, not whole). */
   busy: boolean;
+  /** What the search is counting, when not pages: in an EPUB, the book's pictures. */
+  unit?: "pages" | "pictures";
   onStep(step: -1 | 1): void;
 }
 
-function DiagramNav({ total, index, searched, pages, busy, onStep }: DiagramNavProps) {
+function DiagramNav({ total, index, searched, pages, busy, unit = "pages", onStep }: DiagramNavProps) {
   const t = useT();
   const finding = busy && searched < pages;
-  const about = searched < pages ? t("readFinding", { done: searched, pages }) : t("readDiagrams", { n: total });
+  const about = searched < pages ? t(unit === "pictures" ? "readFindingPictures" : "readFinding", { done: searched, pages }) : t("readDiagrams", { n: total });
   return (
     <div className={`rd-nav ${finding ? "finding" : ""}`} title={about} data-testid="read-nav">
       <button type="button" className="rd-icon" onClick={() => onStep(-1)} disabled={!total} aria-label={t("readDiagramPrev")} data-testid="read-nav-prev"><Icon d="M15 6l-6 6 6 6" /></button>
@@ -123,11 +128,10 @@ const PAGE_ICON = "M7 3h7l4 4v14H7zM14 3v4h4";
  * sheet from the bottom with rows a thumb can hit (founder 2026-12-12: "the header is cramped, the controls too small
  * and crowded").
  */
-function MoreSheet({ doc, exported, select, search, onPage }: {
-  doc: Doc; exported: ExportProps; select: { on: boolean; toggle(): void }; search: { on: boolean; toggle(): void }; onPage(n: number): void;
+function MoreSheet({ chapters, showPage, exported, select, search, onChapter }: {
+  chapters: Chapter[]; showPage: boolean; exported: ExportProps; select?: { on: boolean; toggle(): void }; search?: { on: boolean; toggle(): void }; onChapter(c: Chapter): void;
 }) {
   const t = useT();
-  const chapters = useChapters(doc);
   const [open, setOpen] = useState(false);
   const [view, setView] = useState<"menu" | "contents">("menu");
   const holder = useRef<HTMLDivElement>(null);
@@ -144,13 +148,17 @@ function MoreSheet({ doc, exported, select, search, onPage }: {
           <span className="rd-sheet-grip" aria-hidden />
           {view === "menu" ? (
             <>
-              <button type="button" role="menuitem" className={search.on ? "on" : ""} onClick={then(search.toggle)} data-testid="read-more-search">
-                <Icon d="M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14zM21 21l-4.35-4.35" /><span>{t("readSearch")}</span>
-              </button>
-              <button type="button" role="menuitem" className={select.on ? "on" : ""} onClick={then(select.toggle)} data-testid="read-more-select">
-                <Icon d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M12 9v6M9 12h6" />
-                <span>{select.on ? t("readCancel") : t("readSelect")}</span>
-              </button>
+              {search && (
+                <button type="button" role="menuitem" className={search.on ? "on" : ""} onClick={then(search.toggle)} data-testid="read-more-search">
+                  <Icon d="M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14zM21 21l-4.35-4.35" /><span>{t("readSearch")}</span>
+                </button>
+              )}
+              {select && (
+                <button type="button" role="menuitem" className={select.on ? "on" : ""} onClick={then(select.toggle)} data-testid="read-more-select">
+                  <Icon d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M12 9v6M9 12h6" />
+                  <span>{select.on ? t("readCancel") : t("readSelect")}</span>
+                </button>
+              )}
               {chapters.length > 0 && (
                 <button type="button" role="menuitem" onClick={() => setView("contents")}>
                   <Icon d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" /><span>{t("readContents")}</span>
@@ -172,8 +180,8 @@ function MoreSheet({ doc, exported, select, search, onPage }: {
               </button>
               <div className="rd-sheet-list">
                 {chapters.map((c, i) => (
-                  <button key={i} type="button" role="menuitem" style={{ paddingInlineStart: 16 + c.depth * 14 }} onClick={then(() => onPage(c.page))}>
-                    <span>{c.title}</span><small>{c.page}</small>
+                  <button key={i} type="button" role="menuitem" style={{ paddingInlineStart: 16 + c.depth * 14 }} onClick={then(() => onChapter(c))}>
+                    <span>{c.title}</span>{showPage && <small>{c.page}</small>}
                   </button>
                 ))}
               </div>
@@ -185,15 +193,19 @@ function MoreSheet({ doc, exported, select, search, onPage }: {
   );
 }
 
-export function ReaderBar({ doc, name, page, nav, exported, select, zoom, search, onLibrary, onPage }: {
-  doc: Doc; name: string; page: number; nav: DiagramNavProps; exported: ExportProps;
-  /** The search of the book's words is open (BookSearch.tsx); the button opens and closes it. */
-  search: { on: boolean; toggle(): void };
-  /** The reader draws a box around a diagram that was not found. */
-  select: { on: boolean; toggle(): void };
+export function ReaderBar({ chapters, pages, name, page, nav, exported, select, zoom, search, onLibrary, onPage, onChapter }: {
+  chapters: Chapter[];
+  /** The book's pages, for the box that goes to a page; none for an EPUB, which has no pages. */
+  pages?: number;
+  name: string; page: number; nav: DiagramNavProps; exported: ExportProps;
+  /** The search of the book's words is open (BookSearch.tsx); the button opens and closes it. A book without it
+   *  (an EPUB: its words are the page's own, and the browser's search finds them) has no button. */
+  search?: { on: boolean; toggle(): void };
+  /** The reader draws a box around a diagram that was not found (a PDF; an EPUB's diagrams are its pictures). */
+  select?: { on: boolean; toggle(): void };
   /** The size of the pages in percent; a step of 0 is back to 100%. */
   zoom: { percent: number; by(step: number): void; canOut: boolean; canIn: boolean };
-  onLibrary(): void; onPage(n: number): void;
+  onLibrary(): void; onPage(n: number): void; onChapter(c: Chapter): void;
 }) {
   const t = useT();
   return (
@@ -203,22 +215,28 @@ export function ReaderBar({ doc, name, page, nav, exported, select, zoom, search
         <span>{t("readLibrary")}</span>
       </button>
       <span className="rd-title" title={name}>{name}</span>
-      <Contents doc={doc} onPage={onPage} />
+      <Contents chapters={chapters} showPage={pages !== undefined} onChapter={onChapter} />
       <DiagramNav {...nav} />
-      <button type="button" className={`rd-chip rd-select ${select.on ? "on" : ""}`} onClick={select.toggle} aria-pressed={select.on} title={t("readSelectTitle")} data-testid="read-select">
-        <Icon d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M12 9v6M9 12h6" />
-        <span>{select.on ? t("readCancel") : t("readSelect")}</span>
-      </button>
-      <button type="button" className={`rd-icon rd-search-btn ${search.on ? "on" : ""}`} onClick={search.toggle} aria-pressed={search.on} aria-label={t("readSearch")} title={t("readSearch")} data-testid="read-search-open">
-        <Icon d="M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14zM21 21l-4.35-4.35" />
-      </button>
+      {select && (
+        <button type="button" className={`rd-chip rd-select ${select.on ? "on" : ""}`} onClick={select.toggle} aria-pressed={select.on} title={t("readSelectTitle")} data-testid="read-select">
+          <Icon d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M12 9v6M9 12h6" />
+          <span>{select.on ? t("readCancel") : t("readSelect")}</span>
+        </button>
+      )}
+      {search && (
+        <button type="button" className={`rd-icon rd-search-btn ${search.on ? "on" : ""}`} onClick={search.toggle} aria-pressed={search.on} aria-label={t("readSearch")} title={t("readSearch")} data-testid="read-search-open">
+          <Icon d="M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14zM21 21l-4.35-4.35" />
+        </button>
+      )}
       <Export {...exported} />
-      <label className="rd-pagebox" title={t("readGoToPage")} style={{ ["--digits" as string]: String(doc.numPages).length }}>
-        <svg className="rd-pagebox-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden><path d={PAGE_ICON} /></svg>
-        <input type="number" inputMode="numeric" min={1} max={doc.numPages} value={page} aria-label={t("readGoToPage")} onFocus={(e) => e.target.select()} onChange={(e) => onPage(Number(e.target.value))} data-testid="read-page" />
-        <span>/ {doc.numPages}</span>
-      </label>
-      <MoreSheet doc={doc} exported={exported} select={select} search={search} onPage={onPage} />
+      {pages !== undefined && (
+        <label className="rd-pagebox" title={t("readGoToPage")} style={{ ["--digits" as string]: String(pages).length }}>
+          <svg className="rd-pagebox-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden><path d={PAGE_ICON} /></svg>
+          <input type="number" inputMode="numeric" min={1} max={pages} value={page} aria-label={t("readGoToPage")} onFocus={(e) => e.target.select()} onChange={(e) => onPage(Number(e.target.value))} data-testid="read-page" />
+          <span>/ {pages}</span>
+        </label>
+      )}
+      <MoreSheet chapters={chapters} showPage={pages !== undefined} exported={exported} select={select} search={search} onChapter={onChapter} />
       <div className="rd-zoom">
         <button type="button" className="rd-icon" onClick={() => zoom.by(-1)} disabled={!zoom.canOut} aria-label={t("readZoomOut")} title={t("readZoomOut")} data-testid="read-zoom-out"><Icon d="M5 12h14" width={2.2} /></button>
         <button type="button" className="rd-zoom-now" onClick={() => zoom.by(0)} disabled={zoom.percent === 100} title={t("readZoomReset")} aria-label={t("readZoomReset")} data-testid="read-zoom">{zoom.percent}%</button>

@@ -29,6 +29,10 @@
 }
 
 .rd-side-from {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
   color: var(--muted);
   font-size: 12px;
   text-transform: uppercase;

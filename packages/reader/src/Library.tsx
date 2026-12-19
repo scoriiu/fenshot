@@ -55,7 +55,9 @@ function BookRow({ book, diagrams, onOpen, onRename, onRemove }: { book: Book; d
   const t = useT();
   const [naming, setNaming] = useState(false);
   const [name, setName] = useState(book.name);
-  const share = book.pages > 1 ? Math.round(((book.page - 1) / (book.pages - 1)) * 100) : 0;
+  const epub = book.kind === "epub";
+  // An EPUB has no pages: how far into it the reader is, by its parts and the place in the last one.
+  const share = epub ? Math.round(((book.page - 1 + (book.at ?? 0)) / book.pages) * 100) : book.pages > 1 ? Math.round(((book.page - 1) / (book.pages - 1)) * 100) : 0;
   const save = () => {
     const next = name.trim();
     if (next && next !== book.name) onRename(next);
@@ -77,14 +79,14 @@ function BookRow({ book, diagrams, onOpen, onRename, onRemove }: { book: Book; d
         )}
         <p className="lib-meta">
           {diagrams > 0 && <><b>{t("readDiagramsShort", { n: diagrams })}</b><span aria-hidden> · </span></>}
-          {t("readPageOf", { page: book.page, pages: book.pages })}<span className="lib-size"><span aria-hidden> · </span>{sizeText(book.size)}</span>
+          {epub ? t("readPercent", { percent: share }) : t("readPageOf", { page: book.page, pages: book.pages })}<span className="lib-size"><span aria-hidden> · </span>{sizeText(book.size)}</span>
           <span className="lib-when-inline" aria-hidden> · {openedOn(book.opened)}</span>
         </p>
         <div className="lib-progress" role="progressbar" aria-valuenow={share} aria-valuemin={0} aria-valuemax={100}><span style={{ width: `${share}%` }} /></div>
       </div>
       <time className="lib-when" dateTime={new Date(book.opened).toISOString()} title={new Date(book.opened).toLocaleString()} data-testid="read-book-when">{openedOn(book.opened)}</time>
       <button type="button" className="rd-btn rd-btn-primary rd-btn-quiet lib-open" onClick={onOpen} data-testid="read-continue">
-        {book.page > 1 ? t("readOpenAt", { page: book.page }) : t("readOpen")}
+        {book.page > 1 && !epub ? t("readOpenAt", { page: book.page }) : t("readOpen")}
       </button>
       <RowMenu onRename={() => { setName(book.name); setNaming(true); }} onRemove={() => { if (window.confirm(t("readRemoveAsk"))) onRemove(); }} />
     </li>
@@ -133,7 +135,7 @@ export function Library({ books, counts, busy, error, onFile, onSample, onOpen, 
             {error && <div className="rd-error">{error}</div>}
           </>
         )}
-        <input ref={input} type="file" accept="application/pdf,.pdf" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) onFile(f); e.target.value = ""; }} />
+        <input ref={input} type="file" accept="application/pdf,.pdf,application/epub+zip,.epub" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) onFile(f); e.target.value = ""; }} />
       </div>
 
       {/* The demo stays while the sample is the only book: it was put there for the visitor, not by him. */}

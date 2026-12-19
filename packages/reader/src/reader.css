@@ -1401,3 +1401,68 @@ body.reading #seo-content {
     animation: none;
   }
 }
+
+/* An EPUB: the book's text as one sheet of paper, as a PDF's pages are, in the reader's own type. The book's own
+   look is not kept (epubDom.ts), so every book reads alike; its pictures are white like a page's. */
+.rd-ep-pane {
+  display: block;
+}
+
+.rd-ep-book {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 40px clamp(18px, 5vw, 56px) 64px;
+  background: #fff;
+  color: #1f2937;
+  border-radius: 3px;
+  box-shadow: 0 6px 26px var(--fsr-shadow);
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  font-size: calc(18px * var(--rd-ep-size, 1));
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+.rd-ep-part + .rd-ep-part {
+  margin-top: 2.5em;
+  padding-top: 2.5em;
+  border-top: 1px solid #e5e7eb;
+}
+
+.rd-ep-book :is(h1, h2, h3, h4, h5, h6) {
+  color: #0f172a;
+  line-height: 1.25;
+  margin: 1.4em 0 0.6em;
+}
+
+.rd-ep-book h1 { font-size: 1.6em; }
+.rd-ep-book h2 { font-size: 1.35em; }
+.rd-ep-book h3 { font-size: 1.15em; }
+.rd-ep-book :is(h4, h5, h6) { font-size: 1em; }
+.rd-ep-book p { margin: 0 0 0.8em; }
+.rd-ep-book a { color: #b45309; }
+.rd-ep-book blockquote { margin: 1em 0; padding-inline-start: 1em; border-inline-start: 3px solid #e5e7eb; }
+.rd-ep-book table { border-collapse: collapse; margin: 1em auto; max-width: 100%; }
+.rd-ep-book :is(td, th) { padding: 0.2em 0.5em; vertical-align: top; }
+.rd-ep-book hr { border: 0; border-top: 1px solid #e5e7eb; margin: 1.5em 0; }
+.rd-ep-book pre { white-space: pre-wrap; }
+.rd-ep-center { text-align: center; }
+
+.rd-ep-fig {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+.rd-ep-fig.rd-ep-small {
+  cursor: auto;
+}
+
+.rd-ep-fig img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  -webkit-user-select: none;
+  user-select: none;
+}

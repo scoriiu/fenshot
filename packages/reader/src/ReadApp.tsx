@@ -1,10 +1,22 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { ReaderHostProvider, useReaderHost, useT, useTrack, type ReaderHost } from "./host";
 import { Library } from "./Library";
 import { addBook, diagramCounts, fileOf, listBooks, markSampleShelved, readShelf, removeBook, sampleShelved, saveBook, saveDiagrams, takeIncoming, type Book, type SampleDiagrams } from "./store";
 import { FINDER } from "./protocol";
 import { configurePdf, coverOf, openPdf, type Doc } from "./pdf";
 import { Reader } from "./Reader";
+import type { Epub } from "./epub";
+
+/** EPUB is read by its own code, loaded when an EPUB is opened: a reader of PDFs does not download it. */
+const epubCode = () => import("./epub");
+const EpubReader = lazy(() => import("./EpubReader").then((m) => ({ default: m.EpubReader })));
+
+/** An EPUB is a zip whose first file is "mimetype", holding "application/epub+zip". */
+async function isEpub(file: Blob, name: string): Promise<boolean> {
+  if (/\.epub$/i.test(name) || file.type === "application/epub+zip") return true;
+  const head = new Uint8Array(await file.slice(0, 64).arrayBuffer());
+  return head[0] === 0x50 && head[1] === 0x4b && new TextDecoder().decode(head.subarray(30)).startsWith("mimetypeapplication/epub+zip");
+}
 
 /**
  * A chess book read in the browser (founder 2026-12-05): the library, or a book open; a PDF dropped anywhere on
@@ -17,19 +29,28 @@ import { Reader } from "./Reader";
  * keeping it) and the error's name, as pdf.js and the browser give it (PasswordException, InvalidPDFException,
  * QuotaExceededError ...).
  */
-const staged = (stage: "pdf" | "store", err: unknown) => Object.assign(new Error(stage), { stage, cause: err });
+const staged = (stage: "pdf" | "epub" | "store", err: unknown) => Object.assign(new Error(stage), { stage, cause: err });
 function failureOf(err: unknown): { stage: string; error: string } {
   const e = err as { stage?: string; cause?: unknown; name?: string };
   const cause = (e?.cause ?? err) as { name?: string } | undefined;
   return { stage: e?.stage ?? "other", error: (cause?.name || "unknown").slice(0, 40) };
 }
 /** What the reader is told: a locked PDF and a full browser are his to fix, so he hears which it is. */
-function messageFor(err: unknown): "readCantOpen" | "readLocked" | "readNoRoom" {
+function messageFor(err: unknown): "readCantOpen" | "readLocked" | "readNoRoom" | "readDrm" {
   const { error } = failureOf(err);
   if (error === "PasswordException") return "readLocked";
+  if (error === "DrmError") return "readDrm";
   if (error === "QuotaExceededError") return "readNoRoom";
   return "readCantOpen";
 }
+
+type Read = { doc: Doc; epub?: undefined } | { epub: Epub; doc?: undefined };
+type Opened = Read & { book: Book };
+async function readBook(file: Blob, epub: boolean): Promise<Read> {
+  if (epub) return { epub: await epubCode().then((m) => m.openEpub(file)).catch((err) => { throw staged("epub", err); }) };
+  return { doc: await openPdf(file).catch((err) => { throw staged("pdf", err); }) };
+}
+const pagesOf = (read: Read) => (read.epub ? read.epub.parts.length : read.doc.numPages);
 
 export function BookReader({ host }: { host: ReaderHost }) {
   configurePdf(host.pdf);
@@ -43,7 +64,7 @@ function ReadApp() {
   // null until the shelf has been read from this device: the library is drawn once, whole, never empty first. A site
   // that read it already (ReaderHost.shelf) has it drawn in the first frame.
   const [books, setBooks] = useState<Book[] | null>(shelf?.books ?? null);
-  const [open, setOpen] = useState<{ book: Book; doc: Doc } | null>(null);
+  const [open, setOpen] = useState<Opened | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -59,12 +80,13 @@ function ReadApp() {
     try {
       const file = await fileOf(book.id);
       if (!file) throw new Error("gone");
-      const doc = await openPdf(file);
-      const now = { ...book, pages: doc.numPages, page: Math.min(book.page, doc.numPages), opened: Date.now() };
+      const read = await readBook(file, book.kind === "epub");
+      const pages = pagesOf(read);
+      const now = { ...book, pages, page: Math.min(book.page, pages), opened: Date.now() };
       await saveBook(now);
       history.replaceState(null, "", `#${encodeURIComponent(book.id)}`);
-      count("read-reopen", { pages: doc.numPages, page: now.page });
-      setOpen({ book: now, doc });
+      count("read-reopen", { pages, page: now.page, ...(read.epub ? { epub: true } : {}) });
+      setOpen({ book: now, ...read });
     } catch (err) {
       count("read-fail", { why: "cant-reopen", ...failureOf(err) });
       setError(t(messageFor(err)));
@@ -74,15 +96,18 @@ function ReadApp() {
   }, [t, count]);
 
   const openFile = useCallback(async (file: File) => {
-    if (file.type !== "application/pdf" && !/\.pdf$/i.test(file.name)) { count("read-fail", { why: "not-pdf" }); setError(t("readNotPdf")); return; }
+    const epub = await isEpub(file, file.name).catch(() => false);
+    if (!epub && file.type !== "application/pdf" && !/\.pdf$/i.test(file.name)) { count("read-fail", { why: "not-pdf" }); setError(t("readNotPdf")); return; }
     setBusy(true);
     setError(null);
     try {
-      const doc = await openPdf(file).catch((err) => { throw staged("pdf", err); });
-      const book = await addBook(file, doc.numPages, { cover: await coverOf(doc) }).catch((err) => { throw staged("store", err); });
-      count("read-open", { pages: doc.numPages });
+      const read = await readBook(file, epub);
+      const cover = read.epub ? await epubCode().then((m) => m.epubCover(read.epub)) : await coverOf(read.doc);
+      const pages = pagesOf(read);
+      const book = await addBook(file, pages, { cover, ...(read.epub ? { kind: "epub" as const } : {}) }).catch((err) => { read.epub?.close(); throw staged("store", err); });
+      count("read-open", { pages, ...(read.epub ? { epub: true } : {}) });
       history.replaceState(null, "", `#${encodeURIComponent(book.id)}`);
-      setOpen({ book: { ...book, opened: Date.now() }, doc });
+      setOpen({ book: { ...book, opened: Date.now() }, ...read });
     } catch (err) {
       count("read-fail", { why: "cant-open", mb: Math.round(file.size / 1048576), ...failureOf(err) });
       setError(t(messageFor(err)));
@@ -152,15 +177,16 @@ function ReadApp() {
   }, [openFile]);
 
   const toLibrary = useCallback(() => {
-    void open?.doc.loadingTask.destroy();
+    void open?.doc?.loadingTask.destroy();
+    open?.epub?.close();
     history.replaceState(null, "", location.pathname + location.search);
     setOpen(null);
     void refresh();
   }, [open, refresh]);
-  const progress = useCallback((page: number) => {
+  const progress = useCallback((page: number, at?: number) => {
     setOpen((now) => {
-      if (!now || now.book.page === page) return now;
-      const book = { ...now.book, page, opened: Date.now() };
+      if (!now || (now.book.page === page && now.book.at === at)) return now;
+      const book = { ...now.book, page, opened: Date.now(), ...(at !== undefined ? { at } : {}) };
       void saveBook(book);
       return { ...now, book };
     });
@@ -168,7 +194,8 @@ function ReadApp() {
 
   useEffect(() => { document.body.classList.toggle("reading", open !== null); }, [open]);
 
-  if (open) return <Reader key={open.book.id} book={open.book} doc={open.doc} onLibrary={toLibrary} onProgress={progress} />;
+  if (open?.epub) return <Suspense fallback={<div className="fsr-library" />}><EpubReader key={open.book.id} book={open.book} epub={open.epub} onLibrary={toLibrary} onProgress={progress} /></Suspense>;
+  if (open?.doc) return <Reader key={open.book.id} book={open.book} doc={open.doc} onLibrary={toLibrary} onProgress={progress} />;
   if (!books) return <div className="fsr-library" />;
   return (
     <div className="fsr-library">

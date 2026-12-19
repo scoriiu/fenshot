@@ -38,9 +38,9 @@
   },
   "devDependencies": {
     "@types/react": "^19.0.0",
+    "onnxruntime-web": "1.26.0",
     "pdfjs-dist": "6.5.438",
-    "typescript": "^5.6.0",
-    "onnxruntime-web": "1.26.0"
+    "typescript": "^5.6.0"
   },
   "keywords": [
     "chess",
@@ -57,5 +57,8 @@
     "directory": "packages/reader"
   },
   "author": "Kibitzo (https://kibitzo.com)",
-  "homepage": "https://fenshot.com/read/"
+  "homepage": "https://fenshot.com/read/",
+  "dependencies": {
+    "fflate": "0.8.4"
+  }
 }
