@@ -7,6 +7,7 @@
  */
 import { extractTiles, probsToPlacement, recognizeGray, rgbaToGray } from "@scoriiu/fenshot";
 import { findDiagrams, readAt, readBox, type Scanner } from "./find";
+import { readFigure, type Classify } from "./figure";
 import type { Ask, Recognition, Tell } from "./protocol";
 
 type Ort = typeof import("onnxruntime-web");
@@ -49,6 +50,14 @@ const scanner: Scanner = {
   },
 };
 
+const classify: Classify = async (greys, corners) => {
+  if (!model && recognition) void load(recognition).catch(() => { model = null; });
+  if (!model) throw new Error("the search worker was not started");
+  const { ort, session } = await model;
+  const out = await session.run({ tiles: new ort.Tensor("float32", extractTiles(greys, corners), [64, 1024]) });
+  return out["probs"].data as Float32Array;
+};
+
 /** The picture as a canvas the search may draw over and read pixels from. */
 function canvasOf(bitmap: ImageBitmap): OffscreenCanvas {
   const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
@@ -64,7 +73,7 @@ async function answer(ask: Ask): Promise<void> {
     const diagrams = await findDiagrams(scanner, page, (diagram) => scope.postMessage({ type: "found", id: ask.id, diagram }), ask.hints);
     scope.postMessage({ type: "page", id: ask.id, diagrams });
   } else {
-    const diagram = ask.type === "at" ? await readAt(scanner, page, ask.fx, ask.fy) : await readBox(scanner, page, ask.box);
+    const diagram = ask.type === "at" ? await readAt(scanner, page, ask.fx, ask.fy) : ask.type === "box" ? await readBox(scanner, page, ask.box) : await readFigure(classify, page, ask.at);
     scope.postMessage({ type: "read", id: ask.id, diagram });
   }
 }

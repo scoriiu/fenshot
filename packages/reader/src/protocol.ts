@@ -19,7 +19,9 @@ export type Ask =
   /** The diagram at a point of a page (fractions). */
   | { type: "at"; id: number; bitmap: ImageBitmap; fx: number; fy: number }
   /** The diagram in a box the reader drew (fractions). */
-  | { type: "box"; id: number; bitmap: ImageBitmap; box: Box };
+  | { type: "box"; id: number; bitmap: ImageBitmap; box: Box }
+  /** The diagram a picture of an EPUB is: the picture stands at `at` on a page made for it (useEpubDiagrams). */
+  | { type: "picture"; id: number; bitmap: ImageBitmap; at: Box };
 
 export type Tell =
   | { type: "found"; id: number; diagram: Diagram }

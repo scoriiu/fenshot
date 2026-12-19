@@ -12,6 +12,8 @@ export interface Search {
   at(bitmap: ImageBitmap, fx: number, fy: number): Promise<Diagram | null>;
   /** The diagram in a box the reader drew (fractions), or null. */
   box(bitmap: ImageBitmap, box: Box): Promise<Diagram | null>;
+  /** The diagram a picture is, the picture standing at `at` on the page handed over (fractions), or null. */
+  picture(bitmap: ImageBitmap, at: Box): Promise<Diagram | null>;
   /** The worker stopped (it could not be loaded, or this browser cannot run it): nothing more will be answered. */
   readonly stopped: boolean;
   close(): void;
@@ -49,6 +51,7 @@ export function openSearch(worker: Worker, recognition: Recognition): Search {
     page: (bitmap, onFound, hints) => ask<Diagram[]>((id) => ({ type: "page", id, bitmap, hints }), bitmap, onFound),
     at: (bitmap, fx, fy) => ask<Diagram | null>((id) => ({ type: "at", id, bitmap, fx, fy }), bitmap),
     box: (bitmap, box) => ask<Diagram | null>((id) => ({ type: "box", id, bitmap, box }), bitmap),
+    picture: (bitmap, at) => ask<Diagram | null>((id) => ({ type: "picture", id, bitmap, at }), bitmap),
     get stopped() { return stopped; },
     close: () => { worker.terminate(); waiting.clear(); },
   };
