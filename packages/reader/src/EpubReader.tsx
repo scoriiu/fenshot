@@ -1,3 +1,4 @@
+import { BoardDrawer } from "./BoardDrawer";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useReaderHost, useT, useTrack, type Picked } from "./host";
 import type { Epub, EpubChapter } from "./epub";
@@ -70,7 +71,7 @@ function useMarks(figures: Figure[][], found: Map<number, Diagram[]>, picked: Pi
 export function EpubReader({ book, epub, onLibrary, onProgress }: { book: Book; epub: Epub; onLibrary(): void; onProgress(page: number, at: number): void }) {
   const t = useT();
   const count = useTrack();
-  const { BoardPanel } = useReaderHost();
+  const { BoardPanel, boardDrawer } = useReaderHost();
   const view = useEpubView(epub, { page: book.page, at: book.at });
   const { part, at, figures, goToDiagram, zoomBy } = view;
   const { found, all: spots, searched, total, busy: searching, readNow } = useEpubDiagrams(epub, book.id, figures, part, view.pane);
@@ -170,7 +171,11 @@ export function EpubReader({ book, epub, onLibrary, onProgress }: { book: Book; 
         </div>
         <SideGrip width={sideW} label={t("readResize")} onWidth={setSideW} />
         {picked ? (
-          <aside className="rd-side" data-testid="read-board-panel"><BoardPanel picked={picked} onClose={() => setPicked(null)} /></aside>
+          boardDrawer ? (
+            <BoardDrawer label={t("readResize")} opened={picked}><BoardPanel picked={picked} onClose={() => setPicked(null)} /></BoardDrawer>
+          ) : (
+            <aside className="rd-side" data-testid="read-board-panel"><BoardPanel picked={picked} onClose={() => setPicked(null)} /></aside>
+          )
         ) : (
           <aside className="rd-side rd-side-empty">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden><rect x="3.5" y="3.5" width="17" height="17" rx="2" /><path d="M3.5 12h17M12 3.5v17" /></svg>
