@@ -11,7 +11,7 @@ import { BLACK, Board, SpareRow, WHITE, type BoardHandle, type Tool } from "./Bo
 import { homeOf, useT } from "./i18n";
 import { handOver } from "@kibitzo/chess-book-reader";
 import { Hero } from "./Home";
-import { copyText, haptic, pastedPicture } from "./native-app";
+import { copyText, haptic, pagePath, pastedPicture } from "./native-app";
 // src/ort/ is synced from onnxruntime-web by scripts/sync-ort.mjs
 // (predev/prebuild); ?url makes Vite emit the files as hashed assets.
 import ortMjsUrl from "./ort/ort-wasm-simd-threaded.mjs?url";
@@ -161,7 +161,7 @@ export default function App({ lang }: { lang: string }) {
   const take = useCallback(
     (files: File[]) => {
       const book = files.find((f) => BOOK_TYPES.includes(f.type) || /\.(pdf|epub)$/i.test(f.name));
-      if (book) return void handOver(book).then(() => location.assign(`${homeOf(lang)}read/#incoming`));
+      if (book) return void handOver(book).then(() => location.assign(pagePath(`${homeOf(lang)}read/#incoming`)));
       const picture = files.find((f) => f.type.startsWith("image/"));
       if (picture) void scan(picture);
     },

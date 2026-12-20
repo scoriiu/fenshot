@@ -21,6 +21,19 @@ export const NATIVE_APP_MARK_SCRIPT = `try{var d=document.documentElement,u=navi
 /** At the end of the head, once the viewport is read: in the app the page reaches under the bars and keeps clear of them itself (site.css). */
 export const NATIVE_APP_VIEWPORT_SCRIPT = `try{if(document.documentElement.classList.contains("native-app")){var m=document.querySelector('meta[name="viewport"]');if(m&&m.content.indexOf("viewport-fit")<0)m.content+=", viewport-fit=cover"}}catch(e){}`;
 
+/**
+ * A page's address as the app must ask for it: a folder's page by its file (/read/ as /read/index.html), since the
+ * shell serves the scanner for a folder and the mark script would then have to send it on, a blank moment between
+ * the two pages (founder 2026-12-20: a white flash going to Books). The website's addresses stay as they are.
+ */
+export function pagePath(href: string): string {
+  if (!isNativeApp()) return href;
+  const cut = href.search(/[?#]/);
+  const path = cut < 0 ? href : href.slice(0, cut), rest = cut < 0 ? "" : href.slice(cut);
+  if (path === "/" || path === "" || /\.html$/.test(path) || /^[a-z]+:/i.test(path)) return href;
+  return `${path.replace(/\/?$/, "/")}index.html${rest}`;
+}
+
 export function isNativeApp(): boolean {
   return typeof document !== "undefined" && document.documentElement.classList.contains("native-app");
 }
@@ -49,6 +62,16 @@ export function wireNativeApp(): void {
     if (e.defaultPrevented) return;
     const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
     if (!a) return;
+    // A page of this site goes straight to its file: no blank moment through the scanner's page (pagePath).
+    if (a.host === location.host && /^https?:|^capacitor:/.test(a.protocol) && !a.hasAttribute("download") && !a.target
+        && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+      const to = pagePath(a.pathname + a.search + a.hash);
+      if (to !== a.pathname + a.search + a.hash && pagePath(location.pathname) !== pagePath(a.pathname)) {
+        e.preventDefault();
+        location.assign(to);
+      }
+      return;
+    }
     if (a.protocol === "blob:" && a.hasAttribute("download")) {
       e.preventDefault();
       void shareFile(a.href, a.download || "fenshot.txt");
