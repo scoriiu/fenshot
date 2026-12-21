@@ -179,5 +179,16 @@
   "analysisTitle": "Analiză",
   "recentsTitle": "Scanări recente",
   "recentsKeep": "Păstrează scanările recente",
-  "recentsClear": "Șterge scanările recente"
+  "recentsClear": "Șterge scanările recente",
+  "homeExampleTitle": "O imagine devine o tablă pe care poți juca.",
+  "tryExample": "Încearcă un exemplu",
+  "waysTitle": "Moduri de a scana",
+  "wayCamera": "O tablă pe un ecran, într-o carte sau pe o masă",
+  "wayPhotos": "O captură de ecran din Chess.com, Lichess sau orice aplicație",
+  "wayPaste": "Copiază o imagine, apoi lipește-o aici",
+  "setUpShort": "Așază de mână",
+  "wayHand": "Pornește de la o tablă goală sau de la poziția inițială",
+  "privacyLine": "Citit pe acest telefon: nimic nu se încarcă, fără cont.",
+  "lastScan": "Ultima scanare",
+  "continueReading": "Continuă lectura"
 }

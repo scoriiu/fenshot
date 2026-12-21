@@ -179,5 +179,16 @@
   "analysisTitle": "Analyse",
   "recentsTitle": "Letzte Scans",
   "recentsKeep": "Letzte Scans behalten",
-  "recentsClear": "Letzte Scans löschen"
+  "recentsClear": "Letzte Scans löschen",
+  "homeExampleTitle": "Aus einem Bild wird ein Brett, auf dem du spielen kannst.",
+  "tryExample": "Beispiel ausprobieren",
+  "waysTitle": "Wege zum Scannen",
+  "wayCamera": "Ein Brett auf einem Bildschirm, in einem Buch oder auf dem Tisch",
+  "wayPhotos": "Ein Screenshot von Chess.com, Lichess oder einer anderen App",
+  "wayPaste": "Kopiere ein Bild und füge es hier ein",
+  "setUpShort": "Von Hand aufstellen",
+  "wayHand": "Beginne mit einem leeren Brett oder der Grundstellung",
+  "privacyLine": "Gelesen auf diesem Telefon: nichts wird hochgeladen, kein Konto.",
+  "lastScan": "Letzter Scan",
+  "continueReading": "Weiterlesen"
 }

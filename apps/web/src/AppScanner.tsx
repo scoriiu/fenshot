@@ -2,8 +2,9 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { BoardScanResult } from "@scoriiu/fenshot";
 import { BLACK, Board, SpareRow, WHITE, type BoardHandle, type Tool } from "./Board";
 import { StaticBoard } from "./StaticBoard";
-import { useT } from "./i18n";
-import { canPastePicture, copyText, haptic, shareText } from "./native-app";
+import { homeOf, useT } from "./i18n";
+import { readShelf, type Book } from "@kibitzo/chess-book-reader";
+import { canPastePicture, copyText, haptic, pagePath, shareText } from "./native-app";
 import { readRecents, type RecentScan, type ScanSource } from "./recents";
 import { BoardPanel } from "./read/BoardPanel";
 import "@kibitzo/chess-book-reader/reader.css";
@@ -40,6 +41,8 @@ const PHOTOS = <svg viewBox="0 0 24 24" aria-hidden><rect x="4" y="4" width="16"
 const PASTE = <svg viewBox="0 0 24 24" aria-hidden><rect x="6" y="5" width="12" height="16" rx="2" /><path d="M9.5 3.5h5v3h-5z" /></svg>;
 const CHEVRON = <svg viewBox="0 0 24 24" aria-hidden className="app-chev"><path d="M9 6l6 6-6 6" /></svg>;
 const BACK = <svg viewBox="0 0 24 24" aria-hidden><path d="M15 5l-7 7 7 7" /></svg>;
+const HAND = <svg viewBox="0 0 24 24" aria-hidden><rect x="4" y="4" width="16" height="16" rx="2" /><path d="M4 12h16M12 4v16" /></svg>;
+const SPARK = <svg viewBox="0 0 24 24" aria-hidden><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6" /></svg>;
 const RING = "M40 22 C 120 2, 250 6, 286 60 C 312 120, 300 230, 250 268 C 180 300, 60 292, 24 240 C -6 180, 2 70, 44 20 C 60 8, 96 6, 120 10";
 
 function ago(at: number, lang: string): string {
@@ -52,7 +55,26 @@ function ago(at: number, lang: string): string {
   return new Date(at).toLocaleDateString(lang, { day: "numeric", month: "short" });
 }
 
-/** The Scan tab: the recents, and Photos, Scan and Paste above the tab bar. */
+/** A book begun in Books, to go back to from the Scan tab: the one opened last, past its first page. */
+function useContinueBook(): Book | null {
+  const [book, setBook] = useState<Book | null>(null);
+  useEffect(() => {
+    void readShelf().then(({ books }) => {
+      const begun = books.filter((b) => b.page > 1).sort((a, b) => b.opened - a.opened)[0];
+      setBook(begun ?? null);
+    }).catch(() => {});
+  }, []);
+  return book;
+}
+
+const EXAMPLE_PICTURE = "/art/capablanca-example-11.jpg";
+const EXAMPLE = "5rk1/1b3p1p/ppq3p1/2p5/8/1P1P1R1Q/PBP3PP/7K";
+
+/**
+ * The Scan tab (founder 2026-12-21: "too simple and empty"). First use: what a scan does, shown (a picture becoming a
+ * board, with an example to try), the ways in, each said once, and where it is read. Later: the last scan large, a book
+ * to go back to, the recent ones, and the same ways in, under the thumb in the dock.
+ */
 export function AppHome(p: {
   lang: string;
   scanning: boolean;
@@ -60,13 +82,15 @@ export function AppHome(p: {
   noPaste: boolean;
   onFile(file: File, source: ScanSource): void;
   onPaste(): void;
-  onRecent(r: RecentScan): void;
+  onRecent(r: RecentScan, analyze?: boolean): void;
   onSetUp(): void;
+  onExample(): void;
   onWarm(): void;
 }) {
   const t = useT();
   const camera = useRef<HTMLInputElement>(null), photos = useRef<HTMLInputElement>(null);
   const [recents, setRecents] = useState(readRecents);
+  const book = useContinueBook();
   useEffect(() => {
     p.onWarm();
     const update = () => setRecents(readRecents());
@@ -75,33 +99,88 @@ export function AppHome(p: {
   }, []);
   const sourceName: Record<ScanSource, string> = { camera: t("scanSourceCamera"), photo: t("scanSourcePhoto"), paste: t("scanSourcePaste"), hand: t("scanSourceHand") };
   const chosen = (source: ScanSource) => (e: React.ChangeEvent<HTMLInputElement>) => { const f = e.target.files?.[0]; if (f) p.onFile(f, source); e.target.value = ""; };
+  const [last, ...older] = recents;
+  const bookHref = book ? pagePath(`${homeOf(p.lang)}read/#${encodeURIComponent(book.id)}`) : "";
+  const ways = (
+    <>
+      <h2 className="app-section">{t("waysTitle")}</h2>
+      <div className="app-list app-ways">
+        <button type="button" onClick={() => camera.current?.click()} disabled={p.scanning}><i className="app-way-icon">{CAMERA}</i><span><b>{t("scanSourceCamera")}</b><small>{t("wayCamera")}</small></span>{CHEVRON}</button>
+        <button type="button" onClick={() => photos.current?.click()} disabled={p.scanning}><i className="app-way-icon">{PHOTOS}</i><span><b>{t("scanPhotos")}</b><small>{t("wayPhotos")}</small></span>{CHEVRON}</button>
+        {canPastePicture() && <button type="button" onClick={p.onPaste} disabled={p.scanning}><i className="app-way-icon">{PASTE}</i><span><b>{t("scanPaste")}</b><small>{t("wayPaste")}</small></span>{CHEVRON}</button>}
+        <button type="button" onClick={p.onSetUp}><i className="app-way-icon">{HAND}</i><span><b>{t("setUpShort")}</b><small>{t("wayHand")}</small></span>{CHEVRON}</button>
+      </div>
+    </>
+  );
   return (
     <main className="app-screen app-home" data-testid="app-home">
       <h1 className="app-title">{t("navScan")}</h1>
       {p.scanning && <div className="app-status" role="status"><span className="spinner" />{t("scanning")}</div>}
       {p.noBoard && <div className="app-notice" role="alert">{t("noBoard")}</div>}
       {p.noPaste && <div className="app-notice" role="alert">{t("pasteNothing")}</div>}
-      {recents.length ? (
+
+      {last ? (
         <>
-          <h2 className="app-section">{t("scanRecent")}</h2>
-          <div className="app-recents">
-            {recents.map((r) => (
-              <button type="button" key={r.at} className="app-recent" onClick={() => p.onRecent(r)}>
-                <StaticBoard className="app-recent-board" placement={r.placement} />
-                <span className="app-recent-meta"><span>{sourceName[r.source] ?? ""}</span><small>{ago(r.at, p.lang)}</small></span>
-              </button>
-            ))}
+          <h2 className="app-section">{t("lastScan")}</h2>
+          <div className="app-last">
+            <button type="button" className="app-last-board" onClick={() => p.onRecent(last)} aria-label={t("readOpen")}>
+              <StaticBoard className="app-recent-board" placement={last.placement} />
+            </button>
+            <div className="app-last-side">
+              <p className="app-last-turn">{t("readToMove", { side: t(last.turn === "b" ? "black" : "white") })}</p>
+              <p className="app-last-meta">{sourceName[last.source] ?? ""} · {ago(last.at, p.lang)}</p>
+              <button type="button" className="app-small-primary" onClick={() => p.onRecent(last, true)}>{t("analyze")}</button>
+              <button type="button" className="app-small-secondary" onClick={() => p.onRecent(last)}>{t("readOpen")}</button>
+            </div>
           </div>
-          <p className="app-hint">{t("scanKept")}</p>
+          {book && (
+            <a className="app-book" href={bookHref}>
+              {book.cover ? <img src={book.cover} alt="" /> : <span className="app-book-cover" aria-hidden />}
+              <span><small>{t("continueReading")}</small><b>{book.name}</b><small>{t("readPageOf", { page: book.page, pages: book.pages })}</small></span>
+              {CHEVRON}
+            </a>
+          )}
+          {older.length > 0 && (
+            <>
+              <h2 className="app-section">{t("scanRecent")}</h2>
+              <div className="app-recents">
+                {older.map((r) => (
+                  <button type="button" key={r.at} className="app-recent" onClick={() => p.onRecent(r)}>
+                    <StaticBoard className="app-recent-board" placement={r.placement} />
+                    <span className="app-recent-meta"><span>{sourceName[r.source] ?? ""}</span><small>{ago(r.at, p.lang)}</small></span>
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
+          <div className="app-chips">
+            <button type="button" onClick={p.onSetUp}>{HAND}{t("setUpShort")}</button>
+            <button type="button" onClick={p.onExample} disabled={p.scanning}>{SPARK}{t("tryExample")}</button>
+          </div>
         </>
       ) : (
-        <div className="app-empty">
-          <StaticBoard className="app-empty-board" placement="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR" />
-          <p>{t("scanEmpty")}</p>
-          <p className="app-hint">{t("scanKept")}</p>
-        </div>
+        <>
+          <div className="app-intro">
+            <div className="app-intro-art" aria-hidden>
+              <figure className="app-intro-picture"><img src={EXAMPLE_PICTURE} alt="" /><svg viewBox="0 0 306 296" preserveAspectRatio="none"><path d={RING} /></svg></figure>
+              <svg className="app-intro-arrow" viewBox="0 0 40 24"><path d="M3 14 C 12 4, 26 4, 35 11" /><path d="M28 6 L 36 11 L 29 16" /></svg>
+              <StaticBoard className="app-recent-board app-intro-board" placement={EXAMPLE} />
+            </div>
+            <p>{t("homeExampleTitle")}</p>
+            <button type="button" className="app-small-primary" onClick={p.onExample} disabled={p.scanning}>{t("tryExample")}</button>
+          </div>
+          {book && (
+            <a className="app-book" href={bookHref}>
+              {book.cover ? <img src={book.cover} alt="" /> : <span className="app-book-cover" aria-hidden />}
+              <span><small>{t("continueReading")}</small><b>{book.name}</b><small>{t("readPageOf", { page: book.page, pages: book.pages })}</small></span>
+              {CHEVRON}
+            </a>
+          )}
+          {ways}
+        </>
       )}
-      <button type="button" className="app-link" onClick={p.onSetUp}>{t("setUpPosition")}</button>
+      <p className="app-hint">{t("privacyLine")}</p>
+
       <div className="app-dock">
         <button type="button" className="app-dock-side" onClick={() => photos.current?.click()} disabled={p.scanning}>{PHOTOS}<span>{t("scanPhotos")}</span></button>
         <button type="button" className="app-dock-main" onClick={() => camera.current?.click()} disabled={p.scanning} data-testid="app-scan">{CAMERA}<span>{t("navScan")}</span></button>

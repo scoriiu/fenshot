@@ -158,9 +158,9 @@ export default function App({ lang }: { lang: string }) {
   }, [native, phase]);
 
   /** A recent scan opened again: its position, without its picture (never kept). */
-  const openRecent = useCallback((r: RecentScan) => {
+  const openRecent = useCallback((r: RecentScan, analyze = false) => {
     setTool("move");
-    setAnalysis(false);
+    setAnalysis(analyze);
     setPhase({ kind: "result", scan: null, placement: r.placement, flipped: r.flipped, turn: r.turn, noCastling: "", imageUrl: null, read: { placement: r.placement, flipped: r.flipped }, at: r.at, source: r.source });
   }, []);
 
@@ -439,6 +439,7 @@ export default function App({ lang }: { lang: string }) {
         onPaste={pasteNow}
         onRecent={openRecent}
         onSetUp={setUp}
+        onExample={() => void fetch("/art/capablanca-example-11.jpg").then((r) => r.blob()).then((b) => { count("try-example"); take([new File([b], "example.jpg", { type: b.type || "image/jpeg" })], "photo"); })}
         onWarm={() => recognizer.warmUp()}
       /></Suspense>
     );

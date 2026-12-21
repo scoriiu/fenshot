@@ -179,5 +179,16 @@
   "analysisTitle": "Analyse",
   "recentsTitle": "Scans récents",
   "recentsKeep": "Garder les scans récents",
-  "recentsClear": "Effacer les scans récents"
+  "recentsClear": "Effacer les scans récents",
+  "homeExampleTitle": "Une image devient un échiquier sur lequel jouer.",
+  "tryExample": "Essayer un exemple",
+  "waysTitle": "Façons de scanner",
+  "wayCamera": "Un échiquier sur un écran, dans un livre ou sur une table",
+  "wayPhotos": "Une capture de Chess.com, de Lichess ou de n'importe quelle app",
+  "wayPaste": "Copiez une image, puis collez-la ici",
+  "setUpShort": "Placer à la main",
+  "wayHand": "Partez d'un échiquier vide ou de la position initiale",
+  "privacyLine": "Lu sur ce téléphone : rien n'est envoyé, aucun compte.",
+  "lastScan": "Dernier scan",
+  "continueReading": "Reprendre la lecture"
 }

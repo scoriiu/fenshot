@@ -179,5 +179,16 @@
   "analysisTitle": "Analysis",
   "recentsTitle": "Recent scans",
   "recentsKeep": "Keep recent scans",
-  "recentsClear": "Clear recent scans"
+  "recentsClear": "Clear recent scans",
+  "homeExampleTitle": "A picture becomes a board you can play.",
+  "tryExample": "Try an example",
+  "waysTitle": "Ways to scan",
+  "wayCamera": "A board on a screen, in a book or on a table",
+  "wayPhotos": "A screenshot from Chess.com, Lichess or any app",
+  "wayPaste": "Copy a picture, then paste it here",
+  "setUpShort": "Set up by hand",
+  "wayHand": "Start from an empty board or the start position",
+  "privacyLine": "Read on this phone: nothing is uploaded, no account.",
+  "lastScan": "Last scan",
+  "continueReading": "Continue reading"
 }

@@ -179,5 +179,16 @@
   "analysisTitle": "Analiza",
   "recentsTitle": "Ostatnie skany",
   "recentsKeep": "Zachowuj ostatnie skany",
-  "recentsClear": "Wyczyść ostatnie skany"
+  "recentsClear": "Wyczyść ostatnie skany",
+  "homeExampleTitle": "Obraz staje się szachownicą, na której możesz grać.",
+  "tryExample": "Wypróbuj przykład",
+  "waysTitle": "Sposoby skanowania",
+  "wayCamera": "Szachownica na ekranie, w książce lub na stole",
+  "wayPhotos": "Zrzut ekranu z Chess.com, Lichess lub dowolnej aplikacji",
+  "wayPaste": "Skopiuj obraz, a potem wklej go tutaj",
+  "setUpShort": "Ustaw ręcznie",
+  "wayHand": "Zacznij od pustej szachownicy lub pozycji początkowej",
+  "privacyLine": "Odczytywane na tym telefonie: nic nie jest wysyłane, bez konta.",
+  "lastScan": "Ostatni skan",
+  "continueReading": "Czytaj dalej"
 }

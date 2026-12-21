@@ -179,5 +179,16 @@
   "analysisTitle": "Phân tích",
   "recentsTitle": "Lần quét gần đây",
   "recentsKeep": "Giữ các lần quét gần đây",
-  "recentsClear": "Xóa các lần quét gần đây"
+  "recentsClear": "Xóa các lần quét gần đây",
+  "homeExampleTitle": "Một hình ảnh trở thành bàn cờ để bạn chơi.",
+  "tryExample": "Thử một ví dụ",
+  "waysTitle": "Các cách quét",
+  "wayCamera": "Bàn cờ trên màn hình, trong sách hoặc trên bàn",
+  "wayPhotos": "Ảnh chụp màn hình từ Chess.com, Lichess hoặc bất kỳ ứng dụng nào",
+  "wayPaste": "Sao chép một hình ảnh rồi dán vào đây",
+  "setUpShort": "Xếp bằng tay",
+  "wayHand": "Bắt đầu từ bàn cờ trống hoặc thế khai cuộc",
+  "privacyLine": "Đọc ngay trên điện thoại này: không tải lên gì, không cần tài khoản.",
+  "lastScan": "Lần quét gần nhất",
+  "continueReading": "Đọc tiếp"
 }

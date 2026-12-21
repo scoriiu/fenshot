@@ -179,5 +179,16 @@
   "analysisTitle": "分析",
   "recentsTitle": "最近的扫描",
   "recentsKeep": "保留最近的扫描",
-  "recentsClear": "清除最近的扫描"
+  "recentsClear": "清除最近的扫描",
+  "homeExampleTitle": "一张图片会变成一个可以下的棋盘。",
+  "tryExample": "试试示例",
+  "waysTitle": "扫描方式",
+  "wayCamera": "屏幕上、书中或桌上的棋盘",
+  "wayPhotos": "来自 Chess.com、Lichess 或任何应用的截图",
+  "wayPaste": "复制一张图片，然后粘贴到这里",
+  "setUpShort": "手动摆放",
+  "wayHand": "从空棋盘或初始局面开始",
+  "privacyLine": "在这部手机上读取：不上传任何内容，无需账户。",
+  "lastScan": "最近一次扫描",
+  "continueReading": "继续阅读"
 }

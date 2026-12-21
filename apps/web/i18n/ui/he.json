@@ -179,5 +179,16 @@
   "analysisTitle": "ניתוח",
   "recentsTitle": "סריקות אחרונות",
   "recentsKeep": "שמירת סריקות אחרונות",
-  "recentsClear": "מחיקת סריקות אחרונות"
+  "recentsClear": "מחיקת סריקות אחרונות",
+  "homeExampleTitle": "תמונה הופכת ללוח שאפשר לשחק עליו.",
+  "tryExample": "נסו דוגמה",
+  "waysTitle": "דרכים לסרוק",
+  "wayCamera": "לוח על מסך, בספר או על שולחן",
+  "wayPhotos": "צילום מסך מ-Chess.com, מ-Lichess או מכל אפליקציה",
+  "wayPaste": "העתיקו תמונה ואז הדביקו אותה כאן",
+  "setUpShort": "סידור ידני",
+  "wayHand": "התחילו מלוח ריק או מעמדת הפתיחה",
+  "privacyLine": "נקרא בטלפון הזה: שום דבר לא מועלה, בלי חשבון.",
+  "lastScan": "הסריקה האחרונה",
+  "continueReading": "המשך קריאה"
 }

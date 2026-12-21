@@ -179,5 +179,16 @@
   "analysisTitle": "Análise",
   "recentsTitle": "Escaneamentos recentes",
   "recentsKeep": "Guardar os escaneamentos recentes",
-  "recentsClear": "Apagar os escaneamentos recentes"
+  "recentsClear": "Apagar os escaneamentos recentes",
+  "homeExampleTitle": "Uma imagem vira um tabuleiro em que você pode jogar.",
+  "tryExample": "Experimente um exemplo",
+  "waysTitle": "Formas de escanear",
+  "wayCamera": "Um tabuleiro numa tela, num livro ou numa mesa",
+  "wayPhotos": "Uma captura de tela do Chess.com, do Lichess ou de qualquer app",
+  "wayPaste": "Copie uma imagem e cole aqui",
+  "setUpShort": "Montar à mão",
+  "wayHand": "Comece de um tabuleiro vazio ou da posição inicial",
+  "privacyLine": "Lido neste celular: nada é enviado, sem conta.",
+  "lastScan": "Último escaneamento",
+  "continueReading": "Continuar lendo"
 }

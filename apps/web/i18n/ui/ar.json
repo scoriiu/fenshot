@@ -179,5 +179,16 @@
   "analysisTitle": "التحليل",
   "recentsTitle": "عمليات المسح الأخيرة",
   "recentsKeep": "الاحتفاظ بعمليات المسح الأخيرة",
-  "recentsClear": "مسح عمليات المسح الأخيرة"
+  "recentsClear": "مسح عمليات المسح الأخيرة",
+  "homeExampleTitle": "تصبح الصورة رقعة يمكنك اللعب عليها.",
+  "tryExample": "جرّب مثالًا",
+  "waysTitle": "طرق المسح",
+  "wayCamera": "رقعة على شاشة أو في كتاب أو على طاولة",
+  "wayPhotos": "لقطة شاشة من Chess.com أو Lichess أو أي تطبيق",
+  "wayPaste": "انسخ صورة ثم الصقها هنا",
+  "setUpShort": "إعداد يدوي",
+  "wayHand": "ابدأ من رقعة فارغة أو من وضعية البداية",
+  "privacyLine": "تُقرأ على هذا الهاتف: لا يُرفع شيء، ولا حساب.",
+  "lastScan": "آخر مسح",
+  "continueReading": "تابع القراءة"
 }

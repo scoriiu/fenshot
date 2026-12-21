@@ -179,5 +179,16 @@
   "analysisTitle": "Analyse",
   "recentsTitle": "Recente scans",
   "recentsKeep": "Recente scans bewaren",
-  "recentsClear": "Recente scans wissen"
+  "recentsClear": "Recente scans wissen",
+  "homeExampleTitle": "Een afbeelding wordt een bord waarop je kunt spelen.",
+  "tryExample": "Probeer een voorbeeld",
+  "waysTitle": "Manieren om te scannen",
+  "wayCamera": "Een bord op een scherm, in een boek of op tafel",
+  "wayPhotos": "Een screenshot van Chess.com, Lichess of een andere app",
+  "wayPaste": "Kopieer een afbeelding en plak hem hier",
+  "setUpShort": "Met de hand opzetten",
+  "wayHand": "Begin met een leeg bord of de beginstelling",
+  "privacyLine": "Gelezen op deze telefoon: niets wordt geüpload, geen account.",
+  "lastScan": "Laatste scan",
+  "continueReading": "Verder lezen"
 }

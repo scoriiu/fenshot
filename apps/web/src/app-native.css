@@ -623,3 +623,287 @@ span.app-nav-picture {
 .app-analysis-board .rd-boardbox {
   width: 100%;
 }
+
+/* ── Scan, first use: the picture becoming a board, an example to try, the ways in ── */
+.app-intro {
+  padding: 18px 16px 18px;
+  border-radius: 18px;
+  background: var(--card);
+  text-align: center;
+}
+
+.app-intro-art {
+  display: grid;
+  grid-template-columns: 1fr 34px 1fr;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 4px 16px;
+}
+
+.app-intro-picture {
+  position: relative;
+  margin: 0;
+  padding: 7px;
+  background: #f6f1e6;
+  border-radius: 4px;
+  transform: rotate(-3deg);
+  box-shadow: 0 10px 22px -10px var(--shadow);
+}
+
+.app-intro-picture img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.app-intro-picture svg {
+  position: absolute;
+  inset: -6%;
+  width: 112%;
+  height: 112%;
+  overflow: visible;
+}
+
+.app-intro-picture path,
+.app-intro-arrow path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.app-intro-arrow path {
+  stroke: var(--muted);
+  stroke-width: 2.2;
+}
+
+.app-intro-board {
+  box-shadow: 0 10px 22px -10px var(--shadow);
+}
+
+.app-intro p {
+  margin: 0 auto 14px;
+  max-width: 280px;
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.app-small-primary,
+.app-small-secondary {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 22px;
+  font: 650 15px/1 var(--ui);
+  cursor: pointer;
+}
+
+.app-small-primary {
+  background: var(--accent);
+  color: #1b2320;
+}
+
+.app-small-secondary {
+  background: var(--bg2);
+  color: var(--text);
+}
+
+.app-small-primary:disabled {
+  opacity: 0.5;
+}
+
+/* The ways in: an icon, what it is, one line on what it takes. */
+.app-ways > button {
+  min-height: 64px;
+  gap: 14px;
+}
+
+.app-ways > button > span {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.app-ways b {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.app-ways small {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.app-way-icon {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent);
+}
+
+.app-way-icon svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ── Scan, with scans: the last one large, a book to go back to, the rest, two shortcuts ── */
+.app-last {
+  display: grid;
+  grid-template-columns: 56% 1fr;
+  gap: 14px;
+  align-items: center;
+  padding: 10px;
+  border-radius: 18px;
+  background: var(--card);
+}
+
+.app-last-board {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.app-last-side {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.app-last-turn {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.app-last-meta {
+  margin: 0 0 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.app-last-side .app-small-primary,
+.app-last-side .app-small-secondary {
+  width: 100%;
+  padding: 0 10px;
+}
+
+.app-book {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 10px 14px 10px 10px;
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.app-book img,
+.app-book-cover {
+  flex: none;
+  width: 40px;
+  height: 56px;
+  border-radius: 3px;
+  object-fit: cover;
+  background: #f1ebdd;
+  box-shadow: 0 4px 10px -4px var(--shadow);
+}
+
+.app-book > span {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.app-book b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.app-book small {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.app-book small:first-child {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.app-home .app-recents {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.app-home .app-recent {
+  padding: 5px;
+  border-radius: 12px;
+}
+
+.app-home .app-recent-meta {
+  flex-direction: column;
+  gap: 1px;
+  font-size: 12px;
+}
+
+.app-home .app-recent-meta small {
+  font-size: 11px;
+}
+
+.app-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.app-chips button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: none;
+  color: var(--text);
+  font: 500 14px/1 var(--ui);
+  cursor: pointer;
+}
+
+.app-chips svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

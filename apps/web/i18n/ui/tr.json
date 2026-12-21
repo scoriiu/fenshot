@@ -179,5 +179,16 @@
   "analysisTitle": "Analiz",
   "recentsTitle": "Son taramalar",
   "recentsKeep": "Son taramaları sakla",
-  "recentsClear": "Son taramaları sil"
+  "recentsClear": "Son taramaları sil",
+  "homeExampleTitle": "Bir resim, üzerinde oynayabileceğiniz bir tahtaya dönüşür.",
+  "tryExample": "Bir örnek deneyin",
+  "waysTitle": "Tarama yolları",
+  "wayCamera": "Ekranda, kitapta veya masada bir tahta",
+  "wayPhotos": "Chess.com, Lichess veya herhangi bir uygulamadan ekran görüntüsü",
+  "wayPaste": "Bir resmi kopyalayın, sonra buraya yapıştırın",
+  "setUpShort": "Elle diz",
+  "wayHand": "Boş bir tahtadan veya başlangıç pozisyonundan başlayın",
+  "privacyLine": "Bu telefonda okunur: hiçbir şey yüklenmez, hesap yok.",
+  "lastScan": "Son tarama",
+  "continueReading": "Okumaya devam et"
 }

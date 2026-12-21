@@ -179,5 +179,16 @@
   "analysisTitle": "Analisi",
   "recentsTitle": "Scansioni recenti",
   "recentsKeep": "Conserva le scansioni recenti",
-  "recentsClear": "Cancella le scansioni recenti"
+  "recentsClear": "Cancella le scansioni recenti",
+  "homeExampleTitle": "Un'immagine diventa una scacchiera su cui giocare.",
+  "tryExample": "Prova un esempio",
+  "waysTitle": "Modi per scansionare",
+  "wayCamera": "Una scacchiera su uno schermo, in un libro o su un tavolo",
+  "wayPhotos": "Uno screenshot di Chess.com, Lichess o qualsiasi app",
+  "wayPaste": "Copia un'immagine, poi incollala qui",
+  "setUpShort": "Disponi a mano",
+  "wayHand": "Parti da una scacchiera vuota o dalla posizione iniziale",
+  "privacyLine": "Letto su questo telefono: niente viene caricato, nessun account.",
+  "lastScan": "Ultima scansione",
+  "continueReading": "Continua a leggere"
 }
