@@ -68,6 +68,38 @@ train/serve skew.
    fixtures pass, fen2image 34 wrong tiles, reddit screenshot 5 wrong
    tiles @ 0.436.
 
+## The model that knows printed books (`chess-tiles-print-v1.onnx`)
+
+The same network, taught printed books as well and read beside `chess-tiles-v2`
+(`packages/fenshot/src/models.ts`): each square's likelihoods are averaged.
+Trained alone on more styles, one model read books better and screenshots a
+little worse; two read together keep what each knows. Tools in `print/`:
+
+1. **`render_tiles.py`** - every diagram font's glyphs as tiles (a piece on a
+   light and on a dark square, the font's own hatching), into
+   `.tmp/print/assets/<font>/`. Fonts are not committed: free ones are
+   downloaded, a publisher's is training input only, as chess.com's sets are.
+2. **`harvest-fonts.ts`**, **`font-atlas.ts`** - the diagram fonts embedded in
+   publishers' free sample chapters, as the same kind of tiles.
+   **`atlas-from-pictures.py`** does it from screenshots of one book whose
+   positions are known.
+3. **`generate-print-corpus.ts`** - boards set in those fonts, or pieces on a
+   dark square drawn another way (flat grey, dots, hatches, textures), inside
+   a frame of ink, then what print and a scan do to a page.
+4. **`train.py`**, from the shipping weights and held to them on the old
+   corpora, so learning new styles does not unlearn the old ones:
+
+   ```
+   K=.tmp   # where the three original corpora and tile-model/tilenet.pt are
+   CORPUS=$K/scan-corpus:$K/scan-corpus-proc:$K/scan-corpus-deco:.tmp/print/corpus \
+     INIT=$K/tile-model/tilenet.pt TEACHER=$K/tile-model/tilenet.pt KEEP=3 HOLD=1.0 LR=5e-4 EPOCHS=8 \
+     python tools/tile-classifier/train.py
+   ```
+
+The gate is the benchmark (`tools/benchmark`), the Reddit set, and books read
+whole in the reader with known positions: nothing that was right may come out
+wrong, measured before and after. `tools/benchmark/history.json` has the run.
+
 ## Shipping a new model
 
 1. Eval gate passes: 0 wrong tiles on all positive cases, negative

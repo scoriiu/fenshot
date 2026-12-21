@@ -31,6 +31,9 @@ import {
 } from "./detect";
 import { extractTiles, rgbaToGray } from "./tiles";
 import { probsToPlacement, type RecognitionResult } from "./fen";
+import { withQueenTurned } from "./queens";
+import { findBoardByFrame, findBoardByPattern, PATTERN_FIT } from "./pattern";
+import { readTogether } from "./models";
 
 export const CONFIDENCE_FLOOR = 0.7;
 
@@ -59,6 +62,10 @@ export interface RecognizerOptions {
    *  in this package under `model/`). Serve it as a static asset and
    *  point here, e.g. "/models/chess-tiles-v2.onnx". */
   modelUrl: string;
+  /** A second classifier, read beside the first and averaged with it (models.ts): the model that knows printed
+   *  books (packages/fenshot/model/chess-tiles-print-v1.onnx). Without it the first model reads alone, as it
+   *  always did. */
+  printModelUrl?: string;
   /** Location of the onnxruntime-web wasm assets. Either a directory
    *  URL prefix (e.g. "/ort/") or exact per-file URLs, which is what
    *  bundlers like Vite need:
@@ -158,6 +165,31 @@ function firstLookBoxes(gray: GrayImage): BoardCorners[] {
   return same ? [corners] : [corners, snapped];
 }
 
+/** How much more like a board a place a square away must look, to be read as well. */
+const SLID_MARGIN = 0.1;
+
+/**
+ * The places a square away from a found board where the picture looks more like a board than at the place
+ * found, the likeliest two. A grid found a square off keeps its colouring and reads well, but for an empty
+ * rank and file where the page is: only how the 64 squares look tells the two apart (boardness). Asked only
+ * of a place that does not look a whole board itself, so a board found right costs nothing more.
+ */
+function aSquareAway(gray: GrayImage, box: BoardCorners): BoardCorners[] {
+  const like = boardness(gray, box);
+  if (like >= SETTLED_BOARDNESS) return [];
+  const tw = (box.x1 - box.x0) / 8, th = (box.y1 - box.y0) / 8, out: { box: BoardCorners; like: number }[] = [];
+  for (const dy of [-1, 0, 1]) {
+    for (const dx of [-1, 0, 1]) {
+      if (!dx && !dy) continue;
+      const there = { x0: box.x0 + dx * tw, y0: box.y0 + dy * th, x1: box.x1 + dx * tw, y1: box.y1 + dy * th };
+      if (there.x0 < -tw / 2 || there.y0 < -th / 2 || there.x1 > gray.width + tw / 2 || there.y1 > gray.height + th / 2) continue;
+      const likeThere = boardness(gray, there);
+      if (likeThere >= like + SLID_MARGIN) out.push({ box: there, like: likeThere });
+    }
+  }
+  return out.sort((a, b) => b.like - a.like).slice(0, 2).map((o) => o.box);
+}
+
 function toScan(read: Read, reliable: boolean): BoardScanResult {
   return {
     ...read.result,
@@ -167,9 +199,23 @@ function toScan(read: Read, reliable: boolean): BoardScanResult {
   };
 }
 
+/** The boards the pattern and the frame give (pattern.ts): tried when no line was found. */
+function lastLookBoxes(gray: GrayImage): BoardCorners[] {
+  const out: BoardCorners[] = [];
+  const pattern = findBoardByPattern(gray);
+  // As found: it is placed to a three-hundredth of the picture already, and setting it on the grid's lines
+  // (snapCorners) searches a third of a square around, which on a large board takes seconds.
+  if (pattern && pattern.fit >= PATTERN_FIT) out.push(pattern.box);
+  const frame = findBoardByFrame(gray);
+  if (frame) out.push(frame);
+  return out;
+}
+
 async function scanOnce(
   gray: GrayImage,
   classify: TileClassifier,
+  /** The pattern and the frame's boards, asked for when no line gave a board; null when they are not to be tried. */
+  lastLook: (() => BoardCorners[]) | null,
 ): Promise<BoardScanResult | null> {
   const boxes = firstLookBoxes(gray);
   const reads = await readAll(boxes, classify);
@@ -183,8 +229,21 @@ async function scanOnce(
     return toScan(first, true);
   }
   reads.push(...(await readAll(findBlurredBoardCandidates(gray, boxes), classify)));
-  const best = mostConfident(reads);
+  // The pattern and the frame are looked for when no board was found, and also when the board found reads as no
+  // position (not one king of each colour) and does not look a whole board itself: a board with no line around it
+  // is often found a little too large, or a square off (the French reader's page without its frame, 2026-12-20).
+  // Not when the read is only unsure: the frame's box, a few pixels off a board read right, then won on its
+  // confidence and read a rook in the wrong colour (The Amateur's Mind, picture 1).
+  const misplaced = (r: Read | null) =>
+    !r || (!isPlausiblePosition(r.result.placement) && boardness(gray, r.corners) < SETTLED_BOARDNESS);
+  if (lastLook && misplaced(mostConfident(reads))) reads.push(...(await readAll(lastLook(), classify)));
+  let best = mostConfident(reads);
   if (!best) return null;
+  const nearer = aSquareAway(gray, best.corners);
+  if (nearer.length) {
+    reads.push(...(await readAll(nearer, classify)));
+    best = mostConfident(reads) ?? best;
+  }
   const contested = reads.some(
     (r) =>
       r.result.placement !== best.result.placement &&
@@ -226,25 +285,47 @@ function maskRegion(gray: GrayImage, box: BoardCorners): GrayImage {
 export async function recognizeGray(
   gray: GrayImage,
   classify: TileClassifier,
+  /** `thorough`: when no line of a board is found, look for it by its pattern and its frame too (pattern.ts).
+   *  For a picture a person is waiting on; it costs up to a tenth of a second more where there is no board. */
+  options: { thorough?: boolean } = {},
 ): Promise<BoardScanResult | null> {
   let working = gray;
   let fallback: BoardScanResult | null = null;
+  // Once for a picture, on the pass that first finds no line of a board: the look costs time, and a picture
+  // that is searched three times (a board masked, then another) is not to pay it three times. It looks at the
+  // picture as it came, not with the boards already read masked out: a board whose read could not be a
+  // position is then read once more, where the pattern or the frame puts it, and that read may be the right
+  // one (eight book diagrams of the benchmark, 2026-12-20).
+  let looked = false;
+  const lastLook = options.thorough ? () => (looked ? [] : ((looked = true), lastLookBoxes(gray))) : null;
   for (let pass = 0; pass < MAX_SCAN_PASSES; pass++) {
-    const result = await scanOnce(working, classify);
+    const result = await scanOnce(working, classify, lastLook);
     if (!result) break;
-    if (result.plausible) return result;
+    // A position a game can hold settles it, unless a board was read before it that the model is surer of:
+    // a diagram of pawns alone (no kings, so no position) is the page's board, and what is found once it is
+    // masked, half-read with a king of each colour by chance, is not (two diagrams of My System, 2026-12-20).
+    const lessSure = fallback !== null && fallback.placement !== EMPTY_PLACEMENT && !result.reliable && result.meanConfidence < fallback.meanConfidence;
+    if (result.plausible && !lessSure) return settled(result);
     const fallbackIsEmpty = !fallback || fallback.placement === EMPTY_PLACEMENT;
     if (fallbackIsEmpty && (!fallback || result.placement !== EMPTY_PLACEMENT)) {
       fallback = result;
     }
     working = maskRegion(working, result.corners);
   }
-  return fallback;
+  return fallback && settled(fallback);
+}
+
+/** The read the recognizer settled on, with a queen of the wrong colour
+ *  turned (queens.ts). The user is then asked to check it. */
+function settled(result: BoardScanResult): BoardScanResult {
+  const turned = withQueenTurned(result);
+  return turned === result ? result : { ...turned, reliable: false };
 }
 
 export function createRecognizer(options: RecognizerOptions): Recognizer {
   let ortPromise: Promise<OrtModule> | null = null;
-  let sessionPromise: Promise<import("onnxruntime-web").InferenceSession> | null = null;
+  type Session = import("onnxruntime-web").InferenceSession;
+  let sessionPromise: Promise<Session[]> | null = null;
 
   function loadOrt(): Promise<OrtModule> {
     if (!ortPromise) {
@@ -263,9 +344,8 @@ export function createRecognizer(options: RecognizerOptions): Recognizer {
     if (!sessionPromise) {
       sessionPromise = (async () => {
         const ort = await loadOrt();
-        return ort.InferenceSession.create(options.modelUrl, {
-          executionProviders: ["wasm"],
-        });
+        const urls = options.printModelUrl ? [options.modelUrl, options.printModelUrl] : [options.modelUrl];
+        return Promise.all(urls.map((url) => ort.InferenceSession.create(url, { executionProviders: ["wasm"] })));
       })();
     }
     return sessionPromise;
@@ -280,13 +360,15 @@ export function createRecognizer(options: RecognizerOptions): Recognizer {
       const img =
         source instanceof File || source instanceof Blob ? await createImageBitmap(source) : source;
       const gray = imageToGray(img);
-      const [ort, session] = await Promise.all([loadOrt(), getSession()]);
+      const [ort, sessions] = await Promise.all([loadOrt(), getSession()]);
 
+      // A person is waiting on this one picture: the board is looked for every way (thorough).
       const scan = await recognizeGray(gray, async (c) => {
-        const tiles = extractTiles(gray, c);
-        const out = await session.run({ tiles: new ort.Tensor("float32", tiles, [64, 1024]) });
-        return probsToPlacement(out["probs"].data as Float32Array);
-      });
+        const tiles = new ort.Tensor("float32", extractTiles(gray, c), [64, 1024]);
+        const seen: Float32Array[] = [];
+        for (const session of sessions) seen.push((await session.run({ tiles }))["probs"].data as Float32Array);
+        return readTogether(seen);
+      }, { thorough: true });
       return scan && { ...scan, frame: { width: gray.width, height: gray.height } };
     },
   };

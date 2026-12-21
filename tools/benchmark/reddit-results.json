@@ -7,11 +7,11 @@
  ],
  "rule": "Agreement with the independent reading counts as right; every disagreement counts against fenshot (a floor). 18 random agreements were compared to the image by eye: no mismatch found.",
  "summary": {
-  "exact": 390,
-  "exact-warned": 29,
-  "wrong-warned": 45,
-  "wrong-silent": 19,
-  "missed": 5,
+  "exact": 394,
+  "exact-warned": 32,
+  "wrong-warned": 39,
+  "wrong-silent": 21,
+  "missed": 2,
   "images": 488,
   "spotCheckedAgreements": 18,
   "spotCheckMismatches": 0
@@ -474,9 +474,9 @@
    "sha256": "f29d8613053041bedfd8dc16529c08fff235bd8e33fe332b91f3ffe0195b34ae",
    "independentReading": "r5k1/ppp4p/3p2p1/2np2q1/4r1b1/3BP3/PPPK1QP1/4R2R",
    "independentSource": "chessvision-ai-bot comment 19s7zqqvplvlx",
-   "fenshotReading": "1q5R/1r5k/1ppp4/4p2p/3np2q/n4r1b/4BP2/1PPPK1QP",
-   "fenshotWarned": true,
-   "outcome": "wrong-warned",
+   "fenshotReading": "r5k1/ppp4p/3p2p1/2np2q1/4r1b1/3BP3/PPPK1QP1/4R2R",
+   "fenshotWarned": false,
+   "outcome": "exact",
    "spotChecked": false
   },
   {
@@ -529,9 +529,9 @@
    "sha256": "d5751ff71a079e87a1f6409de96d476c58a7d7f9d8e6a8747452ca2988d56b70",
    "independentReading": "2kr1qnr/pp1n3p/2p2p2/5N2/1b1p2P1/7P/5PR1/2BK4",
    "independentSource": "chessvision-ai-bot comment 19s7mddhyaun7",
-   "fenshotReading": "2kr1qnr/pp1n3p/2p2p2/5N2/1b1p2P1/7P/5PQ1/2BK4",
+   "fenshotReading": "2kr1qnr/pp1n3p/2p2p2/5N2/1b1p2P1/7P/5PR1/2BK4",
    "fenshotWarned": true,
-   "outcome": "wrong-warned",
+   "outcome": "exact-warned",
    "spotChecked": false
   },
   {
@@ -782,9 +782,9 @@
    "sha256": "e4af6b56243ba2d73702c5cf92817861bb3721e53d3303e6071e8be76cf798ad",
    "independentReading": "1r1qkb1r/pp2pp1p/2n2n2/8/4N1b1/1P1P1P2/PBP3PP/RN1QKB1R",
    "independentSource": "chessvision-ai-bot comment 19s5vixtucy78",
-   "fenshotReading": "1r1qkb1q/pp2pp1p/2n2n2/8/4N1b1/1P1P1P2/PBP3PP/QN1QKB1R",
+   "fenshotReading": "1r1qkb1r/pp2pp1p/2n2n2/8/4N1b1/1P1P1P2/PBP3PP/RN1QKB1R",
    "fenshotWarned": true,
-   "outcome": "wrong-warned",
+   "outcome": "exact-warned",
    "spotChecked": false
   },
   {
@@ -793,7 +793,7 @@
    "sha256": "1e3588a469f99e3f826c408dc9d42ea1f9753c5e63037ca32aaf39f907f95797",
    "independentReading": "1r1r4/1bp1kppp/4p3/p2nP3/P7/1P2P3/3NBPPP/2R1K2R",
    "independentSource": "chessvision-ai-bot comment 19s5va8wfsbcz",
-   "fenshotReading": "1p6/4b3/8/8/8/1rr5/7P/1bbB4",
+   "fenshotReading": "B7/8/8/3B4/8/8/8/8",
    "fenshotWarned": true,
    "outcome": "wrong-warned",
    "spotChecked": false
@@ -816,8 +816,8 @@
    "independentReading": "1b4rk/1p3p2/5P1p/p2q1B1r/P2p4/3P1R1P/1P4Q1/5R1K",
    "independentSource": "chessvision-ai-bot comment 19s5poz77r484",
    "fenshotReading": "1b4rk/1p3p2/5P1p/p2q1B1r/P2p4/3P1R1P/1P4Q1/5R1K",
-   "fenshotWarned": false,
-   "outcome": "exact",
+   "fenshotWarned": true,
+   "outcome": "exact-warned",
    "spotChecked": false
   },
   {
@@ -914,9 +914,9 @@
    "sha256": "6dac88688e0b011fbd480103eadf752077e62d807168f3e13357cf138c45f142",
    "independentReading": "rnbqkbnr/pp2pppp/2p5/3p4/4P3/8/PPPP1PPP/RNBQKBNR",
    "independentSource": "chessvision-ai-bot comment 19s51meh9vo82",
-   "fenshotReading": "rnbqkbnR/pp2pppp/2p5/3p4/4P3/8/PPPP1PPP/RNBQKBNR",
+   "fenshotReading": "rnbqkbnr/pp2pppp/2p5/3p4/4P3/8/PPPP1PPP/RNBQKBNR",
    "fenshotWarned": true,
-   "outcome": "wrong-warned",
+   "outcome": "exact-warned",
    "spotChecked": false
   },
   {
@@ -970,8 +970,8 @@
    "independentReading": "2r3k1/4n1pp/p3R3/1pb2p2/3p1P2/P1NB2PP/1PP3K1/8",
    "independentSource": "chessvision-ai-bot comment 19s4hzy8kdbep",
    "fenshotReading": "2r3k1/4n1pp/p3R3/1pb2p2/3p1P2/P1NB2PP/1PP3K1/8",
-   "fenshotWarned": true,
-   "outcome": "exact-warned",
+   "fenshotWarned": false,
+   "outcome": "exact",
    "spotChecked": false
   },
   {
@@ -1046,7 +1046,7 @@
    "sha256": "3f90b941416c5906babfc27ed1091184f54b51719962407eaf1a5d7c19c30600",
    "independentReading": "2kr1bnr/ppp1pppp/2n1q3/1B1pPb2/3P4/2N2Q2/PPP2PPP/R1B1K1NR",
    "independentSource": "chessvision-ai-bot comment 19s47yq69zt6q",
-   "fenshotReading": "2kR1bnr/ppp1pppp/2n1q3/1B1pPb2/3P4/2N2Q2/PPP2PPP/R1B1K1NR",
+   "fenshotReading": "2kR1bnR/ppp1pppp/2n1q3/1B1pPb2/3P4/2N2Q2/PPP2PPP/R1B1K1NR",
    "fenshotWarned": true,
    "outcome": "wrong-warned",
    "spotChecked": false
@@ -1057,7 +1057,7 @@
    "sha256": "925cec96fda7dbc48a77c2b57c99e81616cdeb83282399df360d130877ee69a2",
    "independentReading": "rnp1p1nr/rpp1pppp/4p3/3p4/3P4/2P2N2/P1P1PPPP/R1P1PP1R",
    "independentSource": "chessvision-ai-bot comment 19s42tin1vwjk",
-   "fenshotReading": "rnb1p1nr/ppp1pppp/4p3/3p4/3P4/2P2N2/P1P1PPPP/R1P1PP1R",
+   "fenshotReading": "rnb1p1nr/ppp1pppp/4p3/3p4/3P4/2PR1N2/P1P1PPPP/R1P1PP1R",
    "fenshotWarned": true,
    "outcome": "wrong-warned",
    "spotChecked": false
@@ -1212,8 +1212,8 @@
    "independentReading": "r1b3k1/pp1n1rpp/4p2q/3p2B1/3P1PQ1/P1PB4/1P4PP/R4RK1",
    "independentSource": "chessvision-ai-bot comment 19s31vospy96p",
    "fenshotReading": "r1b3k1/pp1n1rpp/4p2q/3p2B1/3P1PQ1/P1PB4/1P4PP/R4RK1",
-   "fenshotWarned": true,
-   "outcome": "exact-warned",
+   "fenshotWarned": false,
+   "outcome": "exact",
    "spotChecked": false
   },
   {
@@ -1321,7 +1321,7 @@
    "sha256": "2dd9a4c29d342c63c94530609f675d7a5597ae510f6fe8a3051ef1c88fe2c78f",
    "independentReading": "4k2r/5pp1/2n5/8/3P4/8/1B1P4/4b1nn",
    "independentSource": "chessvision-ai-bot comment 19s23yby5sm69",
-   "fenshotReading": "6pp/3n4/8/4P3/8/2B1P3/5B1n/1K6",
+   "fenshotReading": "6pp/3n4/8/4P3/8/2B1P3/5b1n/1K6",
    "fenshotWarned": true,
    "outcome": "wrong-warned",
    "spotChecked": false
@@ -1354,7 +1354,7 @@
    "sha256": "769f08b2c383c1345c87b9e3e7081533a90f0a74cd743586ce389db07695b51c",
    "independentReading": "QQQQ4/8/8/5N1k/4Q2N/8/7P/1K1R4",
    "independentSource": "chessvision-ai-bot comment 19s1j3w7psjfm",
-   "fenshotReading": "4R1Q1/P7/8/N2Q4/k1N5/8/8/4QQQQ",
+   "fenshotReading": "4R1K1/P7/8/N2Q4/k1N5/8/8/4QQQQ",
    "fenshotWarned": true,
    "outcome": "wrong-warned",
    "spotChecked": false
@@ -1388,8 +1388,8 @@
    "independentReading": "8/7p/4Qpk1/3p2p1/3P4/1q2P3/p4PKP/Rr6",
    "independentSource": "chessvision-ai-bot comment 19s1evfctkvk1",
    "fenshotReading": "8/7p/4Qpk1/3p2p1/3P4/1q2P3/p4PKP/Rr6",
-   "fenshotWarned": true,
-   "outcome": "exact-warned",
+   "fenshotWarned": false,
+   "outcome": "exact",
    "spotChecked": false
   },
   {
@@ -1520,8 +1520,8 @@
    "independentReading": "r2qk2r/p1p1ppbp/1p1p2p1/n2P4/3RPBn1/2NB4/PPP2P2/R2Q1RK1",
    "independentSource": "chessvision-ai-bot comment 19s0eqm9ka7et",
    "fenshotReading": "r2qk2r/p1p1ppbp/1p1p2p1/n2P4/3PPBn1/2NB4/PPP2P2/R2Q1RK1",
-   "fenshotWarned": true,
-   "outcome": "wrong-warned",
+   "fenshotWarned": false,
+   "outcome": "wrong-silent",
    "spotChecked": false
   },
   {
@@ -1574,9 +1574,9 @@
    "sha256": "0cf0bf4a7703cf4a2a140a4437dc54a2f69928c8d570e54cd1fed8b9d802cbef",
    "independentReading": "rnbq1rk1/ppb2ppp/8/2p1PB2/2P2P2/4Q3/PP4PP/2KR2NR",
    "independentSource": "chessvision-ai-bot comment 19s0oyboefd8l",
-   "fenshotReading": null,
-   "fenshotWarned": false,
-   "outcome": "missed",
+   "fenshotReading": "3k1rk1/2b2p1p/8/2p1Pb2/2P2P2/4Q3/PP4PN/2KR2NN",
+   "fenshotWarned": true,
+   "outcome": "wrong-warned",
    "spotChecked": false
   },
   {
@@ -1937,7 +1937,7 @@
    "sha256": "0fd228cf394b95dcf3f47c452b161624ed921b204364d757b001d81e0b8ac5ae",
    "independentReading": "r2qkb1r/ppp3pp/6b1/4N1p1/4P1PP/2PP4/nP2QP2/R3K2R",
    "independentSource": "chessvision-ai-bot comment 19rxvdaxq9t1h",
-   "fenshotReading": "r2rnr1r/rrr3rr/6r1/4N1r1/4P1PP/2PP4/kP2QP2/R3K2R",
+   "fenshotReading": "r2rkr1r/rrr3rr/6r1/4N1r1/4P1PP/2PP4/kP2QP2/R3K2R",
    "fenshotWarned": true,
    "outcome": "wrong-warned",
    "spotChecked": false
@@ -2135,7 +2135,7 @@
    "sha256": "364e62217f8807d8e2659e77d61dbdf51c526c15002bc6e8a4e59bdfc6423896",
    "independentReading": "2Q5/8/r7/p3P2p/8/6k1/PB3Q2/RN4K1",
    "independentSource": "chessvision-ai-bot comment 19rwusm5yk6ed",
-   "fenshotReading": "2Q5/8/r7/p3P3/8/8/PB6/1N6",
+   "fenshotReading": "2Q5/8/r7/p3P3/8/6k1/PB3q2/RN6",
    "fenshotWarned": true,
    "outcome": "wrong-warned",
    "spotChecked": false
@@ -2301,8 +2301,8 @@
    "independentReading": "8/8/2K5/3B4/8/5R2/4k3/2Q5",
    "independentSource": "chessvision-ai-bot comment 19rw3yvsexo9t",
    "fenshotReading": "8/8/2K5/3B4/8/5R2/4k3/2Q5",
-   "fenshotWarned": false,
-   "outcome": "exact",
+   "fenshotWarned": true,
+   "outcome": "exact-warned",
    "spotChecked": false
   },
   {
@@ -2498,9 +2498,9 @@
    "sha256": "b2f866cf5c611331e090e7ba3a5265682d3754ed3fe66649e479d00aca02b535",
    "independentReading": "3Rk2r/p1P2p1p/1P2p1p1/3b4/5Pn1/3P1P1N/PP1NB2P/n2K3R",
    "independentSource": "chessvision-ai-bot comment 19ru83c39ia8y",
-   "fenshotReading": null,
-   "fenshotWarned": false,
-   "outcome": "missed",
+   "fenshotReading": "3Rk2r/p1p2p1p/1p2p1p1/3b4/5Pn1/3P1P1N/PP1NB2P/3K4",
+   "fenshotWarned": true,
+   "outcome": "wrong-warned",
    "spotChecked": false
   },
   {
@@ -2685,9 +2685,9 @@
    "sha256": "74fa75e21a7d025267e6152dba849bdb00b50eb47c183b51a05316c2066c6d37",
    "independentReading": "8/8/3p4/1p1P1k2/1P1P4/4K3/8/8",
    "independentSource": "chessvision-ai-bot comment 19rt4575bgarl",
-   "fenshotReading": "8/1B6/3p4/1p1P1k2/1P1PB3/4K3/8/8",
+   "fenshotReading": "8/8/3p4/1p1P1k2/1P1P4/4K3/8/8",
    "fenshotWarned": true,
-   "outcome": "wrong-warned",
+   "outcome": "exact-warned",
    "spotChecked": false
   },
   {
@@ -2762,7 +2762,7 @@
    "sha256": "9bdd644152a0dfee03e93a1b019260bb0eefbf1d7bd9e79a60bce4c047c5e4d4",
    "independentReading": "rnbqk1nr/pppp3p/5p2/2b1N1B1/4P3/3P4/PPP2PPP/RN1QKB1R",
    "independentSource": "chessvision-ai-bot comment 19rsvx7kukwdf",
-   "fenshotReading": "knbqk1nk/pppp3p/5p2/2b1N1B1/4P3/3P4/PPP2PPP/KR1qKB1K",
+   "fenshotReading": "knbqk1nk/pppp3p/5p2/2b1R1B1/4P3/3P4/PPP2PPP/KR1QKB1K",
    "fenshotWarned": true,
    "outcome": "wrong-warned",
    "spotChecked": false
@@ -2828,9 +2828,9 @@
    "sha256": "2ca04c9819ae48a6aae81c354482c60f6aa159525bc655114dbba78afac3e4c0",
    "independentReading": "3rk3/7p/p1n2Bp1/1p6/4pq2/1B5P/P1PN3P/4K2R",
    "independentSource": "chessvision-ai-bot comment 19rsiswz7bw0z",
-   "fenshotReading": null,
-   "fenshotWarned": false,
-   "outcome": "missed",
+   "fenshotReading": "4k3/8/p1n2Bp1/1p6/4pq2/1B5R/P1PN4/8",
+   "fenshotWarned": true,
+   "outcome": "wrong-warned",
    "spotChecked": false
   },
   {
@@ -2905,7 +2905,7 @@
    "sha256": "248260211d64776f68603ec84f2464fb822edb87e6ac3a14234e98ab25bad81b",
    "independentReading": "r1b1k2r/pp1nqppb/2n1N2p/pp1pP3/3P2B1/2NQ1BP1/PPP2P1P/R3K2R",
    "independentSource": "chessvision-ai-bot comment 19rsbyar0j6kk",
-   "fenshotReading": "5p1q/8/8/8/8/n7/8/8",
+   "fenshotReading": "8/8/8/8/8/8/6Q1/8",
    "fenshotWarned": true,
    "outcome": "wrong-warned",
    "spotChecked": false
@@ -3037,7 +3037,7 @@
    "sha256": "a215b1d23e0fd145ac3c0c1ab9a429ef0f8e2e8313fa189fdcd1694ad0e30cd5",
    "independentReading": "2kr3r/2pq2p1/Q2pbp1p/4n3/p3P1PP/1PP1BP1B/8/2KR3R",
    "independentSource": "chessvision-ai-bot comment 19rqrixlwfkrn",
-   "fenshotReading": "B7/3p2P1/3n4/3P1PP1/3BP1B1/8/1BR3R1/8",
+   "fenshotReading": "2kr3R/2pq2p1/Q2pbp1p/4n3/4P1PP/4RN1B/8/3R4",
    "fenshotWarned": true,
    "outcome": "wrong-warned",
    "spotChecked": false
@@ -3246,7 +3246,7 @@
    "sha256": "d07c2a5ceab980fd3af7589a9201ca67e5582b462b4c7e0c8d29c7667d2bc594",
    "independentReading": "Bn1r2k1/p4ppp/bp6/4P3/8/1n6/PP3KPP/8",
    "independentSource": "chessvision-ai-bot comment 19rpftqasquo2",
-   "fenshotReading": "Kq1q2R1/b4Bbb/1b6/4B3/8/1n6/BB4BB/8",
+   "fenshotReading": "B2K2k1/p4BBB/QB6/4B3/8/8/BB3KBB/8",
    "fenshotWarned": true,
    "outcome": "wrong-warned",
    "spotChecked": false
@@ -3345,7 +3345,7 @@
    "sha256": "9ce9958a4f98827733a5c15db7277a0816a9c2dc30e0b3f87ed9078bb942c78f",
    "independentReading": "6k1/8/8/3k1R2/3RrK2/7P/6B1/8",
    "independentSource": "chessvision-ai-bot comment 19sajhxjrw8n8",
-   "fenshotReading": "6k1/8/8/4rR2/4rK2/7P/6B1/8",
+   "fenshotReading": "6k1/8/8/3RrR2/4rK2/7P/6B1/8",
    "fenshotWarned": true,
    "outcome": "wrong-warned",
    "spotChecked": false
@@ -3610,8 +3610,8 @@
    "independentReading": "8/8/8/8/7P/1k1K4/8/8",
    "independentSource": "chessvision-ai-bot comment 19s58aya9axr9",
    "fenshotReading": "8/8/8/8/7P/1k1K4/8/8",
-   "fenshotWarned": true,
-   "outcome": "exact-warned",
+   "fenshotWarned": false,
+   "outcome": "exact",
    "spotChecked": false
   },
   {
@@ -3631,9 +3631,9 @@
    "sha256": "31e6f163fe3ec030929b8ca36658bdaa1cde194c4cb115a019a6cb543eb8a8cc",
    "independentReading": "4rqk1/pp2n1b1/2p2r1P/3pN1Q1/3P4/2PB2p1/PP4P1/RN4K1",
    "independentSource": "chessvision-ai-bot comment 19s4oxa666xkz",
-   "fenshotReading": "4rqk1/pp2k1b1/2p2r1P/3pN1Q1/3P4/2PB2p1/PP4P1/RN4K1",
+   "fenshotReading": "4rqk1/pp2n1b1/2p2r1P/3pN1Q1/3P4/2PB2p1/PP4P1/RN4K1",
    "fenshotWarned": true,
-   "outcome": "wrong-warned",
+   "outcome": "exact-warned",
    "spotChecked": false
   },
   {
@@ -3687,8 +3687,8 @@
    "independentReading": "r1bqk1nr/ppp3pp/2n5/2bp4/4p3/4P1B1/PPP2PPP/RN1QKBNR",
    "independentSource": "chessvision-ai-bot comment 19s3foqjbvs10",
    "fenshotReading": "r1bqk1nr/ppp3pp/2n5/2bp4/4p3/4P1B1/PPP2PPP/RN1QKBNR",
-   "fenshotWarned": true,
-   "outcome": "exact-warned",
+   "fenshotWarned": false,
+   "outcome": "exact",
    "spotChecked": false
   },
   {
@@ -3774,9 +3774,9 @@
    "sha256": "3058a9205faf0454bba743ead94524e9f27d4caf502fa0c92c95707276abcd9b",
    "independentReading": "R2bbk2/Q6p/3P1p2/6p1/4P3/5NP1/5P1P/6K1",
    "independentSource": "chessvision-ai-bot comment 19s2hjzxslx5v",
-   "fenshotReading": "R2bbk2/Q6p/3P1p2/6p1/4P3/5NP1/5P1p/6K1",
+   "fenshotReading": "R2bbk2/Q6p/3P1p2/6p1/4P3/5NP1/5P1P/6K1",
    "fenshotWarned": true,
-   "outcome": "wrong-warned",
+   "outcome": "exact-warned",
    "spotChecked": false
   },
   {
@@ -3786,8 +3786,8 @@
    "independentReading": "rnbq1rk1/ppp1npbp/6p1/3p2B1/2BP4/2N2N2/PPP2PPP/R2QK2R",
    "independentSource": "chessvision-ai-bot comment 19s2fkcots3ky",
    "fenshotReading": "rnbq1rk1/ppp1npbp/6p1/3p2B1/2BP4/2N2N2/PPP2PPP/R2QK2R",
-   "fenshotWarned": true,
-   "outcome": "exact-warned",
+   "fenshotWarned": false,
+   "outcome": "exact",
    "spotChecked": false
   },
   {
@@ -3829,7 +3829,7 @@
    "sha256": "2dd9a4c29d342c63c94530609f675d7a5597ae510f6fe8a3051ef1c88fe2c78f",
    "independentReading": "4k2r/5pp1/2n5/8/3P4/8/1B1P4/4b1nn",
    "independentSource": "chessvision-ai-bot comment 19s1wlci1vbcy",
-   "fenshotReading": "6pp/3n4/8/4P3/8/2B1P3/5B1n/1K6",
+   "fenshotReading": "6pp/3n4/8/4P3/8/2B1P3/5b1n/1K6",
    "fenshotWarned": true,
    "outcome": "wrong-warned",
    "spotChecked": false
@@ -3906,7 +3906,7 @@
    "sha256": "257fadf8598ead7c0b52d1be5ac4a7f50f7da544a0bff233073fda56cd439471",
    "independentReading": "k1n1r1r1/rnbnqkqn/pppppppp/8/8/8/8/PPPPPPPP",
    "independentSource": "chessvision-ai-bot comment 19s1m87a9hso3",
-   "fenshotReading": "NrkqNbnr/pppppppp/8/8/8/8/PPPPPPPP/NQKRNBNR",
+   "fenshotReading": "pppppppp/8/8/8/8/PPPPPPPP/BNQKRNBN/K1R1R1K1",
    "fenshotWarned": true,
    "outcome": "wrong-warned",
    "spotChecked": false
@@ -4104,7 +4104,7 @@
    "sha256": "f52fe904473f1493ae35ceaadc21d3b65aca2b152f46ed3e78456051dd599ca0",
    "independentReading": "rnbqkbnR/pppppppp/8/8/8/8/PPPPPPPP/QNbQKBNQ",
    "independentSource": "chessvision-ai-bot comment 19rzgy5y80tdx",
-   "fenshotReading": "rnbQkbnR/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR",
+   "fenshotReading": "rnbqkbnN/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR",
    "fenshotWarned": true,
    "outcome": "wrong-warned",
    "spotChecked": false
@@ -4116,8 +4116,8 @@
    "independentReading": "5rk1/pp4pq/8/P1pNBn2/6Q1/3P4/1PP2b1N/6RK",
    "independentSource": "chessvision-ai-bot comment 19rzfu2vh1dvo",
    "fenshotReading": "5rk1/pp4pq/8/P1pNBn2/6Q1/3P4/1PP2b1N/6RK",
-   "fenshotWarned": false,
-   "outcome": "exact",
+   "fenshotWarned": true,
+   "outcome": "exact-warned",
    "spotChecked": false
   },
   {
@@ -4126,7 +4126,7 @@
    "sha256": "b7f749a6dad5d49d8eb646afc582b636bca350e289464f1c3f2dcaa5099ea603",
    "independentReading": "r1bqkbnq/p1pppQ1p/1p4p1/8/2BnP3/8/PPPP1PPP/qNb1K1nQ",
    "independentSource": "chessvision-ai-bot comment 19rzflzodoi69",
-   "fenshotReading": "r1bqkbnr/p1pppQ1p/1p4p1/8/2bnP3/8/PPPP1PPP/Rnb1K1NR",
+   "fenshotReading": "r1bqkbnr/p1pppQ1p/1p4p1/8/2bnP3/8/PPPP1PPP/Nnb1K1NR",
    "fenshotWarned": true,
    "outcome": "wrong-warned",
    "spotChecked": false
@@ -4764,7 +4764,7 @@
    "sha256": "9faf10460c0b925a015ddddbab8d2d6599e455129741e463b6ceb2dd0ae876e3",
    "independentReading": "r1b1k2r/pp1nqppb/2n1N2p/pp1pP3/3P2B1/2NQ1BP1/PPP2P1P/R3K2R",
    "independentSource": "chessvision-ai-bot comment 19rq957jzvn8h",
-   "fenshotReading": "8/8/8/8/2R5/8/8/8",
+   "fenshotReading": "8/8/8/8/8/8/8/8",
    "fenshotWarned": true,
    "outcome": "wrong-warned",
    "spotChecked": false
@@ -4787,8 +4787,8 @@
    "independentReading": "4k2K/8/8/8/8/8/6q1/1q3q2",
    "independentSource": "chessvision-ai-bot comment 19rpfcd5wb1id",
    "fenshotReading": "2q3q1/1q6/8/8/8/8/8/K2k4",
-   "fenshotWarned": true,
-   "outcome": "wrong-warned",
+   "fenshotWarned": false,
+   "outcome": "wrong-silent",
    "spotChecked": false
   },
   {
@@ -5127,7 +5127,7 @@
    "sha256": "f6dee1a0c73aae851d73f4b7be093afcb625cfe5fd59d6234aa83a390a3d2466",
    "independentReading": "2kr3r/pppq1pp1/2nb1n1p/3pp3/P7/1P1P1NPP/2PBPPB1/R2QK2R",
    "independentSource": "chessvision-ai-bot comment 19rkt1ubtxjwh",
-   "fenshotReading": "k7/qp6/8/2r5/8/8/8/5Q2",
+   "fenshotReading": "8/8/8/8/2N5/8/8/8",
    "fenshotWarned": true,
    "outcome": "wrong-warned",
    "spotChecked": false
@@ -5248,7 +5248,7 @@
    "sha256": "56574b551b395a291bb0a47164354d30259ca887819d46e3f9f8a23ca1bf3e7e",
    "independentReading": "r1b3k1/p1B3pp/2p5/8/4r3/8/PPP2RPP/R5K1",
    "independentSource": "chessvision-ai-bot comment niricc4",
-   "fenshotReading": "2NP1K2/3Q3P/8/8/2PP3K/2K1N3/1P3NP1/3P4",
+   "fenshotReading": "5N2/2QQQNPN/3Q1K1N/8/1NPPKPKP/1NR1K1N1/1P3PNB/2NP1P1P",
    "fenshotWarned": true,
    "outcome": "wrong-warned",
    "spotChecked": false
@@ -5380,7 +5380,7 @@
    "sha256": "ee4fc676517314916efb65d10d4b9fa0d9aba3be05b13a2139f01528853b7e55",
    "independentReading": "r2qk2r/3nn3/p3p2p/1p2Pbp1/3P4/R4N2/1P2BPPP/2BQ1RK1",
    "independentSource": "chessvision-ai-bot comment fifj9n2",
-   "fenshotReading": "8/5N2/4B3/8/5N2/8/8/5Q2",
+   "fenshotReading": "RP2NR2/5BBP/4KQ2/2B5/4K3/K3q3/8/R7",
    "fenshotWarned": true,
    "outcome": "wrong-warned",
    "spotChecked": false

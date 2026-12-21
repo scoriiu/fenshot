@@ -41,6 +41,7 @@ import { detectStore, ratingAskPending, recordSuccessfulRead, settleRatingAsk, S
 import ortMjsUrl from "./ort/ort-wasm-simd-threaded.mjs?url";
 import ortWasmUrl from "./ort/ort-wasm-simd-threaded.wasm?url";
 import modelUrl from "../../../packages/fenshot/model/chess-tiles-v2.onnx?url";
+import printModelUrl from "../../../packages/fenshot/model/chess-tiles-print-v1.onnx?url";
 
 const app = document.getElementById("app")!;
 applyDocumentLanguage(document);
@@ -72,6 +73,7 @@ function getRecognizer() {
   if (!recognizer) {
     recognizer = createRecognizer({
       modelUrl,
+      printModelUrl,
       wasmPaths: { mjs: ortMjsUrl, wasm: ortWasmUrl },
     });
   }

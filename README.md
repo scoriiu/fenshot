@@ -82,12 +82,19 @@ npm run build         # build the package
 
 The test suite includes golden fixtures produced by the python reference pipeline and real screenshots with known FENs; the detector, the tile tensors, and the end-to-end reads are all locked.
 
+## What is open
+
+- **Open, MIT, here:** the recognizer (`packages/fenshot`: board finding, both models, the queen read in the wrong colour set right, the board found by its frame or its pattern), the training pipeline for both models (`tools/tile-classifier`), the benchmark (`tools/benchmark`) and the browser extension (`apps/extension`).
+- **Free to use, not open:** the [fenshot.com](https://fenshot.com/) site and its book reader. Reading stays on your device there too, and the site stays free.
+- **Developed privately since 21 December 2026:** the book reader and what is built on top of the recognizer for whole books. Its last open version is [`@kibitzo/chess-book-reader` 0.3.2](https://www.npmjs.com/package/@kibitzo/chess-book-reader) on npm, MIT.
+- **On npm:** `@scoriiu/fenshot` is behind this repo. The model for printed books, the queen rule and the frame and pattern finding are here and not yet in a published version: install from this repo to use them.
+
 ## Credits
 
 - Board detection algorithm: [Elucidation/tensorflow_chessbot](https://github.com/Elucidation/tensorflow_chessbot) (MIT).
 - Piece sets and board themes used as training input: lichess ([lila](https://github.com/lichess-org/lila), free licenses). The corpus also includes other sites' themes so the recognizer reads their screenshots too; those assets are training input only and are never redistributed, only trained weights ship.
 - Piece images on fenshot.com and in the browser extension: the Kibitzo chess pieces, our own ([kibitzo.com](https://kibitzo.com/?utm_source=fenshot&utm_medium=github&utm_campaign=readme), © 2026 Danubian Research AG, CC BY 4.0: [notice](apps/extension/src/pieces-svg/NOTICE.md)).
-- Built and maintained by [kibitzo.com](https://kibitzo.com/?utm_source=fenshot&utm_medium=github&utm_campaign=readme). This repo holds the open recognizer and the browser extension; the [fenshot.com](https://fenshot.com/) site and its book reader are developed separately.
+- Built and maintained by [kibitzo.com](https://kibitzo.com/?utm_source=fenshot&utm_medium=github&utm_campaign=readme). See "What is open" below.
 
 ## License
 

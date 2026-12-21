@@ -10,7 +10,8 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./model/chess-tiles-v2.onnx": "./model/chess-tiles-v2.onnx"
+    "./model/chess-tiles-v2.onnx": "./model/chess-tiles-v2.onnx",
+    "./model/chess-tiles-print-v1.onnx": "./model/chess-tiles-print-v1.onnx"
   },
   "files": [
     "dist",

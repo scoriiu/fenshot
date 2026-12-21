@@ -27,20 +27,30 @@ LABELS = "1KQRBNPkqrbnp"
 CHAR_TO_IDX = {c: i for i, c in enumerate(LABELS)}
 EPOCHS = EPOCHS_ENV
 BATCH = 2048
-LR = 2e-3
+LR = float(os.environ.get("LR", "2e-3"))
+# Weights to start from (a tilenet.pt), to teach a trained model more styles instead of training from nothing:
+# INIT=.tmp/tile-model/tilenet.pt LR=5e-4 EPOCHS=4.
+INIT = os.environ.get("INIT", "")
+# A trained model whose answers the new one is held to on the corpora it was trained on (the first KEEP of
+# CORPUS): there the new model learns the labels AND to say what the teacher says, so learning new styles
+# does not unlearn the old ones. TEACHER=.tmp/tile-model/tilenet.pt KEEP=3 HOLD=1.0
+TEACHER = os.environ.get("TEACHER", "")
+KEEP = int(os.environ.get("KEEP", "0"))
+HOLD = float(os.environ.get("HOLD", "1.0"))
 VAL_FRACTION = 0.05
 SEED = 42
 
 
 def load_corpus():
-    tiles_parts, labels_parts = [], []
+    tiles_parts, labels_parts, old_parts = [], [], []
     shard_paths = []
-    for corpus_dir in CORPUS.split(":"):
-        shard_paths.extend(sorted(glob.glob(os.path.join(corpus_dir, "shard-*.bin"))))
-    for bin_path in shard_paths:
+    for k, corpus_dir in enumerate(CORPUS.split(":")):
+        shard_paths.extend((p, k < KEEP) for p in sorted(glob.glob(os.path.join(corpus_dir, "shard-*.bin"))))
+    for bin_path, old in shard_paths:
         with open(bin_path, "rb") as f:
             raw = np.frombuffer(f.read(), dtype=np.uint8)
         tiles_parts.append(raw.reshape(-1, 1024))
+        old_parts.append(np.full(len(raw) // 1024, old, dtype=bool))
         label_path = bin_path.replace(".bin", ".labels")
         with open(label_path) as f:
             for line in f:
@@ -50,7 +60,7 @@ def load_corpus():
     tiles = np.concatenate(tiles_parts)
     labels = np.concatenate(labels_parts)
     assert tiles.shape[0] == labels.shape[0], f"{tiles.shape} vs {labels.shape}"
-    return tiles, labels
+    return tiles, labels, np.concatenate(old_parts)
 
 
 class TileNet(nn.Module):
@@ -119,7 +129,7 @@ def main():
     device = "mps" if torch.backends.mps.is_available() else "cpu"
     print(f"device: {device}")
 
-    tiles, labels = load_corpus()
+    tiles, labels, old = load_corpus()
     n_boards = len(tiles) // 64
     print(f"corpus: {n_boards} boards, {len(tiles)} tiles")
 
@@ -128,11 +138,20 @@ def main():
     val_boards = set(board_perm[:n_val_boards].tolist())
     tile_board = np.arange(len(tiles)) // 64
     val_mask = np.isin(tile_board, list(val_boards))
-    x_train, y_train = tiles[~val_mask], labels[~val_mask]
+    x_train, y_train, old_train = tiles[~val_mask], labels[~val_mask], old[~val_mask]
     x_val, y_val = tiles[val_mask], labels[val_mask]
     print(f"train {len(x_train)} / val {len(x_val)} tiles")
 
     model = TileNet().to(device)
+    if INIT:
+        model.load_state_dict(torch.load(INIT, map_location=device))
+        print(f"starting from {INIT}")
+    teacher = None
+    if TEACHER and KEEP:
+        teacher = TileNet().to(device)
+        teacher.load_state_dict(torch.load(TEACHER, map_location=device))
+        teacher.eval()
+        print(f"held to {TEACHER} on the first {KEEP} corpora ({int(old.sum()) // 64} boards)")
     n_params = sum(p.numel() for p in model.parameters())
     print(f"params: {n_params}")
     opt = torch.optim.AdamW(model.parameters(), lr=LR, weight_decay=1e-4)
@@ -155,7 +174,14 @@ def main():
             xb = augment(xb, gen)
             yb = torch.from_numpy(y_train[idx]).to(device)
             opt.zero_grad()
-            loss = loss_fn(model(xb), yb)
+            logits = model(xb)
+            loss = loss_fn(logits, yb)
+            if teacher is not None:
+                mask = torch.from_numpy(old_train[idx]).to(device)
+                if mask.any():
+                    with torch.no_grad():
+                        said = F.softmax(teacher(xb[mask]), dim=1)
+                    loss = loss + HOLD * F.kl_div(F.log_softmax(logits[mask], dim=1), said, reduction="batchmean")
             loss.backward()
             opt.step()
             sched.step()

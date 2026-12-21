@@ -30,6 +30,10 @@ STYLES = [
     ("page-skaknew-tiny", "skaknew", True, False, True, 130, "13pt", False),
 ]
 
+# The model that knows printed books (chess-tiles-print-v1, 2026-12-20) was taught the skaknew font among its
+# diagram fonts: these positions and pages were never in its training, but the artwork was, and the page says so.
+FONTS_IN_TRAINING = {"skaknew"}
+
 def tex(fen, style, n):
     _, font, labels, black, page, _, size, _ = style
     opts = [f"setfen={fen}", "showmover=false", f"boardfontfamily={font}", f"boardfontsize={size}",
@@ -72,7 +76,7 @@ for i, p in enumerate(positions):
     fresh.append({
         "file": file, "source": "book-diagram", "placement": p["fen"].split()[0],
         "orientation": "black" if style[3] else "white", "phase": p["phase"], "config": style[0],
-        "seenInTraining": False,
+        "seenInTraining": style[1] in FONTS_IN_TRAINING,
         "recipe": f"LaTeX chessboard package, style {style[0]} (font {style[1]}, {style[5]} dpi): python3 tools/benchmark/build-books.py",
         "sha256": hashlib.sha256(open(f"{IMAGES}/{file}", "rb").read()).hexdigest(),
     })

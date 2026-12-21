@@ -2,6 +2,7 @@
  * Scores the shipping recognizer on the benchmark built by build.ts.
  *
  *   npx tsx tools/benchmark/run.ts [--cases tools/benchmark/cases.json] [--images .tmp/benchmark/images]
+ *                                  [--models a.onnx[,b.onnx]] [--quick] [--out results.json]
  *
  * Runs the same pipeline the website and the extension run (recognizeGray:
  * detect, arbitrate, classify, rescan; the confidence floor that decides
@@ -31,15 +32,18 @@ import { dirname, join } from "path";
 import sharp from "sharp";
 import * as ort from "onnxruntime-web";
 import { Chess } from "chess.js";
-import { recognizeGray, rgbaToGray, extractTiles, probsToPlacement, flipPlacement, resolveOrientation, placementToFen, type BoardCorners } from "@scoriiu/fenshot";
+import { recognizeGray, rgbaToGray, extractTiles, readTogether, flipPlacement, resolveOrientation, placementToFen, type BoardCorners } from "@scoriiu/fenshot";
 import type { Case } from "./build";
 
-const MODEL = "packages/fenshot/model/chess-tiles-v2.onnx";
 const MAX_DETECT_DIM = 1600;
 const arg = (name: string, fallback: string) => {
   const i = process.argv.indexOf(name);
   return i > -1 ? process.argv[i + 1] : fallback;
 };
+/** The models the site reads together, or others to be scored against them: --models <onnx>[,<onnx>]. */
+const MODELS = arg("--models", "packages/fenshot/model/chess-tiles-v2.onnx,packages/fenshot/model/chess-tiles-print-v1.onnx").split(",");
+/** --quick: as a book's pages are searched, without the last look for a board no line was found of (pattern.ts). */
+const THOROUGH = !process.argv.includes("--quick");
 const CASES = arg("--cases", "tools/benchmark/cases.json");
 const IMAGES = arg("--images", ".tmp/benchmark/images");
 const OUT = arg("--out", join(dirname(CASES), "results.json"));
@@ -81,14 +85,17 @@ function isLegal(placement: string): boolean {
   }
 }
 
-async function score(session: ort.InferenceSession, c: Case): Promise<Scored> {
+async function score(sessions: ort.InferenceSession[], c: Case): Promise<Scored> {
   const t0 = performance.now();
   const gray = await loadGray(join(IMAGES, c.file));
   const classify = async (corners: BoardCorners) => {
-    const out = await session.run({ tiles: new ort.Tensor("float32", extractTiles(gray, corners), [64, 1024]) });
-    return probsToPlacement(out.probs.data as Float32Array);
+    const tiles = new ort.Tensor("float32", extractTiles(gray, corners), [64, 1024]);
+    const seen: Float32Array[] = [];
+    for (const session of sessions) seen.push((await session.run({ tiles })).probs.data as Float32Array);
+    return readTogether(seen);
   };
-  const result = await recognizeGray(gray, classify);
+  // As the website and the extension ask: a person is waiting on this one picture.
+  const result = await recognizeGray(gray, classify, { thorough: THOROUGH });
   const ms = Math.round(performance.now() - t0);
   const base = { file: c.file, source: c.source, ms };
   const oriented = result && resolveOrientation(result.placement).orientation === "black" ? flipPlacement(result.placement) : result?.placement;
@@ -123,7 +130,7 @@ function summarize(cases: Case[], rows: Scored[]) {
   };
   const positives = rows.filter((r) => byFile.get(r.file)!.placement !== null);
   return {
-    model: MODEL,
+    model: MODELS.map((m) => m.split("/").pop()!.replace(".onnx", "")).join(" + "),
     withBoard: tally(positives),
     withoutBoard: tally(rows.filter((r) => byFile.get(r.file)!.placement === null)),
     bySource: group((c) => c.source),
@@ -135,10 +142,10 @@ function summarize(cases: Case[], rows: Scored[]) {
 
 async function main() {
   const { built, cases } = JSON.parse(readFileSync(CASES, "utf8")) as { built: string; cases: Case[] };
-  const session = await ort.InferenceSession.create(readFileSync(MODEL).buffer as ArrayBuffer, { executionProviders: ["wasm"] });
+  const sessions = await Promise.all(MODELS.map((m) => ort.InferenceSession.create(readFileSync(m).buffer as ArrayBuffer, { executionProviders: ["wasm"] })));
   const rows: Scored[] = [];
   for (const c of cases) {
-    const r = await score(session, c);
+    const r = await score(sessions, c);
     rows.push(r);
     if (r.outcome !== "exact" && r.outcome !== "rejected") console.log(r.outcome.padEnd(13), c.file, r.minConfidence ?? "", r.wrong.slice(0, 6).join(" "));
   }

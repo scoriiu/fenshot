@@ -6,12 +6,13 @@
 import { readFileSync, writeFileSync } from "fs";
 import sharp from "sharp";
 import * as ort from "onnxruntime-web";
-import { recognizeGray, rgbaToGray, extractTiles, probsToPlacement, flipPlacement, resolveOrientation, type BoardCorners } from "@scoriiu/fenshot";
+import { recognizeGray, rgbaToGray, extractTiles, readTogether, flipPlacement, resolveOrientation, type BoardCorners } from "@scoriiu/fenshot";
 
 const DIR = ".tmp/benchmark/reddit";
 const results = JSON.parse(readFileSync(`${DIR}/results-provisional.json`, "utf8")).results as { file: string; outcome: string; wrong: string[] }[];
 const cases = JSON.parse(readFileSync(`${DIR}/cases-provisional.json`, "utf8")).cases as { file: string; placement: string }[];
-const session = await ort.InferenceSession.create(readFileSync("packages/fenshot/model/chess-tiles-v2.onnx").buffer as ArrayBuffer, { executionProviders: ["wasm"] });
+// The two models the site reads together, as run.ts scores them.
+const sessions = await Promise.all(["chess-tiles-v2", "chess-tiles-print-v1"].map((m) => ort.InferenceSession.create(readFileSync(`packages/fenshot/model/${m}.onnx`).buffer as ArrayBuffer, { executionProviders: ["wasm"] })));
 
 const out = [];
 for (const r of results.filter((x) => x.outcome !== "exact" && x.outcome !== "exact-warned")) {
@@ -20,9 +21,13 @@ for (const r of results.filter((x) => x.outcome !== "exact" && x.outcome !== "ex
   const scale = Math.min(1, 1600 / Math.max(meta.width!, meta.height!));
   const w = Math.round(meta.width! * scale), h = Math.round(meta.height! * scale);
   const gray = rgbaToGray(new Uint8ClampedArray(await sharp(path).resize(w, h).ensureAlpha().raw().toBuffer()), w, h);
-  const classify = async (c: BoardCorners) =>
-    probsToPlacement((await session.run({ tiles: new ort.Tensor("float32", extractTiles(gray, c), [64, 1024]) })).probs.data as Float32Array);
-  const res = await recognizeGray(gray, classify);
+  const classify = async (c: BoardCorners) => {
+    const tiles = new ort.Tensor("float32", extractTiles(gray, c), [64, 1024]);
+    const seen: Float32Array[] = [];
+    for (const session of sessions) seen.push((await session.run({ tiles })).probs.data as Float32Array);
+    return readTogether(seen);
+  };
+  const res = await recognizeGray(gray, classify, { thorough: true });
   const black = res ? resolveOrientation(res.placement).orientation === "black" : false;
   out.push({
     file: r.file,

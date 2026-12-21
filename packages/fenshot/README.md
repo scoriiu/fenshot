@@ -20,7 +20,9 @@ npm install @scoriiu/fenshot onnxruntime-web
 
 Two static assets must be served by your app:
 
-1. **The model** (1.3 MB): copy `node_modules/@scoriiu/fenshot/model/chess-tiles-v2.onnx` to your static dir.
+> The published npm version is behind this repo: the model for printed books (`chess-tiles-print-v1.onnx`, `printModelUrl`) is here and not yet on npm. Install from the repo to use it.
+
+1. **The models** (1.3 MB each): copy `chess-tiles-v2.onnx` and `chess-tiles-print-v1.onnx` from `node_modules/@scoriiu/fenshot/model/` to your static dir. The second knows printed books (diagram fonts, hatched and grey squares, old scans) and is optional: without it the first reads alone, as it always did.
 2. **The onnxruntime wasm pair**: copy `ort-wasm-simd-threaded.mjs` and `ort-wasm-simd-threaded.wasm` from `node_modules/onnxruntime-web/dist/` to a static dir (e.g. `/ort/`).
 
 Both are lazy-loaded on first scan, so users who never scan never download them.
@@ -32,6 +34,7 @@ import { createRecognizer, resolveOrientation, placementToFen } from "@scoriiu/f
 
 const recognizer = createRecognizer({
   modelUrl: "/models/chess-tiles-v2.onnx",
+  printModelUrl: "/models/chess-tiles-print-v1.onnx", // optional: read beside the first, for printed books
   wasmPaths: "/ort/",
 });
 
@@ -55,6 +58,7 @@ if (!result) {
 ### `createRecognizer(options): Recognizer`
 
 - `options.modelUrl` — URL of the served ONNX model.
+- `options.printModelUrl` — optional URL of the model that knows printed books. Given, the two are read together (each square's likelihoods averaged): more book diagrams and old scans read right, at the cost of a second 1.3 MB file and about 15 ms a picture.
 - `options.wasmPaths` — directory URL of the onnxruntime wasm assets.
 
 ### `recognizer.recognize(source): Promise<BoardScanResult | null>`

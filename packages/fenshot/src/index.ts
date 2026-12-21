@@ -22,4 +22,7 @@ export {
   resolveOrientation,
   type RecognitionResult,
 } from "./fen";
+export { queenToTurn, withQueenTurned } from "./queens";
+export { findBoardByFrame, findBoardByPattern } from "./pattern";
+export { readTogether, together } from "./models";
 export { inferCastling, placementToFen } from "./compose";

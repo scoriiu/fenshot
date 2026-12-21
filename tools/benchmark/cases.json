@@ -41,7 +41,7 @@
    "orientation": "white",
    "phase": "opening",
    "config": "page-skaknew-small",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style page-skaknew-small (font skaknew, 110 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "189fbfdea720dbd807b7f3a5e099f19365781078df2019c9481a5f589a7310f5"
   },
@@ -52,7 +52,7 @@
    "orientation": "black",
    "phase": "endgame",
    "config": "crop-skaknew-black",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style crop-skaknew-black (font skaknew, 150 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "8192e934cc12405c21a034cfdfef8411f0c2f903aa5cddb95cb82679ecd4d7e9"
   },
@@ -63,7 +63,7 @@
    "orientation": "white",
    "phase": "middlegame",
    "config": "page-skaknew-tiny",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style page-skaknew-tiny (font skaknew, 130 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "5165d7447df7ec29e48674c05f4c7f37a05df08ee02af2ce1574dcf088d1da48"
   },
@@ -107,7 +107,7 @@
    "orientation": "black",
    "phase": "opening",
    "config": "crop-skaknew-black",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style crop-skaknew-black (font skaknew, 150 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "502d60b79a77029871827b8a71209052a3ab5b7b2350d8adef338f93b92b1bcd"
   },
@@ -118,7 +118,7 @@
    "orientation": "white",
    "phase": "middlegame",
    "config": "page-skaknew-small",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style page-skaknew-small (font skaknew, 110 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "2a1a65bb3bbb8b1eb4fd40f159721fc90986defbc150b94cb9e7b248a8374bb1"
   },
@@ -129,7 +129,7 @@
    "orientation": "white",
    "phase": "endgame",
    "config": "page-skaknew-tiny",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style page-skaknew-tiny (font skaknew, 130 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "5592c8a1f50114dfc9999370687f3875ba53a690dba93815e2190c75bb87b966"
   },
@@ -173,7 +173,7 @@
    "orientation": "white",
    "phase": "opening",
    "config": "page-skaknew-tiny",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style page-skaknew-tiny (font skaknew, 130 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "d33d056efd1063c41faef2c0f8b1e28e11fd3b20890e1229d08eca3175dd2ce2"
   },
@@ -184,7 +184,7 @@
    "orientation": "black",
    "phase": "middlegame",
    "config": "crop-skaknew-black",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style crop-skaknew-black (font skaknew, 150 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "a228eccab6f42b588e223f266627cba25e3c11aac1934720aed64db535f66544"
   },
@@ -195,7 +195,7 @@
    "orientation": "white",
    "phase": "endgame",
    "config": "page-skaknew-small",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style page-skaknew-small (font skaknew, 110 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "bf38bb4289ef2bf6b20988ce4e3e946d608c172d339b360afd0cbcb63bbe4e02"
   },
@@ -239,7 +239,7 @@
    "orientation": "white",
    "phase": "opening",
    "config": "page-skaknew-small",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style page-skaknew-small (font skaknew, 110 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "eb3418a5f9c24630abf2715852a001f9ce444b1e38ddfd7748e86b1de7575267"
   },
@@ -250,7 +250,7 @@
    "orientation": "white",
    "phase": "middlegame",
    "config": "page-skaknew-tiny",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style page-skaknew-tiny (font skaknew, 130 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "03ea55b4e95512717c7cdd9e25027b856b90a341ef7a2dd3472756dbddb2514d"
   },
@@ -261,7 +261,7 @@
    "orientation": "black",
    "phase": "endgame",
    "config": "crop-skaknew-black",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style crop-skaknew-black (font skaknew, 150 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "1446b8b9f12ac0cc8437984a391353139123e02b5bddd3ea6fbe3c36d455bfee"
   },
@@ -305,7 +305,7 @@
    "orientation": "white",
    "phase": "endgame",
    "config": "page-skaknew-tiny",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style page-skaknew-tiny (font skaknew, 130 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "50a03c3be810e6c342acc4635ec897d52a89507ddd1e327dd68d9d858fcd4de2"
   },
@@ -316,7 +316,7 @@
    "orientation": "white",
    "phase": "middlegame",
    "config": "page-skaknew-small",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style page-skaknew-small (font skaknew, 110 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "414d5d0990511b2b4e94efc0266e1986c8970ce9f5bfe9f0a84e756c0b0f8a3b"
   },
@@ -327,7 +327,7 @@
    "orientation": "black",
    "phase": "opening",
    "config": "crop-skaknew-black",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style crop-skaknew-black (font skaknew, 150 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "46bfc650be2881211673a59fa37387c98a1e47d0128096d3159af9ee3ee4c946"
   },
@@ -371,7 +371,7 @@
    "orientation": "black",
    "phase": "middlegame",
    "config": "crop-skaknew-black",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style crop-skaknew-black (font skaknew, 150 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "065fef33509bf309e7b7c26863a2a6b46bff44b227671b5068a2af8d3ffc1495"
   },
@@ -382,7 +382,7 @@
    "orientation": "white",
    "phase": "endgame",
    "config": "page-skaknew-small",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style page-skaknew-small (font skaknew, 110 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "ed86a762030be59ad20d6c3afffd98e805b262d1572f465c4956153aea83c1e0"
   },
@@ -393,7 +393,7 @@
    "orientation": "white",
    "phase": "opening",
    "config": "page-skaknew-tiny",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style page-skaknew-tiny (font skaknew, 130 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "eca120908ce603e5203f12cdc05757c980198c51dfc05a206c7db440ca94643e"
   },
@@ -437,7 +437,7 @@
    "orientation": "white",
    "phase": "middlegame",
    "config": "page-skaknew-tiny",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style page-skaknew-tiny (font skaknew, 130 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "a47b19608c5144682c8f81b3a51ea5f6b0f10f936b2fb05f25edf52a9f5f3217"
   },
@@ -448,7 +448,7 @@
    "orientation": "black",
    "phase": "endgame",
    "config": "crop-skaknew-black",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style crop-skaknew-black (font skaknew, 150 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "9937151b5e22539c36351ce87e36edfdbe6cb58879390379b64f30837ec136ff"
   },
@@ -459,7 +459,7 @@
    "orientation": "white",
    "phase": "opening",
    "config": "page-skaknew-small",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style page-skaknew-small (font skaknew, 110 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "bfafbcf1ad7910aef9f93fd5dcd26fe1428d495e60ce3443c3e8a9991d73e068"
   },
@@ -503,7 +503,7 @@
    "orientation": "white",
    "phase": "middlegame",
    "config": "page-skaknew-small",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style page-skaknew-small (font skaknew, 110 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "acf8b1e28226586b56b993ae78f6b61aca69100ce9a433c9cfa6e5a5f7b2c3ea"
   },
@@ -514,7 +514,7 @@
    "orientation": "white",
    "phase": "endgame",
    "config": "page-skaknew-tiny",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style page-skaknew-tiny (font skaknew, 130 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "f87538282b9266fd50a132d9812732b20bb3071cbd6d3345b0e9a18b57cb0f9a"
   },
@@ -525,7 +525,7 @@
    "orientation": "black",
    "phase": "opening",
    "config": "crop-skaknew-black",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style crop-skaknew-black (font skaknew, 150 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "7a08416c5e426c738bd96f7cdafc060d9b28fe182b6abb00fe033dc387d49c51"
   },
@@ -569,7 +569,7 @@
    "orientation": "black",
    "phase": "middlegame",
    "config": "crop-skaknew-black",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style crop-skaknew-black (font skaknew, 150 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "abdf162976941c425e1c01d6c56b5c5969c23dc583ceab06892f0647cc1c6e83"
   },
@@ -580,7 +580,7 @@
    "orientation": "white",
    "phase": "endgame",
    "config": "page-skaknew-small",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style page-skaknew-small (font skaknew, 110 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "cc8316b4ac97b1469d949f79205a91b63289e6713d17290edfc522e9d535979f"
   },
@@ -591,7 +591,7 @@
    "orientation": "white",
    "phase": "opening",
    "config": "page-skaknew-tiny",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style page-skaknew-tiny (font skaknew, 130 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "a115ac26eba8a57dc70c3183fc82bcb16a322ef829d43903f0ae1ebf5ae2b0a8"
   },
@@ -635,7 +635,7 @@
    "orientation": "white",
    "phase": "opening",
    "config": "page-skaknew-small",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style page-skaknew-small (font skaknew, 110 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "ed4d8454684d37db8c959482cbeed5eadf36fd5f36ea60420f1990c909631e70"
   },
@@ -646,7 +646,7 @@
    "orientation": "white",
    "phase": "middlegame",
    "config": "page-skaknew-tiny",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style page-skaknew-tiny (font skaknew, 130 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "91488674938f762ea69bf2c8c616584d3afa247ebc07421ad85274888fc67463"
   },
@@ -657,7 +657,7 @@
    "orientation": "black",
    "phase": "endgame",
    "config": "crop-skaknew-black",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style crop-skaknew-black (font skaknew, 150 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "0af88f844d807375d900d507e71b0f1b3bb0119bcbb1adc3a8f53e578bd6ba1e"
   },
@@ -701,7 +701,7 @@
    "orientation": "black",
    "phase": "opening",
    "config": "crop-skaknew-black",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style crop-skaknew-black (font skaknew, 150 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "9f96d001275826c240d00ae18862f102f623663fefeac047afb8003666ef9e45"
   },
@@ -712,7 +712,7 @@
    "orientation": "white",
    "phase": "middlegame",
    "config": "page-skaknew-small",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style page-skaknew-small (font skaknew, 110 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "2edc20995f23f78b2f2de5513d5d5e0b6ae7263f39773c02c67462d37e40d6a7"
   },
@@ -723,7 +723,7 @@
    "orientation": "white",
    "phase": "endgame",
    "config": "page-skaknew-tiny",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style page-skaknew-tiny (font skaknew, 130 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "8c32982b9a3f69c7eb356b00236fdab34d68c1b9b0c0f50ed9442dea69847598"
   },
@@ -767,7 +767,7 @@
    "orientation": "white",
    "phase": "opening",
    "config": "page-skaknew-tiny",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style page-skaknew-tiny (font skaknew, 130 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "3a66a6fe0502f5db2935361b4cd1322d14ecd20ec2d9bdead068f0c871731838"
   },
@@ -778,7 +778,7 @@
    "orientation": "black",
    "phase": "middlegame",
    "config": "crop-skaknew-black",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style crop-skaknew-black (font skaknew, 150 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "50a63cf1a893451d5641045ed0ffe6bb38fef88f41471c8781dff9b89b9c3cf8"
   },
@@ -789,7 +789,7 @@
    "orientation": "white",
    "phase": "endgame",
    "config": "page-skaknew-small",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style page-skaknew-small (font skaknew, 110 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "d4138784f6bd300713c8c14e06e6b498d246ae347fbf2068175bf071713156b1"
   },
@@ -833,7 +833,7 @@
    "orientation": "white",
    "phase": "opening",
    "config": "page-skaknew-small",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style page-skaknew-small (font skaknew, 110 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "ed72039848e43fd231576136f5032c3677e2a22580a7d77ec1a89b8ac0d5cab5"
   },
@@ -844,7 +844,7 @@
    "orientation": "white",
    "phase": "middlegame",
    "config": "page-skaknew-tiny",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style page-skaknew-tiny (font skaknew, 130 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "2a58be352abc07ebb691a888983b90af45db8737f2fc91a068f79090e304dd5a"
   },
@@ -855,7 +855,7 @@
    "orientation": "black",
    "phase": "endgame",
    "config": "crop-skaknew-black",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style crop-skaknew-black (font skaknew, 150 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "4fcc2dc8965f79e23c37c32b3176d302cdad5334bf14d4f17199236ab9f1c8b9"
   },
@@ -899,7 +899,7 @@
    "orientation": "black",
    "phase": "opening",
    "config": "crop-skaknew-black",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style crop-skaknew-black (font skaknew, 150 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "2a585cafac685060a973159d6db6da4f1cf6d5f8e54b6f9972c8472b32bdd1aa"
   },
@@ -910,7 +910,7 @@
    "orientation": "white",
    "phase": "middlegame",
    "config": "page-skaknew-small",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style page-skaknew-small (font skaknew, 110 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "a18227a6b9105664afcdd8a5ba4326c3b8cd24a34aabf6a7aa820e588cccb100"
   },
@@ -921,7 +921,7 @@
    "orientation": "white",
    "phase": "endgame",
    "config": "page-skaknew-tiny",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style page-skaknew-tiny (font skaknew, 130 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "75a25c3dda26a08a8789810dbcf17b175f9e43ea1993757040e1f0460cdb0ca2"
   },
@@ -965,7 +965,7 @@
    "orientation": "white",
    "phase": "opening",
    "config": "page-skaknew-tiny",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style page-skaknew-tiny (font skaknew, 130 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "907db640358e503b7ecb0315fc4309dfa4f799859aa3a5cae49b7aa2cf50f0ba"
   },
@@ -976,7 +976,7 @@
    "orientation": "black",
    "phase": "middlegame",
    "config": "crop-skaknew-black",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style crop-skaknew-black (font skaknew, 150 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "1225a03b1257da2220ce44eba6d218c4a5dd4302bef87e46a550a73456fc4c46"
   },
@@ -987,7 +987,7 @@
    "orientation": "white",
    "phase": "endgame",
    "config": "page-skaknew-small",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style page-skaknew-small (font skaknew, 110 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "c0f41ee54075bdeb0c0688544c4fa1ba534107f7bc060c3d3272d3d7f0b60116"
   },
@@ -1031,7 +1031,7 @@
    "orientation": "white",
    "phase": "opening",
    "config": "page-skaknew-small",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style page-skaknew-small (font skaknew, 110 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "7a9b4877f3d677384db2fb3a732dfb5e37047af4cfbd7c54ba662a9d0e071c4a"
   },
@@ -1042,7 +1042,7 @@
    "orientation": "white",
    "phase": "middlegame",
    "config": "page-skaknew-tiny",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style page-skaknew-tiny (font skaknew, 130 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "b5d87f0ad11bea625e5c49e8249ba4439111836c768951dfd691deb94a35d51d"
   },
@@ -1053,7 +1053,7 @@
    "orientation": "black",
    "phase": "endgame",
    "config": "crop-skaknew-black",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style crop-skaknew-black (font skaknew, 150 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "12341f694657f85cdd115f5e657c8106a476311c4111d6ce5b041825e10c0965"
   },
@@ -1097,7 +1097,7 @@
    "orientation": "black",
    "phase": "opening",
    "config": "crop-skaknew-black",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style crop-skaknew-black (font skaknew, 150 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "5ffd40c3ae6caec5aa051efb0144851b683d254620c2f1bf6a2ff963191b7899"
   },
@@ -1108,7 +1108,7 @@
    "orientation": "white",
    "phase": "endgame",
    "config": "page-skaknew-tiny",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style page-skaknew-tiny (font skaknew, 130 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "5e55d25e0c9517faaa07c8db9a02bc963be30606a6076df4ba2e47fa166879f6"
   },
@@ -1119,7 +1119,7 @@
    "orientation": "white",
    "phase": "middlegame",
    "config": "page-skaknew-small",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style page-skaknew-small (font skaknew, 110 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "7eaf6aba8b0153b6da6341381592ba98433c0bb1cb67cbf72a2e7a5a35469656"
   },
@@ -1163,7 +1163,7 @@
    "orientation": "white",
    "phase": "opening",
    "config": "page-skaknew-tiny",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style page-skaknew-tiny (font skaknew, 130 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "f3912bc5a374990192f18c2994176cbadfbd77c267239b45be8647d5d7668c45"
   },
@@ -1174,7 +1174,7 @@
    "orientation": "white",
    "phase": "endgame",
    "config": "page-skaknew-small",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style page-skaknew-small (font skaknew, 110 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "28a38097603e01704778317ebb262bcf294b205867a76b8cd89bedd3c621e0da"
   },
@@ -1185,7 +1185,7 @@
    "orientation": "black",
    "phase": "middlegame",
    "config": "crop-skaknew-black",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style crop-skaknew-black (font skaknew, 150 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "8e2589d44fe87cf49c21a6f169df804938ba8c8381f54de8b06964f150a5cacf"
   },
@@ -1229,7 +1229,7 @@
    "orientation": "white",
    "phase": "opening",
    "config": "page-skaknew-small",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style page-skaknew-small (font skaknew, 110 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "0dc63879b397b12e8bf43ac0abb6985e36fe13bcb2aab70dff717db3bb348f0e"
   },
@@ -1240,7 +1240,7 @@
    "orientation": "black",
    "phase": "endgame",
    "config": "crop-skaknew-black",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style crop-skaknew-black (font skaknew, 150 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "8a5d715e2c73396b547cd490004406daf1ce2e73446e69fcf53851e6a3a16989"
   },
@@ -1251,7 +1251,7 @@
    "orientation": "white",
    "phase": "middlegame",
    "config": "page-skaknew-tiny",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style page-skaknew-tiny (font skaknew, 130 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "e425ee9d52f2be1f207e7bfb423c61b7bd343d8f3fbc3f45362aeb9e7bfa3f79"
   },
@@ -1295,7 +1295,7 @@
    "orientation": "black",
    "phase": "opening",
    "config": "crop-skaknew-black",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style crop-skaknew-black (font skaknew, 150 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "9f45d914d30a7913bb9efdb40b7b547d866f1e3ce4a54467531946785a38d9ec"
   },
@@ -1306,7 +1306,7 @@
    "orientation": "white",
    "phase": "endgame",
    "config": "page-skaknew-tiny",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style page-skaknew-tiny (font skaknew, 130 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "cfb99a4a80348a20e05dac61c0c42227f81c36b5924cad69b28c789fc6907935"
   },
@@ -1317,7 +1317,7 @@
    "orientation": "white",
    "phase": "middlegame",
    "config": "page-skaknew-small",
-   "seenInTraining": false,
+   "seenInTraining": true,
    "recipe": "LaTeX chessboard package, style page-skaknew-small (font skaknew, 110 dpi): python3 tools/benchmark/build-books.py",
    "sha256": "5435278e86b8b48af839a08900271e2cdf61ad0509632170c59bb8a870d3da74"
   },

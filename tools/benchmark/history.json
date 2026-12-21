@@ -124,5 +124,67 @@
    "missed": 5,
    "images": 488
   }
+ },
+ {
+  "date": "2026-12-20",
+  "model": "chess-tiles-v2 + chess-tiles-print-v1",
+  "change": "A second model that knows printed books, read beside the first (each square's likelihoods averaged; a board the first model is sure of and both read alike is answered as before). A board no line is found of is looked for by its pattern and its frame. When the board found reads as no position, its frame and its pattern are looked for too. A place a square away that looks more like a board is read too. A position the model is less sure of no longer displaces a board read before it. The second model was taught the skaknew font, so those 60 book diagrams now count as artwork seen in training (the positions and pages were never in training).",
+  "benchmark": {
+   "withBoard": {
+    "images": 540,
+    "exact": 427,
+    "exact-warned": 55,
+    "wrong-warned": 53,
+    "wrong-silent": 5
+   },
+   "withoutBoard": {
+    "images": 40,
+    "rejected": 40
+   },
+   "bySource": {
+    "book-diagram": {
+     "images": 120,
+     "exact": 75,
+     "exact-warned": 40,
+     "wrong-warned": 4,
+     "wrong-silent": 1
+    },
+    "chesscom-image": {
+     "images": 240,
+     "exact": 189,
+     "exact-warned": 13,
+     "wrong-warned": 35,
+     "wrong-silent": 3
+    },
+    "chesscom-page": {
+     "images": 60,
+     "exact": 58,
+     "wrong-warned": 2
+    },
+    "lichess-page": {
+     "images": 60,
+     "exact": 60
+    },
+    "lichess-page-themed": {
+     "images": 60,
+     "exact": 45,
+     "exact-warned": 2,
+     "wrong-warned": 12,
+     "wrong-silent": 1
+    },
+    "no-board": {
+     "images": 40,
+     "rejected": 40
+    }
+   }
+  },
+  "reddit": {
+   "exact": 394,
+   "exact-warned": 32,
+   "wrong-warned": 39,
+   "wrong-silent": 21,
+   "missed": 2,
+   "images": 488
+  }
  }
 ]

@@ -4,7 +4,7 @@
  * '1KQRBNPkqrbnp' (index 0 = empty square).
  */
 
-const LABELS = "1KQRBNPkqrbnp";
+export const LABELS = "1KQRBNPkqrbnp";
 
 export interface RecognitionResult {
   /** FEN piece-placement field (ranks 8..1), run-length compressed. */
@@ -16,6 +16,13 @@ export interface RecognitionResult {
   /** Average tile confidence; used to arbitrate between candidate
    *  board alignments (recognize.ts). */
   meanConfidence: number;
+  /** The model's 13 likelihoods of each of the 64 tiles (A1..H8, in the
+   *  order of LABELS), kept so the read the recognizer settles on can be
+   *  set right from what the model saw second (queens.ts). */
+  probs?: Float32Array;
+  /** A queen of this read was turned to the other colour by rule
+   *  (queens.ts): the tile it stands on, A1 = 0. */
+  queenTurned?: number;
 }
 
 export function probsToPlacement(probs: Float32Array): RecognitionResult {
@@ -46,7 +53,17 @@ export function probsToPlacement(probs: Float32Array): RecognitionResult {
     confidences,
     minConfidence: Math.min(...confidences),
     meanConfidence: confidences.reduce((a, b) => a + b, 0) / confidences.length,
+    probs,
   };
+}
+
+/** A placement from the 64 tiles' classes (indices into LABELS), A1 first. */
+export function placementOfTiles(tiles: number[]): string {
+  const ranks: string[] = [];
+  for (let r = 7; r >= 0; r--) {
+    ranks.push(tiles.slice(r * 8, r * 8 + 8).map((c) => LABELS[c]).join(""));
+  }
+  return ranks.join("/").replace(/1{2,}/g, (m) => String(m.length));
 }
 
 /** Mirror a placement for a board photographed with Black at the
