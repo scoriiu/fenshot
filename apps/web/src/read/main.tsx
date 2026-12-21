@@ -8,7 +8,7 @@ import ortWasmUrl from "../ort/ort-wasm-simd-threaded.wasm?url";
 import modelUrl from "../../../../packages/fenshot/model/chess-tiles-v2.onnx?url";
 import { currentLang, loadStrings, StringsContext, type Strings } from "../i18n";
 import { wireHeader } from "../header-wire";
-import { wireNativeApp } from "../native-app";
+import { isNativeApp, wireNativeApp } from "../native-app";
 import { keepCopy } from "../snapshot";
 import { BoardPanel } from "./BoardPanel";
 import "../paper.css";
@@ -44,6 +44,8 @@ void Promise.all([loadStrings(lang), readShelf().catch(() => undefined)]).then((
     shelf,
     // On a phone the board is a drawer the reader drags (founder 2026-12-15); fenshot only, Kibitzo keeps its sheet.
     boardDrawer: true,
+    // In the store app the library is a screen of its own: its large title, as the Scan tab has (site.css).
+    header: isNativeApp() ? <h1 className="app-title app-books-title">{strings.navBooks}</h1> : undefined,
   };
   const app = (
     <StrictMode>

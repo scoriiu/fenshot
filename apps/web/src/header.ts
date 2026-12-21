@@ -31,6 +31,10 @@ export interface HeaderWords {
   settingsLook: string;
   settingsAbout: string;
   settingsVersion: string;
+  navScan: string;
+  recentsTitle: string;
+  recentsKeep: string;
+  recentsClear: string;
 }
 
 export interface Locale {
@@ -56,8 +60,6 @@ const UNDERLINE = `<svg width="104" height="10" viewBox="0 0 104 10" aria-hidden
  *  (html.native-app, html[data-phone]: site.css). Its icons draw in the text's colour. */
 const TAB_SCAN = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8V5.5a2 2 0 0 1 2-2H8M16 3.5h2.5a2 2 0 0 1 2 2V8M20.5 16v2.5a2 2 0 0 1-2 2H16M8 20.5H5.5a2 2 0 0 1-2-2V16"/><rect x="7.5" y="7.5" width="9" height="9" rx="1"/><path d="M12 7.5v9M7.5 12h9"/></svg>`;
 const TAB_BOOK = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.2 5 7.6 4.3 4 4.5v13c3.6-.2 6.2.5 8 2 1.8-1.5 4.4-2.2 8-2v-13c-3.6-.2-6.2.5-8 2z"/><path d="M12 6.5v13"/></svg>`;
-// Kibitzo's mark: its six squares (kibitzo.com's favicon).
-const TAB_KIBITZO = `<svg viewBox="0 0 24 24" aria-hidden="true" class="filled"><rect x="2.5" y="2.5" width="5.4" height="5.4" rx=".8"/><rect x="2.5" y="9.3" width="5.4" height="5.4" rx=".8"/><rect x="2.5" y="16.1" width="5.4" height="5.4" rx=".8"/><rect x="9.3" y="9.3" width="5.4" height="5.4" rx=".8"/><rect x="16.1" y="2.5" width="5.4" height="5.4" rx=".8" opacity=".55"/><rect x="16.1" y="16.1" width="5.4" height="5.4" rx=".8" opacity=".55"/></svg>`;
 const TAB_SETTINGS = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg>`;
 const CLOSE = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>`;
 const CHECK = `<svg viewBox="0 0 24 24" aria-hidden="true" class="app-check"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
@@ -69,10 +71,8 @@ function appTabsHtml(w: HeaderWords, home: string, on: SitePage, path: string, l
     .map((l) => `<li><a href="${homeOf(l.code)}${path}" hreflang="${l.code}" lang="${l.code}"${l.code === lang ? ' aria-current="true"' : ""}><span aria-hidden="true">${l.flag}</span><span>${esc(l.name)}</span>${CHECK}</a></li>`)
     .join("");
   return `<nav class="app-tabbar" aria-label="fenshot">`
-    + tab("scanner", home, TAB_SCAN, w.navScanner)
+    + tab("scanner", home, TAB_SCAN, w.navScan)
     + tab("reader", `${home}read/`, TAB_BOOK, w.navBooks)
-    // In the app it opens in the browser sheet (native-app.ts); on a phone's browser, in a tab of its own.
-    + tab("none", "https://kibitzo.com/?utm_source=fenshot&amp;utm_medium=tabbar&amp;utm_campaign=tabbar", TAB_KIBITZO, "Kibitzo", ' target="_blank" rel="noopener" data-track="app-tab-kibitzo"')
     + `<button type="button" class="app-tab" data-app-settings aria-haspopup="dialog">${TAB_SETTINGS}<span>${esc(w.navSettings)}</span></button>`
     + `</nav>`
     + `<div class="app-settings" role="dialog" aria-modal="true" aria-labelledby="app-settings-title" hidden>`
@@ -81,6 +81,10 @@ function appTabsHtml(w: HeaderWords, home: string, on: SitePage, path: string, l
     + `<div class="app-settings-head"><h2 id="app-settings-title">${esc(w.navSettings)}</h2><button type="button" class="app-settings-close" data-app-settings-close aria-label="${esc(w.readClose)}">${CLOSE}</button></div>`
     + `<h3>${esc(w.settingsLook)}</h3>`
     + `<div class="app-seg" role="group" aria-label="${esc(w.settingsLook)}"><button type="button" data-set-theme="dark">${MOON}<span>${esc(w.themeToDark)}</span></button><button type="button" data-set-theme="light">${SUN}<span>${esc(w.themeToLight)}</span></button></div>`
+    // The recent scans are the app's alone (src/recents.ts): a phone's browser keeps none.
+    + `<div class="app-only"><h3>${esc(w.recentsTitle)}</h3>`
+    + `<ul class="app-links"><li><label class="app-switch"><span>${esc(w.recentsKeep)}</span><input type="checkbox" role="switch" data-recents-keep checked></label></li>`
+    + `<li><button type="button" class="app-danger" data-recents-clear>${esc(w.recentsClear)}</button></li></ul></div>`
     + `<h3>${esc(w.language)}</h3>`
     + `<ul class="app-langs">${langs}</ul>`
     + `<h3>${esc(w.settingsAbout)}</h3>`

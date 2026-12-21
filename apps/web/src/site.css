@@ -719,3 +719,166 @@ html:is(.native-app, [data-phone]) .app-settings.open {
     transition: none;
   }
 }
+
+/* ── The store app's look (founder 2026-12-21; the redesign proposal in the app's repository) ──
+   A phone tool: the system's own type (SF, Roboto), so the phone's text size and bold text hold; no paper grain,
+   no handwriting, no website header (each screen has its large title, the tab bar its places); the website's
+   marketing kept to the website. The screens of the scanner are AppScanner.tsx and app-native.css. */
+html.native-app {
+  --ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, Roboto, "Segoe UI", sans-serif;
+}
+
+html.native-app body {
+  font-family: var(--ui);
+}
+
+html.native-app body::before {
+  display: none;
+}
+
+html.native-app .site-top {
+  padding: 0;
+  min-height: 0;
+}
+
+html.native-app .header {
+  height: 0;
+  padding: 0;
+  gap: 0;
+}
+
+html.native-app .header > :not(.app-tabbar):not(.app-settings) {
+  display: none !important;
+}
+
+html.native-app #seo-content,
+html.native-app .lib-points {
+  display: none !important;
+}
+
+html.native-app .app-tab,
+html.native-app .app-settings h3,
+html.native-app .app-version {
+  font-family: var(--ui);
+  letter-spacing: 0;
+}
+
+html.native-app .app-settings-head h2 {
+  font-style: normal;
+  font-weight: 700;
+}
+
+/* A large title, as a phone's screens have. */
+.app-title {
+  margin: 8px 0 12px;
+  font: 700 30px/1.15 var(--ui);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+/* The library in the app: the books first, adding one a quiet box after them. */
+html.native-app .fsr-library {
+  padding: 0 16px;
+}
+
+html.native-app .lib {
+  display: flex;
+  flex-direction: column;
+}
+
+html.native-app .lib-section {
+  order: -1;
+}
+
+html.native-app .lib-drop {
+  min-height: 0;
+  padding: 18px 16px;
+  border-style: solid;
+  border-width: 1px;
+}
+
+html.native-app .lib-drop .rd-drop-sub {
+  display: none;
+}
+
+/* A book's board in the app: as wide as the screen in its drawer (founder 2026-12-21), the rest of the side kept in
+   from the edges. At half the screen the board still fits the room the drawer gives it. */
+html.native-app .rd-drawer > .rd-side {
+  padding-inline: 0;
+}
+
+html.native-app .rd-drawer > .rd-side > :not(.rd-boardbox) {
+  margin-inline: 12px;
+}
+
+html.native-app .rd-drawer > .rd-side > .rd-side-head {
+  margin-inline: 0;
+  padding-inline: 12px;
+}
+
+html.native-app .rd-drawer:not([data-sheet="half"]) .rd-boardbox {
+  width: 100%;
+}
+
+/* Settings: what only the app has (the recent scans). */
+html:not(.native-app) .app-only {
+  display: none;
+}
+
+.app-switch {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 14px;
+  color: var(--text);
+  font-size: 15px;
+}
+
+.app-switch input {
+  appearance: none;
+  flex: none;
+  width: 46px;
+  height: 28px;
+  margin: 0;
+  border-radius: 14px;
+  background: var(--border);
+  position: relative;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.app-switch input::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s;
+}
+
+.app-switch input:checked {
+  background: var(--accent);
+}
+
+.app-switch input:checked::after {
+  transform: translateX(18px);
+}
+
+.app-danger {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 0;
+  background: none;
+  color: var(--rose, #e5735c);
+  font: inherit;
+  font-size: 15px;
+  text-align: start;
+  cursor: pointer;
+}

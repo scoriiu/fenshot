@@ -203,7 +203,9 @@ function facing(diagram: BoardPanelProps["picked"]["diagram"]): boolean {
   return diagram.flipped || diagram.turn === "b";
 }
 
-export function BoardPanel({ picked, onClose }: BoardPanelProps) {
+/** `engineOn`: the scanner's Analysis screen opens with the engine running; a book's board keeps the reader's choice
+ *  (off until he turns it on: in a book of exercises its arrow is the answer). */
+export function BoardPanel({ picked, onClose, engineOn }: BoardPanelProps & { engineOn?: boolean }) {
   const t = useT();
   const [placement, setPlacement] = useState(picked.diagram.placement);
   const [flipped, setFlipped] = useState(() => facing(picked.diagram));
@@ -214,7 +216,7 @@ export function BoardPanel({ picked, onClose }: BoardPanelProps) {
   const [fixing, setFixing] = useState(picked.byHand === true);
   const [tool, setTool] = useState<Tool>("move");
   const [copied, setCopied] = useState(false);
-  const [engine, setEngine] = useState(() => { try { return localStorage.getItem(ENGINE_KEY) === "1"; } catch { return false; } });
+  const [engine, setEngine] = useState(() => { if (engineOn) return true; try { return localStorage.getItem(ENGINE_KEY) === "1"; } catch { return false; } });
   const editor = useRef<BoardHandle>(null);
   const [scale, setScale] = useState(storedScale);
   const keepScale = (x: number) => {

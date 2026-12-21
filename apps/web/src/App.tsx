@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Chess } from "chess.js";
 import {
   createRecognizer,
@@ -11,7 +11,8 @@ import { BLACK, Board, SpareRow, WHITE, type BoardHandle, type Tool } from "./Bo
 import { homeOf, useT } from "./i18n";
 import { handOver } from "@kibitzo/chess-book-reader";
 import { Hero } from "./Home";
-import { copyText, haptic, pagePath, pastedPicture } from "./native-app";
+import { copyText, haptic, isNativeApp, pagePath, pastedPicture } from "./native-app";
+import { keepRecent, type RecentScan, type ScanSource } from "./recents";
 // src/ort/ is synced from onnxruntime-web by scripts/sync-ort.mjs
 // (predev/prebuild); ?url makes Vite emit the files as hashed assets.
 import ortMjsUrl from "./ort/ort-wasm-simd-threaded.mjs?url";
@@ -19,6 +20,11 @@ import ortWasmUrl from "./ort/ort-wasm-simd-threaded.wasm?url";
 import modelUrl from "../../../packages/fenshot/model/chess-tiles-v2.onnx?url";
 
 const BASE = import.meta.env.BASE_URL;
+
+// The store app's own screens, with their styles and the analysis board: loaded only in the app, never on the website.
+const AppHome = lazy(() => import("./AppScanner").then((m) => ({ default: m.AppHome })));
+const AppCheck = lazy(() => import("./AppScanner").then((m) => ({ default: m.AppCheck })));
+const AppAnalysis = lazy(() => import("./AppScanner").then((m) => ({ default: m.AppAnalysis })));
 /** The books the reader opens (fenshot.com/read/). */
 const BOOK_TYPES = ["application/pdf", "application/epub+zip"];
 
@@ -66,6 +72,9 @@ type Phase =
       imageUrl: string | null;
       /** The board as fenshot read it (placement after the orientation guess), to go back to; null when set up by hand. */
       read: { placement: string; flipped: boolean } | null;
+      /** In the app: when it was read and from what, its key among the recent scans (src/recents.ts). */
+      at?: number;
+      source?: ScanSource;
     };
 
 const START = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR";
@@ -103,8 +112,12 @@ export default function App({ lang }: { lang: string }) {
     [],
   );
 
+  /** The store app draws its own screens (AppScanner.tsx); the website keeps these pages. */
+  const native = useMemo(isNativeApp, []);
+  const [analysis, setAnalysis] = useState(false);
+
   const scan = useCallback(
-    async (blob: Blob) => {
+    async (blob: Blob, source: ScanSource = "photo") => {
       setPhase({ kind: "scanning" });
       try {
         const result = await recognizer.recognize(blob);
@@ -114,7 +127,11 @@ export default function App({ lang }: { lang: string }) {
         }
         const oriented = resolveOrientation(result.placement);
         setTool("move");
+        const at = Date.now();
+        if (native) keepRecent({ placement: oriented.placement, flipped: oriented.orientation === "black", turn: "w", source, at });
         setPhase({
+          at,
+          source,
           kind: "result",
           scan: result,
           placement: oriented.placement,
@@ -131,14 +148,29 @@ export default function App({ lang }: { lang: string }) {
         setPhase({ kind: "noboard" });
       }
     },
-    [recognizer],
+    [recognizer, native],
   );
 
+  /** In the app: the position as it is now goes back on its recent scan (a side to move set, a piece fixed). */
+  const remember = useCallback(() => {
+    if (!native || phase.kind !== "result" || phase.at === undefined) return;
+    keepRecent({ placement: phase.placement, flipped: phase.flipped, turn: phase.turn, source: phase.source ?? "photo", at: phase.at });
+  }, [native, phase]);
+
+  /** A recent scan opened again: its position, without its picture (never kept). */
+  const openRecent = useCallback((r: RecentScan) => {
+    setTool("move");
+    setAnalysis(false);
+    setPhase({ kind: "result", scan: null, placement: r.placement, flipped: r.flipped, turn: r.turn, noCastling: "", imageUrl: null, read: { placement: r.placement, flipped: r.flipped }, at: r.at, source: r.source });
+  }, []);
+
   const reset = useCallback(() => {
+    remember();
+    setAnalysis(false);
     if (phase.kind === "result" && phase.imageUrl) URL.revokeObjectURL(phase.imageUrl);
     if (location.hash === "#setup") history.replaceState(null, "", location.pathname + location.search);
     setPhase({ kind: "idle" });
-  }, [phase]);
+  }, [phase, remember]);
 
   /** No picture: the editor alone, on the starting position. (fenshot.com/#setup opens it directly.) */
   const setUp = useCallback(() => {
@@ -159,11 +191,11 @@ export default function App({ lang }: { lang: string }) {
    *  reader, which opens it on arrival; a picture is read here (founder 2026-12-11: "it should automatically
    *  recognize"). */
   const take = useCallback(
-    (files: File[]) => {
+    (files: File[], source: ScanSource = "photo") => {
       const book = files.find((f) => BOOK_TYPES.includes(f.type) || /\.(pdf|epub)$/i.test(f.name));
       if (book) return void handOver(book).then(() => location.assign(pagePath(`${homeOf(lang)}read/#incoming`)));
       const picture = files.find((f) => f.type.startsWith("image/"));
-      if (picture) void scan(picture);
+      if (picture) void scan(picture, source);
     },
     [scan, lang],
   );
@@ -171,7 +203,7 @@ export default function App({ lang }: { lang: string }) {
   /** The app's Paste button: a phone has no Ctrl+V. */
   const pasteNow = useCallback(async () => {
     const picture = await pastedPicture();
-    if (picture) take([picture]);
+    if (picture) take([picture], "paste");
     else setPhase({ kind: "nopaste" });
   }, [take]);
 
@@ -305,6 +337,113 @@ export default function App({ lang }: { lang: string }) {
     track.scrollTo({ left: to === "picture" ? 0 : slide.offsetLeft - track.offsetLeft, behavior: "smooth" });
   };
 
+  /** The board's options, shared by the website's panel and the app's sheet (AppScanner.tsx). */
+  const bottomSideGroup = result && (
+    <div className="control-group">
+      <span className="control-label">{t("bottomSide")}</span>
+      <div className="toggle">
+        <button className={result.flipped ? "" : "on"} onClick={() => setBottomSide(false)}>
+          {t("white")}
+        </button>
+        <button className={result.flipped ? "on" : ""} onClick={() => setBottomSide(true)}>
+          {t("black")}
+        </button>
+      </div>
+    </div>
+  );
+  const castlingGroup = result && (
+    <div className="control-group castling-group">
+      <span className="control-label">{t("castling")}</span>
+      <div className="castling" dir="ltr" data-testid="castling">
+        {CASTLING.map(({ side, king, rights }) => (
+          <div key={side} className="castling-side">
+            <span className="castling-king" title={t(side)}>
+              <span className={`spare-piece ls-${king}`} />
+            </span>
+            {rights.map((right) => {
+              const where = right.toLowerCase() === "k" ? t("kingside") : t("queenside");
+              const on = castling.includes(right);
+              return (
+                <button key={right} className={`castling-right ${on ? "on" : ""}`} disabled={!possible.includes(right)} aria-pressed={on} aria-label={`${t(side)}: ${where}`} onClick={() => toggleCastling(right)}>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                  <span className="cr-long">{where}</span>
+                  <span className="cr-short" aria-hidden>{right.toLowerCase() === "k" ? "O-O" : "O-O-O"}</span>
+                </button>
+              );
+            })}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+  const presetsGroup = result && (
+    <>
+    {/* The board as read and the starting position exclude each other: one switch, lit on the one the
+        board is on (neither, once edited). */}
+    <div className="control-group presets">
+      {result.read ? (
+        <div className="toggle preset-toggle" role="group">
+          <button className={changedSinceRead ? "" : "on"} aria-pressed={!changedSinceRead} onClick={backToRead} data-testid="back-to-read">
+            {t("scannedPosition")}
+          </button>
+          <button className={changedSinceRead && result.placement === START ? "on" : ""} aria-pressed={changedSinceRead && result.placement === START} onClick={() => edit(START)}>
+            {t("startPosition")}
+          </button>
+        </div>
+      ) : (
+        <button className="btn btn-quiet" onClick={() => edit(START)}>
+          {t("startPosition")}
+        </button>
+      )}
+      <button className="btn btn-quiet" onClick={() => edit(EMPTY)}>
+        {t("clearBoard")}
+      </button>
+    </div>
+    </>
+  );
+
+  const kibitzoUrl = `https://kibitzo.com/coach/position?fen=${encodeURIComponent(fen ?? "")}${result?.flipped ? "&pov=black" : ""}&utm_source=fenshot&utm_medium=app&utm_campaign=analyze`;
+  if (native) {
+    if (result && fen && analysis) {
+      return <Suspense fallback={null}><AppAnalysis placement={result.placement} turn={result.turn} flipped={result.flipped} onBack={() => setAnalysis(false)} /></Suspense>;
+    }
+    if (result && fen) {
+      return (
+        <Suspense fallback={null}><AppCheck
+          result={result}
+          fen={fen}
+          warning={legality ?? (result.scan && !result.scan.reliable ? t("lowConfidence", { pct: Math.round(result.scan.minConfidence * 100) }) : null)}
+          tool={tool}
+          boardRef={boardRef}
+          onTool={setTool}
+          onCarry={carry}
+          onEdit={edit}
+          onTurn={(turn) => setPhase({ ...result, turn })}
+          onBack={reset}
+          onAnalyze={() => { remember(); count("analyze-app"); setAnalysis(true); }}
+          options={<>{bottomSideGroup}{castlingGroup}{presetsGroup}</>}
+          lichessUrl={`https://lichess.org/analysis/standard/${lichessFen}`}
+          kibitzoUrl={kibitzoUrl}
+        /></Suspense>
+      );
+    }
+    return (
+      <Suspense fallback={null}><AppHome
+        lang={lang}
+        scanning={phase.kind === "scanning"}
+        noBoard={phase.kind === "noboard"}
+        noPaste={phase.kind === "nopaste"}
+        onFile={(f, source) => take([f], source)}
+        onPaste={pasteNow}
+        onRecent={openRecent}
+        onSetUp={setUp}
+        onWarm={() => recognizer.warmUp()}
+      /></Suspense>
+    );
+  }
+
   return (
     <div className="page">
 
@@ -406,63 +545,9 @@ export default function App({ lang }: { lang: string }) {
                     </button>
                   </div>
                 </div>
-                <div className="control-group">
-                  <span className="control-label">{t("bottomSide")}</span>
-                  <div className="toggle">
-                    <button className={result.flipped ? "" : "on"} onClick={() => setBottomSide(false)}>
-                      {t("white")}
-                    </button>
-                    <button className={result.flipped ? "on" : ""} onClick={() => setBottomSide(true)}>
-                      {t("black")}
-                    </button>
-                  </div>
-                </div>
-                <div className="control-group castling-group">
-                  <span className="control-label">{t("castling")}</span>
-                  <div className="castling" dir="ltr" data-testid="castling">
-                    {CASTLING.map(({ side, king, rights }) => (
-                      <div key={side} className="castling-side">
-                        <span className="castling-king" title={t(side)}>
-                          <span className={`spare-piece ls-${king}`} />
-                        </span>
-                        {rights.map((right) => {
-                          const where = right.toLowerCase() === "k" ? t("kingside") : t("queenside");
-                          const on = castling.includes(right);
-                          return (
-                            <button key={right} className={`castling-right ${on ? "on" : ""}`} disabled={!possible.includes(right)} aria-pressed={on} aria-label={`${t(side)}: ${where}`} onClick={() => toggleCastling(right)}>
-                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                                <path d="M20 6 9 17l-5-5" />
-                              </svg>
-                              <span className="cr-long">{where}</span>
-                              <span className="cr-short" aria-hidden>{right.toLowerCase() === "k" ? "O-O" : "O-O-O"}</span>
-                            </button>
-                          );
-                        })}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-                {/* The board as read and the starting position exclude each other: one switch, lit on the one the
-                    board is on (neither, once edited). */}
-                <div className="control-group presets">
-                  {result.read ? (
-                    <div className="toggle preset-toggle" role="group">
-                      <button className={changedSinceRead ? "" : "on"} aria-pressed={!changedSinceRead} onClick={backToRead} data-testid="back-to-read">
-                        {t("scannedPosition")}
-                      </button>
-                      <button className={changedSinceRead && result.placement === START ? "on" : ""} aria-pressed={changedSinceRead && result.placement === START} onClick={() => edit(START)}>
-                        {t("startPosition")}
-                      </button>
-                    </div>
-                  ) : (
-                    <button className="btn btn-quiet" onClick={() => edit(START)}>
-                      {t("startPosition")}
-                    </button>
-                  )}
-                  <button className="btn btn-quiet" onClick={() => edit(EMPTY)}>
-                    {t("clearBoard")}
-                  </button>
-                </div>
+                {bottomSideGroup}
+                {castlingGroup}
+                {presetsGroup}
               </div>
 
               <div className="actions">

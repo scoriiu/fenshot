@@ -7,6 +7,7 @@
  */
 
 import { setTheme } from "./header-wire";
+import { clearRecents, recentsOn, setRecentsOn } from "./recents";
 
 /** Appended by the shell to the web view's user agent (its capacitor.config.ts: appendUserAgent). */
 export const APP_USER_AGENT = "FenShotApp/";
@@ -101,6 +102,18 @@ export function haptic(): void {
   void import("@capacitor/haptics").then(({ Haptics, ImpactStyle }) => Haptics.impact({ style: ImpactStyle.Light })).catch(() => {});
 }
 
+/** A FEN (or any text) to the phone's share sheet: the web's own where the web view has it (iOS), else the shell's. */
+export async function shareText(text: string): Promise<void> {
+  try {
+    if (navigator.share) return await navigator.share({ text });
+  } catch (err) {
+    if ((err as Error).name === "AbortError") return;
+  }
+  if (!isNativeApp()) return;
+  const { Share } = await import("@capacitor/share");
+  await Share.share({ text }).catch(() => {});
+}
+
 /** Text to the clipboard: the web's way first, the shell's if the web view refuses. */
 export async function copyText(text: string): Promise<void> {
   try {
@@ -174,6 +187,13 @@ function wireTabs(): void {
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
   dragToClose(sheet, close);
+  // The recent scans (src/recents.ts): keep them or not, and clear them.
+  const keep = sheet.querySelector<HTMLInputElement>("[data-recents-keep]");
+  if (keep) {
+    keep.checked = recentsOn();
+    keep.addEventListener("change", () => { setRecentsOn(keep.checked); haptic(); });
+  }
+  sheet.querySelector("[data-recents-clear]")?.addEventListener("click", () => { clearRecents(); haptic(); });
   document.querySelectorAll(".app-tab").forEach((tab) => tab.addEventListener("click", () => haptic()));
 
   if (!isNativeApp()) return;
