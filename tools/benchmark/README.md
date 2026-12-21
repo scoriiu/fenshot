@@ -17,7 +17,6 @@ https://fenshot.com/accuracy/.
 | `build-books.py` | Typesets the book diagrams with LaTeX (needs pdflatex with the chessboard, skak and skaknew packages, and pdftoppm) |
 | `diagnose.ts` | For each failing case: was the board located wrong, or were the pieces read wrong? |
 | `run.ts` | Scores the shipping recognizer and model on the images |
-| `publish.mjs` | Writes the numbers into `apps/web/accuracy/index.html` and `llms.txt` |
 | `reddit-*.{mjs,ts,py}` | Collects the Reddit set, crops boards for the eye check, finalizes `reddit-results.json` |
 
 Images are not committed: the artwork belongs to chess.com, Lichess and the
@@ -29,7 +28,6 @@ Reddit posters. The recipes and fingerprints let anyone rebuild the same set.
 npx tsx tools/benchmark/build.ts      # images -> .tmp/benchmark/images, cases.json
 python3 tools/benchmark/build-books.py   # the book diagrams, merged into cases.json
 npx tsx tools/benchmark/run.ts        # results.json
-node tools/benchmark/publish.mjs      # page + llms.txt numbers (add the run to history.json first)
 ```
 
 The Reddit set:

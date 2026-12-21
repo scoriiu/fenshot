@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://fenshot.com/sitemap.xml

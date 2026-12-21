@@ -71,7 +71,6 @@ Full API docs, asset-serving notes, and bundler specifics: [packages/fenshot/REA
 |------|------|
 | `packages/fenshot` | The npm package: detection, classification, FEN composition, golden regression tests |
 | `apps/extension` | The browser extension (Chrome + Firefox + Edge): one-click scan of the visible page, plus whole-game import from move lists |
-| `apps/web` | The demo app (Vite + React), deployed to GitHub Pages |
 
 ## Development
 
@@ -79,28 +78,16 @@ Full API docs, asset-serving notes, and bundler specifics: [packages/fenshot/REA
 npm install
 npm test              # golden regression suite (29 tests, real screenshots)
 npm run build         # build the package
-npm run dev           # run the demo app
 ```
 
 The test suite includes golden fixtures produced by the python reference pipeline and real screenshots with known FENs; the detector, the tile tensors, and the end-to-end reads are all locked.
-
-### Translations (fenshot.com)
-
-The site is served in 16 languages (`apps/web/i18n/locales.json`), each under `/<code>/` with `hreflang` alternates and a language picker. The English pages stay the single source:
-
-- **Pages** (`apps/web/index.html`, `apps/web/*/index.html`): `npm run i18n:extract -w web` writes every translatable segment to `i18n/source.json`, keyed by a hash of its English text. Translations live in `i18n/content/<code>.json`.
-- **App UI** (`src/App.tsx`): strings in `i18n/ui/en.json`, translations in `i18n/ui/<code>.json`.
-- `npm run i18n:check -w web` lists missing or stale translations and any that lost a tag, link or placeholder. After editing English text, extract, then translate what the check reports.
-- `npm run build -w web` generates every language and the sitemap, and fails on a missing translation (`I18N_ALLOW_MISSING=1` for a preview).
-- Mark text that must never be translated with `translate="no"`.
 
 ## Credits
 
 - Board detection algorithm: [Elucidation/tensorflow_chessbot](https://github.com/Elucidation/tensorflow_chessbot) (MIT).
 - Piece sets and board themes used as training input: lichess ([lila](https://github.com/lichess-org/lila), free licenses). The corpus also includes other sites' themes so the recognizer reads their screenshots too; those assets are training input only and are never redistributed, only trained weights ship.
-- The board and its editor on fenshot.com: [Lightsquare](https://github.com/kibitzo/lightsquare) (MIT), our own.
 - Piece images on fenshot.com and in the browser extension: the Kibitzo chess pieces, our own ([kibitzo.com](https://kibitzo.com/?utm_source=fenshot&utm_medium=github&utm_campaign=readme), © 2026 Danubian Research AG, CC BY 4.0: [notice](apps/extension/src/pieces-svg/NOTICE.md)).
-- Built and maintained by [kibitzo.com](https://kibitzo.com/?utm_source=fenshot&utm_medium=github&utm_campaign=readme), fenshot is the open-sourced position-import engine that runs there in production.
+- Built and maintained by [kibitzo.com](https://kibitzo.com/?utm_source=fenshot&utm_medium=github&utm_campaign=readme). This repo holds the open recognizer and the browser extension; the [fenshot.com](https://fenshot.com/) site and its book reader are developed separately.
 
 ## License
 
