@@ -246,5 +246,65 @@
    "missed": 2,
    "images": 488
   }
+ },
+ {
+  "date": "2026-12-22",
+  "model": "chess-tiles-v2 + chess-tiles-print-v1",
+  "change": "Same models. A black piece read as white is turned when it is as dark as the board's other black pieces and the models doubted its colour too (colours.ts).",
+  "benchmark": {
+   "withBoard": {
+    "images": 540,
+    "exact": 430,
+    "exact-warned": 55,
+    "wrong-warned": 53,
+    "wrong-silent": 2
+   },
+   "withoutBoard": {
+    "images": 40,
+    "rejected": 40
+   },
+   "bySource": {
+    "book-diagram": {
+     "images": 120,
+     "exact": 76,
+     "exact-warned": 40,
+     "wrong-warned": 4
+    },
+    "chesscom-image": {
+     "images": 240,
+     "exact": 190,
+     "exact-warned": 13,
+     "wrong-warned": 35,
+     "wrong-silent": 2
+    },
+    "chesscom-page": {
+     "images": 60,
+     "exact": 58,
+     "wrong-warned": 2
+    },
+    "lichess-page": {
+     "images": 60,
+     "exact": 60
+    },
+    "lichess-page-themed": {
+     "images": 60,
+     "exact": 46,
+     "exact-warned": 2,
+     "wrong-warned": 12
+    },
+    "no-board": {
+     "images": 40,
+     "rejected": 40
+    }
+   }
+  },
+  "reddit": {
+   "images": 488,
+   "exact": 400,
+   "exact-warned": 38,
+   "wrong-warned": 34,
+   "wrong-silent": 14,
+   "missed": 2
+  }
  }
 ]
