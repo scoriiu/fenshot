@@ -87,6 +87,7 @@ The test suite includes golden fixtures produced by the python reference pipelin
 - **Open, MIT, here:** the recognizer (`packages/fenshot`: board finding, both models, the queen read in the wrong colour set right, the board found by its frame or its pattern), the training pipeline for both models (`tools/tile-classifier`), the benchmark (`tools/benchmark`) and the browser extension (`apps/extension`).
 - **Free to use, not open:** the [fenshot.com](https://fenshot.com/) site and its book reader. Reading stays on your device there too, and the site stays free.
 - **Developed privately since 21 December 2026:** the book reader and what is built on top of the recognizer for whole books. Its last open version is [`@kibitzo/chess-book-reader` 0.3.2](https://www.npmjs.com/package/@kibitzo/chess-book-reader) on npm, MIT.
+- **Models:** the two models in this repo (`chess-tiles-v2`, `chess-tiles-print-v1`) are MIT. Newer models that fenshot.com serves, such as the one for books scanned in black and white, are not in this repo and are under the [PolyForm Noncommercial License 1.0.0](https://fenshot.com/models-license.txt): free for noncommercial use, commercial use by permission.
 - **On npm:** `@scoriiu/fenshot` is behind this repo. The model for printed books, the queen rule and the frame and pattern finding are here and not yet in a published version: install from this repo to use them.
 
 ## Credits
