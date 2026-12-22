@@ -1,14 +1,14 @@
 {
  "built": "2026-11-08",
- "scored": "2026-12-20",
+ "scored": "2026-12-22",
  "summary": {
   "model": "chess-tiles-v2 + chess-tiles-print-v1",
   "withBoard": {
    "images": 540,
-   "exact": 427,
+   "exact": 430,
    "exact-warned": 55,
    "wrong-warned": 53,
-   "wrong-silent": 5
+   "wrong-silent": 2
   },
   "withoutBoard": {
    "images": 40,
@@ -17,17 +17,16 @@
   "bySource": {
    "book-diagram": {
     "images": 120,
-    "exact": 75,
+    "exact": 76,
     "exact-warned": 40,
-    "wrong-warned": 4,
-    "wrong-silent": 1
+    "wrong-warned": 4
    },
    "chesscom-image": {
     "images": 240,
-    "exact": 189,
+    "exact": 190,
     "exact-warned": 13,
     "wrong-warned": 35,
-    "wrong-silent": 3
+    "wrong-silent": 2
    },
    "chesscom-page": {
     "images": 60,
@@ -40,10 +39,9 @@
    },
    "lichess-page-themed": {
     "images": 60,
-    "exact": 45,
+    "exact": 46,
     "exact-warned": 2,
-    "wrong-warned": 12,
-    "wrong-silent": 1
+    "wrong-warned": 12
    },
    "no-board": {
     "images": 40,
@@ -59,10 +57,10 @@
    },
    "endgame": {
     "images": 180,
-    "exact": 145,
+    "exact": 148,
     "exact-warned": 12,
     "wrong-warned": 18,
-    "wrong-silent": 5
+    "wrong-silent": 2
    },
    "opening": {
     "images": 180,
@@ -80,19 +78,19 @@
    },
    "artwork seen in training": {
     "images": 423,
-    "exact": 366,
+    "exact": 369,
     "exact-warned": 39,
     "wrong-warned": 13,
-    "wrong-silent": 5
+    "wrong-silent": 2
    }
   },
-  "medianMs": 53
+  "medianMs": 61
  },
  "results": [
   {
    "file": "book-00008.jpg",
    "source": "book-diagram",
-   "ms": 183,
+   "ms": 219,
    "outcome": "exact-warned",
    "wrong": [],
    "minConfidence": 0.6276,
@@ -102,7 +100,7 @@
   {
    "file": "book-0000D.png",
    "source": "book-diagram",
-   "ms": 85,
+   "ms": 68,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9419,
@@ -112,7 +110,7 @@
   {
    "file": "book-009FP.png",
    "source": "book-diagram",
-   "ms": 199,
+   "ms": 198,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8678,
@@ -122,7 +120,7 @@
   {
    "file": "book-1VvPH.png",
    "source": "book-diagram",
-   "ms": 79,
+   "ms": 94,
    "outcome": "exact-warned",
    "wrong": [],
    "minConfidence": 0.5243,
@@ -132,7 +130,7 @@
   {
    "file": "book-1YYW1.png",
    "source": "book-diagram",
-   "ms": 99,
+   "ms": 101,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9259,
@@ -142,7 +140,7 @@
   {
    "file": "book-1ZTJq.png",
    "source": "book-diagram",
-   "ms": 209,
+   "ms": 221,
    "outcome": "exact-warned",
    "wrong": [],
    "minConfidence": 0.6583,
@@ -162,7 +160,7 @@
   {
    "file": "book-36EQx.jpg",
    "source": "book-diagram",
-   "ms": 121,
+   "ms": 127,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8622,
@@ -172,7 +170,7 @@
   {
    "file": "book-37Vud.png",
    "source": "book-diagram",
-   "ms": 193,
+   "ms": 198,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8598,
@@ -182,7 +180,7 @@
   {
    "file": "book-4dWUU.png",
    "source": "book-diagram",
-   "ms": 188,
+   "ms": 190,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9006,
@@ -192,7 +190,7 @@
   {
    "file": "book-4eN8e.png",
    "source": "book-diagram",
-   "ms": 90,
+   "ms": 96,
    "outcome": "exact-warned",
    "wrong": [],
    "minConfidence": 0.5132,
@@ -202,7 +200,7 @@
   {
    "file": "book-4f6T5.png",
    "source": "book-diagram",
-   "ms": 183,
+   "ms": 214,
    "outcome": "exact-warned",
    "wrong": [],
    "minConfidence": 0.5998,
@@ -212,17 +210,17 @@
   {
    "file": "book-68nnv.jpg",
    "source": "book-diagram",
-   "ms": 135,
+   "ms": 203,
    "outcome": "exact-warned",
    "wrong": [],
-   "minConfidence": 0.6281,
+   "minConfidence": 0.8821,
    "reliable": false,
    "legal": true
   },
   {
    "file": "book-6CeWb.png",
    "source": "book-diagram",
-   "ms": 87,
+   "ms": 86,
    "outcome": "exact-warned",
    "wrong": [],
    "minConfidence": 0.9176,
@@ -232,7 +230,7 @@
   {
    "file": "book-6CtDJ.png",
    "source": "book-diagram",
-   "ms": 184,
+   "ms": 191,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9355,
@@ -242,7 +240,7 @@
   {
    "file": "book-7guVa.png",
    "source": "book-diagram",
-   "ms": 185,
+   "ms": 193,
    "outcome": "exact-warned",
    "wrong": [],
    "minConfidence": 0.5574,
@@ -262,7 +260,7 @@
   {
    "file": "book-7m83e.png",
    "source": "book-diagram",
-   "ms": 105,
+   "ms": 112,
    "outcome": "exact-warned",
    "wrong": [],
    "minConfidence": 0.6996,
@@ -272,7 +270,7 @@
   {
    "file": "book-9GpXj.png",
    "source": "book-diagram",
-   "ms": 131,
+   "ms": 135,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.7815,
@@ -282,7 +280,7 @@
   {
    "file": "book-9IC5k.jpg",
    "source": "book-diagram",
-   "ms": 123,
+   "ms": 124,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.7714,
@@ -292,7 +290,7 @@
   {
    "file": "book-9KZRQ.png",
    "source": "book-diagram",
-   "ms": 62,
+   "ms": 61,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8983,
@@ -302,7 +300,7 @@
   {
    "file": "book-Ap4Em.png",
    "source": "book-diagram",
-   "ms": 49,
+   "ms": 55,
    "outcome": "exact-warned",
    "wrong": [],
    "minConfidence": 0.5243,
@@ -312,7 +310,7 @@
   {
    "file": "book-AqIE4.png",
    "source": "book-diagram",
-   "ms": 183,
+   "ms": 189,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9275,
@@ -322,7 +320,7 @@
   {
    "file": "book-Argbk.png",
    "source": "book-diagram",
-   "ms": 121,
+   "ms": 124,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9327,
@@ -332,7 +330,7 @@
   {
    "file": "book-CPGZr.png",
    "source": "book-diagram",
-   "ms": 120,
+   "ms": 116,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9001,
@@ -342,7 +340,7 @@
   {
    "file": "book-CPR7d.jpg",
    "source": "book-diagram",
-   "ms": 127,
+   "ms": 120,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8622,
@@ -352,7 +350,7 @@
   {
    "file": "book-CPXDI.png",
    "source": "book-diagram",
-   "ms": 201,
+   "ms": 196,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.7749,
@@ -362,7 +360,7 @@
   {
    "file": "book-DwTxJ.png",
    "source": "book-diagram",
-   "ms": 162,
+   "ms": 154,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9512,
@@ -372,7 +370,7 @@
   {
    "file": "book-Dxx4R.png",
    "source": "book-diagram",
-   "ms": 103,
+   "ms": 108,
    "outcome": "exact-warned",
    "wrong": [],
    "minConfidence": 0.5243,
@@ -382,7 +380,7 @@
   {
    "file": "book-DysxK.png",
    "source": "book-diagram",
-   "ms": 126,
+   "ms": 127,
    "outcome": "exact-warned",
    "wrong": [],
    "minConfidence": 0.5069,
@@ -392,7 +390,7 @@
   {
    "file": "book-FUJrd.png",
    "source": "book-diagram",
-   "ms": 178,
+   "ms": 182,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8583,
@@ -412,7 +410,7 @@
   {
    "file": "book-FYifJ.jpg",
    "source": "book-diagram",
-   "ms": 124,
+   "ms": 118,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.7656,
@@ -422,7 +420,7 @@
   {
    "file": "book-H1Kbp.png",
    "source": "book-diagram",
-   "ms": 72,
+   "ms": 75,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9066,
@@ -432,7 +430,7 @@
   {
    "file": "book-H36To.png",
    "source": "book-diagram",
-   "ms": 47,
+   "ms": 49,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8102,
@@ -442,7 +440,7 @@
   {
    "file": "book-H6JsE.png",
    "source": "book-diagram",
-   "ms": 164,
+   "ms": 167,
    "outcome": "wrong-warned",
    "wrong": [
     "h2:N>P"
@@ -454,7 +452,7 @@
   {
    "file": "book-IY9uc.jpg",
    "source": "book-diagram",
-   "ms": 124,
+   "ms": 120,
    "outcome": "exact-warned",
    "wrong": [],
    "minConfidence": 0.5844,
@@ -464,7 +462,7 @@
   {
    "file": "book-Iaj03.png",
    "source": "book-diagram",
-   "ms": 61,
+   "ms": 63,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9424,
@@ -474,7 +472,7 @@
   {
    "file": "book-IcZbn.png",
    "source": "book-diagram",
-   "ms": 142,
+   "ms": 144,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.869,
@@ -484,7 +482,7 @@
   {
    "file": "book-K6RX7.png",
    "source": "book-diagram",
-   "ms": 162,
+   "ms": 167,
    "outcome": "exact-warned",
    "wrong": [],
    "minConfidence": 0.3807,
@@ -504,7 +502,7 @@
   {
    "file": "book-KAd9d.png",
    "source": "book-diagram",
-   "ms": 150,
+   "ms": 154,
    "outcome": "exact-warned",
    "wrong": [],
    "minConfidence": 0.4026,
@@ -514,7 +512,7 @@
   {
    "file": "book-LeRzC.png",
    "source": "book-diagram",
-   "ms": 156,
+   "ms": 171,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8877,
@@ -524,7 +522,7 @@
   {
    "file": "book-LhVAe.jpg",
    "source": "book-diagram",
-   "ms": 119,
+   "ms": 124,
    "outcome": "exact-warned",
    "wrong": [],
    "minConfidence": 0.5281,
@@ -534,7 +532,7 @@
   {
    "file": "book-LjYnH.png",
    "source": "book-diagram",
-   "ms": 65,
+   "ms": 66,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9041,
@@ -544,7 +542,7 @@
   {
    "file": "book-NB4lL.png",
    "source": "book-diagram",
-   "ms": 125,
+   "ms": 135,
    "outcome": "exact-warned",
    "wrong": [],
    "minConfidence": 0.5243,
@@ -554,7 +552,7 @@
   {
    "file": "book-NFETX.png",
    "source": "book-diagram",
-   "ms": 133,
+   "ms": 135,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9495,
@@ -564,7 +562,7 @@
   {
    "file": "book-NHXlL.png",
    "source": "book-diagram",
-   "ms": 74,
+   "ms": 76,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9381,
@@ -574,7 +572,7 @@
   {
    "file": "book-OiN9U.png",
    "source": "book-diagram",
-   "ms": 85,
+   "ms": 87,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.7169,
@@ -584,7 +582,7 @@
   {
    "file": "book-On9mu.png",
    "source": "book-diagram",
-   "ms": 181,
+   "ms": 182,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9357,
@@ -594,7 +592,7 @@
   {
    "file": "book-OqxAr.jpg",
    "source": "book-diagram",
-   "ms": 153,
+   "ms": 164,
    "outcome": "exact-warned",
    "wrong": [],
    "minConfidence": 0.5281,
@@ -604,7 +602,7 @@
   {
    "file": "book-QHxfl.png",
    "source": "book-diagram",
-   "ms": 186,
+   "ms": 193,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.919,
@@ -614,7 +612,7 @@
   {
    "file": "book-QMwpE.png",
    "source": "book-diagram",
-   "ms": 65,
+   "ms": 68,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.808,
@@ -624,7 +622,7 @@
   {
    "file": "book-QOSYT.png",
    "source": "book-diagram",
-   "ms": 185,
+   "ms": 191,
    "outcome": "wrong-warned",
    "wrong": [
     "h2:N>P"
@@ -636,7 +634,7 @@
   {
    "file": "book-RqgDY.jpg",
    "source": "book-diagram",
-   "ms": 121,
+   "ms": 123,
    "outcome": "exact-warned",
    "wrong": [],
    "minConfidence": 0.6281,
@@ -646,7 +644,7 @@
   {
    "file": "book-RsHGQ.png",
    "source": "book-diagram",
-   "ms": 136,
+   "ms": 139,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.7613,
@@ -666,7 +664,7 @@
   {
    "file": "book-TMmXD.png",
    "source": "book-diagram",
-   "ms": 134,
+   "ms": 144,
    "outcome": "exact-warned",
    "wrong": [],
    "minConfidence": 0.5243,
@@ -676,7 +674,7 @@
   {
    "file": "book-TNneL.png",
    "source": "book-diagram",
-   "ms": 189,
+   "ms": 216,
    "outcome": "wrong-warned",
    "wrong": [
     "g1:R>K"
@@ -688,7 +686,7 @@
   {
    "file": "book-TSJDl.png",
    "source": "book-diagram",
-   "ms": 146,
+   "ms": 149,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.933,
@@ -698,7 +696,7 @@
   {
    "file": "book-Uvf1E.png",
    "source": "book-diagram",
-   "ms": 150,
+   "ms": 159,
    "outcome": "exact-warned",
    "wrong": [],
    "minConfidence": 0.9035,
@@ -708,7 +706,7 @@
   {
    "file": "book-UwOWA.png",
    "source": "book-diagram",
-   "ms": 63,
+   "ms": 68,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8467,
@@ -718,7 +716,7 @@
   {
    "file": "book-V0JMS.jpg",
    "source": "book-diagram",
-   "ms": 121,
+   "ms": 131,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8597,
@@ -728,7 +726,7 @@
   {
    "file": "book-WSEhm.png",
    "source": "book-diagram",
-   "ms": 74,
+   "ms": 77,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.889,
@@ -738,7 +736,7 @@
   {
    "file": "book-WULOW.png",
    "source": "book-diagram",
-   "ms": 64,
+   "ms": 70,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.7621,
@@ -748,7 +746,7 @@
   {
    "file": "book-WZ2ac.png",
    "source": "book-diagram",
-   "ms": 157,
+   "ms": 171,
    "outcome": "exact-warned",
    "wrong": [],
    "minConfidence": 0.4838,
@@ -758,17 +756,17 @@
   {
    "file": "book-Y0bZX.jpg",
    "source": "book-diagram",
-   "ms": 175,
+   "ms": 231,
    "outcome": "exact-warned",
    "wrong": [],
-   "minConfidence": 0.442,
+   "minConfidence": 0.6035,
    "reliable": false,
    "legal": true
   },
   {
    "file": "book-Y2n7z.png",
    "source": "book-diagram",
-   "ms": 76,
+   "ms": 77,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9112,
@@ -778,7 +776,7 @@
   {
    "file": "book-Y8rcP.png",
    "source": "book-diagram",
-   "ms": 154,
+   "ms": 159,
    "outcome": "exact-warned",
    "wrong": [],
    "minConfidence": 0.8896,
@@ -788,7 +786,7 @@
   {
    "file": "book-ZZDEk.png",
    "source": "book-diagram",
-   "ms": 162,
+   "ms": 174,
    "outcome": "exact-warned",
    "wrong": [],
    "minConfidence": 0.5149,
@@ -798,7 +796,7 @@
   {
    "file": "book-ZbMOS.png",
    "source": "book-diagram",
-   "ms": 114,
+   "ms": 118,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9277,
@@ -808,7 +806,7 @@
   {
    "file": "book-Zhuow.png",
    "source": "book-diagram",
-   "ms": 59,
+   "ms": 63,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8847,
@@ -818,7 +816,7 @@
   {
    "file": "book-b3SgM.png",
    "source": "book-diagram",
-   "ms": 148,
+   "ms": 166,
    "outcome": "exact-warned",
    "wrong": [],
    "minConfidence": 0.6926,
@@ -828,17 +826,17 @@
   {
    "file": "book-b9DiP.jpg",
    "source": "book-diagram",
-   "ms": 122,
+   "ms": 214,
    "outcome": "exact-warned",
    "wrong": [],
-   "minConfidence": 0.4417,
+   "minConfidence": 0.6148,
    "reliable": false,
    "legal": true
   },
   {
    "file": "book-bFRQ7.png",
    "source": "book-diagram",
-   "ms": 64,
+   "ms": 66,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9424,
@@ -848,7 +846,7 @@
   {
    "file": "book-ceFWi.png",
    "source": "book-diagram",
-   "ms": 151,
+   "ms": 157,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8936,
@@ -858,7 +856,7 @@
   {
    "file": "book-chSXI.png",
    "source": "book-diagram",
-   "ms": 202,
+   "ms": 218,
    "outcome": "exact-warned",
    "wrong": [],
    "minConfidence": 0.5468,
@@ -868,7 +866,7 @@
   {
    "file": "book-cmvVr.png",
    "source": "book-diagram",
-   "ms": 91,
+   "ms": 93,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9488,
@@ -878,7 +876,7 @@
   {
    "file": "book-eBzgz.png",
    "source": "book-diagram",
-   "ms": 62,
+   "ms": 66,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9018,
@@ -888,7 +886,7 @@
   {
    "file": "book-eGPED.png",
    "source": "book-diagram",
-   "ms": 176,
+   "ms": 182,
    "outcome": "exact-warned",
    "wrong": [],
    "minConfidence": 0.8903,
@@ -898,7 +896,7 @@
   {
    "file": "book-eKRmq.jpg",
    "source": "book-diagram",
-   "ms": 102,
+   "ms": 178,
    "outcome": "exact-warned",
    "wrong": [],
    "minConfidence": 0.6315,
@@ -908,7 +906,7 @@
   {
    "file": "book-fh8hS.png",
    "source": "book-diagram",
-   "ms": 79,
+   "ms": 83,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9431,
@@ -918,7 +916,7 @@
   {
    "file": "book-foB17.png",
    "source": "book-diagram",
-   "ms": 72,
+   "ms": 91,
    "outcome": "exact-warned",
    "wrong": [],
    "minConfidence": 0.6349,
@@ -928,7 +926,7 @@
   {
    "file": "book-fsPJS.png",
    "source": "book-diagram",
-   "ms": 146,
+   "ms": 155,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.87,
@@ -938,7 +936,7 @@
   {
    "file": "book-hDp5E.jpg",
    "source": "book-diagram",
-   "ms": 120,
+   "ms": 119,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8633,
@@ -948,7 +946,7 @@
   {
    "file": "book-hLtD5.png",
    "source": "book-diagram",
-   "ms": 73,
+   "ms": 75,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8983,
@@ -958,7 +956,7 @@
   {
    "file": "book-hQmDX.png",
    "source": "book-diagram",
-   "ms": 168,
+   "ms": 171,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9245,
@@ -968,7 +966,7 @@
   {
    "file": "book-in1xz.png",
    "source": "book-diagram",
-   "ms": 145,
+   "ms": 162,
    "outcome": "exact-warned",
    "wrong": [],
    "minConfidence": 0.2983,
@@ -978,7 +976,7 @@
   {
    "file": "book-iu9rA.png",
    "source": "book-diagram",
-   "ms": 99,
+   "ms": 111,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9318,
@@ -988,7 +986,7 @@
   {
    "file": "book-ixGm0.png",
    "source": "book-diagram",
-   "ms": 122,
+   "ms": 129,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9358,
@@ -998,7 +996,7 @@
   {
    "file": "book-kK476.png",
    "source": "book-diagram",
-   "ms": 153,
+   "ms": 158,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8356,
@@ -1008,7 +1006,7 @@
   {
    "file": "book-kTkll.jpg",
    "source": "book-diagram",
-   "ms": 117,
+   "ms": 125,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.7392,
@@ -1018,7 +1016,7 @@
   {
    "file": "book-kVgRe.png",
    "source": "book-diagram",
-   "ms": 62,
+   "ms": 65,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.924,
@@ -1028,7 +1026,7 @@
   {
    "file": "book-lsWMu.png",
    "source": "book-diagram",
-   "ms": 75,
+   "ms": 85,
    "outcome": "exact-warned",
    "wrong": [],
    "minConfidence": 0.5243,
@@ -1038,7 +1036,7 @@
   {
    "file": "book-m2Qtf.png",
    "source": "book-diagram",
-   "ms": 240,
+   "ms": 249,
    "outcome": "exact-warned",
    "wrong": [],
    "minConfidence": 0.5715,
@@ -1048,7 +1046,7 @@
   {
    "file": "book-m4JC1.png",
    "source": "book-diagram",
-   "ms": 113,
+   "ms": 119,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9434,
@@ -1058,7 +1056,7 @@
   {
    "file": "book-nSsgS.png",
    "source": "book-diagram",
-   "ms": 85,
+   "ms": 91,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8658,
@@ -1068,7 +1066,7 @@
   {
    "file": "book-nbArS.jpg",
    "source": "book-diagram",
-   "ms": 120,
+   "ms": 134,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9135,
@@ -1078,7 +1076,7 @@
   {
    "file": "book-nbQxQ.png",
    "source": "book-diagram",
-   "ms": 196,
+   "ms": 213,
    "outcome": "exact-warned",
    "wrong": [],
    "minConfidence": 0.6652,
@@ -1088,7 +1086,7 @@
   {
    "file": "book-p7hOR.png",
    "source": "book-diagram",
-   "ms": 201,
+   "ms": 223,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9263,
@@ -1098,7 +1096,7 @@
   {
    "file": "book-p7uTb.png",
    "source": "book-diagram",
-   "ms": 159,
+   "ms": 169,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.767,
@@ -1108,7 +1106,7 @@
   {
    "file": "book-p92uZ.png",
    "source": "book-diagram",
-   "ms": 81,
+   "ms": 85,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.7965,
@@ -1118,7 +1116,7 @@
   {
    "file": "book-qf73A.jpg",
    "source": "book-diagram",
-   "ms": 122,
+   "ms": 119,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8282,
@@ -1128,7 +1126,7 @@
   {
    "file": "book-qgvPT.png",
    "source": "book-diagram",
-   "ms": 178,
+   "ms": 185,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.7864,
@@ -1138,7 +1136,7 @@
   {
    "file": "book-qhKMJ.png",
    "source": "book-diagram",
-   "ms": 103,
+   "ms": 107,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8983,
@@ -1148,7 +1146,7 @@
   {
    "file": "book-sDmMR.png",
    "source": "book-diagram",
-   "ms": 150,
+   "ms": 161,
    "outcome": "exact-warned",
    "wrong": [],
    "minConfidence": 0.3309,
@@ -1158,24 +1156,9 @@
   {
    "file": "book-sE2wC.png",
    "source": "book-diagram",
-   "ms": 127,
-   "outcome": "wrong-silent",
-   "wrong": [
-    "b7:p>1",
-    "c7:K>1",
-    "c6:p>1",
-    "e6:R>1",
-    "f6:k>1",
-    "h6:1>P",
-    "f5:p>1",
-    "c4:1>p",
-    "a3:P>1",
-    "c3:1>k",
-    "d3:1>R",
-    "f3:1>p",
-    "f2:1>K",
-    "g2:1>p"
-   ],
+   "ms": 136,
+   "outcome": "exact",
+   "wrong": [],
    "minConfidence": 0.7354,
    "reliable": true,
    "legal": true
@@ -1183,7 +1166,7 @@
   {
    "file": "book-sFfle.png",
    "source": "book-diagram",
-   "ms": 105,
+   "ms": 110,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9388,
@@ -1193,7 +1176,7 @@
   {
    "file": "book-tl9w2.png",
    "source": "book-diagram",
-   "ms": 158,
+   "ms": 157,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8591,
@@ -1203,7 +1186,7 @@
   {
    "file": "book-tmNe0.png",
    "source": "book-diagram",
-   "ms": 102,
+   "ms": 103,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9267,
@@ -1213,7 +1196,7 @@
   {
    "file": "book-tmYeY.jpg",
    "source": "book-diagram",
-   "ms": 127,
+   "ms": 122,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.7392,
@@ -1223,7 +1206,7 @@
   {
    "file": "book-vG9p8.png",
    "source": "book-diagram",
-   "ms": 68,
+   "ms": 73,
    "outcome": "exact-warned",
    "wrong": [],
    "minConfidence": 0.5243,
@@ -1243,7 +1226,7 @@
   {
    "file": "book-vKoNF.png",
    "source": "book-diagram",
-   "ms": 277,
+   "ms": 278,
    "outcome": "wrong-warned",
    "wrong": [
     "e8:q>k",
@@ -1258,7 +1241,7 @@
   {
    "file": "book-wrmZb.png",
    "source": "book-diagram",
-   "ms": 94,
+   "ms": 92,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8892,
@@ -1268,7 +1251,7 @@
   {
    "file": "book-wsBzl.jpg",
    "source": "book-diagram",
-   "ms": 128,
+   "ms": 121,
    "outcome": "exact-warned",
    "wrong": [],
    "minConfidence": 0.7213,
@@ -1278,7 +1261,7 @@
   {
    "file": "book-wt6TT.png",
    "source": "book-diagram",
-   "ms": 194,
+   "ms": 190,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8285,
@@ -1288,7 +1271,7 @@
   {
    "file": "book-yNwpd.png",
    "source": "book-diagram",
-   "ms": 199,
+   "ms": 192,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9425,
@@ -1298,7 +1281,7 @@
   {
    "file": "book-yRItc.png",
    "source": "book-diagram",
-   "ms": 116,
+   "ms": 118,
    "outcome": "exact-warned",
    "wrong": [],
    "minConfidence": 0.4639,
@@ -1308,7 +1291,7 @@
   {
    "file": "book-yRgQ4.png",
    "source": "book-diagram",
-   "ms": 97,
+   "ms": 100,
    "outcome": "exact-warned",
    "wrong": [],
    "minConfidence": 0.4033,
@@ -1318,7 +1301,7 @@
   {
    "file": "chesscom-img-00008.png",
    "source": "chesscom-image",
-   "ms": 135,
+   "ms": 127,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8938,
@@ -1328,7 +1311,7 @@
   {
    "file": "chesscom-img-0000D.png",
    "source": "chesscom-image",
-   "ms": 50,
+   "ms": 42,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.7229,
@@ -1338,7 +1321,7 @@
   {
    "file": "chesscom-img-009FP.png",
    "source": "chesscom-image",
-   "ms": 46,
+   "ms": 41,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9004,
@@ -1348,7 +1331,7 @@
   {
    "file": "chesscom-img-0m0lg.png",
    "source": "chesscom-image",
-   "ms": 43,
+   "ms": 39,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8244,
@@ -1358,7 +1341,7 @@
   {
    "file": "chesscom-img-0mSx8.png",
    "source": "chesscom-image",
-   "ms": 256,
+   "ms": 262,
    "outcome": "wrong-warned",
    "wrong": [
     "a8:1>r",
@@ -1416,7 +1399,7 @@
   {
    "file": "chesscom-img-1VvPH.png",
    "source": "chesscom-image",
-   "ms": 39,
+   "ms": 38,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.7993,
@@ -1426,7 +1409,7 @@
   {
    "file": "chesscom-img-1YYW1.png",
    "source": "chesscom-image",
-   "ms": 42,
+   "ms": 43,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9078,
@@ -1436,7 +1419,7 @@
   {
    "file": "chesscom-img-1ZTJq.png",
    "source": "chesscom-image",
-   "ms": 42,
+   "ms": 44,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9231,
@@ -1446,7 +1429,7 @@
   {
    "file": "chesscom-img-2GS1X.png",
    "source": "chesscom-image",
-   "ms": 120,
+   "ms": 123,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.7309,
@@ -1466,7 +1449,7 @@
   {
    "file": "chesscom-img-2L5o7.png",
    "source": "chesscom-image",
-   "ms": 296,
+   "ms": 292,
    "outcome": "wrong-warned",
    "wrong": [
     "a8:Q>r",
@@ -1502,7 +1485,7 @@
   {
    "file": "chesscom-img-32Y3e.png",
    "source": "chesscom-image",
-   "ms": 41,
+   "ms": 43,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.7962,
@@ -1512,7 +1495,7 @@
   {
    "file": "chesscom-img-36EQx.png",
    "source": "chesscom-image",
-   "ms": 137,
+   "ms": 143,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.7612,
@@ -1522,7 +1505,7 @@
   {
    "file": "chesscom-img-37Vud.png",
    "source": "chesscom-image",
-   "ms": 41,
+   "ms": 38,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8676,
@@ -1542,7 +1525,7 @@
   {
    "file": "chesscom-img-3sK2i.png",
    "source": "chesscom-image",
-   "ms": 39,
+   "ms": 41,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9444,
@@ -1552,7 +1535,7 @@
   {
    "file": "chesscom-img-3sdjL.png",
    "source": "chesscom-image",
-   "ms": 266,
+   "ms": 258,
    "outcome": "wrong-warned",
    "wrong": [
     "e8:1>r",
@@ -1590,7 +1573,7 @@
   {
    "file": "chesscom-img-4dWUU.png",
    "source": "chesscom-image",
-   "ms": 43,
+   "ms": 44,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9002,
@@ -1600,7 +1583,7 @@
   {
    "file": "chesscom-img-4eN8e.png",
    "source": "chesscom-image",
-   "ms": 39,
+   "ms": 42,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9242,
@@ -1610,7 +1593,7 @@
   {
    "file": "chesscom-img-4f6T5.png",
    "source": "chesscom-image",
-   "ms": 41,
+   "ms": 43,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9231,
@@ -1620,7 +1603,7 @@
   {
    "file": "chesscom-img-5P4G9.png",
    "source": "chesscom-image",
-   "ms": 43,
+   "ms": 40,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.883,
@@ -1630,7 +1613,7 @@
   {
    "file": "chesscom-img-5QT8d.png",
    "source": "chesscom-image",
-   "ms": 123,
+   "ms": 128,
    "outcome": "exact-warned",
    "wrong": [],
    "minConfidence": 0.6192,
@@ -1640,7 +1623,7 @@
   {
    "file": "chesscom-img-5QtzY.png",
    "source": "chesscom-image",
-   "ms": 292,
+   "ms": 281,
    "outcome": "wrong-warned",
    "wrong": [
     "b8:B>r",
@@ -1668,7 +1651,7 @@
   {
    "file": "chesscom-img-68nnv.png",
    "source": "chesscom-image",
-   "ms": 138,
+   "ms": 131,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.75,
@@ -1678,7 +1661,7 @@
   {
    "file": "chesscom-img-6CeWb.png",
    "source": "chesscom-image",
-   "ms": 47,
+   "ms": 52,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9308,
@@ -1688,7 +1671,7 @@
   {
    "file": "chesscom-img-6CtDJ.png",
    "source": "chesscom-image",
-   "ms": 39,
+   "ms": 43,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9004,
@@ -1698,7 +1681,7 @@
   {
    "file": "chesscom-img-6tisV.png",
    "source": "chesscom-image",
-   "ms": 121,
+   "ms": 124,
    "outcome": "exact-warned",
    "wrong": [],
    "minConfidence": 0.9199,
@@ -1708,7 +1691,7 @@
   {
    "file": "chesscom-img-6ytf5.png",
    "source": "chesscom-image",
-   "ms": 45,
+   "ms": 43,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9439,
@@ -1718,7 +1701,7 @@
   {
    "file": "chesscom-img-6z2rE.png",
    "source": "chesscom-image",
-   "ms": 42,
+   "ms": 43,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8589,
@@ -1728,7 +1711,7 @@
   {
    "file": "chesscom-img-7guVa.png",
    "source": "chesscom-image",
-   "ms": 42,
+   "ms": 46,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.7453,
@@ -1738,7 +1721,7 @@
   {
    "file": "chesscom-img-7l4Zo.png",
    "source": "chesscom-image",
-   "ms": 41,
+   "ms": 50,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9115,
@@ -1748,7 +1731,7 @@
   {
    "file": "chesscom-img-7m83e.png",
    "source": "chesscom-image",
-   "ms": 38,
+   "ms": 44,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9415,
@@ -1758,7 +1741,7 @@
   {
    "file": "chesscom-img-8TIX4.png",
    "source": "chesscom-image",
-   "ms": 270,
+   "ms": 303,
    "outcome": "wrong-warned",
    "wrong": [
     "a8:Q>r",
@@ -1798,7 +1781,7 @@
   {
    "file": "chesscom-img-8XRZW.png",
    "source": "chesscom-image",
-   "ms": 44,
+   "ms": 39,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9511,
@@ -1808,7 +1791,7 @@
   {
    "file": "chesscom-img-8YJ4V.png",
    "source": "chesscom-image",
-   "ms": 135,
+   "ms": 144,
    "outcome": "exact-warned",
    "wrong": [],
    "minConfidence": 0.4552,
@@ -1818,7 +1801,7 @@
   {
    "file": "chesscom-img-9GpXj.png",
    "source": "chesscom-image",
-   "ms": 38,
+   "ms": 40,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.7535,
@@ -1828,7 +1811,7 @@
   {
    "file": "chesscom-img-9IC5k.png",
    "source": "chesscom-image",
-   "ms": 98,
+   "ms": 104,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9009,
@@ -1838,7 +1821,7 @@
   {
    "file": "chesscom-img-9KZRQ.png",
    "source": "chesscom-image",
-   "ms": 40,
+   "ms": 46,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.7959,
@@ -1848,7 +1831,7 @@
   {
    "file": "chesscom-img-A1v2B.png",
    "source": "chesscom-image",
-   "ms": 284,
+   "ms": 296,
    "outcome": "wrong-warned",
    "wrong": [
     "a8:K>r",
@@ -1890,7 +1873,7 @@
   {
    "file": "chesscom-img-A4A45.png",
    "source": "chesscom-image",
-   "ms": 84,
+   "ms": 86,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9077,
@@ -1900,7 +1883,7 @@
   {
    "file": "chesscom-img-A62Y7.png",
    "source": "chesscom-image",
-   "ms": 41,
+   "ms": 42,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8589,
@@ -1910,7 +1893,7 @@
   {
    "file": "chesscom-img-Ap4Em.png",
    "source": "chesscom-image",
-   "ms": 39,
+   "ms": 38,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9121,
@@ -1920,7 +1903,7 @@
   {
    "file": "chesscom-img-AqIE4.png",
    "source": "chesscom-image",
-   "ms": 148,
+   "ms": 153,
    "outcome": "exact-warned",
    "wrong": [],
    "minConfidence": 0.8163,
@@ -1930,7 +1913,7 @@
   {
    "file": "chesscom-img-Argbk.png",
    "source": "chesscom-image",
-   "ms": 41,
+   "ms": 43,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8701,
@@ -1940,7 +1923,7 @@
   {
    "file": "chesscom-img-Bbe06.png",
    "source": "chesscom-image",
-   "ms": 40,
+   "ms": 45,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.7046,
@@ -1950,7 +1933,7 @@
   {
    "file": "chesscom-img-Bd5ZU.png",
    "source": "chesscom-image",
-   "ms": 293,
+   "ms": 287,
    "outcome": "wrong-warned",
    "wrong": [
     "a8:Q>r",
@@ -1978,7 +1961,7 @@
   {
    "file": "chesscom-img-BdSbK.png",
    "source": "chesscom-image",
-   "ms": 39,
+   "ms": 38,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9511,
@@ -1998,7 +1981,7 @@
   {
    "file": "chesscom-img-CPR7d.png",
    "source": "chesscom-image",
-   "ms": 156,
+   "ms": 160,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9173,
@@ -2008,7 +1991,7 @@
   {
    "file": "chesscom-img-CPXDI.png",
    "source": "chesscom-image",
-   "ms": 38,
+   "ms": 43,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8504,
@@ -2018,7 +2001,7 @@
   {
    "file": "chesscom-img-DAmQM.png",
    "source": "chesscom-image",
-   "ms": 37,
+   "ms": 43,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8832,
@@ -2028,7 +2011,7 @@
   {
    "file": "chesscom-img-DBk8r.png",
    "source": "chesscom-image",
-   "ms": 42,
+   "ms": 45,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8912,
@@ -2038,7 +2021,7 @@
   {
    "file": "chesscom-img-DBx4j.png",
    "source": "chesscom-image",
-   "ms": 285,
+   "ms": 290,
    "outcome": "wrong-warned",
    "wrong": [
     "b8:R>1",
@@ -2081,7 +2064,7 @@
   {
    "file": "chesscom-img-DwTxJ.png",
    "source": "chesscom-image",
-   "ms": 42,
+   "ms": 44,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.7896,
@@ -2101,7 +2084,7 @@
   {
    "file": "chesscom-img-DysxK.png",
    "source": "chesscom-image",
-   "ms": 41,
+   "ms": 45,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8762,
@@ -2111,7 +2094,7 @@
   {
    "file": "chesscom-img-EiAmk.png",
    "source": "chesscom-image",
-   "ms": 256,
+   "ms": 270,
    "outcome": "wrong-warned",
    "wrong": [
     "b8:Q>r",
@@ -2148,7 +2131,7 @@
   {
    "file": "chesscom-img-Ekvuc.png",
    "source": "chesscom-image",
-   "ms": 38,
+   "ms": 39,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9205,
@@ -2158,7 +2141,7 @@
   {
    "file": "chesscom-img-FUJrd.png",
    "source": "chesscom-image",
-   "ms": 38,
+   "ms": 40,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8504,
@@ -2188,7 +2171,7 @@
   {
    "file": "chesscom-img-GG7yq.png",
    "source": "chesscom-image",
-   "ms": 40,
+   "ms": 45,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8589,
@@ -2198,7 +2181,7 @@
   {
    "file": "chesscom-img-GGFNL.png",
    "source": "chesscom-image",
-   "ms": 275,
+   "ms": 297,
    "outcome": "wrong-warned",
    "wrong": [
     "a7:1>p",
@@ -2232,7 +2215,7 @@
   {
    "file": "chesscom-img-GKrtw.png",
    "source": "chesscom-image",
-   "ms": 160,
+   "ms": 172,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9195,
@@ -2242,7 +2225,7 @@
   {
    "file": "chesscom-img-H1Kbp.png",
    "source": "chesscom-image",
-   "ms": 41,
+   "ms": 47,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8701,
@@ -2252,7 +2235,7 @@
   {
    "file": "chesscom-img-H36To.png",
    "source": "chesscom-image",
-   "ms": 38,
+   "ms": 41,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8604,
@@ -2262,7 +2245,7 @@
   {
    "file": "chesscom-img-H6JsE.png",
    "source": "chesscom-image",
-   "ms": 41,
+   "ms": 44,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8569,
@@ -2272,7 +2255,7 @@
   {
    "file": "chesscom-img-Hmmgi.png",
    "source": "chesscom-image",
-   "ms": 39,
+   "ms": 41,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9368,
@@ -2282,7 +2265,7 @@
   {
    "file": "chesscom-img-HpoBm.png",
    "source": "chesscom-image",
-   "ms": 132,
+   "ms": 140,
    "outcome": "exact-warned",
    "wrong": [],
    "minConfidence": 0.4405,
@@ -2292,7 +2275,7 @@
   {
    "file": "chesscom-img-Hs3GR.png",
    "source": "chesscom-image",
-   "ms": 40,
+   "ms": 42,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.7984,
@@ -2312,7 +2295,7 @@
   {
    "file": "chesscom-img-Iaj03.png",
    "source": "chesscom-image",
-   "ms": 40,
+   "ms": 42,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9311,
@@ -2322,7 +2305,7 @@
   {
    "file": "chesscom-img-IcZbn.png",
    "source": "chesscom-image",
-   "ms": 136,
+   "ms": 144,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8498,
@@ -2332,7 +2315,7 @@
   {
    "file": "chesscom-img-JKEPK.png",
    "source": "chesscom-image",
-   "ms": 39,
+   "ms": 56,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9055,
@@ -2342,7 +2325,7 @@
   {
    "file": "chesscom-img-JN40r.png",
    "source": "chesscom-image",
-   "ms": 48,
+   "ms": 49,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9126,
@@ -2352,7 +2335,7 @@
   {
    "file": "chesscom-img-JQ5oj.png",
    "source": "chesscom-image",
-   "ms": 260,
+   "ms": 306,
    "outcome": "wrong-warned",
    "wrong": [
     "a8:1>r",
@@ -2405,7 +2388,7 @@
   {
    "file": "chesscom-img-K6RX7.png",
    "source": "chesscom-image",
-   "ms": 42,
+   "ms": 44,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8895,
@@ -2415,7 +2398,7 @@
   {
    "file": "chesscom-img-K8I4v.png",
    "source": "chesscom-image",
-   "ms": 40,
+   "ms": 44,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8701,
@@ -2425,7 +2408,7 @@
   {
    "file": "chesscom-img-KAd9d.png",
    "source": "chesscom-image",
-   "ms": 38,
+   "ms": 39,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9496,
@@ -2435,7 +2418,7 @@
   {
    "file": "chesscom-img-KsZk4.png",
    "source": "chesscom-image",
-   "ms": 39,
+   "ms": 40,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9514,
@@ -2445,7 +2428,7 @@
   {
    "file": "chesscom-img-KuvFD.png",
    "source": "chesscom-image",
-   "ms": 38,
+   "ms": 39,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9145,
@@ -2455,7 +2438,7 @@
   {
    "file": "chesscom-img-KvUmC.png",
    "source": "chesscom-image",
-   "ms": 285,
+   "ms": 291,
    "outcome": "wrong-warned",
    "wrong": [
     "a8:B>r",
@@ -2501,7 +2484,7 @@
   {
    "file": "chesscom-img-LeRzC.png",
    "source": "chesscom-image",
-   "ms": 148,
+   "ms": 149,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8498,
@@ -2511,7 +2494,7 @@
   {
    "file": "chesscom-img-LhVAe.png",
    "source": "chesscom-image",
-   "ms": 109,
+   "ms": 111,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9462,
@@ -2521,7 +2504,7 @@
   {
    "file": "chesscom-img-LjYnH.png",
    "source": "chesscom-image",
-   "ms": 41,
+   "ms": 42,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8097,
@@ -2531,7 +2514,7 @@
   {
    "file": "chesscom-img-MPJ0c.png",
    "source": "chesscom-image",
-   "ms": 248,
+   "ms": 268,
    "outcome": "wrong-warned",
    "wrong": [
     "a8:1>r",
@@ -2582,7 +2565,7 @@
   {
    "file": "chesscom-img-MTKMV.png",
    "source": "chesscom-image",
-   "ms": 39,
+   "ms": 40,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8832,
@@ -2592,7 +2575,7 @@
   {
    "file": "chesscom-img-MTkLj.png",
    "source": "chesscom-image",
-   "ms": 40,
+   "ms": 43,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8643,
@@ -2602,7 +2585,7 @@
   {
    "file": "chesscom-img-NB4lL.png",
    "source": "chesscom-image",
-   "ms": 37,
+   "ms": 39,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9139,
@@ -2612,7 +2595,7 @@
   {
    "file": "chesscom-img-NFETX.png",
    "source": "chesscom-image",
-   "ms": 42,
+   "ms": 43,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9231,
@@ -2622,7 +2605,7 @@
   {
    "file": "chesscom-img-NHXlL.png",
    "source": "chesscom-image",
-   "ms": 41,
+   "ms": 43,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.83,
@@ -2632,7 +2615,7 @@
   {
    "file": "chesscom-img-Nwpvt.png",
    "source": "chesscom-image",
-   "ms": 280,
+   "ms": 264,
    "outcome": "wrong-warned",
    "wrong": [
     "a8:Q>r",
@@ -2666,7 +2649,7 @@
   {
    "file": "chesscom-img-O28iY.png",
    "source": "chesscom-image",
-   "ms": 40,
+   "ms": 39,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8004,
@@ -2686,7 +2669,7 @@
   {
    "file": "chesscom-img-OiN9U.png",
    "source": "chesscom-image",
-   "ms": 41,
+   "ms": 43,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.796,
@@ -2696,7 +2679,7 @@
   {
    "file": "chesscom-img-On9mu.png",
    "source": "chesscom-image",
-   "ms": 38,
+   "ms": 40,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.7744,
@@ -2706,7 +2689,7 @@
   {
    "file": "chesscom-img-OqxAr.png",
    "source": "chesscom-image",
-   "ms": 114,
+   "ms": 117,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9483,
@@ -2716,7 +2699,7 @@
   {
    "file": "chesscom-img-PVG5U.png",
    "source": "chesscom-image",
-   "ms": 41,
+   "ms": 42,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8589,
@@ -2726,7 +2709,7 @@
   {
    "file": "chesscom-img-PaXha.png",
    "source": "chesscom-image",
-   "ms": 258,
+   "ms": 272,
    "outcome": "wrong-warned",
    "wrong": [
     "b7:R>1",
@@ -2759,7 +2742,7 @@
   {
    "file": "chesscom-img-Pd1G9.png",
    "source": "chesscom-image",
-   "ms": 110,
+   "ms": 115,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9255,
@@ -2769,7 +2752,7 @@
   {
    "file": "chesscom-img-QHxfl.png",
    "source": "chesscom-image",
-   "ms": 41,
+   "ms": 43,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9078,
@@ -2779,7 +2762,7 @@
   {
    "file": "chesscom-img-QMwpE.png",
    "source": "chesscom-image",
-   "ms": 37,
+   "ms": 40,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9304,
@@ -2789,7 +2772,7 @@
   {
    "file": "chesscom-img-QOSYT.png",
    "source": "chesscom-image",
-   "ms": 40,
+   "ms": 45,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9235,
@@ -2809,7 +2792,7 @@
   {
    "file": "chesscom-img-R8QKD.png",
    "source": "chesscom-image",
-   "ms": 39,
+   "ms": 40,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9537,
@@ -2819,7 +2802,7 @@
   {
    "file": "chesscom-img-R8odt.png",
    "source": "chesscom-image",
-   "ms": 253,
+   "ms": 309,
    "outcome": "wrong-warned",
    "wrong": [
     "b8:B>1",
@@ -2856,7 +2839,7 @@
   {
    "file": "chesscom-img-RqgDY.png",
    "source": "chesscom-image",
-   "ms": 126,
+   "ms": 128,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9446,
@@ -2866,7 +2849,7 @@
   {
    "file": "chesscom-img-RsHGQ.png",
    "source": "chesscom-image",
-   "ms": 39,
+   "ms": 42,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8586,
@@ -2876,7 +2859,7 @@
   {
    "file": "chesscom-img-RuXnb.png",
    "source": "chesscom-image",
-   "ms": 40,
+   "ms": 42,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9232,
@@ -2886,7 +2869,7 @@
   {
    "file": "chesscom-img-Sc9m6.png",
    "source": "chesscom-image",
-   "ms": 38,
+   "ms": 41,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8727,
@@ -2896,7 +2879,7 @@
   {
    "file": "chesscom-img-ScnTt.png",
    "source": "chesscom-image",
-   "ms": 38,
+   "ms": 39,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9466,
@@ -2906,7 +2889,7 @@
   {
    "file": "chesscom-img-SfZHT.png",
    "source": "chesscom-image",
-   "ms": 40,
+   "ms": 42,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8513,
@@ -2916,7 +2899,7 @@
   {
    "file": "chesscom-img-TMmXD.png",
    "source": "chesscom-image",
-   "ms": 115,
+   "ms": 124,
    "outcome": "exact-warned",
    "wrong": [],
    "minConfidence": 0.67,
@@ -2926,7 +2909,7 @@
   {
    "file": "chesscom-img-TNneL.png",
    "source": "chesscom-image",
-   "ms": 42,
+   "ms": 44,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9297,
@@ -2936,7 +2919,7 @@
   {
    "file": "chesscom-img-TSJDl.png",
    "source": "chesscom-image",
-   "ms": 41,
+   "ms": 43,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9078,
@@ -2946,7 +2929,7 @@
   {
    "file": "chesscom-img-U9elz.png",
    "source": "chesscom-image",
-   "ms": 40,
+   "ms": 44,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9522,
@@ -2956,7 +2939,7 @@
   {
    "file": "chesscom-img-UAOvX.png",
    "source": "chesscom-image",
-   "ms": 295,
+   "ms": 315,
    "outcome": "wrong-warned",
    "wrong": [
     "a8:Q>r",
@@ -2993,7 +2976,7 @@
   {
    "file": "chesscom-img-UDXDZ.png",
    "source": "chesscom-image",
-   "ms": 39,
+   "ms": 40,
    "outcome": "wrong-silent",
    "wrong": [
     "b8:K>1",
@@ -3020,7 +3003,7 @@
   {
    "file": "chesscom-img-Uvf1E.png",
    "source": "chesscom-image",
-   "ms": 39,
+   "ms": 45,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8884,
@@ -3030,7 +3013,7 @@
   {
    "file": "chesscom-img-UwOWA.png",
    "source": "chesscom-image",
-   "ms": 40,
+   "ms": 53,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8799,
@@ -3040,7 +3023,7 @@
   {
    "file": "chesscom-img-V0JMS.png",
    "source": "chesscom-image",
-   "ms": 97,
+   "ms": 100,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9484,
@@ -3050,7 +3033,7 @@
   {
    "file": "chesscom-img-Vhfol.png",
    "source": "chesscom-image",
-   "ms": 245,
+   "ms": 263,
    "outcome": "wrong-warned",
    "wrong": [
     "a8:Q>r",
@@ -3103,7 +3086,7 @@
   {
    "file": "chesscom-img-Vho1e.png",
    "source": "chesscom-image",
-   "ms": 39,
+   "ms": 40,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9466,
@@ -3113,7 +3096,7 @@
   {
    "file": "chesscom-img-VmPwj.png",
    "source": "chesscom-image",
-   "ms": 39,
+   "ms": 40,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8832,
@@ -3123,7 +3106,7 @@
   {
    "file": "chesscom-img-WSEhm.png",
    "source": "chesscom-image",
-   "ms": 40,
+   "ms": 43,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8772,
@@ -3133,7 +3116,7 @@
   {
    "file": "chesscom-img-WULOW.png",
    "source": "chesscom-image",
-   "ms": 113,
+   "ms": 117,
    "outcome": "wrong-warned",
    "wrong": [
     "f8:R>r"
@@ -3145,7 +3128,7 @@
   {
    "file": "chesscom-img-WZ2ac.png",
    "source": "chesscom-image",
-   "ms": 41,
+   "ms": 44,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.895,
@@ -3165,7 +3148,7 @@
   {
    "file": "chesscom-img-XGUIa.png",
    "source": "chesscom-image",
-   "ms": 285,
+   "ms": 289,
    "outcome": "wrong-warned",
    "wrong": [
     "c8:B>r",
@@ -3197,7 +3180,7 @@
   {
    "file": "chesscom-img-XLVMD.png",
    "source": "chesscom-image",
-   "ms": 40,
+   "ms": 42,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9543,
@@ -3227,7 +3210,7 @@
   {
    "file": "chesscom-img-Y8rcP.png",
    "source": "chesscom-image",
-   "ms": 27,
+   "ms": 29,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9004,
@@ -3237,7 +3220,7 @@
   {
    "file": "chesscom-img-YlSGN.png",
    "source": "chesscom-image",
-   "ms": 129,
+   "ms": 128,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9103,
@@ -3247,7 +3230,7 @@
   {
    "file": "chesscom-img-Yq14Z.png",
    "source": "chesscom-image",
-   "ms": 246,
+   "ms": 251,
    "outcome": "wrong-warned",
    "wrong": [
     "b8:Q>1",
@@ -3293,7 +3276,7 @@
   {
    "file": "chesscom-img-Yv5aO.png",
    "source": "chesscom-image",
-   "ms": 39,
+   "ms": 38,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9286,
@@ -3303,7 +3286,7 @@
   {
    "file": "chesscom-img-ZZDEk.png",
    "source": "chesscom-image",
-   "ms": 49,
+   "ms": 44,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9275,
@@ -3323,7 +3306,7 @@
   {
    "file": "chesscom-img-Zhuow.png",
    "source": "chesscom-image",
-   "ms": 112,
+   "ms": 114,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.7869,
@@ -3333,7 +3316,7 @@
   {
    "file": "chesscom-img-aJ5D1.png",
    "source": "chesscom-image",
-   "ms": 40,
+   "ms": 44,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9497,
@@ -3343,7 +3326,7 @@
   {
    "file": "chesscom-img-aMtlF.png",
    "source": "chesscom-image",
-   "ms": 38,
+   "ms": 40,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9429,
@@ -3353,7 +3336,7 @@
   {
    "file": "chesscom-img-aTvko.png",
    "source": "chesscom-image",
-   "ms": 255,
+   "ms": 280,
    "outcome": "wrong-warned",
    "wrong": [
     "c7:B>p",
@@ -3372,7 +3355,7 @@
   {
    "file": "chesscom-img-b3SgM.png",
    "source": "chesscom-image",
-   "ms": 38,
+   "ms": 41,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8647,
@@ -3382,7 +3365,7 @@
   {
    "file": "chesscom-img-b9DiP.png",
    "source": "chesscom-image",
-   "ms": 128,
+   "ms": 135,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8919,
@@ -3392,7 +3375,7 @@
   {
    "file": "chesscom-img-bFRQ7.png",
    "source": "chesscom-image",
-   "ms": 40,
+   "ms": 45,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.796,
@@ -3402,7 +3385,7 @@
   {
    "file": "chesscom-img-bt5BL.png",
    "source": "chesscom-image",
-   "ms": 38,
+   "ms": 42,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9513,
@@ -3412,7 +3395,7 @@
   {
    "file": "chesscom-img-buiDI.png",
    "source": "chesscom-image",
-   "ms": 42,
+   "ms": 57,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8832,
@@ -3422,7 +3405,7 @@
   {
    "file": "chesscom-img-c1OGb.png",
    "source": "chesscom-image",
-   "ms": 267,
+   "ms": 269,
    "outcome": "wrong-warned",
    "wrong": [
     "a8:Q>1",
@@ -3477,7 +3460,7 @@
   {
    "file": "chesscom-img-chSXI.png",
    "source": "chesscom-image",
-   "ms": 43,
+   "ms": 44,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9231,
@@ -3487,7 +3470,7 @@
   {
    "file": "chesscom-img-cmvVr.png",
    "source": "chesscom-image",
-   "ms": 42,
+   "ms": 47,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8915,
@@ -3497,7 +3480,7 @@
   {
    "file": "chesscom-img-dPayG.png",
    "source": "chesscom-image",
-   "ms": 42,
+   "ms": 44,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8585,
@@ -3507,7 +3490,7 @@
   {
    "file": "chesscom-img-dUBEu.png",
    "source": "chesscom-image",
-   "ms": 40,
+   "ms": 46,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9494,
@@ -3517,7 +3500,7 @@
   {
    "file": "chesscom-img-dY9YD.png",
    "source": "chesscom-image",
-   "ms": 39,
+   "ms": 43,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8975,
@@ -3527,7 +3510,7 @@
   {
    "file": "chesscom-img-eBzgz.png",
    "source": "chesscom-image",
-   "ms": 40,
+   "ms": 44,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.7959,
@@ -3537,7 +3520,7 @@
   {
    "file": "chesscom-img-eGPED.png",
    "source": "chesscom-image",
-   "ms": 39,
+   "ms": 61,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9004,
@@ -3547,7 +3530,7 @@
   {
    "file": "chesscom-img-eKRmq.png",
    "source": "chesscom-image",
-   "ms": 139,
+   "ms": 144,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8867,
@@ -3557,7 +3540,7 @@
   {
    "file": "chesscom-img-excIp.png",
    "source": "chesscom-image",
-   "ms": 282,
+   "ms": 295,
    "outcome": "wrong-warned",
    "wrong": [
     "a8:Q>r",
@@ -3619,28 +3602,9 @@
   {
    "file": "chesscom-img-f6lsJ.png",
    "source": "chesscom-image",
-   "ms": 39,
-   "outcome": "wrong-silent",
-   "wrong": [
-    "b8:k>1",
-    "a7:p>1",
-    "b7:r>1",
-    "f7:r>1",
-    "g7:P>1",
-    "h7:K>1",
-    "a6:1>P",
-    "g6:R>1",
-    "h6:1>R",
-    "a3:R>1",
-    "b3:1>R",
-    "h3:P>1",
-    "a2:1>K",
-    "b2:1>P",
-    "c2:1>r",
-    "g2:1>r",
-    "h2:1>p",
-    "g1:1>k"
-   ],
+   "ms": 43,
+   "outcome": "exact",
+   "wrong": [],
    "minConfidence": 0.8832,
    "reliable": true,
    "legal": true
@@ -3658,7 +3622,7 @@
   {
    "file": "chesscom-img-foB17.png",
    "source": "chesscom-image",
-   "ms": 39,
+   "ms": 42,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9359,
@@ -3668,7 +3632,7 @@
   {
    "file": "chesscom-img-fsPJS.png",
    "source": "chesscom-image",
-   "ms": 41,
+   "ms": 45,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9231,
@@ -3678,7 +3642,7 @@
   {
    "file": "chesscom-img-gTHVE.png",
    "source": "chesscom-image",
-   "ms": 294,
+   "ms": 309,
    "outcome": "wrong-warned",
    "wrong": [
     "a8:b>r",
@@ -3714,7 +3678,7 @@
   {
    "file": "chesscom-img-gZxGX.png",
    "source": "chesscom-image",
-   "ms": 41,
+   "ms": 42,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.7647,
@@ -3724,7 +3688,7 @@
   {
    "file": "chesscom-img-geT6b.png",
    "source": "chesscom-image",
-   "ms": 40,
+   "ms": 42,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9289,
@@ -3734,7 +3698,7 @@
   {
    "file": "chesscom-img-hDp5E.png",
    "source": "chesscom-image",
-   "ms": 95,
+   "ms": 100,
    "outcome": "exact-warned",
    "wrong": [],
    "minConfidence": 0.8262,
@@ -3744,7 +3708,7 @@
   {
    "file": "chesscom-img-hLtD5.png",
    "source": "chesscom-image",
-   "ms": 40,
+   "ms": 43,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.7939,
@@ -3754,7 +3718,7 @@
   {
    "file": "chesscom-img-hQmDX.png",
    "source": "chesscom-image",
-   "ms": 39,
+   "ms": 41,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9004,
@@ -3764,7 +3728,7 @@
   {
    "file": "chesscom-img-i3Bzg.png",
    "source": "chesscom-image",
-   "ms": 169,
+   "ms": 176,
    "outcome": "exact-warned",
    "wrong": [],
    "minConfidence": 0.8834,
@@ -3774,7 +3738,7 @@
   {
    "file": "chesscom-img-i83it.png",
    "source": "chesscom-image",
-   "ms": 248,
+   "ms": 254,
    "outcome": "wrong-warned",
    "wrong": [
     "a8:1>r",
@@ -3815,7 +3779,7 @@
   {
    "file": "chesscom-img-iBjwW.png",
    "source": "chesscom-image",
-   "ms": 26,
+   "ms": 27,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9513,
@@ -3825,7 +3789,7 @@
   {
    "file": "chesscom-img-in1xz.png",
    "source": "chesscom-image",
-   "ms": 41,
+   "ms": 43,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9235,
@@ -3835,7 +3799,7 @@
   {
    "file": "chesscom-img-iu9rA.png",
    "source": "chesscom-image",
-   "ms": 40,
+   "ms": 44,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8223,
@@ -3845,7 +3809,7 @@
   {
    "file": "chesscom-img-ixGm0.png",
    "source": "chesscom-image",
-   "ms": 38,
+   "ms": 43,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9415,
@@ -3855,7 +3819,7 @@
   {
    "file": "chesscom-img-jXWue.png",
    "source": "chesscom-image",
-   "ms": 40,
+   "ms": 41,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9034,
@@ -3865,7 +3829,7 @@
   {
    "file": "chesscom-img-jgzp0.png",
    "source": "chesscom-image",
-   "ms": 243,
+   "ms": 247,
    "outcome": "wrong-warned",
    "wrong": [
     "c8:B>k",
@@ -3893,7 +3857,7 @@
   {
    "file": "chesscom-img-jkD7m.png",
    "source": "chesscom-image",
-   "ms": 118,
+   "ms": 128,
    "outcome": "exact-warned",
    "wrong": [],
    "minConfidence": 0.6187,
@@ -3903,7 +3867,7 @@
   {
    "file": "chesscom-img-kK476.png",
    "source": "chesscom-image",
-   "ms": 38,
+   "ms": 41,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8822,
@@ -3913,7 +3877,7 @@
   {
    "file": "chesscom-img-kTkll.png",
    "source": "chesscom-image",
-   "ms": 89,
+   "ms": 96,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9011,
@@ -3923,7 +3887,7 @@
   {
    "file": "chesscom-img-kVgRe.png",
    "source": "chesscom-image",
-   "ms": 40,
+   "ms": 42,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.7959,
@@ -3933,7 +3897,7 @@
   {
    "file": "chesscom-img-l8H5c.png",
    "source": "chesscom-image",
-   "ms": 37,
+   "ms": 40,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9005,
@@ -3943,7 +3907,7 @@
   {
    "file": "chesscom-img-lG9wb.png",
    "source": "chesscom-image",
-   "ms": 98,
+   "ms": 107,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9195,
@@ -3953,7 +3917,7 @@
   {
    "file": "chesscom-img-lINyC.png",
    "source": "chesscom-image",
-   "ms": 283,
+   "ms": 296,
    "outcome": "wrong-warned",
    "wrong": [
     "d8:1>r",
@@ -3998,7 +3962,7 @@
   {
    "file": "chesscom-img-m2Qtf.png",
    "source": "chesscom-image",
-   "ms": 42,
+   "ms": 44,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9039,
@@ -4008,7 +3972,7 @@
   {
    "file": "chesscom-img-m4JC1.png",
    "source": "chesscom-image",
-   "ms": 40,
+   "ms": 45,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8701,
@@ -4018,7 +3982,7 @@
   {
    "file": "chesscom-img-meQCY.png",
    "source": "chesscom-image",
-   "ms": 41,
+   "ms": 44,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.7652,
@@ -4028,7 +3992,7 @@
   {
    "file": "chesscom-img-moygc.png",
    "source": "chesscom-image",
-   "ms": 40,
+   "ms": 43,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9303,
@@ -4038,7 +4002,7 @@
   {
    "file": "chesscom-img-mpktu.png",
    "source": "chesscom-image",
-   "ms": 250,
+   "ms": 266,
    "outcome": "wrong-warned",
    "wrong": [
     "a7:B>p",
@@ -4072,7 +4036,7 @@
   {
    "file": "chesscom-img-nbArS.png",
    "source": "chesscom-image",
-   "ms": 109,
+   "ms": 118,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8908,
@@ -4082,7 +4046,7 @@
   {
    "file": "chesscom-img-nbQxQ.png",
    "source": "chesscom-image",
-   "ms": 38,
+   "ms": 43,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9004,
@@ -4092,7 +4056,7 @@
   {
    "file": "chesscom-img-oICx9.png",
    "source": "chesscom-image",
-   "ms": 41,
+   "ms": 43,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9214,
@@ -4102,7 +4066,7 @@
   {
    "file": "chesscom-img-oMrO6.png",
    "source": "chesscom-image",
-   "ms": 137,
+   "ms": 145,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9195,
@@ -4112,7 +4076,7 @@
   {
    "file": "chesscom-img-oN7eD.png",
    "source": "chesscom-image",
-   "ms": 39,
+   "ms": 41,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.944,
@@ -4122,7 +4086,7 @@
   {
    "file": "chesscom-img-p7hOR.png",
    "source": "chesscom-image",
-   "ms": 166,
+   "ms": 183,
    "outcome": "exact-warned",
    "wrong": [],
    "minConfidence": 0.5718,
@@ -4132,7 +4096,7 @@
   {
    "file": "chesscom-img-p7uTb.png",
    "source": "chesscom-image",
-   "ms": 41,
+   "ms": 46,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9278,
@@ -4142,7 +4106,7 @@
   {
    "file": "chesscom-img-p92uZ.png",
    "source": "chesscom-image",
-   "ms": 38,
+   "ms": 43,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8902,
@@ -4152,7 +4116,7 @@
   {
    "file": "chesscom-img-ptVhC.png",
    "source": "chesscom-image",
-   "ms": 273,
+   "ms": 294,
    "outcome": "wrong-warned",
    "wrong": [
     "a8:B>r",
@@ -4192,7 +4156,7 @@
   {
    "file": "chesscom-img-pvaUN.png",
    "source": "chesscom-image",
-   "ms": 41,
+   "ms": 47,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8886,
@@ -4202,7 +4166,7 @@
   {
    "file": "chesscom-img-qf73A.png",
    "source": "chesscom-image",
-   "ms": 100,
+   "ms": 112,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9037,
@@ -4212,7 +4176,7 @@
   {
    "file": "chesscom-img-qgvPT.png",
    "source": "chesscom-image",
-   "ms": 38,
+   "ms": 43,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.915,
@@ -4222,7 +4186,7 @@
   {
    "file": "chesscom-img-qhKMJ.png",
    "source": "chesscom-image",
-   "ms": 40,
+   "ms": 45,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8734,
@@ -4232,7 +4196,7 @@
   {
    "file": "chesscom-img-rQhnT.png",
    "source": "chesscom-image",
-   "ms": 252,
+   "ms": 260,
    "outcome": "wrong-warned",
    "wrong": [
     "a8:1>r",
@@ -4284,7 +4248,7 @@
   {
    "file": "chesscom-img-rSkkC.png",
    "source": "chesscom-image",
-   "ms": 38,
+   "ms": 39,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9518,
@@ -4294,7 +4258,7 @@
   {
    "file": "chesscom-img-rT1Xy.png",
    "source": "chesscom-image",
-   "ms": 41,
+   "ms": 44,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8643,
@@ -4304,7 +4268,7 @@
   {
    "file": "chesscom-img-sDmMR.png",
    "source": "chesscom-image",
-   "ms": 41,
+   "ms": 48,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9041,
@@ -4314,7 +4278,7 @@
   {
    "file": "chesscom-img-sE2wC.png",
    "source": "chesscom-image",
-   "ms": 39,
+   "ms": 40,
    "outcome": "wrong-silent",
    "wrong": [
     "b7:p>1",
@@ -4339,7 +4303,7 @@
   {
    "file": "chesscom-img-sFfle.png",
    "source": "chesscom-image",
-   "ms": 167,
+   "ms": 180,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9098,
@@ -4349,7 +4313,7 @@
   {
    "file": "chesscom-img-t0KXQ.png",
    "source": "chesscom-image",
-   "ms": 40,
+   "ms": 42,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8228,
@@ -4359,7 +4323,7 @@
   {
    "file": "chesscom-img-t0sUo.png",
    "source": "chesscom-image",
-   "ms": 107,
+   "ms": 113,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8049,
@@ -4369,7 +4333,7 @@
   {
    "file": "chesscom-img-t1wsp.png",
    "source": "chesscom-image",
-   "ms": 265,
+   "ms": 283,
    "outcome": "wrong-warned",
    "wrong": [
     "a8:B>r",
@@ -4397,7 +4361,7 @@
   {
    "file": "chesscom-img-tl9w2.png",
    "source": "chesscom-image",
-   "ms": 39,
+   "ms": 41,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9026,
@@ -4407,7 +4371,7 @@
   {
    "file": "chesscom-img-tmNe0.png",
    "source": "chesscom-image",
-   "ms": 39,
+   "ms": 43,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.7971,
@@ -4417,7 +4381,7 @@
   {
    "file": "chesscom-img-tmYeY.png",
    "source": "chesscom-image",
-   "ms": 91,
+   "ms": 118,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8262,
@@ -4427,7 +4391,7 @@
   {
    "file": "chesscom-img-uUoTx.png",
    "source": "chesscom-image",
-   "ms": 38,
+   "ms": 42,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8948,
@@ -4437,7 +4401,7 @@
   {
    "file": "chesscom-img-uY0nb.png",
    "source": "chesscom-image",
-   "ms": 39,
+   "ms": 45,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8643,
@@ -4447,7 +4411,7 @@
   {
    "file": "chesscom-img-uYWEH.png",
    "source": "chesscom-image",
-   "ms": 242,
+   "ms": 265,
    "outcome": "wrong-warned",
    "wrong": [
     "a8:B>r",
@@ -4494,7 +4458,7 @@
   {
    "file": "chesscom-img-vG9p8.png",
    "source": "chesscom-image",
-   "ms": 39,
+   "ms": 42,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9165,
@@ -4504,7 +4468,7 @@
   {
    "file": "chesscom-img-vKC6Q.png",
    "source": "chesscom-image",
-   "ms": 134,
+   "ms": 143,
    "outcome": "exact-warned",
    "wrong": [],
    "minConfidence": 0.8099,
@@ -4514,7 +4478,7 @@
   {
    "file": "chesscom-img-vKoNF.png",
    "source": "chesscom-image",
-   "ms": 40,
+   "ms": 45,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9231,
@@ -4524,7 +4488,7 @@
   {
    "file": "chesscom-img-w5YIq.png",
    "source": "chesscom-image",
-   "ms": 119,
+   "ms": 127,
    "outcome": "exact-warned",
    "wrong": [],
    "minConfidence": 0.32,
@@ -4534,7 +4498,7 @@
   {
    "file": "chesscom-img-w5q09.png",
    "source": "chesscom-image",
-   "ms": 253,
+   "ms": 260,
    "outcome": "wrong-warned",
    "wrong": [
     "f7:B>p",
@@ -4556,7 +4520,7 @@
   {
    "file": "chesscom-img-w7Hc8.png",
    "source": "chesscom-image",
-   "ms": 41,
+   "ms": 42,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9494,
@@ -4566,7 +4530,7 @@
   {
    "file": "chesscom-img-wrmZb.png",
    "source": "chesscom-image",
-   "ms": 40,
+   "ms": 43,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8799,
@@ -4576,7 +4540,7 @@
   {
    "file": "chesscom-img-wsBzl.png",
    "source": "chesscom-image",
-   "ms": 101,
+   "ms": 115,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9277,
@@ -4586,7 +4550,7 @@
   {
    "file": "chesscom-img-wt6TT.png",
    "source": "chesscom-image",
-   "ms": 39,
+   "ms": 41,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8989,
@@ -4596,7 +4560,7 @@
   {
    "file": "chesscom-img-xczl3.png",
    "source": "chesscom-image",
-   "ms": 39,
+   "ms": 43,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8643,
@@ -4606,7 +4570,7 @@
   {
    "file": "chesscom-img-xewSG.png",
    "source": "chesscom-image",
-   "ms": 254,
+   "ms": 278,
    "outcome": "wrong-warned",
    "wrong": [
     "e8:Q>1",
@@ -4643,7 +4607,7 @@
   {
    "file": "chesscom-img-xfVAP.png",
    "source": "chesscom-image",
-   "ms": 39,
+   "ms": 42,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8948,
@@ -4653,7 +4617,7 @@
   {
    "file": "chesscom-img-yNwpd.png",
    "source": "chesscom-image",
-   "ms": 40,
+   "ms": 43,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9084,
@@ -4663,7 +4627,7 @@
   {
    "file": "chesscom-img-yRItc.png",
    "source": "chesscom-image",
-   "ms": 41,
+   "ms": 46,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9235,
@@ -4673,7 +4637,7 @@
   {
    "file": "chesscom-img-yRgQ4.png",
    "source": "chesscom-image",
-   "ms": 38,
+   "ms": 43,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9389,
@@ -4683,7 +4647,7 @@
   {
    "file": "chesscom-img-zAMHk.png",
    "source": "chesscom-image",
-   "ms": 39,
+   "ms": 41,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.7468,
@@ -4693,7 +4657,7 @@
   {
    "file": "chesscom-img-zDREz.png",
    "source": "chesscom-image",
-   "ms": 39,
+   "ms": 42,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9502,
@@ -4703,7 +4667,7 @@
   {
    "file": "chesscom-img-zE4Cf.png",
    "source": "chesscom-image",
-   "ms": 158,
+   "ms": 169,
    "outcome": "exact-warned",
    "wrong": [],
    "minConfidence": 0.3468,
@@ -4713,7 +4677,7 @@
   {
    "file": "chesscom-site-desktop-32Y3e.png",
    "source": "chesscom-page",
-   "ms": 233,
+   "ms": 278,
    "outcome": "wrong-warned",
    "wrong": [
     "a8:1>r",
@@ -4730,7 +4694,7 @@
   {
    "file": "chesscom-site-desktop-36EQx.png",
    "source": "chesscom-page",
-   "ms": 47,
+   "ms": 52,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8891,
@@ -4740,7 +4704,7 @@
   {
    "file": "chesscom-site-desktop-37Vud.png",
    "source": "chesscom-page",
-   "ms": 48,
+   "ms": 57,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8926,
@@ -4750,7 +4714,7 @@
   {
    "file": "chesscom-site-desktop-9GpXj.png",
    "source": "chesscom-page",
-   "ms": 47,
+   "ms": 60,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.7637,
@@ -4760,7 +4724,7 @@
   {
    "file": "chesscom-site-desktop-9IC5k.png",
    "source": "chesscom-page",
-   "ms": 48,
+   "ms": 64,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8817,
@@ -4770,7 +4734,7 @@
   {
    "file": "chesscom-site-desktop-9KZRQ.png",
    "source": "chesscom-page",
-   "ms": 48,
+   "ms": 56,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9043,
@@ -4780,7 +4744,7 @@
   {
    "file": "chesscom-site-desktop-FUJrd.png",
    "source": "chesscom-page",
-   "ms": 48,
+   "ms": 60,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8817,
@@ -4790,7 +4754,7 @@
   {
    "file": "chesscom-site-desktop-FUZ1e.png",
    "source": "chesscom-page",
-   "ms": 48,
+   "ms": 56,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8872,
@@ -4800,7 +4764,7 @@
   {
    "file": "chesscom-site-desktop-FYifJ.png",
    "source": "chesscom-page",
-   "ms": 48,
+   "ms": 56,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8817,
@@ -4810,7 +4774,7 @@
   {
    "file": "chesscom-site-desktop-LeRzC.png",
    "source": "chesscom-page",
-   "ms": 48,
+   "ms": 56,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8914,
@@ -4820,7 +4784,7 @@
   {
    "file": "chesscom-site-desktop-LhVAe.png",
    "source": "chesscom-page",
-   "ms": 46,
+   "ms": 59,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8817,
@@ -4830,7 +4794,7 @@
   {
    "file": "chesscom-site-desktop-LjYnH.png",
    "source": "chesscom-page",
-   "ms": 47,
+   "ms": 60,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9043,
@@ -4840,7 +4804,7 @@
   {
    "file": "chesscom-site-desktop-RqgDY.png",
    "source": "chesscom-page",
-   "ms": 46,
+   "ms": 57,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.7891,
@@ -4850,7 +4814,7 @@
   {
    "file": "chesscom-site-desktop-RsHGQ.png",
    "source": "chesscom-page",
-   "ms": 48,
+   "ms": 58,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8817,
@@ -4860,7 +4824,7 @@
   {
    "file": "chesscom-site-desktop-RuXnb.png",
    "source": "chesscom-page",
-   "ms": 47,
+   "ms": 70,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9007,
@@ -4870,7 +4834,7 @@
   {
    "file": "chesscom-site-desktop-Y0bZX.png",
    "source": "chesscom-page",
-   "ms": 48,
+   "ms": 57,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8817,
@@ -4880,7 +4844,7 @@
   {
    "file": "chesscom-site-desktop-Y2n7z.png",
    "source": "chesscom-page",
-   "ms": 51,
+   "ms": 56,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8965,
@@ -4890,7 +4854,7 @@
   {
    "file": "chesscom-site-desktop-Y8rcP.png",
    "source": "chesscom-page",
-   "ms": 50,
+   "ms": 55,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8914,
@@ -4900,7 +4864,7 @@
   {
    "file": "chesscom-site-desktop-eBzgz.png",
    "source": "chesscom-page",
-   "ms": 49,
+   "ms": 58,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9043,
@@ -4910,7 +4874,7 @@
   {
    "file": "chesscom-site-desktop-eGPED.png",
    "source": "chesscom-page",
-   "ms": 48,
+   "ms": 54,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8817,
@@ -4920,7 +4884,7 @@
   {
    "file": "chesscom-site-desktop-eKRmq.png",
    "source": "chesscom-page",
-   "ms": 47,
+   "ms": 52,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8984,
@@ -4930,7 +4894,7 @@
   {
    "file": "chesscom-site-desktop-kK476.png",
    "source": "chesscom-page",
-   "ms": 47,
+   "ms": 58,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.7637,
@@ -4940,7 +4904,7 @@
   {
    "file": "chesscom-site-desktop-kTkll.png",
    "source": "chesscom-page",
-   "ms": 47,
+   "ms": 52,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.7637,
@@ -4950,7 +4914,7 @@
   {
    "file": "chesscom-site-desktop-kVgRe.png",
    "source": "chesscom-page",
-   "ms": 49,
+   "ms": 55,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.887,
@@ -4960,7 +4924,7 @@
   {
    "file": "chesscom-site-desktop-qf73A.png",
    "source": "chesscom-page",
-   "ms": 48,
+   "ms": 54,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.7637,
@@ -4970,7 +4934,7 @@
   {
    "file": "chesscom-site-desktop-qgvPT.png",
    "source": "chesscom-page",
-   "ms": 46,
+   "ms": 59,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9168,
@@ -4980,7 +4944,7 @@
   {
    "file": "chesscom-site-desktop-qhKMJ.png",
    "source": "chesscom-page",
-   "ms": 47,
+   "ms": 59,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.7637,
@@ -4990,7 +4954,7 @@
   {
    "file": "chesscom-site-desktop-wrmZb.png",
    "source": "chesscom-page",
-   "ms": 46,
+   "ms": 57,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8664,
@@ -5000,7 +4964,7 @@
   {
    "file": "chesscom-site-desktop-wsBzl.png",
    "source": "chesscom-page",
-   "ms": 48,
+   "ms": 58,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8868,
@@ -5010,7 +4974,7 @@
   {
    "file": "chesscom-site-desktop-wt6TT.png",
    "source": "chesscom-page",
-   "ms": 47,
+   "ms": 64,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.7637,
@@ -5020,7 +4984,7 @@
   {
    "file": "chesscom-site-mobile-00008.png",
    "source": "chesscom-page",
-   "ms": 54,
+   "ms": 60,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9065,
@@ -5030,7 +4994,7 @@
   {
    "file": "chesscom-site-mobile-0000D.png",
    "source": "chesscom-page",
-   "ms": 56,
+   "ms": 61,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9322,
@@ -5040,7 +5004,7 @@
   {
    "file": "chesscom-site-mobile-009FP.png",
    "source": "chesscom-page",
-   "ms": 267,
+   "ms": 291,
    "outcome": "wrong-warned",
    "wrong": [
     "a8:1>r",
@@ -5083,7 +5047,7 @@
   {
    "file": "chesscom-site-mobile-68nnv.png",
    "source": "chesscom-page",
-   "ms": 58,
+   "ms": 67,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8356,
@@ -5093,7 +5057,7 @@
   {
    "file": "chesscom-site-mobile-6CeWb.png",
    "source": "chesscom-page",
-   "ms": 56,
+   "ms": 65,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.894,
@@ -5103,7 +5067,7 @@
   {
    "file": "chesscom-site-mobile-6CtDJ.png",
    "source": "chesscom-page",
-   "ms": 56,
+   "ms": 65,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8696,
@@ -5113,7 +5077,7 @@
   {
    "file": "chesscom-site-mobile-CPGZr.png",
    "source": "chesscom-page",
-   "ms": 55,
+   "ms": 62,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8873,
@@ -5123,7 +5087,7 @@
   {
    "file": "chesscom-site-mobile-CPR7d.png",
    "source": "chesscom-page",
-   "ms": 54,
+   "ms": 64,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8728,
@@ -5133,7 +5097,7 @@
   {
    "file": "chesscom-site-mobile-CPXDI.png",
    "source": "chesscom-page",
-   "ms": 54,
+   "ms": 63,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8356,
@@ -5143,7 +5107,7 @@
   {
    "file": "chesscom-site-mobile-IY9uc.png",
    "source": "chesscom-page",
-   "ms": 55,
+   "ms": 66,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.826,
@@ -5153,7 +5117,7 @@
   {
    "file": "chesscom-site-mobile-Iaj03.png",
    "source": "chesscom-page",
-   "ms": 52,
+   "ms": 59,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9245,
@@ -5163,7 +5127,7 @@
   {
    "file": "chesscom-site-mobile-IcZbn.png",
    "source": "chesscom-page",
-   "ms": 56,
+   "ms": 63,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8585,
@@ -5173,7 +5137,7 @@
   {
    "file": "chesscom-site-mobile-OiN9U.png",
    "source": "chesscom-page",
-   "ms": 55,
+   "ms": 60,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9029,
@@ -5183,7 +5147,7 @@
   {
    "file": "chesscom-site-mobile-On9mu.png",
    "source": "chesscom-page",
-   "ms": 53,
+   "ms": 60,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8728,
@@ -5193,7 +5157,7 @@
   {
    "file": "chesscom-site-mobile-OqxAr.png",
    "source": "chesscom-page",
-   "ms": 54,
+   "ms": 63,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9094,
@@ -5203,7 +5167,7 @@
   {
    "file": "chesscom-site-mobile-Uvf1E.png",
    "source": "chesscom-page",
-   "ms": 54,
+   "ms": 60,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9002,
@@ -5213,7 +5177,7 @@
   {
    "file": "chesscom-site-mobile-UwOWA.png",
    "source": "chesscom-page",
-   "ms": 54,
+   "ms": 59,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9115,
@@ -5223,7 +5187,7 @@
   {
    "file": "chesscom-site-mobile-V0JMS.png",
    "source": "chesscom-page",
-   "ms": 55,
+   "ms": 60,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8728,
@@ -5233,7 +5197,7 @@
   {
    "file": "chesscom-site-mobile-b3SgM.png",
    "source": "chesscom-page",
-   "ms": 54,
+   "ms": 63,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8728,
@@ -5243,7 +5207,7 @@
   {
    "file": "chesscom-site-mobile-b9DiP.png",
    "source": "chesscom-page",
-   "ms": 53,
+   "ms": 59,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8356,
@@ -5253,7 +5217,7 @@
   {
    "file": "chesscom-site-mobile-bFRQ7.png",
    "source": "chesscom-page",
-   "ms": 52,
+   "ms": 59,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9245,
@@ -5263,7 +5227,7 @@
   {
    "file": "chesscom-site-mobile-hDp5E.png",
    "source": "chesscom-page",
-   "ms": 54,
+   "ms": 78,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8356,
@@ -5273,7 +5237,7 @@
   {
    "file": "chesscom-site-mobile-hLtD5.png",
    "source": "chesscom-page",
-   "ms": 54,
+   "ms": 65,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9029,
@@ -5283,7 +5247,7 @@
   {
    "file": "chesscom-site-mobile-hQmDX.png",
    "source": "chesscom-page",
-   "ms": 53,
+   "ms": 60,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8743,
@@ -5293,7 +5257,7 @@
   {
    "file": "chesscom-site-mobile-nSsgS.png",
    "source": "chesscom-page",
-   "ms": 53,
+   "ms": 61,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.93,
@@ -5303,7 +5267,7 @@
   {
    "file": "chesscom-site-mobile-nbArS.png",
    "source": "chesscom-page",
-   "ms": 52,
+   "ms": 57,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8728,
@@ -5313,7 +5277,7 @@
   {
    "file": "chesscom-site-mobile-nbQxQ.png",
    "source": "chesscom-page",
-   "ms": 54,
+   "ms": 61,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8728,
@@ -5323,7 +5287,7 @@
   {
    "file": "chesscom-site-mobile-tl9w2.png",
    "source": "chesscom-page",
-   "ms": 54,
+   "ms": 105,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.931,
@@ -5333,7 +5297,7 @@
   {
    "file": "chesscom-site-mobile-tmNe0.png",
    "source": "chesscom-page",
-   "ms": 53,
+   "ms": 131,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8937,
@@ -5343,7 +5307,7 @@
   {
    "file": "chesscom-site-mobile-tmYeY.png",
    "source": "chesscom-page",
-   "ms": 53,
+   "ms": 68,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8728,
@@ -5353,7 +5317,7 @@
   {
    "file": "lichess-site-desktop-00008.png",
    "source": "lichess-page",
-   "ms": 45,
+   "ms": 53,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9321,
@@ -5363,7 +5327,7 @@
   {
    "file": "lichess-site-desktop-0000D.png",
    "source": "lichess-page",
-   "ms": 44,
+   "ms": 54,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9393,
@@ -5373,7 +5337,7 @@
   {
    "file": "lichess-site-desktop-009FP.png",
    "source": "lichess-page",
-   "ms": 46,
+   "ms": 54,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8364,
@@ -5383,7 +5347,7 @@
   {
    "file": "lichess-site-desktop-68nnv.png",
    "source": "lichess-page",
-   "ms": 45,
+   "ms": 52,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9394,
@@ -5393,7 +5357,7 @@
   {
    "file": "lichess-site-desktop-6CeWb.png",
    "source": "lichess-page",
-   "ms": 45,
+   "ms": 52,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9388,
@@ -5403,7 +5367,7 @@
   {
    "file": "lichess-site-desktop-6CtDJ.png",
    "source": "lichess-page",
-   "ms": 45,
+   "ms": 53,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9226,
@@ -5413,7 +5377,7 @@
   {
    "file": "lichess-site-desktop-CPGZr.png",
    "source": "lichess-page",
-   "ms": 45,
+   "ms": 51,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9409,
@@ -5423,7 +5387,7 @@
   {
    "file": "lichess-site-desktop-CPR7d.png",
    "source": "lichess-page",
-   "ms": 44,
+   "ms": 52,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.943,
@@ -5433,7 +5397,7 @@
   {
    "file": "lichess-site-desktop-CPXDI.png",
    "source": "lichess-page",
-   "ms": 45,
+   "ms": 55,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9495,
@@ -5443,7 +5407,7 @@
   {
    "file": "lichess-site-desktop-IY9uc.png",
    "source": "lichess-page",
-   "ms": 44,
+   "ms": 53,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9281,
@@ -5453,7 +5417,7 @@
   {
    "file": "lichess-site-desktop-Iaj03.png",
    "source": "lichess-page",
-   "ms": 43,
+   "ms": 52,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9064,
@@ -5463,7 +5427,7 @@
   {
    "file": "lichess-site-desktop-IcZbn.png",
    "source": "lichess-page",
-   "ms": 46,
+   "ms": 55,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9394,
@@ -5473,7 +5437,7 @@
   {
    "file": "lichess-site-desktop-OiN9U.png",
    "source": "lichess-page",
-   "ms": 44,
+   "ms": 54,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9321,
@@ -5483,7 +5447,7 @@
   {
    "file": "lichess-site-desktop-On9mu.png",
    "source": "lichess-page",
-   "ms": 43,
+   "ms": 52,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9181,
@@ -5493,7 +5457,7 @@
   {
    "file": "lichess-site-desktop-OqxAr.png",
    "source": "lichess-page",
-   "ms": 44,
+   "ms": 56,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.908,
@@ -5503,7 +5467,7 @@
   {
    "file": "lichess-site-desktop-Uvf1E.png",
    "source": "lichess-page",
-   "ms": 44,
+   "ms": 55,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9394,
@@ -5513,7 +5477,7 @@
   {
    "file": "lichess-site-desktop-UwOWA.png",
    "source": "lichess-page",
-   "ms": 44,
+   "ms": 52,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9468,
@@ -5523,7 +5487,7 @@
   {
    "file": "lichess-site-desktop-V0JMS.png",
    "source": "lichess-page",
-   "ms": 43,
+   "ms": 55,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9476,
@@ -5533,7 +5497,7 @@
   {
    "file": "lichess-site-desktop-b3SgM.png",
    "source": "lichess-page",
-   "ms": 43,
+   "ms": 54,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9278,
@@ -5543,7 +5507,7 @@
   {
    "file": "lichess-site-desktop-b9DiP.png",
    "source": "lichess-page",
-   "ms": 44,
+   "ms": 51,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9348,
@@ -5553,7 +5517,7 @@
   {
    "file": "lichess-site-desktop-bFRQ7.png",
    "source": "lichess-page",
-   "ms": 44,
+   "ms": 52,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9392,
@@ -5563,7 +5527,7 @@
   {
    "file": "lichess-site-desktop-hDp5E.png",
    "source": "lichess-page",
-   "ms": 45,
+   "ms": 53,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9409,
@@ -5573,7 +5537,7 @@
   {
    "file": "lichess-site-desktop-hLtD5.png",
    "source": "lichess-page",
-   "ms": 46,
+   "ms": 56,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9491,
@@ -5583,7 +5547,7 @@
   {
    "file": "lichess-site-desktop-hQmDX.png",
    "source": "lichess-page",
-   "ms": 44,
+   "ms": 54,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9489,
@@ -5593,7 +5557,7 @@
   {
    "file": "lichess-site-desktop-nSsgS.png",
    "source": "lichess-page",
-   "ms": 44,
+   "ms": 54,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9409,
@@ -5603,7 +5567,7 @@
   {
    "file": "lichess-site-desktop-nbArS.png",
    "source": "lichess-page",
-   "ms": 46,
+   "ms": 55,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9394,
@@ -5613,7 +5577,7 @@
   {
    "file": "lichess-site-desktop-nbQxQ.png",
    "source": "lichess-page",
-   "ms": 45,
+   "ms": 52,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9405,
@@ -5623,7 +5587,7 @@
   {
    "file": "lichess-site-desktop-tl9w2.png",
    "source": "lichess-page",
-   "ms": 46,
+   "ms": 57,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9514,
@@ -5633,7 +5597,7 @@
   {
    "file": "lichess-site-desktop-tmNe0.png",
    "source": "lichess-page",
-   "ms": 45,
+   "ms": 55,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9108,
@@ -5643,7 +5607,7 @@
   {
    "file": "lichess-site-desktop-tmYeY.png",
    "source": "lichess-page",
-   "ms": 46,
+   "ms": 55,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9409,
@@ -5653,7 +5617,7 @@
   {
    "file": "lichess-site-mobile-32Y3e.png",
    "source": "lichess-page",
-   "ms": 53,
+   "ms": 61,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9165,
@@ -5663,7 +5627,7 @@
   {
    "file": "lichess-site-mobile-36EQx.png",
    "source": "lichess-page",
-   "ms": 51,
+   "ms": 59,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9481,
@@ -5673,7 +5637,7 @@
   {
    "file": "lichess-site-mobile-37Vud.png",
    "source": "lichess-page",
-   "ms": 51,
+   "ms": 60,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9059,
@@ -5683,7 +5647,7 @@
   {
    "file": "lichess-site-mobile-9GpXj.png",
    "source": "lichess-page",
-   "ms": 53,
+   "ms": 62,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9059,
@@ -5693,7 +5657,7 @@
   {
    "file": "lichess-site-mobile-9IC5k.png",
    "source": "lichess-page",
-   "ms": 52,
+   "ms": 60,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.934,
@@ -5703,7 +5667,7 @@
   {
    "file": "lichess-site-mobile-9KZRQ.png",
    "source": "lichess-page",
-   "ms": 53,
+   "ms": 58,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9421,
@@ -5713,7 +5677,7 @@
   {
    "file": "lichess-site-mobile-FUJrd.png",
    "source": "lichess-page",
-   "ms": 52,
+   "ms": 58,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9346,
@@ -5723,7 +5687,7 @@
   {
    "file": "lichess-site-mobile-FUZ1e.png",
    "source": "lichess-page",
-   "ms": 54,
+   "ms": 59,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9246,
@@ -5733,7 +5697,7 @@
   {
    "file": "lichess-site-mobile-FYifJ.png",
    "source": "lichess-page",
-   "ms": 56,
+   "ms": 58,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9246,
@@ -5743,7 +5707,7 @@
   {
    "file": "lichess-site-mobile-LeRzC.png",
    "source": "lichess-page",
-   "ms": 53,
+   "ms": 57,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9207,
@@ -5753,7 +5717,7 @@
   {
    "file": "lichess-site-mobile-LhVAe.png",
    "source": "lichess-page",
-   "ms": 53,
+   "ms": 67,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9246,
@@ -5763,7 +5727,7 @@
   {
    "file": "lichess-site-mobile-LjYnH.png",
    "source": "lichess-page",
-   "ms": 55,
+   "ms": 66,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9059,
@@ -5773,7 +5737,7 @@
   {
    "file": "lichess-site-mobile-RqgDY.png",
    "source": "lichess-page",
-   "ms": 55,
+   "ms": 59,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9274,
@@ -5783,7 +5747,7 @@
   {
    "file": "lichess-site-mobile-RsHGQ.png",
    "source": "lichess-page",
-   "ms": 53,
+   "ms": 56,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9275,
@@ -5793,7 +5757,7 @@
   {
    "file": "lichess-site-mobile-RuXnb.png",
    "source": "lichess-page",
-   "ms": 54,
+   "ms": 58,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9014,
@@ -5803,7 +5767,7 @@
   {
    "file": "lichess-site-mobile-Y0bZX.png",
    "source": "lichess-page",
-   "ms": 54,
+   "ms": 58,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9182,
@@ -5813,7 +5777,7 @@
   {
    "file": "lichess-site-mobile-Y2n7z.png",
    "source": "lichess-page",
-   "ms": 55,
+   "ms": 69,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9059,
@@ -5823,7 +5787,7 @@
   {
    "file": "lichess-site-mobile-Y8rcP.png",
    "source": "lichess-page",
-   "ms": 53,
+   "ms": 61,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9376,
@@ -5833,7 +5797,7 @@
   {
    "file": "lichess-site-mobile-eBzgz.png",
    "source": "lichess-page",
-   "ms": 53,
+   "ms": 61,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9349,
@@ -5843,7 +5807,7 @@
   {
    "file": "lichess-site-mobile-eGPED.png",
    "source": "lichess-page",
-   "ms": 54,
+   "ms": 63,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9059,
@@ -5853,7 +5817,7 @@
   {
    "file": "lichess-site-mobile-eKRmq.png",
    "source": "lichess-page",
-   "ms": 53,
+   "ms": 72,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9216,
@@ -5863,7 +5827,7 @@
   {
    "file": "lichess-site-mobile-kK476.png",
    "source": "lichess-page",
-   "ms": 53,
+   "ms": 62,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9246,
@@ -5873,7 +5837,7 @@
   {
    "file": "lichess-site-mobile-kTkll.png",
    "source": "lichess-page",
-   "ms": 53,
+   "ms": 57,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9246,
@@ -5883,7 +5847,7 @@
   {
    "file": "lichess-site-mobile-kVgRe.png",
    "source": "lichess-page",
-   "ms": 53,
+   "ms": 56,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9304,
@@ -5893,7 +5857,7 @@
   {
    "file": "lichess-site-mobile-qf73A.png",
    "source": "lichess-page",
-   "ms": 54,
+   "ms": 62,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9123,
@@ -5903,7 +5867,7 @@
   {
    "file": "lichess-site-mobile-qgvPT.png",
    "source": "lichess-page",
-   "ms": 53,
+   "ms": 60,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9059,
@@ -5913,7 +5877,7 @@
   {
    "file": "lichess-site-mobile-qhKMJ.png",
    "source": "lichess-page",
-   "ms": 55,
+   "ms": 62,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9059,
@@ -5923,7 +5887,7 @@
   {
    "file": "lichess-site-mobile-wrmZb.png",
    "source": "lichess-page",
-   "ms": 54,
+   "ms": 62,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9059,
@@ -5933,7 +5897,7 @@
   {
    "file": "lichess-site-mobile-wsBzl.png",
    "source": "lichess-page",
-   "ms": 53,
+   "ms": 58,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9388,
@@ -5943,7 +5907,7 @@
   {
    "file": "lichess-site-mobile-wt6TT.png",
    "source": "lichess-page",
-   "ms": 53,
+   "ms": 61,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9207,
@@ -5953,7 +5917,7 @@
   {
    "file": "lichess-themed-1VvPH.png",
    "source": "lichess-page-themed",
-   "ms": 52,
+   "ms": 65,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.7442,
@@ -5963,7 +5927,7 @@
   {
    "file": "lichess-themed-1YYW1.png",
    "source": "lichess-page-themed",
-   "ms": 52,
+   "ms": 59,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9382,
@@ -5973,7 +5937,7 @@
   {
    "file": "lichess-themed-1ZTJq.png",
    "source": "lichess-page-themed",
-   "ms": 48,
+   "ms": 52,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9239,
@@ -5983,7 +5947,7 @@
   {
    "file": "lichess-themed-4dWUU.png",
    "source": "lichess-page-themed",
-   "ms": 61,
+   "ms": 64,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8047,
@@ -5993,7 +5957,7 @@
   {
    "file": "lichess-themed-4eN8e.png",
    "source": "lichess-page-themed",
-   "ms": 51,
+   "ms": 58,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9412,
@@ -6003,7 +5967,7 @@
   {
    "file": "lichess-themed-4f6T5.png",
    "source": "lichess-page-themed",
-   "ms": 53,
+   "ms": 59,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9423,
@@ -6013,7 +5977,7 @@
   {
    "file": "lichess-themed-7guVa.png",
    "source": "lichess-page-themed",
-   "ms": 56,
+   "ms": 63,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.7442,
@@ -6023,7 +5987,7 @@
   {
    "file": "lichess-themed-7l4Zo.png",
    "source": "lichess-page-themed",
-   "ms": 66,
+   "ms": 53,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9368,
@@ -6033,7 +5997,7 @@
   {
    "file": "lichess-themed-7m83e.png",
    "source": "lichess-page-themed",
-   "ms": 142,
+   "ms": 153,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8764,
@@ -6043,7 +6007,7 @@
   {
    "file": "lichess-themed-Ap4Em.png",
    "source": "lichess-page-themed",
-   "ms": 50,
+   "ms": 57,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9219,
@@ -6053,7 +6017,7 @@
   {
    "file": "lichess-themed-AqIE4.png",
    "source": "lichess-page-themed",
-   "ms": 130,
+   "ms": 145,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9539,
@@ -6063,7 +6027,7 @@
   {
    "file": "lichess-themed-Argbk.png",
    "source": "lichess-page-themed",
-   "ms": 142,
+   "ms": 147,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8787,
@@ -6073,7 +6037,7 @@
   {
    "file": "lichess-themed-DwTxJ.png",
    "source": "lichess-page-themed",
-   "ms": 123,
+   "ms": 139,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8618,
@@ -6083,7 +6047,7 @@
   {
    "file": "lichess-themed-Dxx4R.png",
    "source": "lichess-page-themed",
-   "ms": 105,
+   "ms": 125,
    "outcome": "wrong-warned",
    "wrong": [
     "a7:P>p",
@@ -6107,7 +6071,7 @@
   {
    "file": "lichess-themed-H1Kbp.png",
    "source": "lichess-page-themed",
-   "ms": 107,
+   "ms": 125,
    "outcome": "wrong-warned",
    "wrong": [
     "e7:P>p",
@@ -6120,7 +6084,7 @@
   {
    "file": "lichess-themed-H36To.png",
    "source": "lichess-page-themed",
-   "ms": 135,
+   "ms": 152,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9399,
@@ -6130,7 +6094,7 @@
   {
    "file": "lichess-themed-H6JsE.png",
    "source": "lichess-page-themed",
-   "ms": 52,
+   "ms": 60,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9196,
@@ -6140,7 +6104,7 @@
   {
    "file": "lichess-themed-K6RX7.png",
    "source": "lichess-page-themed",
-   "ms": 107,
+   "ms": 155,
    "outcome": "wrong-warned",
    "wrong": [
     "c7:P>p",
@@ -6157,7 +6121,7 @@
   {
    "file": "lichess-themed-K8I4v.png",
    "source": "lichess-page-themed",
-   "ms": 126,
+   "ms": 134,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8764,
@@ -6167,7 +6131,7 @@
   {
    "file": "lichess-themed-KAd9d.png",
    "source": "lichess-page-themed",
-   "ms": 55,
+   "ms": 63,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9389,
@@ -6177,7 +6141,7 @@
   {
    "file": "lichess-themed-NB4lL.png",
    "source": "lichess-page-themed",
-   "ms": 105,
+   "ms": 126,
    "outcome": "wrong-warned",
    "wrong": [
     "c7:B>b",
@@ -6192,26 +6156,9 @@
   {
    "file": "lichess-themed-NFETX.png",
    "source": "lichess-page-themed",
-   "ms": 124,
-   "outcome": "wrong-silent",
-   "wrong": [
-    "c6:n>1",
-    "d6:B>1",
-    "e6:1>K",
-    "h6:P>1",
-    "c5:Q>1",
-    "d5:P>1",
-    "f5:q>1",
-    "h5:1>k",
-    "a4:k>1",
-    "c4:1>q",
-    "e4:1>P",
-    "f4:1>Q",
-    "a3:1>P",
-    "d3:K>1",
-    "e3:1>B",
-    "f3:1>n"
-   ],
+   "ms": 137,
+   "outcome": "exact",
+   "wrong": [],
    "minConfidence": 0.9498,
    "reliable": true,
    "legal": true
@@ -6219,7 +6166,7 @@
   {
    "file": "lichess-themed-NHXlL.png",
    "source": "lichess-page-themed",
-   "ms": 131,
+   "ms": 143,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8933,
@@ -6229,7 +6176,7 @@
   {
    "file": "lichess-themed-QHxfl.png",
    "source": "lichess-page-themed",
-   "ms": 107,
+   "ms": 131,
    "outcome": "wrong-warned",
    "wrong": [
     "a7:P>p",
@@ -6244,7 +6191,7 @@
   {
    "file": "lichess-themed-QMwpE.png",
    "source": "lichess-page-themed",
-   "ms": 56,
+   "ms": 58,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9245,
@@ -6254,7 +6201,7 @@
   {
    "file": "lichess-themed-QOSYT.png",
    "source": "lichess-page-themed",
-   "ms": 100,
+   "ms": 108,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8621,
@@ -6264,7 +6211,7 @@
   {
    "file": "lichess-themed-TMmXD.png",
    "source": "lichess-page-themed",
-   "ms": 154,
+   "ms": 160,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8587,
@@ -6274,7 +6221,7 @@
   {
    "file": "lichess-themed-TNneL.png",
    "source": "lichess-page-themed",
-   "ms": 112,
+   "ms": 121,
    "outcome": "wrong-warned",
    "wrong": [
     "c7:P>p",
@@ -6289,7 +6236,7 @@
   {
    "file": "lichess-themed-TSJDl.png",
    "source": "lichess-page-themed",
-   "ms": 54,
+   "ms": 61,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9245,
@@ -6299,7 +6246,7 @@
   {
    "file": "lichess-themed-WSEhm.png",
    "source": "lichess-page-themed",
-   "ms": 124,
+   "ms": 135,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8685,
@@ -6309,7 +6256,7 @@
   {
    "file": "lichess-themed-WULOW.png",
    "source": "lichess-page-themed",
-   "ms": 53,
+   "ms": 59,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8739,
@@ -6319,7 +6266,7 @@
   {
    "file": "lichess-themed-WZ2ac.png",
    "source": "lichess-page-themed",
-   "ms": 51,
+   "ms": 54,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9265,
@@ -6329,7 +6276,7 @@
   {
    "file": "lichess-themed-ZZDEk.png",
    "source": "lichess-page-themed",
-   "ms": 132,
+   "ms": 150,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8334,
@@ -6339,7 +6286,7 @@
   {
    "file": "lichess-themed-ZbMOS.png",
    "source": "lichess-page-themed",
-   "ms": 53,
+   "ms": 60,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8867,
@@ -6349,7 +6296,7 @@
   {
    "file": "lichess-themed-Zhuow.png",
    "source": "lichess-page-themed",
-   "ms": 51,
+   "ms": 60,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9119,
@@ -6359,7 +6306,7 @@
   {
    "file": "lichess-themed-ceFWi.png",
    "source": "lichess-page-themed",
-   "ms": 114,
+   "ms": 135,
    "outcome": "exact-warned",
    "wrong": [],
    "minConfidence": 0.6337,
@@ -6369,7 +6316,7 @@
   {
    "file": "lichess-themed-chSXI.png",
    "source": "lichess-page-themed",
-   "ms": 52,
+   "ms": 60,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9161,
@@ -6379,7 +6326,7 @@
   {
    "file": "lichess-themed-cmvVr.png",
    "source": "lichess-page-themed",
-   "ms": 51,
+   "ms": 58,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9283,
@@ -6389,7 +6336,7 @@
   {
    "file": "lichess-themed-fh8hS.png",
    "source": "lichess-page-themed",
-   "ms": 117,
+   "ms": 125,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.7609,
@@ -6399,7 +6346,7 @@
   {
    "file": "lichess-themed-foB17.png",
    "source": "lichess-page-themed",
-   "ms": 51,
+   "ms": 59,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8988,
@@ -6409,7 +6356,7 @@
   {
    "file": "lichess-themed-fsPJS.png",
    "source": "lichess-page-themed",
-   "ms": 52,
+   "ms": 58,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9058,
@@ -6419,7 +6366,7 @@
   {
    "file": "lichess-themed-in1xz.png",
    "source": "lichess-page-themed",
-   "ms": 58,
+   "ms": 69,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8612,
@@ -6429,7 +6376,7 @@
   {
    "file": "lichess-themed-iu9rA.png",
    "source": "lichess-page-themed",
-   "ms": 54,
+   "ms": 59,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9357,
@@ -6439,7 +6386,7 @@
   {
    "file": "lichess-themed-ixGm0.png",
    "source": "lichess-page-themed",
-   "ms": 191,
+   "ms": 215,
    "outcome": "wrong-warned",
    "wrong": [
     "f8:q>k"
@@ -6451,7 +6398,7 @@
   {
    "file": "lichess-themed-lsWMu.png",
    "source": "lichess-page-themed",
-   "ms": 115,
+   "ms": 136,
    "outcome": "exact-warned",
    "wrong": [],
    "minConfidence": 0.6401,
@@ -6461,7 +6408,7 @@
   {
    "file": "lichess-themed-m2Qtf.png",
    "source": "lichess-page-themed",
-   "ms": 54,
+   "ms": 61,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8809,
@@ -6471,7 +6418,7 @@
   {
    "file": "lichess-themed-m4JC1.png",
    "source": "lichess-page-themed",
-   "ms": 300,
+   "ms": 332,
    "outcome": "wrong-warned",
    "wrong": [
     "d7:q>k",
@@ -6484,7 +6431,7 @@
   {
    "file": "lichess-themed-p7hOR.png",
    "source": "lichess-page-themed",
-   "ms": 127,
+   "ms": 129,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8405,
@@ -6494,7 +6441,7 @@
   {
    "file": "lichess-themed-p7uTb.png",
    "source": "lichess-page-themed",
-   "ms": 198,
+   "ms": 220,
    "outcome": "wrong-warned",
    "wrong": [
     "e7:q>k",
@@ -6507,7 +6454,7 @@
   {
    "file": "lichess-themed-p92uZ.png",
    "source": "lichess-page-themed",
-   "ms": 53,
+   "ms": 58,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9407,
@@ -6517,7 +6464,7 @@
   {
    "file": "lichess-themed-sDmMR.png",
    "source": "lichess-page-themed",
-   "ms": 147,
+   "ms": 166,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8079,
@@ -6527,7 +6474,7 @@
   {
    "file": "lichess-themed-sE2wC.png",
    "source": "lichess-page-themed",
-   "ms": 194,
+   "ms": 220,
    "outcome": "wrong-warned",
    "wrong": [
     "b7:p>1",
@@ -6552,7 +6499,7 @@
   {
    "file": "lichess-themed-sFfle.png",
    "source": "lichess-page-themed",
-   "ms": 51,
+   "ms": 62,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.8944,
@@ -6562,7 +6509,7 @@
   {
    "file": "lichess-themed-vG9p8.png",
    "source": "lichess-page-themed",
-   "ms": 46,
+   "ms": 72,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9412,
@@ -6572,7 +6519,7 @@
   {
    "file": "lichess-themed-vKC6Q.png",
    "source": "lichess-page-themed",
-   "ms": 195,
+   "ms": 234,
    "outcome": "wrong-warned",
    "wrong": [
     "e5:q>k"
@@ -6584,7 +6531,7 @@
   {
    "file": "lichess-themed-vKoNF.png",
    "source": "lichess-page-themed",
-   "ms": 52,
+   "ms": 61,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9047,
@@ -6594,7 +6541,7 @@
   {
    "file": "lichess-themed-yNwpd.png",
    "source": "lichess-page-themed",
-   "ms": 45,
+   "ms": 63,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9471,
@@ -6604,7 +6551,7 @@
   {
    "file": "lichess-themed-yRItc.png",
    "source": "lichess-page-themed",
-   "ms": 195,
+   "ms": 248,
    "outcome": "wrong-warned",
    "wrong": [
     "g8:q>k",
@@ -6617,7 +6564,7 @@
   {
    "file": "lichess-themed-yRgQ4.png",
    "source": "lichess-page-themed",
-   "ms": 53,
+   "ms": 57,
    "outcome": "exact",
    "wrong": [],
    "minConfidence": 0.9348,
@@ -6627,7 +6574,7 @@
   {
    "file": "negative-desktop-0.png",
    "source": "no-board",
-   "ms": 404,
+   "ms": 244,
    "outcome": "rejected",
    "wrong": [],
    "minConfidence": 0.2907,
@@ -6637,17 +6584,17 @@
   {
    "file": "negative-desktop-10.png",
    "source": "no-board",
-   "ms": 546,
+   "ms": 366,
    "outcome": "rejected",
    "wrong": [],
-   "minConfidence": 0.372,
+   "minConfidence": 0.2279,
    "reliable": false,
    "legal": false
   },
   {
    "file": "negative-desktop-12.png",
    "source": "no-board",
-   "ms": 245,
+   "ms": 244,
    "outcome": "rejected",
    "wrong": [],
    "minConfidence": 0.3617,
@@ -6657,7 +6604,7 @@
   {
    "file": "negative-desktop-14.png",
    "source": "no-board",
-   "ms": 311,
+   "ms": 391,
    "outcome": "rejected",
    "wrong": [],
    "minConfidence": 0.2114,
@@ -6667,7 +6614,7 @@
   {
    "file": "negative-desktop-16.png",
    "source": "no-board",
-   "ms": 250,
+   "ms": 267,
    "outcome": "rejected",
    "wrong": [],
    "minConfidence": 0.3434,
@@ -6677,7 +6624,7 @@
   {
    "file": "negative-desktop-18.png",
    "source": "no-board",
-   "ms": 55,
+   "ms": 59,
    "outcome": "rejected",
    "wrong": [],
    "minConfidence": null
@@ -6685,7 +6632,7 @@
   {
    "file": "negative-desktop-2.png",
    "source": "no-board",
-   "ms": 162,
+   "ms": 225,
    "outcome": "rejected",
    "wrong": [],
    "minConfidence": 0.2307,
@@ -6695,7 +6642,7 @@
   {
    "file": "negative-desktop-20.png",
    "source": "no-board",
-   "ms": 420,
+   "ms": 432,
    "outcome": "rejected",
    "wrong": [],
    "minConfidence": 0.2851,
@@ -6705,17 +6652,17 @@
   {
    "file": "negative-desktop-22.png",
    "source": "no-board",
-   "ms": 169,
+   "ms": 221,
    "outcome": "rejected",
    "wrong": [],
-   "minConfidence": 0.1853,
+   "minConfidence": 0.2708,
    "reliable": false,
    "legal": false
   },
   {
    "file": "negative-desktop-24.png",
    "source": "no-board",
-   "ms": 530,
+   "ms": 539,
    "outcome": "rejected",
    "wrong": [],
    "minConfidence": 0.2312,
@@ -6725,7 +6672,7 @@
   {
    "file": "negative-desktop-26.png",
    "source": "no-board",
-   "ms": 220,
+   "ms": 222,
    "outcome": "rejected",
    "wrong": [],
    "minConfidence": 0.3317,
@@ -6735,7 +6682,7 @@
   {
    "file": "negative-desktop-28.png",
    "source": "no-board",
-   "ms": 114,
+   "ms": 116,
    "outcome": "rejected",
    "wrong": [],
    "minConfidence": 0.4383,
@@ -6745,7 +6692,7 @@
   {
    "file": "negative-desktop-30.png",
    "source": "no-board",
-   "ms": 272,
+   "ms": 277,
    "outcome": "rejected",
    "wrong": [],
    "minConfidence": 0.2016,
@@ -6755,7 +6702,7 @@
   {
    "file": "negative-desktop-32.png",
    "source": "no-board",
-   "ms": 135,
+   "ms": 170,
    "outcome": "rejected",
    "wrong": [],
    "minConfidence": 0.196,
@@ -6765,10 +6712,10 @@
   {
    "file": "negative-desktop-34.png",
    "source": "no-board",
-   "ms": 312,
+   "ms": 406,
    "outcome": "rejected",
    "wrong": [],
-   "minConfidence": 0.2189,
+   "minConfidence": 0.2125,
    "reliable": false,
    "legal": false
   },
@@ -6785,7 +6732,7 @@
   {
    "file": "negative-desktop-38.png",
    "source": "no-board",
-   "ms": 207,
+   "ms": 237,
    "outcome": "rejected",
    "wrong": [],
    "minConfidence": 0.2961,
@@ -6795,7 +6742,7 @@
   {
    "file": "negative-desktop-4.png",
    "source": "no-board",
-   "ms": 221,
+   "ms": 277,
    "outcome": "rejected",
    "wrong": [],
    "minConfidence": 0.2747,
@@ -6805,7 +6752,7 @@
   {
    "file": "negative-desktop-6.png",
    "source": "no-board",
-   "ms": 209,
+   "ms": 303,
    "outcome": "rejected",
    "wrong": [],
    "minConfidence": 0.291,
@@ -6815,7 +6762,7 @@
   {
    "file": "negative-desktop-8.png",
    "source": "no-board",
-   "ms": 277,
+   "ms": 304,
    "outcome": "rejected",
    "wrong": [],
    "minConfidence": 0.3766,
@@ -6825,7 +6772,7 @@
   {
    "file": "negative-mobile-1.png",
    "source": "no-board",
-   "ms": 483,
+   "ms": 490,
    "outcome": "rejected",
    "wrong": [],
    "minConfidence": 0.3093,
@@ -6835,17 +6782,17 @@
   {
    "file": "negative-mobile-11.png",
    "source": "no-board",
-   "ms": 196,
+   "ms": 330,
    "outcome": "rejected",
    "wrong": [],
-   "minConfidence": 0.2968,
+   "minConfidence": 0.309,
    "reliable": false,
    "legal": false
   },
   {
    "file": "negative-mobile-13.png",
    "source": "no-board",
-   "ms": 199,
+   "ms": 215,
    "outcome": "rejected",
    "wrong": [],
    "minConfidence": 0.2685,
@@ -6855,7 +6802,7 @@
   {
    "file": "negative-mobile-15.png",
    "source": "no-board",
-   "ms": 564,
+   "ms": 576,
    "outcome": "rejected",
    "wrong": [],
    "minConfidence": 0.2545,
@@ -6865,7 +6812,7 @@
   {
    "file": "negative-mobile-17.png",
    "source": "no-board",
-   "ms": 500,
+   "ms": 530,
    "outcome": "rejected",
    "wrong": [],
    "minConfidence": 0.294,
@@ -6875,7 +6822,7 @@
   {
    "file": "negative-mobile-19.png",
    "source": "no-board",
-   "ms": 176,
+   "ms": 262,
    "outcome": "rejected",
    "wrong": [],
    "minConfidence": 0.1809,
@@ -6885,7 +6832,7 @@
   {
    "file": "negative-mobile-21.png",
    "source": "no-board",
-   "ms": 138,
+   "ms": 158,
    "outcome": "rejected",
    "wrong": [],
    "minConfidence": 0.374,
@@ -6895,7 +6842,7 @@
   {
    "file": "negative-mobile-23.png",
    "source": "no-board",
-   "ms": 556,
+   "ms": 585,
    "outcome": "rejected",
    "wrong": [],
    "minConfidence": 0.1601,
@@ -6905,7 +6852,7 @@
   {
    "file": "negative-mobile-25.png",
    "source": "no-board",
-   "ms": 175,
+   "ms": 257,
    "outcome": "rejected",
    "wrong": [],
    "minConfidence": 0.2791,
@@ -6915,7 +6862,7 @@
   {
    "file": "negative-mobile-27.png",
    "source": "no-board",
-   "ms": 519,
+   "ms": 534,
    "outcome": "rejected",
    "wrong": [],
    "minConfidence": 0.2991,
@@ -6925,7 +6872,7 @@
   {
    "file": "negative-mobile-29.png",
    "source": "no-board",
-   "ms": 52,
+   "ms": 51,
    "outcome": "rejected",
    "wrong": [],
    "minConfidence": null
@@ -6933,7 +6880,7 @@
   {
    "file": "negative-mobile-3.png",
    "source": "no-board",
-   "ms": 231,
+   "ms": 322,
    "outcome": "rejected",
    "wrong": [],
    "minConfidence": 0.3346,
@@ -6943,7 +6890,7 @@
   {
    "file": "negative-mobile-31.png",
    "source": "no-board",
-   "ms": 47,
+   "ms": 49,
    "outcome": "rejected",
    "wrong": [],
    "minConfidence": null
@@ -6951,17 +6898,17 @@
   {
    "file": "negative-mobile-33.png",
    "source": "no-board",
-   "ms": 273,
+   "ms": 399,
    "outcome": "rejected",
    "wrong": [],
-   "minConfidence": 0.1879,
+   "minConfidence": 0.2903,
    "reliable": false,
    "legal": false
   },
   {
    "file": "negative-mobile-35.png",
    "source": "no-board",
-   "ms": 97,
+   "ms": 112,
    "outcome": "rejected",
    "wrong": [],
    "minConfidence": 0.2676,
@@ -6971,7 +6918,7 @@
   {
    "file": "negative-mobile-37.png",
    "source": "no-board",
-   "ms": 164,
+   "ms": 190,
    "outcome": "rejected",
    "wrong": [],
    "minConfidence": 0.3636,
@@ -6981,7 +6928,7 @@
   {
    "file": "negative-mobile-39.png",
    "source": "no-board",
-   "ms": 227,
+   "ms": 425,
    "outcome": "rejected",
    "wrong": [],
    "minConfidence": 0.2545,
@@ -6991,7 +6938,7 @@
   {
    "file": "negative-mobile-5.png",
    "source": "no-board",
-   "ms": 251,
+   "ms": 285,
    "outcome": "rejected",
    "wrong": [],
    "minConfidence": 0.3573,
@@ -7001,7 +6948,7 @@
   {
    "file": "negative-mobile-7.png",
    "source": "no-board",
-   "ms": 192,
+   "ms": 209,
    "outcome": "rejected",
    "wrong": [],
    "minConfidence": 0.1688,
@@ -7011,7 +6958,7 @@
   {
    "file": "negative-mobile-9.png",
    "source": "no-board",
-   "ms": 189,
+   "ms": 253,
    "outcome": "rejected",
    "wrong": [],
    "minConfidence": 0.2388,

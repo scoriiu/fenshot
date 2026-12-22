@@ -60,8 +60,12 @@ python3 tools/benchmark/reddit-finalize.py
 - Positions are picked by rule, never by hand, and never re-picked after scoring.
 - Reddit truth: where fenshot and the chessvision-ai-bot agree, the read counts
   as right (18 random agreements were compared to the image by eye: no mismatch).
-  Every disagreement counts against fenshot, even where fenshot was right, so
-  the Reddit number is a floor. The set only contains images the bot answered.
+  Where they disagree, a person looked at the picture and both readings, not told
+  whose is whose, and said who is right. A picture that cannot fairly be read
+  stays in and counts as wrong. The set only contains images the bot answered.
+- The results from 2026-12-22 on are those of fenshot.com, which also reads the
+  coordinates printed on a board. The engine here does not yet, so a run of it
+  gives slightly lower numbers.
 - Never train on these positions or images. A model trained on them makes the
   benchmark meaningless.
 - When a number gets worse, publish it anyway and fix the weak spot.

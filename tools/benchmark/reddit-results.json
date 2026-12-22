@@ -5,14 +5,22 @@
   "chess",
   "chessbeginners"
  ],
- "rule": "Agreement with the independent reading counts as right; every disagreement counts against fenshot (a floor). 18 random agreements were compared to the image by eye: no mismatch found.",
+ "rule": "Agreement with the independent reading counts as right; a disagreement was judged by a person not told whose reading was whose, and one not fairly readable counts as wrong. 18 random agreements were compared to the image by eye: no mismatch found.",
  "summary": {
-  "exact": 394,
-  "exact-warned": 32,
-  "wrong-warned": 39,
-  "wrong-silent": 21,
+  "exact": 410,
+  "exact-warned": 39,
+  "wrong-warned": 32,
+  "wrong-silent": 5,
   "missed": 2,
   "images": 488,
+  "agreed": 436,
+  "judged": {
+   "not fairly readable": 19,
+   "both wrong": 11,
+   "bot right": 7,
+   "fenshot right": 11,
+   "both fit": 2
+  },
   "spotCheckedAgreements": 18,
   "spotCheckMismatches": 0
  },
@@ -26,6 +34,7 @@
    "fenshotReading": "6Q1/p2P4/5p2/P1R3p1/1P6/2R5/5kpP/7K",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -37,6 +46,7 @@
    "fenshotReading": "8/8/8/3p1k2/1BbP4/2P1K3/8/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -48,6 +58,7 @@
    "fenshotReading": "rnb1kbnr/ppp1pp1p/1q6/3N2p1/3N4/8/PPPP1PPP/R1BQKB1R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -59,6 +70,7 @@
    "fenshotReading": "8/p7/2p2Q2/2k5/2P5/8/PPP2PPP/R1Br2K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -70,6 +82,7 @@
    "fenshotReading": "5r2/7p/3R4/p3pk2/1p2N2p/1P2BP2/6PK/4r3",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -81,6 +94,7 @@
    "fenshotReading": "Q1bqkbnr/p1p2ppp/2N1p3/3N4/2p5/4P3/1P1P1PPP/1RnK3R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -92,6 +106,7 @@
    "fenshotReading": "rn1qkbnr/1bppp2p/p4p2/1p2P1N1/3P1B2/2N5/PPP1QPPP/R3KB1R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -103,6 +118,7 @@
    "fenshotReading": "3q1rk1/p1r2ppp/1b3n2/8/3P4/P3B1Pb/1P1QNPBP/R3R1K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -114,6 +130,7 @@
    "fenshotReading": "r2q1rk1/1pp1bppp/p1b2n2/3p2B1/3P4/2N2N2/PPP2PPP/R2QR1K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -125,6 +142,7 @@
    "fenshotReading": "8/K7/2q5/1k6/8/8/8/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": true
   },
   {
@@ -136,6 +154,7 @@
    "fenshotReading": "2kr1br1/Bpp1p3/7p/3P1p2/7P/2PQ4/PP1n1PqN/R3R1K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -147,6 +166,7 @@
    "fenshotReading": "r2q1rk1/1pp2pp1/3pbn1p/p3p3/2PbP1P1/1P1P1P1P/P2N4/1RBQKB1R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -158,6 +178,7 @@
    "fenshotReading": "6R1/8/4Q3/8/1P3k2/8/6K1/1R6",
    "fenshotWarned": true,
    "outcome": "exact-warned",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -169,6 +190,7 @@
    "fenshotReading": "rn2kb1r/pQp2ppp/4p1q1/3p4/3P1B2/2PPPN1P/P4PP1/R4RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -180,6 +202,7 @@
    "fenshotReading": "r1bq1rk1/ppp3pn/3p3p/3Np3/1PBnP3/P7/2PB1PPP/R1Q2RK1",
    "fenshotWarned": true,
    "outcome": "exact-warned",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -191,6 +214,7 @@
    "fenshotReading": "r3r1k1/p1q2ppp/p7/2BRpP2/2Q3P1/2N2b1P/1PP5/2K3R1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -202,6 +226,7 @@
    "fenshotReading": "r1b1k2r/3pbBp1/p4n1p/1pp5/4P3/2N5/PPP2PPP/R1B2RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -213,6 +238,7 @@
    "fenshotReading": "r1bk3r/p1ppbP1p/1p2n1p1/1N4B1/8/5N2/PqP2PPP/R2Q1RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -224,6 +250,7 @@
    "fenshotReading": "rnbqkbnr/pp2pppp/8/2P5/2p5/8/PP2PPPP/RNBQKBNR",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -235,6 +262,7 @@
    "fenshotReading": "6k1/p1q2pp1/R6p/1P1p4/3p4/3Q2PP/P4P1K/r7",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -246,6 +274,9 @@
    "fenshotReading": "3bb1b1/1b4b1/7b/BQ3b2/2Q5/8/2b3Q1/B2b3Q",
    "fenshotWarned": true,
    "outcome": "wrong-warned",
+   "agree": false,
+   "judged": "not fairly readable",
+   "why": "3D pieces",
    "spotChecked": false
   },
   {
@@ -257,6 +288,7 @@
    "fenshotReading": "r1bqk2r/pppp1pp1/2n2n1p/2b1p3/P3P1PP/2PP4/1P3P2/RNBQKBNR",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -268,6 +300,7 @@
    "fenshotReading": "5rk1/1b3pp1/3p1q1p/3P4/3p4/r2P3P/B3RPP1/2RQ2K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -279,6 +312,7 @@
    "fenshotReading": "r2q2nN/1pp3p1/p2bk2p/n2p4/3P1B2/2N5/PPQ2PPP/R5K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -290,6 +324,8 @@
    "fenshotReading": "r1b3k1/ppp2ppp/8/8/2b5/2P1nn2/pP4pP/4RNK1",
    "fenshotWarned": true,
    "outcome": "wrong-warned",
+   "agree": false,
+   "judged": "both wrong",
    "spotChecked": false
   },
   {
@@ -301,6 +337,7 @@
    "fenshotReading": "r3k1nr/5ppp/p1p1q3/1pb1p1B1/4P3/1PN3Q1/1PP2PPP/R2R2K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -312,6 +349,7 @@
    "fenshotReading": "rnbqkb1r/pppp3p/3n2N1/7Q/2B5/8/PPPP1PPP/RNB1K2R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -323,6 +361,7 @@
    "fenshotReading": "8/8/2Q2p2/5b2/5N2/1k3P2/2p3K1/2Q3R1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -334,6 +373,7 @@
    "fenshotReading": "8/8/8/1Q6/6Q1/K7/P6k/6R1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -345,6 +385,7 @@
    "fenshotReading": "r2q1r2/1b2pp1k/p6Q/2pPpN1P/1p2P3/6Pn/PPP1B3/2KR4",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -356,6 +397,7 @@
    "fenshotReading": "8/pk4K1/1p6/6Pp/P5n1/8/8/4B3",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -367,6 +409,7 @@
    "fenshotReading": "r1bqk2r/p3ppbp/p1p2np1/3p4/3P1B2/2N1PN2/PPPQ1PPP/R4RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -378,6 +421,7 @@
    "fenshotReading": "1R6/8/8/2K5/8/3k4/8/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -389,6 +433,7 @@
    "fenshotReading": "4QQ2/r5kp/5R2/1p6/4P3/P2P3P/3K4/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -400,6 +445,7 @@
    "fenshotReading": "2k1rb1r/pppR2p1/2n5/2q1p1Bp/2N1Q3/2P2N2/PP3PPP/4R1K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -411,6 +457,7 @@
    "fenshotReading": "6k1/1p1bpp2/3p2p1/3P4/6Pp/5P1P/7K/2r3r1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -422,6 +469,7 @@
    "fenshotReading": "rn3k2/1b1p1Brp/2pb1Q1N/p7/8/3P4/PPP1KP1P/RN6",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -433,6 +481,7 @@
    "fenshotReading": "r1R5/pp2kp2/5N1p/4r1p1/8/8/PPP2PPP/2K2B1R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -444,6 +493,7 @@
    "fenshotReading": "rnb1k2r/ppp2ppp/3pp2n/4Pq2/1b1P4/2PB1N2/PP3PPP/RNBQK2R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -455,6 +505,7 @@
    "fenshotReading": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": true
   },
   {
@@ -466,6 +517,8 @@
    "fenshotReading": "2k5/PpP1B3/2n1p3/8/3P4/5r1P/PPPK3P/RNB3R1",
    "fenshotWarned": false,
    "outcome": "wrong-silent",
+   "agree": false,
+   "judged": "both wrong",
    "spotChecked": false
   },
   {
@@ -477,6 +530,7 @@
    "fenshotReading": "r5k1/ppp4p/3p2p1/2np2q1/4r1b1/3BP3/PPPK1QP1/4R2R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -488,6 +542,7 @@
    "fenshotReading": "2rq1rk1/pp1n1pp1/2pbbp1p/8/3P1N2/2PB4/PPQ2PPP/R1B2RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -499,6 +554,7 @@
    "fenshotReading": "rr4k1/2q1nppp/2nbp3/1pNp4/p2P4/P1P4P/1P1BBPP1/R2QR1K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -510,6 +566,7 @@
    "fenshotReading": "1Q6/p4ppk/b6p/6q1/8/5P1P/PP2r1PK/3R1n2",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -521,6 +578,7 @@
    "fenshotReading": "rnbqkbnr/ppp1pppp/8/3p4/4P3/2N5/PPPP1PPP/R1BQKBNR",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -532,6 +590,7 @@
    "fenshotReading": "2kr1qnr/pp1n3p/2p2p2/5N2/1b1p2P1/7P/5PR1/2BK4",
    "fenshotWarned": true,
    "outcome": "exact-warned",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -543,6 +602,7 @@
    "fenshotReading": "r1q2rk1/p1p3pp/1p2pp1B/3bN3/3Pp1Q1/2P1P3/PP3PPP/R3K2R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -554,6 +614,7 @@
    "fenshotReading": "2rq1rk1/5pp1/ppnbpn1p/2Np4/3P4/2PQ1NB1/PP3PPP/2K1R2R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -565,6 +626,7 @@
    "fenshotReading": "rnq2rk1/p3bppp/1p2p3/6N1/3PN3/3Q4/PP3PPP/R3R1K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -576,6 +638,7 @@
    "fenshotReading": "8/8/1BB5/5k2/6p1/8/K7/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -587,6 +650,7 @@
    "fenshotReading": "3rr1k1/1Q1b1ppp/2Bb1n2/p2p2N1/P2P4/2P5/1P3PPP/R1B3KR",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": true
   },
   {
@@ -598,6 +662,7 @@
    "fenshotReading": "r1bqkb1r/pppp1ppp/2n5/8/2B1n3/3N4/PPPP1PPP/RNBQK2R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": true
   },
   {
@@ -609,6 +674,7 @@
    "fenshotReading": "3Q4/6pk/7p/3Qp3/P7/5p2/5r1P/7K",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -620,6 +686,7 @@
    "fenshotReading": "rnbqkb1r/pppp1ppp/8/4P3/6n1/8/PPPNPPPP/R1BQKBNR",
    "fenshotWarned": true,
    "outcome": "exact-warned",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -631,6 +698,7 @@
    "fenshotReading": null,
    "fenshotWarned": false,
    "outcome": "missed",
+   "agree": false,
    "spotChecked": false
   },
   {
@@ -642,6 +710,7 @@
    "fenshotReading": "8/kp4p1/2p1p3/1p6/1Pq2R2/6PQ/P2r3P/7K",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -653,6 +722,7 @@
    "fenshotReading": "2r1r3/2q3bk/p3p2p/1pp1np1Q/5B2/2P3P1/PPN2P1P/3RR1K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -664,6 +734,7 @@
    "fenshotReading": "r1b2rk1/ppp2ppp/n3p3/1N2P3/1P4n1/P7/2PB1qPP/R2QKB1R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -675,6 +746,7 @@
    "fenshotReading": "rnr3k1/pq3p2/7p/3pP1B1/Pb1Q4/5N1P/2p2PP1/2R2RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -686,6 +758,7 @@
    "fenshotReading": "r4r1k/pp1q1p1p/4pp2/3p4/5PQ1/2N1n1P1/PPP4P/3R1RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -697,6 +770,7 @@
    "fenshotReading": "r1bqk1nr/p1pp1ppp/1pn5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -708,6 +782,7 @@
    "fenshotReading": "2b2r1k/4p1bp/1pq3p1/5p2/1B1PP3/8/r4PPP/2R3K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -719,6 +794,7 @@
    "fenshotReading": "r5r1/pbp1qpk1/1p2p1R1/4P3/3P2Q1/2PB4/P1P3PP/1R4K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -730,6 +806,7 @@
    "fenshotReading": "8/6q1/8/4P1P1/8/4B3/r2P2N1/8",
    "fenshotWarned": true,
    "outcome": "exact-warned",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -741,6 +818,7 @@
    "fenshotReading": "4r2k/7p/p4Q2/1p1p4/1Pq5/P3P2R/5PK1/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -752,6 +830,7 @@
    "fenshotReading": "1r3k1r/p1QnRpp1/1p1N1nq1/2pP3p/2P5/5BP1/PP3P1P/3R2K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -763,6 +842,7 @@
    "fenshotReading": "r2qr2k/p4Qp1/2pb3p/n7/3P4/1PP5/P5PP/RNB2RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -774,6 +854,7 @@
    "fenshotReading": "r2qk2r/1pp1bppp/p2p1nn1/3Pp3/Q1P1P3/2N1BB2/PP3PPP/R3K2R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -785,6 +866,7 @@
    "fenshotReading": "1r1qkb1r/pp2pp1p/2n2n2/8/4N1b1/1P1P1P2/PBP3PP/RN1QKB1R",
    "fenshotWarned": true,
    "outcome": "exact-warned",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -796,6 +878,9 @@
    "fenshotReading": "B7/8/8/3B4/8/8/8/8",
    "fenshotWarned": true,
    "outcome": "wrong-warned",
+   "agree": false,
+   "judged": "not fairly readable",
+   "why": "no board in it",
    "spotChecked": false
   },
   {
@@ -807,6 +892,7 @@
    "fenshotReading": "r1bq1rk1/pp3ppp/4p3/n3b3/3N4/2P1nP2/PP1NB1PP/R1BQK2R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -818,6 +904,7 @@
    "fenshotReading": "1b4rk/1p3p2/5P1p/p2q1B1r/P2p4/3P1R1P/1P4Q1/5R1K",
    "fenshotWarned": true,
    "outcome": "exact-warned",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -829,6 +916,8 @@
    "fenshotReading": "3rP2k/8/p2p1q2/4n1p1/2P1P1Pr/1PN2pQ1/P1P4R/3R2K1",
    "fenshotWarned": true,
    "outcome": "wrong-warned",
+   "agree": false,
+   "judged": "bot right",
    "spotChecked": false
   },
   {
@@ -840,6 +929,7 @@
    "fenshotReading": "3r4/1kp3pp/6P1/p7/8/4p2B/PP2P3/3rK1R1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -851,6 +941,7 @@
    "fenshotReading": "r4rk1/3q2pb/p1n1p2p/1p1pPp2/PP1P2Pb/1QN1BB1P/5P2/2R2RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -862,6 +953,7 @@
    "fenshotReading": "3q4/7K/p7/p2q4/P4k1q/5n2/8/6q1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -873,6 +965,7 @@
    "fenshotReading": "rn1q1k1r/2ppbp1p/pp2PNpP/6B1/2pQ4/5b2/PP3PP1/2KR3R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -884,6 +977,7 @@
    "fenshotReading": "rn1q2k1/p1N2ppp/1p3b2/2pP4/2B5/5b2/PP3PPP/R3Q1K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -895,6 +989,7 @@
    "fenshotReading": "r2qr1k1/p4pp1/n2B3p/2pQPP2/1p3P1b/8/PPP1N1B1/2KR4",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -906,6 +1001,7 @@
    "fenshotReading": "r3k2r/pp1b1ppp/3b4/3P4/4N3/P2BB3/1Pq2PPP/R3K1R1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -917,6 +1013,7 @@
    "fenshotReading": "rnbqkbnr/pp2pppp/2p5/3p4/4P3/8/PPPP1PPP/RNBQKBNR",
    "fenshotWarned": true,
    "outcome": "exact-warned",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -928,6 +1025,7 @@
    "fenshotReading": "r5kr/p5Qp/1p1P2bn/1B4q1/1P2P3/8/1B4PP/R4RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -939,6 +1037,7 @@
    "fenshotReading": "6k1/5ppp/3q4/8/3P1P2/1pR1B2P/6PK/r7",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -950,6 +1049,7 @@
    "fenshotReading": "r6r/7p/p3R3/1ppb2kP/5Pp1/3B2P1/PPP5/2K4R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -961,6 +1061,7 @@
    "fenshotReading": "r2q2k1/p1p1rp2/2B1b2p/6p1/2P5/8/P1P1Q1PP/R4RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -972,6 +1073,7 @@
    "fenshotReading": "2r3k1/4n1pp/p3R3/1pb2p2/3p1P2/P1NB2PP/1PP3K1/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -983,6 +1085,7 @@
    "fenshotReading": "3rr1k1/1p3ppp/4q3/R7/1P5Q/2P5/5PPP/5RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -994,6 +1097,7 @@
    "fenshotReading": "r1b1kbnr/pp3ppp/8/4q3/8/2N5/PP2PPPP/R2QKBNR",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1005,6 +1109,7 @@
    "fenshotReading": "2r3k1/p5pp/5p2/r1p1N3/q7/3QP1P1/5P1P/2R3K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1016,6 +1121,7 @@
    "fenshotReading": "8/8/8/p2p2p1/1pn2kP1/2p2P2/N1P2K2/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1027,6 +1133,7 @@
    "fenshotReading": "N4k1N/pQ5p/6p1/5b1q/6n1/3P3P/P2B1PPb/2R1RK2",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1038,6 +1145,7 @@
    "fenshotReading": "r3r1k1/2p2ppp/2pb4/p2b1n2/P7/6P1/3N3P/6KR",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1049,6 +1157,8 @@
    "fenshotReading": "2kR1bnR/ppp1pppp/2n1q3/1B1pPb2/3P4/2N2Q2/PPP2PPP/R1B1K1NR",
    "fenshotWarned": true,
    "outcome": "wrong-warned",
+   "agree": false,
+   "judged": "bot right",
    "spotChecked": false
   },
   {
@@ -1060,6 +1170,8 @@
    "fenshotReading": "rnb1p1nr/ppp1pppp/4p3/3p4/3P4/2PR1N2/P1P1PPPP/R1P1PP1R",
    "fenshotWarned": true,
    "outcome": "wrong-warned",
+   "agree": false,
+   "judged": "both wrong",
    "spotChecked": false
   },
   {
@@ -1071,6 +1183,7 @@
    "fenshotReading": "r1bk3r/3pnB1p/p3Np2/1p6/6p1/8/PP3PPP/2KR3R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1082,6 +1195,7 @@
    "fenshotReading": "r5r1/pp3p1p/3N1p2/B7/8/2k5/P4PPP/2KR4",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1093,6 +1207,7 @@
    "fenshotReading": "4k3/p5R1/2b2Bp1/8/6P1/4p3/PPPr3P/5RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1104,6 +1219,7 @@
    "fenshotReading": "2kr1b1r/ppp2ppp/5n2/q2Np1B1/2B3b1/3P4/PPnQ1PPP/R3K1NR",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1115,6 +1231,7 @@
    "fenshotReading": "r2q3k/pp3Qp1/1n2N1p1/2b4p/4p1P1/2P4P/PP1P4/R1B2R1K",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1126,6 +1243,7 @@
    "fenshotReading": "r3k2r/ppp2ppp/3p2q1/8/2B1P3/2P2QPb/PP3P1P/R1B2RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1137,6 +1255,7 @@
    "fenshotReading": "2kr1b1r/pp1n2pp/2Q1p2n/5bN1/2Bq1B2/8/PPP2PPP/R3R1K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1148,6 +1267,7 @@
    "fenshotReading": "2r2rk1/pp2ppb1/2n3p1/1q1p4/1P1P1BPN/P1Q1P2P/5P2/R3K2R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1159,6 +1279,7 @@
    "fenshotReading": "r1b1k1n1/pp3Npp/8/4q3/1nB5/1P2P3/P2Q1PPP/R3K2R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1170,6 +1291,7 @@
    "fenshotReading": "r3k2r/ppqn2p1/2pbbn2/3pp3/7p/PPNPP2p/1BPN1P2/R2Q1RKB",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1181,6 +1303,7 @@
    "fenshotReading": "rnb3k1/ppp3pp/5q2/3pp3/1nP1P3/8/1P1BKPPP/RN3BNR",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": true
   },
   {
@@ -1192,6 +1315,7 @@
    "fenshotReading": "4rrk1/ppp2ppp/5b2/3P4/3P4/7P/PP1NBPn1/R2QKR2",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1203,6 +1327,7 @@
    "fenshotReading": "4k3/p7/Pp6/1Pp2P2/2Pb3p/3RpKpP/6P1/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1214,6 +1339,7 @@
    "fenshotReading": "r1b3k1/pp1n1rpp/4p2q/3p2B1/3P1PQ1/P1PB4/1P4PP/R4RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1225,6 +1351,7 @@
    "fenshotReading": "r1bN4/p5pp/1p6/2n1k3/2N5/2P5/PPB3PP/3R1RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1236,6 +1363,7 @@
    "fenshotReading": "2r2r2/ppp2p1k/5pnp/7N/6R1/7P/Pq3PP1/2RQ2K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1247,6 +1375,8 @@
    "fenshotReading": "rnb1K1nr/pppp1ppp/8/4B3/1b1P4/2PQPN2/PP3PPP/RN5R",
    "fenshotWarned": true,
    "outcome": "wrong-warned",
+   "agree": false,
+   "judged": "bot right",
    "spotChecked": false
   },
   {
@@ -1258,6 +1388,7 @@
    "fenshotReading": "r2q1rk1/pp1bnNnp/6p1/3p4/2B1P1P1/4B2P/P2N4/Q4RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1269,6 +1400,7 @@
    "fenshotReading": "rnbqkbnr/pppp1ppp/8/8/4Pp2/5N2/PPPP2PP/RNBQKB1R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1280,6 +1412,7 @@
    "fenshotReading": "rnbqk2r/pp1p1ppp/2p1p3/2b5/2P1P3/2NB1N2/PP1P1nPP/R1BQ1RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1291,6 +1424,7 @@
    "fenshotReading": "4r2k/p3Q1pp/1p3q2/4R1N1/3p3P/8/PP1B1PP1/6K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1302,6 +1436,7 @@
    "fenshotReading": "3r2k1/1p2Qpp1/pq5p/8/3N4/5PPb/PP3B1P/4R1K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1313,6 +1448,7 @@
    "fenshotReading": "rnb1k1nr/ppp2ppp/8/2bpp3/1P4P1/5P1B/P1PPPq1P/RNBQ1KNR",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1324,6 +1460,9 @@
    "fenshotReading": "6pp/3n4/8/4P3/8/2B1P3/5b1n/1K6",
    "fenshotWarned": true,
    "outcome": "wrong-warned",
+   "agree": false,
+   "judged": "not fairly readable",
+   "why": "text or a window over the board",
    "spotChecked": false
   },
   {
@@ -1335,6 +1474,7 @@
    "fenshotReading": "r2qkbnr/2p2pp1/p1np3p/1p2N2b/4P3/1BN4P/PPPP1PP1/R1BQ1RK1",
    "fenshotWarned": true,
    "outcome": "exact-warned",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1346,6 +1486,7 @@
    "fenshotReading": "2kr3r/pppq1pp1/6np/2p1p3/2PPP3/1B2PR1P/PP1Q2P1/R5K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1354,9 +1495,10 @@
    "sha256": "769f08b2c383c1345c87b9e3e7081533a90f0a74cd743586ce389db07695b51c",
    "independentReading": "QQQQ4/8/8/5N1k/4Q2N/8/7P/1K1R4",
    "independentSource": "chessvision-ai-bot comment 19s1j3w7psjfm",
-   "fenshotReading": "4R1K1/P7/8/N2Q4/k1N5/8/8/4QQQQ",
+   "fenshotReading": "QQQQ4/8/8/5N1k/4Q2N/8/7P/1K1R4",
    "fenshotWarned": true,
-   "outcome": "wrong-warned",
+   "outcome": "exact-warned",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1368,6 +1510,7 @@
    "fenshotReading": "r4b1r/Bk3pp1/1pb4p/3pP3/2P5/8/1P2BPPP/R2R2K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1379,6 +1522,7 @@
    "fenshotReading": "r1bk3r/3np1b1/pqp1NnB1/1p1p3p/3P2pP/2P1PPB1/PP2Q1P1/1K1R2NR",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1390,6 +1534,7 @@
    "fenshotReading": "8/7p/4Qpk1/3p2p1/3P4/1q2P3/p4PKP/Rr6",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1401,6 +1546,7 @@
    "fenshotReading": "kQrr4/p5b1/Np3q1p/8/6p1/3B4/PP3PbP/1KR2R2",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1412,6 +1558,7 @@
    "fenshotReading": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR",
    "fenshotWarned": true,
    "outcome": "exact-warned",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1422,7 +1569,9 @@
    "independentSource": "chessvision-ai-bot comment 19s1amtindurn",
    "fenshotReading": "8/kQK5/8/8/8/6P1/8/8",
    "fenshotWarned": true,
-   "outcome": "wrong-warned",
+   "outcome": "exact-warned",
+   "agree": false,
+   "judged": "fenshot right",
    "spotChecked": false
   },
   {
@@ -1434,6 +1583,7 @@
    "fenshotReading": "rnbq1rk1/ppp2p2/1N5p/4bp2/1P6/2P2Q2/P4PPP/3RKBNR",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1445,6 +1595,7 @@
    "fenshotReading": "rn2kbnr/pb1p1ppp/1p2p1q1/2p5/2B1P1N1/3P2P1/PPP2P1P/RNBQK2R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1456,6 +1607,7 @@
    "fenshotReading": "r2q1rk1/pp3ppp/4p3/1b1p2N1/3PnB2/P1P5/2P1QPPP/2KR3R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1467,6 +1619,7 @@
    "fenshotReading": "3r2k1/pp3pp1/7p/b3N3/2b3Q1/P2qP2P/3N1PP1/3RK2R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1478,6 +1631,7 @@
    "fenshotReading": "rnbqkb1r/pp1p1ppp/4pn2/2p5/3P1B2/4P3/PPP2PPP/RN1QKBNR",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1489,6 +1643,7 @@
    "fenshotReading": "1rr3k1/p1NR1p1p/4p1p1/1BP1B3/P7/5b2/5P1P/2KR4",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1500,6 +1655,7 @@
    "fenshotReading": "Qnkr1b1r/1pp4p/5p1n/1B4p1/5P2/4P1Bb/PP1q3P/RN2K2R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1511,6 +1667,7 @@
    "fenshotReading": "r3kR2/pn1q3p/1pQ5/8/8/2PP4/P5PP/6K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1522,6 +1679,8 @@
    "fenshotReading": "r2qk2r/p1p1ppbp/1p1p2p1/n2P4/3PPBn1/2NB4/PPP2P2/R2Q1RK1",
    "fenshotWarned": false,
    "outcome": "wrong-silent",
+   "agree": false,
+   "judged": "both wrong",
    "spotChecked": false
   },
   {
@@ -1533,6 +1692,7 @@
    "fenshotReading": "4RRk1/ppp3pp/8/3p2q1/3P2b1/2PB2P1/PP4P1/6K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1544,6 +1704,7 @@
    "fenshotReading": "r2qkb1r/pppbnp1p/2np1Np1/1B2p3/4P3/5N1P/PPPP1PP1/R1BQK2R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1555,6 +1716,7 @@
    "fenshotReading": "r1b1k1nr/p1p3pp/2p5/1B3p2/5b2/8/PPP2PPP/RN1K3R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1566,6 +1728,7 @@
    "fenshotReading": "1rq2k1r/p1p2p2/3b1Q2/3Pp1N1/P7/6P1/1P3Pb1/3R1RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1577,6 +1740,8 @@
    "fenshotReading": "3k1rk1/2b2p1p/8/2p1Pb2/2P2P2/4Q3/PP4PN/2KR2NN",
    "fenshotWarned": true,
    "outcome": "wrong-warned",
+   "agree": false,
+   "judged": "both wrong",
    "spotChecked": false
   },
   {
@@ -1588,6 +1753,7 @@
    "fenshotReading": "r1b1k2r/ppppqpp1/2n2n1p/2b1p3/2B1P2B/2NP1N2/PPP2PPP/R2QK2R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": true
   },
   {
@@ -1599,6 +1765,7 @@
    "fenshotReading": "5b1r/1p1k1ppp/2q1p2n/1R1pP1N1/Q2P1PP1/3b2KP/4N3/4B3",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1610,6 +1777,7 @@
    "fenshotReading": "rn2q2r/ppp1kN1p/3bpp2/3N3Q/3P4/8/PPP2PPP/R4RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1621,6 +1789,7 @@
    "fenshotReading": "r3r3/pb4pk/1pq5/3p4/5Q2/7N/PP4PP/n4RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1632,6 +1801,7 @@
    "fenshotReading": "2r3k1/5pp1/Q4P1p/8/8/1p6/pPq5/K4R2",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1643,6 +1813,7 @@
    "fenshotReading": "4r1k1/pQ2rppp/8/1P6/PqPp4/3P2bP/5P1K/R4R2",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1654,6 +1825,7 @@
    "fenshotReading": "rn2k2r/pp1q1ppp/5n2/2bpp3/8/3P1P2/PPP1N1PP/RNBQK2R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1665,6 +1837,7 @@
    "fenshotReading": "8/5pkp/5r2/4Q3/8/8/6PP/5qK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1676,6 +1849,7 @@
    "fenshotReading": "r1q1k1r1/1pp2p1p/pR1p1p2/5N2/4P3/P1N5/2PB1PPP/3Q1RK1",
    "fenshotWarned": true,
    "outcome": "exact-warned",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1687,6 +1861,7 @@
    "fenshotReading": "r1b1k2r/ppp2ppp/2n5/2bnp3/P1B1p1Pq/5P1P/1PPP4/RNBQ1KNR",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": true
   },
   {
@@ -1698,6 +1873,7 @@
    "fenshotReading": "4r3/2pk2pr/2pP4/p4b1p/4NB1P/1P1RR3/P1P5/2K5",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1709,6 +1885,7 @@
    "fenshotReading": "r1b5/pppk2p1/3q2r1/2p2p1p/3P1B2/2N3PP/PPP2P2/R2QR1K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1720,6 +1897,7 @@
    "fenshotReading": "3r2nr/k1pqn3/pp1p1p1p/N2Pp1p1/2P1P3/1Q2P3/PP2B1PP/2R2RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1731,6 +1909,7 @@
    "fenshotReading": "R5bk/1P6/7K/8/8/8/8/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1742,6 +1921,7 @@
    "fenshotReading": "4r2k/2p3pp/5p2/p1BQ2N1/q2P4/4P3/2n2PPK/5R2",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1753,6 +1933,7 @@
    "fenshotReading": "rnbqk1nr/ppp2Qpp/3p4/4p3/1bB1P3/8/PPPP1PPP/RNB1K1NR",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1761,9 +1942,10 @@
    "sha256": "b21f894edc62bd3e8e10dede3e62ab8cf15c0c9bd09adbdf937daf905d8ce6af",
    "independentReading": "8/q7/8/8/8/8/K1k5/8",
    "independentSource": "chessvision-ai-bot comment 19rz9l6rr7plw",
-   "fenshotReading": "8/5k1K/8/8/8/8/7q/8",
+   "fenshotReading": "8/q7/8/8/8/8/K1k5/8",
    "fenshotWarned": false,
-   "outcome": "wrong-silent",
+   "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1775,6 +1957,7 @@
    "fenshotReading": "rnbqk1nr/ppp1bppp/3p4/3Pp3/4P3/2PB1N2/P4PPP/RNBQ1RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1786,6 +1969,7 @@
    "fenshotReading": "3r2k1/p1p2ppp/8/1p6/2n5/2PK4/P1P1R1bP/R7",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1797,6 +1981,7 @@
    "fenshotReading": "r2qkbn1/ppp2p1r/2n3p1/4p2B/4P3/3P4/PPP3PP/RNBQ1RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1807,7 +1992,9 @@
    "independentSource": "chessvision-ai-bot comment 19ryonm8hajdx",
    "fenshotReading": "rn1k2q1/ppp1p3/8/1b3p2/8/2NP4/PP3PPP/R1B1K2R",
    "fenshotWarned": false,
-   "outcome": "wrong-silent",
+   "outcome": "exact",
+   "agree": false,
+   "judged": "fenshot right",
    "spotChecked": false
   },
   {
@@ -1819,6 +2006,7 @@
    "fenshotReading": "1nbqk1nr/1ppp1p1p/r5p1/pB2p3/3P1B1b/2P1PN2/PP1N1PPP/R2QK2R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1829,7 +2017,9 @@
    "independentSource": "chessvision-ai-bot comment 19ryj73k87yf5",
    "fenshotReading": "5Q2/6R1/1p6/8/4p1pk/1P4b1/2P2PK1/8",
    "fenshotWarned": false,
-   "outcome": "wrong-silent",
+   "outcome": "exact",
+   "agree": false,
+   "judged": "fenshot right",
    "spotChecked": false
   },
   {
@@ -1841,6 +2031,7 @@
    "fenshotReading": "1r1qk1nr/pp2bpp1/n1p1p2p/1B1p4/3P1B2/2P1PN1P/PP1N1P1P/R2QK2R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1852,6 +2043,7 @@
    "fenshotReading": "5bkr/5Qpp/P7/6N1/8/q2P4/6PP/5R1K",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1863,6 +2055,7 @@
    "fenshotReading": "8/pppk1pp1/2n4p/3p1p2/3P1Q1q/N1PB1P2/PP3KP1/R1B1r2n",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": true
   },
   {
@@ -1874,6 +2067,7 @@
    "fenshotReading": "4Qrk1/pp4pp/2p5/8/4Q3/2P5/PP4BK/5R2",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1885,6 +2079,7 @@
    "fenshotReading": "r2nr1k1/2pqp2p/p3R1p1/3P1pN1/7Q/P6P/2P2PP1/4R1K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1896,6 +2091,7 @@
    "fenshotReading": "8/8/8/6p1/k1NK4/2B5/8/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1907,6 +2103,7 @@
    "fenshotReading": "6qk/6rr/p4QN1/2bPpP2/2p5/7R/PPP3PP/R6K",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1918,6 +2115,7 @@
    "fenshotReading": "4kr2/1b3pQ1/3p1P2/1p2P3/2pP4/2P5/rpn2KB1/2N4R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": true
   },
   {
@@ -1929,6 +2127,7 @@
    "fenshotReading": "r2r2k1/1p4pp/p3Qp2/3pN3/4p3/8/Pq3PPP/R4RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1940,6 +2139,9 @@
    "fenshotReading": "r2rkr1r/rrr3rr/6r1/4N1r1/4P1PP/2PP4/kP2QP2/R3K2R",
    "fenshotWarned": true,
    "outcome": "wrong-warned",
+   "agree": false,
+   "judged": "not fairly readable",
+   "why": "mirrored",
    "spotChecked": false
   },
   {
@@ -1951,6 +2153,7 @@
    "fenshotReading": "r6r/5P1k/6p1/4Q3/1P3P2/3BP3/p3KP2/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1962,6 +2165,7 @@
    "fenshotReading": "3rkb2/3nqp2/p1pN1p1p/1p3Br1/3P1Q2/6P1/PPP2P2/2KRR3",
    "fenshotWarned": true,
    "outcome": "exact-warned",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1973,6 +2177,7 @@
    "fenshotReading": "1N6/8/k1N4p/5p2/6p1/7P/5PP1/1R4K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1984,6 +2189,7 @@
    "fenshotReading": "1r2k1nr/p1qnb1pp/2p1Rpb1/3p4/3P3B/3B1N2/1PP2PPP/1NKRQ3",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -1995,6 +2201,7 @@
    "fenshotReading": "r2qk2r/pb3ppp/1p1b1B2/2pPp3/1nB5/P1NP1N2/1PP2PPP/R2Q1RK1",
    "fenshotWarned": true,
    "outcome": "exact-warned",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2006,6 +2213,7 @@
    "fenshotReading": "rnb2kn1/pppp1p2/6p1/8/4P2Q/5qP1/PPPP1P1P/RNB1KB1R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2017,6 +2225,7 @@
    "fenshotReading": "r4rk1/2p2p2/p2pqQnp/4p3/4P3/2PP2RP/P1B2PP1/R5K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2028,6 +2237,7 @@
    "fenshotReading": "8/p4rk1/1b5p/1q2P1p1/3P4/P1P5/1P4Q1/2K3R1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2039,6 +2249,7 @@
    "fenshotReading": "r2r2k1/8/2p1pqp1/p2p1n1p/1P3N2/P6P/2P1QP1K/6R1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2050,6 +2261,7 @@
    "fenshotReading": "r1b2b2/p2kn3/2pp4/q5p1/1PB3Pr/2N4P/1PP1Q3/R1B1K2R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2061,6 +2273,7 @@
    "fenshotReading": "r1b1k1nr/p3bppp/2p5/2q5/2B1p2N/8/PP1B1PPP/RNQ2RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2072,6 +2285,7 @@
    "fenshotReading": "rnbqk2r/pp3ppp/4pn2/2bp4/5B2/4P1Q1/PPP2PPP/RN2KBNR",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2083,6 +2297,7 @@
    "fenshotReading": "8/p1r4p/1p4pQ/4n3/6Pk/P6P/5P2/K7",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2094,6 +2309,7 @@
    "fenshotReading": "8/8/3K4/8/8/2NN1n2/1ppp1p2/b2kq3",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2105,6 +2321,7 @@
    "fenshotReading": "r2qkb1r/ppp3pp/3p4/4pQn1/3nP2P/8/PPPP1PP1/RNB1K2R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2116,6 +2333,7 @@
    "fenshotReading": "r2k3r/p3p1Np/n1p2p1B/1p1pPp2/3q4/2N2Q2/PPP2PPP/R4RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2127,6 +2345,7 @@
    "fenshotReading": "rn2r3/1q4k1/2pb2BB/p3N3/2Q5/P2P2P1/1P2PP1P/6K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": true
   },
   {
@@ -2135,9 +2354,10 @@
    "sha256": "364e62217f8807d8e2659e77d61dbdf51c526c15002bc6e8a4e59bdfc6423896",
    "independentReading": "2Q5/8/r7/p3P2p/8/6k1/PB3Q2/RN4K1",
    "independentSource": "chessvision-ai-bot comment 19rwusm5yk6ed",
-   "fenshotReading": "2Q5/8/r7/p3P3/8/6k1/PB3q2/RN6",
+   "fenshotReading": "2Q5/8/r7/p3P2p/8/6k1/PB3Q2/RN4K1",
    "fenshotWarned": true,
-   "outcome": "wrong-warned",
+   "outcome": "exact-warned",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2149,6 +2369,7 @@
    "fenshotReading": "4r3/3kbppp/2p2q2/3n4/4Q3/3P2P1/PP2PPBP/R1B1K2R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2160,6 +2381,7 @@
    "fenshotReading": "1q3k1r/p4p2/3ppn1p/3p1bp1/P2P4/1PN1P3/2P2PPP/R2Q1RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2171,6 +2393,7 @@
    "fenshotReading": "r2r2k1/pp2bppp/2q1pn2/4R3/3p4/2NP2Q1/PPP2PPP/R1B3K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2182,6 +2405,7 @@
    "fenshotReading": "rnbqkbnQ/pppp1p1p/6p1/8/4P3/8/PPPP1PPP/RNB1KBNR",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2193,6 +2417,7 @@
    "fenshotReading": "2brrbk1/2p2pp1/p1n3qp/1p2P3/8/1B3NBP/PP2QPP1/2R1R1K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2204,6 +2429,7 @@
    "fenshotReading": "1q2R1k1/p4p1p/6p1/3p4/8/Q7/1r3PPP/R5K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2215,6 +2441,7 @@
    "fenshotReading": "2kr3r/p2q1ppp/1p2bn2/2p3B1/P4Q2/4P3/1PPN1PPP/R3KB1R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2225,7 +2452,9 @@
    "independentSource": "chessvision-ai-bot comment 19rwi2ytg8o03",
    "fenshotReading": "8/5K2/8/8/P7/8/1k6/R1RRRRRR",
    "fenshotWarned": false,
-   "outcome": "wrong-silent",
+   "outcome": "exact",
+   "agree": false,
+   "judged": "both fit",
    "spotChecked": false
   },
   {
@@ -2237,6 +2466,7 @@
    "fenshotReading": "r2q1rk1/pb1nppbp/1p1p1np1/2p5/3P4/2PBPN1P/PP1N1PPB/R2Q1RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2248,6 +2478,7 @@
    "fenshotReading": "1k4Q1/4R3/8/8/7K/q7/7P/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2256,9 +2487,10 @@
    "sha256": "34ca3c3f847e073b86d8648cfe8baa41d33c96f616a57505140a727cf3473c3b",
    "independentReading": "2Q1Q3/8/8/3K4/1Q6/6Q1/8/3k4",
    "independentSource": "chessvision-ai-bot comment 19rwbjtyl19hc",
-   "fenshotReading": "4k3/8/1Q6/6Q1/4K3/8/8/3Q1Q2",
+   "fenshotReading": "2Q1Q3/8/8/3K4/1Q6/6Q1/8/3k4",
    "fenshotWarned": true,
-   "outcome": "wrong-warned",
+   "outcome": "exact-warned",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2270,6 +2502,7 @@
    "fenshotReading": "1r3rk1/pp3ppp/8/2PQN3/3P4/5P1n/PP4PP/2RR2qK",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2281,6 +2514,7 @@
    "fenshotReading": "6k1/1p3p2/p2n2p1/P5P1/2PRnP2/1P6/8/6K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2292,6 +2526,7 @@
    "fenshotReading": "2q2b2/5N2/1k1Bp2p/4N2P/p6P/3b4/1P3P2/5RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2303,6 +2538,7 @@
    "fenshotReading": "8/8/2K5/3B4/8/5R2/4k3/2Q5",
    "fenshotWarned": true,
    "outcome": "exact-warned",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2314,6 +2550,7 @@
    "fenshotReading": "r3k2r/ppp2ppp/n2p4/2N5/4P1b1/PB1PnNB1/R1P1Q1PP/1q2K2R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2325,6 +2562,7 @@
    "fenshotReading": "6k1/pp3r1p/2p1q1p1/4P1P1/7R/2P3Q1/PP3r2/1K2R3",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2336,6 +2574,7 @@
    "fenshotReading": "kr6/pp6/8/8/8/8/1R4Q1/6K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2347,6 +2586,7 @@
    "fenshotReading": "r2r2k1/ppp2p1p/5B2/2b5/P3P3/1n6/6PP/3K1BNR",
    "fenshotWarned": true,
    "outcome": "exact-warned",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2358,6 +2598,7 @@
    "fenshotReading": "7r/r3kp1p/pnBpp1p1/4q3/8/BP6/P2Q1PPP/R4NK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2369,6 +2610,7 @@
    "fenshotReading": "rnb1r1k1/p2p1ppp/2p5/8/Bb2n3/2P5/PP1P1PPP/RNB1K2R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2380,6 +2622,7 @@
    "fenshotReading": "rn1qk2r/pp2b1pp/2p1pp2/3pB2n/3P4/3QPN2/PPPN1PPP/R4RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2391,6 +2634,7 @@
    "fenshotReading": "4B1kr/p4N2/1p4p1/2p4P/5p2/8/PPPB1K1P/4R3",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2402,6 +2646,7 @@
    "fenshotReading": "4k3/7p/8/p3q3/7K/4nq2/8/8",
    "fenshotWarned": true,
    "outcome": "exact-warned",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2413,6 +2658,7 @@
    "fenshotReading": "r1bqkb1r/pppnp1p1/3p1n1p/6B1/3PN3/3B4/PPP2PPP/R2QK1NR",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2424,6 +2670,9 @@
    "fenshotReading": "8/8/8/K3Q3/PP4P1/4P1b1/8/8",
    "fenshotWarned": true,
    "outcome": "wrong-warned",
+   "agree": false,
+   "judged": "not fairly readable",
+   "why": "the board is not all in view",
    "spotChecked": false
   },
   {
@@ -2435,6 +2684,7 @@
    "fenshotReading": "8/5pp1/3k2p1/pn3P1P/1p1p1P2/1Pp2B2/2P5/2K5",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2446,6 +2696,7 @@
    "fenshotReading": "8/N1p2ppk/6rp/8/7P/5Q2/5P1K/5q2",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2457,6 +2708,7 @@
    "fenshotReading": "rn2kb1r/pb3ppp/2p1pn2/1p2N3/3q4/2NB4/PPP2PPP/R1BQ1RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2468,6 +2720,7 @@
    "fenshotReading": "r1q1r1k1/ppp3pp/4bn2/5BB1/1b6/2N3P1/PPPRQP1P/2K4R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2479,6 +2732,7 @@
    "fenshotReading": "r5k1/p5pp/2p1p3/3p4/P1pP4/2N1q1Pb/1PP1Br1P/R2QR2K",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2490,6 +2744,7 @@
    "fenshotReading": "2r2rk1/pp3p1p/1b3Pp1/3pP1Q1/3Pb2N/7P/PPq5/3R1RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2501,6 +2756,8 @@
    "fenshotReading": "3Rk2r/p1p2p1p/1p2p1p1/3b4/5Pn1/3P1P1N/PP1NB2P/3K4",
    "fenshotWarned": true,
    "outcome": "wrong-warned",
+   "agree": false,
+   "judged": "both wrong",
    "spotChecked": false
   },
   {
@@ -2512,6 +2769,7 @@
    "fenshotReading": "r2q1rk1/p5pp/2p5/1b1p1p2/3R2n1/4N1P1/1PPB1PBP/4QRK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2523,6 +2781,7 @@
    "fenshotReading": "r2qk2r/ppp2ppp/3b4/3nn2b/2P5/5N1P/PP1NQPP1/R1B1KB1R",
    "fenshotWarned": true,
    "outcome": "exact-warned",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2534,6 +2793,7 @@
    "fenshotReading": "3r4/ppp1k3/4p2p/q3nNp1/8/6P1/PP2QP1P/R1B3K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2544,7 +2804,9 @@
    "independentSource": "chessvision-ai-bot comment 19ru5mejguibn",
    "fenshotReading": "1b1r2k1/p3q3/1p2r2p/3p1p2/1P2bP2/7P/PB1QB1P1/2R2RK1",
    "fenshotWarned": true,
-   "outcome": "wrong-warned",
+   "outcome": "exact-warned",
+   "agree": false,
+   "judged": "fenshot right",
    "spotChecked": false
   },
   {
@@ -2556,6 +2818,7 @@
    "fenshotReading": "R1b1r1k1/1R1nBppp/4p3/3pP3/2p5/5N2/2B2PPP/6K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2567,6 +2830,7 @@
    "fenshotReading": "r1b1r2k/ppp3pp/n4n2/2b3N1/4p3/1QN5/PB3PPP/R4RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2578,6 +2842,7 @@
    "fenshotReading": "6k1/7p/p5p1/1p6/8/6P1/PPKRr2P/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2589,6 +2854,7 @@
    "fenshotReading": "3rrk2/1pp2pp1/p5b1/3qp1Pp/1P5N/2PP1R1P/P3QP2/3R3K",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2600,6 +2866,7 @@
    "fenshotReading": "r1bk4/pp1n4/3Q4/5P2/6P1/5K2/4r2q/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2611,6 +2878,7 @@
    "fenshotReading": "r1bqk2r/pppp1ppp/2nb4/2n1N2Q/2B5/8/PPPP1PPP/RNB1R1K1",
    "fenshotWarned": true,
    "outcome": "exact-warned",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2622,6 +2890,7 @@
    "fenshotReading": "3r2k1/pQ2rppp/3p1q2/2p1n3/5B2/1P4P1/P2R1P1P/3R2K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2632,7 +2901,9 @@
    "independentSource": "chessvision-ai-bot comment 19rtl3gmprc5c",
    "fenshotReading": "1rk2b1r/4p2p/3p1p1p/2QP4/8/8/P1P2PPP/1R2K2R",
    "fenshotWarned": false,
-   "outcome": "wrong-silent",
+   "outcome": "exact",
+   "agree": false,
+   "judged": "fenshot right",
    "spotChecked": false
   },
   {
@@ -2644,6 +2915,7 @@
    "fenshotReading": "5rk1/p1p2pnp/1q2pQpB/1p2P3/2p3P1/N7/Pr3R1P/5RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2655,6 +2927,7 @@
    "fenshotReading": "r1bq1r2/1p1p1p1p/2p3p1/p1kN4/2BRP3/1P3Q2/P5PP/5R1K",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2666,6 +2939,7 @@
    "fenshotReading": "2r3k1/5p1p/pQ4p1/3R4/8/8/PP3PPP/R1q3K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2677,6 +2951,7 @@
    "fenshotReading": "rn2kb1r/1p3ppp/p1pp3n/7q/N2BP1b1/5NP1/PPPQBP1P/2KR3R",
    "fenshotWarned": true,
    "outcome": "exact-warned",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2688,6 +2963,7 @@
    "fenshotReading": "8/8/3p4/1p1P1k2/1P1P4/4K3/8/8",
    "fenshotWarned": true,
    "outcome": "exact-warned",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2699,6 +2975,7 @@
    "fenshotReading": "r4bkr/ppp3p1/2n1pqBp/7Q/2PP4/8/P4PbP/R1B2RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2710,6 +2987,7 @@
    "fenshotReading": "r1bqkbnr/1p3ppp/p1p1p3/2p5/4P3/2N2N2/PPPP1PPP/R1BQK2R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2721,6 +2999,7 @@
    "fenshotReading": "2r3k1/2B1Rpp1/4p2p/1P2N3/6P1/2P2PKP/2n5/q7",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2732,6 +3011,7 @@
    "fenshotReading": "k2r3r/pb2Q2p/1p4p1/1N6/nbP5/3q2P1/PK5P/R1B5",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2743,6 +3023,7 @@
    "fenshotReading": "5k2/5q2/3PK2P/4P1P1/3Q3N/3R4/8/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2754,6 +3035,7 @@
    "fenshotReading": "4k2r/6p1/3p4/2pP1p1p/K1b2P1P/8/8/q7",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2765,6 +3047,8 @@
    "fenshotReading": "knbqk1nk/pppp3p/5p2/2b1R1B1/4P3/3P4/PPP2PPP/KR1QKB1K",
    "fenshotWarned": true,
    "outcome": "wrong-warned",
+   "agree": false,
+   "judged": "bot right",
    "spotChecked": false
   },
   {
@@ -2776,6 +3060,7 @@
    "fenshotReading": "r3k2r/pp3ppp/1qnbbn2/2p5/3p1P1N/1P1P2PP/PB1NP1B1/R2Q1RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2787,6 +3072,7 @@
    "fenshotReading": "r5k1/pb1p2pp/2Rq4/1P1P1p2/4rp2/1B3N1P/P2Q1PP1/5RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2798,6 +3084,7 @@
    "fenshotReading": "r1bq1rk1/1pp1bppp/p1p2n2/4p3/4P1P1/1PP2P2/PB1P3P/RN1QK1NR",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2809,6 +3096,7 @@
    "fenshotReading": "8/p1p3R1/1p6/1P1k4/PK6/3r2P1/8/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2820,6 +3108,7 @@
    "fenshotReading": "1rb1k1r1/p2p1p2/2p2n2/q3p1Bp/1b1nP3/1PNP1N2/P1PQ1PPP/2KR1B1R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2831,6 +3120,8 @@
    "fenshotReading": "4k3/8/p1n2Bp1/1p6/4pq2/1B5R/P1PN4/8",
    "fenshotWarned": true,
    "outcome": "wrong-warned",
+   "agree": false,
+   "judged": "bot right",
    "spotChecked": false
   },
   {
@@ -2842,6 +3133,7 @@
    "fenshotReading": "r2q1rk1/1p3ppp/p1pb4/4n3/1P2B3/P3P3/1BPQ1PPP/R4RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2853,6 +3145,7 @@
    "fenshotReading": "1N3rk1/2p3p1/2p3bp/p2pQ3/3P1nP1/2Pq3P/PP1R1P2/2K4R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2864,6 +3157,7 @@
    "fenshotReading": "r2q1rk1/pp1b1p2/1b1p1n1Q/4p1N1/4R3/2P4P/PP3PP1/RN4K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2875,6 +3169,7 @@
    "fenshotReading": "4r1k1/p1RR2pp/1p6/8/8/6PK/4p3/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2886,6 +3181,7 @@
    "fenshotReading": "rnb1kbnr/ppp1pppp/8/6q1/8/2N3P1/PPPPBP1P/R1BQK1NR",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2897,6 +3193,7 @@
    "fenshotReading": "3r2k1/p3pqb1/1p5B/8/6QP/3pP3/PP1K1P2/6R1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2905,9 +3202,12 @@
    "sha256": "248260211d64776f68603ec84f2464fb822edb87e6ac3a14234e98ab25bad81b",
    "independentReading": "r1b1k2r/pp1nqppb/2n1N2p/pp1pP3/3P2B1/2NQ1BP1/PPP2P1P/R3K2R",
    "independentSource": "chessvision-ai-bot comment 19rsbyar0j6kk",
-   "fenshotReading": "8/8/8/8/8/8/6Q1/8",
+   "fenshotReading": "8/8/8/8/8/8/1K6/8",
    "fenshotWarned": true,
    "outcome": "wrong-warned",
+   "agree": false,
+   "judged": "not fairly readable",
+   "why": "a photo in which the board cannot be read",
    "spotChecked": false
   },
   {
@@ -2919,6 +3219,7 @@
    "fenshotReading": "8/8/8/5k1p/2p2p1P/7K/5q2/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2930,6 +3231,7 @@
    "fenshotReading": "4rr1k/ppR4p/8/3B4/8/4p1NP/P6K/6R1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2941,6 +3243,7 @@
    "fenshotReading": "2rr2k1/5p2/p5qp/1bbQ4/8/6P1/PP3PBP/2RR2K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2952,6 +3255,7 @@
    "fenshotReading": "4q2K/3r4/8/P7/3k3P/8/8/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2963,6 +3267,7 @@
    "fenshotReading": "1rr2k2/p1qbnpp1/4p3/1p1pP3/3P4/2PB1N2/P1Q2PPP/1RR3K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2974,6 +3279,7 @@
    "fenshotReading": "rnbqk1nr/ppp2ppp/8/4p3/4P3/1Qb5/P5PP/R4R1K",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -2985,6 +3291,9 @@
    "fenshotReading": "K1K2KK1/KKKK1KKK/2kK1K1K/8/1KQKK3/K1K4K/2K2KK1/Q1QKK2Q",
    "fenshotWarned": true,
    "outcome": "wrong-warned",
+   "agree": false,
+   "judged": "not fairly readable",
+   "why": "3D pieces",
    "spotChecked": false
   },
   {
@@ -2996,6 +3305,7 @@
    "fenshotReading": "r6k/6pp/4Q3/n1PpN3/8/q1P2PK1/6PP/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3007,6 +3317,7 @@
    "fenshotReading": "1k1r3r/ppp2p1p/2b1pP1R/3pP1P1/3P4/2P3P1/P3N1q1/RNBQK3",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3018,6 +3329,7 @@
    "fenshotReading": "3r4/2R3p1/kp3p2/2R4p/1P6/P3b3/5PPP/6K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3029,6 +3341,7 @@
    "fenshotReading": "5rk1/4ppbp/6p1/p7/P1BP4/4r2P/6P1/R2R2K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3037,9 +3350,10 @@
    "sha256": "a215b1d23e0fd145ac3c0c1ab9a429ef0f8e2e8313fa189fdcd1694ad0e30cd5",
    "independentReading": "2kr3r/2pq2p1/Q2pbp1p/4n3/p3P1PP/1PP1BP1B/8/2KR3R",
    "independentSource": "chessvision-ai-bot comment 19rqrixlwfkrn",
-   "fenshotReading": "2kr3R/2pq2p1/Q2pbp1p/4n3/4P1PP/4RN1B/8/3R4",
+   "fenshotReading": "2kr3r/2pq2p1/Q2pbp1p/4n3/p3P1PP/1PP1BP1B/8/2KR3R",
    "fenshotWarned": true,
-   "outcome": "wrong-warned",
+   "outcome": "exact-warned",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3051,6 +3365,7 @@
    "fenshotReading": "rnbqkbnr/pp3ppp/3p4/2p1p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3062,6 +3377,7 @@
    "fenshotReading": "r4rk1/pp3Bpp/2pp4/4p1qn/4P1b1/2NPP3/PPP2QPP/R4RK1",
    "fenshotWarned": true,
    "outcome": "exact-warned",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3072,7 +3388,9 @@
    "independentSource": "chessvision-ai-bot comment 19rqpyt16t2o0",
    "fenshotReading": "2kr1b1r/p2bqppp/5n2/8/3B4/2N5/PPP2PPP/R2Q1RK1",
    "fenshotWarned": true,
-   "outcome": "wrong-warned",
+   "outcome": "exact-warned",
+   "agree": false,
+   "judged": "fenshot right",
    "spotChecked": false
   },
   {
@@ -3084,6 +3402,7 @@
    "fenshotReading": "3r2k1/pp1qp1rp/6NQ/2pp2P1/3P4/4P3/PPPB4/2K4R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3095,6 +3414,7 @@
    "fenshotReading": "r3k2r/ppp2pp1/2np1q2/2b1p3/2B1P1p1/2NP1N2/PPP2PP1/R2Q1RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3106,6 +3426,7 @@
    "fenshotReading": "6nr/pbpBkppp/4p3/8/Q1pP1P2/5NP1/4PK1P/1r5R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3117,6 +3438,7 @@
    "fenshotReading": "r2qr1k1/ppp1ppbp/2n1bnp1/3pP3/3P4/2N1BN1P/PPP1BPP1/R2Q1RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3128,6 +3450,7 @@
    "fenshotReading": "r1b1kbnr/1ppp1ppp/p1n5/6q1/2BNP3/8/PPP2PPP/RNBQK2R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3139,6 +3462,7 @@
    "fenshotReading": "r5k1/p3qp1p/Bp2pnp1/2brN3/1P6/P7/4QPPP/2R1R1K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3150,6 +3474,7 @@
    "fenshotReading": "2r3k1/pp3ppp/8/3p4/5P2/1QP1q3/PP3nPP/R4RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": true
   },
   {
@@ -3161,6 +3486,7 @@
    "fenshotReading": "Q2qk2r/4R1bp/p2p4/5pp1/3N4/B7/P4PPP/R5K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3172,6 +3498,7 @@
    "fenshotReading": "4r1k1/ppp2p1p/6pb/3P1n2/5PP1/4q2P/PPP1Q3/1K1R1B1R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3183,6 +3510,7 @@
    "fenshotReading": "r4rk1/1n1Rbppp/4p3/2P1N3/pPp2BP1/P1P2P1P/8/5RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3194,6 +3522,7 @@
    "fenshotReading": "8/p4p1p/8/3k4/8/5K2/P5PP/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3205,6 +3534,7 @@
    "fenshotReading": "r2qk2r/ppp2ppp/2npbn2/2bN4/1P1pP3/5N2/P1PB1PPP/R2QKB1R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3216,6 +3546,7 @@
    "fenshotReading": "r2qkb1r/ppp1pppp/5n2/3PN3/2B3b1/2N5/PPPP1PPP/R1BQ1RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3227,6 +3558,7 @@
    "fenshotReading": "r2qr1k1/2p2p1p/1pPb1np1/1Q1b4/P3p3/2NpP2P/3P1PP1/R3KB1R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3238,6 +3570,7 @@
    "fenshotReading": "r5k1/pp1q2pp/n1p3rN/3pp3/2P1P3/7Q/PP3PPP/3R1RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3249,6 +3582,9 @@
    "fenshotReading": "B2K2k1/p4BBB/QB6/4B3/8/8/BB3KBB/8",
    "fenshotWarned": true,
    "outcome": "wrong-warned",
+   "agree": false,
+   "judged": "not fairly readable",
+   "why": "the board is not all in view",
    "spotChecked": false
   },
   {
@@ -3260,6 +3596,7 @@
    "fenshotReading": "4r1k1/pp4pp/1q2pr2/2bpN3/8/1PP3n1/P2N1PPP/R2Q1RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3271,6 +3608,7 @@
    "fenshotReading": "rnbqk2r/ppp2ppp/3p4/2b1pP1Q/2B1P3/2NP4/PPP2nPP/R1B1K1NR",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": true
   },
   {
@@ -3282,6 +3620,7 @@
    "fenshotReading": "rnbq1r2/ppppnpbk/4p1pp/8/2BPPB2/2N2N2/PPP2PPP/R2Q1RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3293,6 +3632,7 @@
    "fenshotReading": "rnb1kbnr/pppp1p1p/8/4N3/2B1P1pq/5p2/PPPP2PP/RNBQ1K1R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3304,6 +3644,7 @@
    "fenshotReading": "r2qkb1r/p1ppp2p/5p1N/1p4p1/3P1B2/P7/1PP2P1P/R2QK1R1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3315,6 +3656,9 @@
    "fenshotReading": "8/3p4/3k4/8/4B3/4K3/B7/K7",
    "fenshotWarned": true,
    "outcome": "wrong-warned",
+   "agree": false,
+   "judged": "not fairly readable",
+   "why": "3D pieces",
    "spotChecked": false
   },
   {
@@ -3326,6 +3670,7 @@
    "fenshotReading": "8/8/4p3/5pn1/5k1p/3N4/4K3/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3337,6 +3682,7 @@
    "fenshotReading": "r3kb2/ppp2p2/2np1Q1p/1B1P4/4P1qP/2P5/PP4r1/RNB1K2R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3348,6 +3694,9 @@
    "fenshotReading": "6k1/8/8/3RrR2/4rK2/7P/6B1/8",
    "fenshotWarned": true,
    "outcome": "wrong-warned",
+   "agree": false,
+   "judged": "not fairly readable",
+   "why": "text or a window over the board",
    "spotChecked": false
   },
   {
@@ -3359,6 +3708,7 @@
    "fenshotReading": "8/4p1q1/4B2k/3K1P2/3R4/8/8/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3370,6 +3720,7 @@
    "fenshotReading": "8/8/8/4P3/2k5/6K1/8/2n5",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3381,6 +3732,7 @@
    "fenshotReading": "6k1/p1q2pp1/R6p/1P1p4/3p4/3Q2PP/P4P1K/r7",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3392,6 +3744,7 @@
    "fenshotReading": "5rk1/1b3pp1/3p1q1p/3P4/3p4/r2P3P/B3RPP1/2RQ2K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3403,6 +3756,7 @@
    "fenshotReading": "7r/p2k2pp/4p3/2b5/2P5/P4P2/1P1PqnPP/R1B3RK",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3414,6 +3768,7 @@
    "fenshotReading": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3425,6 +3780,9 @@
    "fenshotReading": "3rqrk1/p1p3pp/3b1n2/3p3b/3N4/2P1PN1P/PP2BPP1/R1BQK2R",
    "fenshotWarned": false,
    "outcome": "wrong-silent",
+   "agree": false,
+   "judged": "not fairly readable",
+   "why": "pieces nearly transparent",
    "spotChecked": false
   },
   {
@@ -3436,6 +3794,7 @@
    "fenshotReading": "1K6/8/k7/1b6/3B4/2Q5/8/1q6",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3447,6 +3806,7 @@
    "fenshotReading": "rn1qkbnr/ppp2ppp/4p3/5bN1/4p3/2N5/PPPP1PPP/R1BQKB1R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3458,6 +3818,7 @@
    "fenshotReading": "8/6q1/6pk/6p1/3R4/2B5/8/6K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3469,6 +3830,7 @@
    "fenshotReading": "r4rk1/pp2bp1p/2p3N1/7N/3pP1QP/3P2P1/P1qn1K2/R6R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3480,6 +3842,7 @@
    "fenshotReading": "rn1R1r2/p3k1pp/1pp3b1/2n1N3/6P1/4p2P/PPP5/2KR1q2",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3491,6 +3854,7 @@
    "fenshotReading": "r1b2b2/p2p1k1p/2p2P2/1p5P/3Q4/8/PPP2PP1/4RRK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3502,6 +3866,7 @@
    "fenshotReading": null,
    "fenshotWarned": false,
    "outcome": "missed",
+   "agree": false,
    "spotChecked": false
   },
   {
@@ -3513,6 +3878,7 @@
    "fenshotReading": "r1bq1rk1/pp2n1pp/n1pb1p2/3pp3/3P3P/2NQBNP1/PPP1PP2/R3KB1R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3524,6 +3890,7 @@
    "fenshotReading": "6k1/p6R/6KP/8/8/B7/1p5P/1r6",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3535,6 +3902,7 @@
    "fenshotReading": "8/B7/5P2/1B2k3/8/8/K5b1/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3546,6 +3914,7 @@
    "fenshotReading": "8/5qpk/PQ2p2p/3bBp2/3P1P2/6RP/1pr3PK/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3557,6 +3926,7 @@
    "fenshotReading": "5rk1/6p1/3p3p/p1p5/R1R4P/1nP1pr2/1P4K1/4B3",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3568,6 +3938,7 @@
    "fenshotReading": "r4rk1/ppNb1ppp/2npqn2/2p1p3/2B1P3/5P2/PPPP2PP/R1BQ1RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3579,6 +3950,7 @@
    "fenshotReading": "rn1qkp1r/ppp1pppp/5n2/3p1b2/2PP4/2N5/PP2PPPP/R1BQKBNR",
    "fenshotWarned": true,
    "outcome": "exact-warned",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3590,6 +3962,8 @@
    "fenshotReading": "r3k2r/pp1n1ppp/4p3/q1npP3/5B2/p1N2N2/1PPQ1PPP/2KR3R",
    "fenshotWarned": true,
    "outcome": "wrong-warned",
+   "agree": false,
+   "judged": "both wrong",
    "spotChecked": false
   },
   {
@@ -3601,6 +3975,7 @@
    "fenshotReading": "8/8/k5K1/2QB4/8/8/8/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3612,6 +3987,7 @@
    "fenshotReading": "8/8/8/8/7P/1k1K4/8/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3623,6 +3999,7 @@
    "fenshotReading": "k2K4/1p6/P7/P7/3B4/8/5R2/6q1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3634,6 +4011,7 @@
    "fenshotReading": "4rqk1/pp2n1b1/2p2r1P/3pN1Q1/3P4/2PB2p1/PP4P1/RN4K1",
    "fenshotWarned": true,
    "outcome": "exact-warned",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3645,6 +4023,7 @@
    "fenshotReading": "4B2K/4P1q1/7k/8/5r2/8/8/6R1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3656,6 +4035,7 @@
    "fenshotReading": "5rkB/5p1R/6P1/8/8/5K2/8/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3667,6 +4047,7 @@
    "fenshotReading": "1rr5/1q3kpp/5p2/p1pP4/P1QRp3/1P2PpPP/KP3P2/3R4",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3677,7 +4058,9 @@
    "independentSource": "chessvision-ai-bot comment 19s3gdc16tk5e",
    "fenshotReading": "8/r6p/5P2/1PN1P3/1KB1p3/8/5R2/1k5r",
    "fenshotWarned": false,
-   "outcome": "wrong-silent",
+   "outcome": "exact",
+   "agree": false,
+   "judged": "both fit",
    "spotChecked": false
   },
   {
@@ -3689,6 +4072,7 @@
    "fenshotReading": "r1bqk1nr/ppp3pp/2n5/2bp4/4p3/4P1B1/PPP2PPP/RN1QKBNR",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3700,6 +4084,7 @@
    "fenshotReading": "3r2k1/pp1nRppp/3p4/3P4/3P2n1/2NP1N2/PP1K2PP/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": true
   },
   {
@@ -3708,9 +4093,10 @@
    "sha256": "82460b14dabb2a4668e1bbfcd9921599592cfee79524521391f9eca095b86d6f",
    "independentReading": "5k2/5p2/6q1/8/7K/8/8/5q2",
    "independentSource": "chessvision-ai-bot comment 19s31mjny362s",
-   "fenshotReading": "2q5/8/8/K7/8/1q6/2p5/2k5",
+   "fenshotReading": "5k2/5p2/6q1/8/7K/8/8/5q2",
    "fenshotWarned": false,
-   "outcome": "wrong-silent",
+   "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3722,6 +4108,7 @@
    "fenshotReading": "2k5/ppp5/8/2P1PppB/P3b2p/7P/2q5/R1K2R2",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3733,6 +4120,7 @@
    "fenshotReading": "r1b1kb1r/ppp2ppp/8/4N3/2BP3q/6n1/PPP4P/RN1QK2R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3741,9 +4129,10 @@
    "sha256": "fa54783872009b6adb387287ff0b376459ceb5b8a3a6d8c7efced3c91648a30c",
    "independentReading": "8/P7/1K6/8/4p3/1N2kp2/8/8",
    "independentSource": "chessvision-ai-bot comment 19s2wy03u8j7o",
-   "fenshotReading": "8/8/2pk2N1/3p4/8/6K1/7P/8",
+   "fenshotReading": "8/P7/1K6/8/4p3/1N2kp2/8/8",
    "fenshotWarned": false,
-   "outcome": "wrong-silent",
+   "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3755,6 +4144,7 @@
    "fenshotReading": "r3kb1r/1pBb1p2/p3q2p/3N2p1/3Pn3/3QPN2/PP3PPP/R4RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3766,6 +4156,7 @@
    "fenshotReading": "1q6/5k2/7K/8/4r3/8/3P1B2/5R2",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3777,6 +4168,7 @@
    "fenshotReading": "R2bbk2/Q6p/3P1p2/6p1/4P3/5NP1/5P1P/6K1",
    "fenshotWarned": true,
    "outcome": "exact-warned",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3788,6 +4180,7 @@
    "fenshotReading": "rnbq1rk1/ppp1npbp/6p1/3p2B1/2BP4/2N2N2/PPP2PPP/R2QK2R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3799,6 +4192,7 @@
    "fenshotReading": "5k2/6p1/5npr/4R3/3P4/1QP2Bp1/1P5q/5K2",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3810,6 +4204,7 @@
    "fenshotReading": "8/B6p/p3pkp1/2p2p2/2Pb1K1P/1P4PB/P3RP2/3rn3",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3821,6 +4216,7 @@
    "fenshotReading": "6q1/8/7K/8/6k1/8/8/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3832,6 +4228,9 @@
    "fenshotReading": "6pp/3n4/8/4P3/8/2B1P3/5b1n/1K6",
    "fenshotWarned": true,
    "outcome": "wrong-warned",
+   "agree": false,
+   "judged": "not fairly readable",
+   "why": "text or a window over the board",
    "spotChecked": false
   },
   {
@@ -3843,6 +4242,7 @@
    "fenshotReading": "rnbq1rk1/ppp1bpp1/4pn1p/3p4/2PP3B/2N1PN2/PP3PPP/R2QKB1R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3854,6 +4254,7 @@
    "fenshotReading": "r4rk1/2q2pbp/1p4p1/3Np1Bn/2P1P3/pP4P1/P1Q1N1K1/R4R2",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3865,6 +4266,7 @@
    "fenshotReading": "4r2k/2pR2pB/p3pq2/1p6/5P2/2P1n3/P1Q3PP/5RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3876,6 +4278,7 @@
    "fenshotReading": "q3r1k1/3n1pbp/6p1/8/pBP1pP2/P5Pb/4Q2P/R3R1K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3887,6 +4290,7 @@
    "fenshotReading": "r1b1qrk1/ppN2ppp/2np1n2/2b1p1B1/2B1P3/3P1N2/PPP2PPP/R2QK2R",
    "fenshotWarned": true,
    "outcome": "exact-warned",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3898,6 +4302,7 @@
    "fenshotReading": "rn1qkb1r/p1ppp2P/1p6/7n/3P4/3B4/PPP1PPbP/RNB1K1NR",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3909,6 +4314,9 @@
    "fenshotReading": "pppppppp/8/8/8/8/PPPPPPPP/BNQKRNBN/K1R1R1K1",
    "fenshotWarned": true,
    "outcome": "wrong-warned",
+   "agree": false,
+   "judged": "not fairly readable",
+   "why": "several boards or a board that is not 8 by 8",
    "spotChecked": false
   },
   {
@@ -3920,6 +4328,7 @@
    "fenshotReading": "2b2r1k/6pp/6p1/1Q1p2q1/p7/1PPnP3/P2N2PP/R5K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3931,6 +4340,7 @@
    "fenshotReading": "r4b1r/Bk3pp1/1pb4p/3pP3/2P5/8/1P2BPPP/R2R2K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3942,6 +4352,7 @@
    "fenshotReading": "2k1K3/p1p5/P7/2PN4/8/1q6/6B1/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3953,6 +4364,7 @@
    "fenshotReading": "r1b1r1k1/ppqn1pp1/2pb3p/3pN2n/3P1B2/2NB2Q1/PPP2PPP/R3R1K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3964,6 +4376,7 @@
    "fenshotReading": "r2qk2r/ppp2ppp/2nb1n2/3ppb2/P6P/1P1P2P1/2PBPP2/RN1QKBNR",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3975,6 +4388,7 @@
    "fenshotReading": "8/7b/5P2/2NKN3/8/8/8/2r3k1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -3986,6 +4400,8 @@
    "fenshotReading": "r7/1p1q4/k7/2N5/4r3/1P1QqQP1/1P4Q1/KR6",
    "fenshotWarned": true,
    "outcome": "wrong-warned",
+   "agree": false,
+   "judged": "bot right",
    "spotChecked": false
   },
   {
@@ -3997,6 +4413,7 @@
    "fenshotReading": "8/8/2p3pk/5p2/8/5K2/pb1R4/4B3",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4008,6 +4425,7 @@
    "fenshotReading": "5rk1/2p3p1/p1P5/P6r/4qnpP/1P4Q1/4p2K/6R1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4019,6 +4437,7 @@
    "fenshotReading": "5r1r/p1p3pp/5n2/8/5B2/8/P4PPP/1R1kNK2",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4030,6 +4449,8 @@
    "fenshotReading": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RnbQKbnp",
    "fenshotWarned": true,
    "outcome": "wrong-warned",
+   "agree": false,
+   "judged": "both wrong",
    "spotChecked": false
   },
   {
@@ -4041,6 +4462,7 @@
    "fenshotReading": "4r3/kp2b2R/pnp5/3pN3/3P1Q2/2P5/1qBK1P2/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4052,6 +4474,7 @@
    "fenshotReading": "7k/pp4b1/2nP2pp/3Qp3/4P3/4Br1q/PP3P2/R4RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4063,6 +4486,7 @@
    "fenshotReading": "7k/pp4b1/2nP2pp/3Qp3/4P3/4Br1q/PP3P2/R4RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4074,6 +4498,7 @@
    "fenshotReading": "1r2kb1r/ppp2pp1/n7/4Pb1p/7P/4B3/PPP4P/RN1QKBNR",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4085,6 +4510,7 @@
    "fenshotReading": "3K4/kp6/p7/1P6/8/8/7P/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4096,6 +4522,7 @@
    "fenshotReading": "8/2Pk4/p7/1ppP2bp/2N3p1/1P3P2/P2RrP1P/2K5",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4107,6 +4534,8 @@
    "fenshotReading": "rnbqkbnN/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR",
    "fenshotWarned": true,
    "outcome": "wrong-warned",
+   "agree": false,
+   "judged": "both wrong",
    "spotChecked": false
   },
   {
@@ -4118,6 +4547,7 @@
    "fenshotReading": "5rk1/pp4pq/8/P1pNBn2/6Q1/3P4/1PP2b1N/6RK",
    "fenshotWarned": true,
    "outcome": "exact-warned",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4129,6 +4559,8 @@
    "fenshotReading": "r1bqkbnr/p1pppQ1p/1p4p1/8/2bnP3/8/PPPP1PPP/Nnb1K1NR",
    "fenshotWarned": true,
    "outcome": "wrong-warned",
+   "agree": false,
+   "judged": "both wrong",
    "spotChecked": false
   },
   {
@@ -4140,6 +4572,7 @@
    "fenshotReading": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": true
   },
   {
@@ -4151,6 +4584,7 @@
    "fenshotReading": "8/8/8/3R4/1NK5/k1p1r3/8/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4162,6 +4596,7 @@
    "fenshotReading": "r2qkbn1/ppp2p1r/2n3p1/4p2B/4P3/3P4/PPP3PP/RNBQ1RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4170,9 +4605,10 @@
    "sha256": "5218105ea7c99fc8a09bef487326dee32d63885b344179791421f8df87ad0a62",
    "independentReading": "1k6/1P6/P7/1P2pp2/8/4K3/8/8",
    "independentSource": "chessvision-ai-bot comment 19rykjfv1r1yc",
-   "fenshotReading": "8/8/3K4/8/2pp2P1/7P/6P1/6k1",
+   "fenshotReading": "1k6/1P6/P7/1P2pp2/8/4K3/8/8",
    "fenshotWarned": false,
-   "outcome": "wrong-silent",
+   "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4184,6 +4620,7 @@
    "fenshotReading": "4rnk1/4rqbp/p3N3/1p1p4/6Q1/P1P1R3/1P3PPP/4R1K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4195,6 +4632,7 @@
    "fenshotReading": "r2q1rk1/1pp2ppp/p3p3/5bN1/B4P2/2P1Q3/PPn2PPP/R4RK1",
    "fenshotWarned": true,
    "outcome": "exact-warned",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4206,6 +4644,7 @@
    "fenshotReading": "4rbr1/ppp2k1p/5p2/3q3p/3P1BbQ/8/PP1N1PP1/R3R1K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4217,6 +4656,7 @@
    "fenshotReading": "r3r1k1/1bq2ppp/p7/2bppN2/P3n1Q1/1B4B1/1PP2PPP/R3R1K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4228,6 +4668,7 @@
    "fenshotReading": "2r2rk1/1p2npp1/1q1bp1b1/pP1p1nPp/P2P1P1P/8/2PQNBB1/R2N1RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4239,6 +4680,7 @@
    "fenshotReading": "3q4/6b1/8/4B2R/kP6/8/1KP5/3B4",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4250,6 +4692,7 @@
    "fenshotReading": "r1b1kb1r/ppp1pppp/1qn2n2/8/3P4/2N2N2/PPPB1PPP/R2QKB1R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4261,6 +4704,7 @@
    "fenshotReading": "q7/8/1p4p1/1p1N4/2k5/8/5Q2/7K",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4272,6 +4716,7 @@
    "fenshotReading": "rn2r3/1q4k1/2pb2BB/p3N3/2Q5/P2P2P1/1P2PP1P/6K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4283,6 +4728,7 @@
    "fenshotReading": "r1bq2k1/p3prb1/2pp3p/6pQ/4N3/6B1/P1P2PPP/1R2R1K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4294,6 +4740,7 @@
    "fenshotReading": "6k1/1p3p2/p2n2p1/P5P1/2PRnP2/1P6/8/6K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4305,6 +4752,7 @@
    "fenshotReading": "4b2q/1p5p/p5p1/4k3/2P1p3/4B3/1P2K3/7Q",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": true
   },
   {
@@ -4316,6 +4764,7 @@
    "fenshotReading": "3k4/p2P2p1/1N1P1N2/1PpKpP2/2PpP3/3P4/3P4/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4327,6 +4776,7 @@
    "fenshotReading": "r3kbnr/1p3ppp/pqn1p3/2PpP3/Q5b1/2P2N2/PP2BPPP/RNB2RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4338,6 +4788,7 @@
    "fenshotReading": "r1bqkbnr/pppp1ppp/2n5/8/2BpP3/5N2/PPP2PPP/RNBQK2R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4349,6 +4800,7 @@
    "fenshotReading": "r1bqkb1r/pppnp1p1/3p1n1p/6B1/3PN3/3B4/PPP2PPP/R2QK1NR",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4360,6 +4812,7 @@
    "fenshotReading": "8/8/8/8/7k/5K1p/7P/5B2",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4371,6 +4824,7 @@
    "fenshotReading": "4k3/5p2/2N3p1/3P3p/1b3P1P/1rpK2P1/2R5/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4382,6 +4836,7 @@
    "fenshotReading": "2Q5/8/5B2/1Np1N1P1/2P1k2Q/p3p3/P4P1P/2R1K2R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4393,6 +4848,7 @@
    "fenshotReading": "8/5N1K/8/3k4/7Q/5q2/8/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4404,6 +4860,7 @@
    "fenshotReading": "2Rr4/kP4pp/8/p7/2B5/2P2r1P/P2B1Pn1/1R1K4",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4415,6 +4872,7 @@
    "fenshotReading": "8/pk2pp2/8/2p2P2/8/1q6/1K6/3q4",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4426,6 +4884,7 @@
    "fenshotReading": "1k1r4/pp2Q1p1/4N1p1/q2pP3/n1pP4/2P5/Pr4P1/K2R3R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4437,6 +4896,7 @@
    "fenshotReading": "8/5R1R/6k1/8/2pKPP1p/r7/8/4n3",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4448,6 +4908,7 @@
    "fenshotReading": "r4rk1/pp2bp2/2p1p1pp/4P3/4Q3/3B1R2/PqP3PP/5R1K",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4459,6 +4920,7 @@
    "fenshotReading": "rb6/k1p4R/P1P5/PpK5/8/8/8/5B2",
    "fenshotWarned": true,
    "outcome": "exact-warned",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4470,6 +4932,7 @@
    "fenshotReading": "rr4k1/p2Q1pp1/6bp/P1p5/2B5/2B2PNn/6PP/R4RqK",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4481,6 +4944,7 @@
    "fenshotReading": "7k/pp3B2/2p3Pp/6qK/5Q2/7P/P1p5/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4492,6 +4956,7 @@
    "fenshotReading": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/2N5/PPPP1PPP/R1BQK1NR",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": true
   },
   {
@@ -4503,6 +4968,7 @@
    "fenshotReading": "3r3r/pk3p2/n3pq2/2p5/PppP4/6P1/1PQ1NP1P/R4RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4514,6 +4980,7 @@
    "fenshotReading": "rnbqkb1r/pppp2pp/4pn1P/5p2/3P4/8/PPP1PPP1/RNBQKBNR",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4525,6 +4992,7 @@
    "fenshotReading": "1k1r4/pp1b1p2/4p3/1P6/3qp3/N6n/P2P2PP/1RB2R1K",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4536,6 +5004,8 @@
    "fenshotReading": "5Qk1/pb3p1p/1Pp3p1/P7/6q1/2P3P1/P4P1P/R1B1RBK1",
    "fenshotWarned": false,
    "outcome": "wrong-silent",
+   "agree": false,
+   "judged": "bot right",
    "spotChecked": false
   },
   {
@@ -4547,6 +5017,7 @@
    "fenshotReading": "8/1p6/2pp1kp1/p2P4/P1P2PK1/2P5/8/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4558,6 +5029,7 @@
    "fenshotReading": "r2q1rk1/ppp1bppp/4p3/1b2B3/3PN1Q1/4P3/PPP2PPP/R4RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4569,6 +5041,7 @@
    "fenshotReading": "8/1p4pp/3k1p2/5Pb1/1NpPK1P1/2P5/r2n4/3B4",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4580,6 +5053,7 @@
    "fenshotReading": "5rk1/pb5p/1p2p1p1/4P3/3P4/1B1Q4/PP3qPP/6RK",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4591,6 +5065,7 @@
    "fenshotReading": "7r/pk4bp/2p1p3/1p1p1n2/2P2P2/QP6/P4nPP/RN4RK",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4602,6 +5077,7 @@
    "fenshotReading": "8/p1p4p/P1k1R2q/2P5/1K1P4/3B4/8/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4613,6 +5089,7 @@
    "fenshotReading": "3q4/5p2/7n/7p/3N2kP/3p4/6K1/1Q6",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4624,6 +5101,7 @@
    "fenshotReading": "8/5kn1/8/6Rp/7K/8/8/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4635,6 +5113,7 @@
    "fenshotReading": "1rr2k2/p1qbnpp1/4p3/1p1pP3/3P4/2PB1N2/P1Q2PPP/1RR3K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4646,6 +5125,7 @@
    "fenshotReading": "r4rk1/1bpqppbp/1p1p2p1/p2P4/2PNP3/3Q1NP1/P5PP/1R3RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4657,6 +5137,7 @@
    "fenshotReading": "5rk1/4nppp/p7/6P1/3P4/4qQ2/P1p2R1P/3R3K",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4668,6 +5149,7 @@
    "fenshotReading": "5rk1/4nppp/p7/6P1/3P4/2p1qQ2/P4R1P/3R3K",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4679,6 +5161,7 @@
    "fenshotReading": "2r5/3r1k1p/3B1bp1/2PP4/8/1R2p3/4K1PP/3R4",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4690,6 +5173,7 @@
    "fenshotReading": "4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4698,9 +5182,10 @@
    "sha256": "924af923e8d05669448e1403580edc764ad4bfdcd9ef61e826e59be030c48e93",
    "independentReading": "2R2k2/8/4P1P1/8/1p3K2/8/8/1r6",
    "independentSource": "chessvision-ai-bot comment 19rqriq4cdtyb",
-   "fenshotReading": "6r1/8/8/2K3p1/8/1P1P4/8/2k2R2",
+   "fenshotReading": "2R2k2/8/4P1P1/8/1p3K2/8/8/1r6",
    "fenshotWarned": false,
-   "outcome": "wrong-silent",
+   "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4712,6 +5197,7 @@
    "fenshotReading": "4k3/1R6/8/5K2/5P2/8/r7/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4723,6 +5209,7 @@
    "fenshotReading": "2rk1b2/R7/3P4/8/8/6KB/8/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4734,6 +5221,7 @@
    "fenshotReading": "3K4/2r5/7b/8/8/4kBR1/8/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4745,6 +5233,7 @@
    "fenshotReading": "2br1R2/q2r2pk/4Q2p/1p2p3/p3P2N/P1P4P/1n4PK/5R2",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4756,6 +5245,7 @@
    "fenshotReading": "1r2qr2/1p6/p2p1k1K/2pPp2p/P2bP1b1/2NB4/1PP3PP/R3Q3",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4767,6 +5257,9 @@
    "fenshotReading": "8/8/8/8/8/8/8/8",
    "fenshotWarned": true,
    "outcome": "wrong-warned",
+   "agree": false,
+   "judged": "not fairly readable",
+   "why": "a photo in which the board cannot be read",
    "spotChecked": false
   },
   {
@@ -4778,6 +5271,7 @@
    "fenshotReading": "r1bqk2r/ppp2ppp/1bn2n2/3pp3/1P4P1/2PPPP2/P6P/RNBQKBNR",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4786,9 +5280,10 @@
    "sha256": "129f5130762cbb2ddf78c9597997bf34611f9b68cefa7d4d8e7fb1f4833a935e",
    "independentReading": "4k2K/8/8/8/8/8/6q1/1q3q2",
    "independentSource": "chessvision-ai-bot comment 19rpfcd5wb1id",
-   "fenshotReading": "2q3q1/1q6/8/8/8/8/8/K2k4",
+   "fenshotReading": "4k2K/8/8/8/8/8/6q1/1q3q2",
    "fenshotWarned": false,
-   "outcome": "wrong-silent",
+   "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4799,7 +5294,9 @@
    "independentSource": "chessvision-ai-bot comment 19rp88bsw29d0",
    "fenshotReading": "r1bqkb1r/ppp2ppp/2np1n2/4p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R",
    "fenshotWarned": false,
-   "outcome": "wrong-silent",
+   "outcome": "exact",
+   "agree": false,
+   "judged": "fenshot right",
    "spotChecked": false
   },
   {
@@ -4811,6 +5308,7 @@
    "fenshotReading": "5rk1/3r3p/1pNb4/1PpPB2q/2P1pP2/P3P1p1/1R4P1/2QR2K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4822,6 +5320,7 @@
    "fenshotReading": "2k3r1/pp6/2p1p3/2Pr1pq1/1PQPp1n1/4P1Pp/P2B3P/4RRK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4833,6 +5332,7 @@
    "fenshotReading": "8/4p2p/8/4p3/1P6/5K2/2k5/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4844,6 +5344,7 @@
    "fenshotReading": "8/8/4p3/5pn1/5k1p/3N4/4K3/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4855,6 +5356,7 @@
    "fenshotReading": "2kr3r/ppq1bpp1/2n1pnp1/3p2B1/P2P1N2/1QP2P2/1P1N2PP/R4RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4866,6 +5368,7 @@
    "fenshotReading": "8/R2Nk3/2p5/2p4K/2q4p/7B/8/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4876,7 +5379,9 @@
    "independentSource": "chessvision-ai-bot comment 19rocmwq5wgzp",
    "fenshotReading": "rr6/6k1/2b1p3/pp1qPp2/2pP1Pp1/P1P1Q1Pp/RP1B1K1P/R7",
    "fenshotWarned": false,
-   "outcome": "wrong-silent",
+   "outcome": "exact",
+   "agree": false,
+   "judged": "fenshot right",
    "spotChecked": false
   },
   {
@@ -4888,6 +5393,7 @@
    "fenshotReading": "6k1/8/4KP2/8/5Pb1/3Q2q1/5B2/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4899,6 +5405,8 @@
    "fenshotReading": "1p2pn1p/3pq1p1/1QpbPp2/5P2/1NBP2N1/1P4PP/1R1BR2K/8",
    "fenshotWarned": true,
    "outcome": "wrong-warned",
+   "agree": false,
+   "judged": "both wrong",
    "spotChecked": false
   },
   {
@@ -4910,6 +5418,7 @@
    "fenshotReading": "rnbqkbnr/ppppp2p/5p2/6pQ/4P3/8/PPPP1PPP/RNB1KBNR",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4921,6 +5430,7 @@
    "fenshotReading": "3r1rk1/1p4p1/1p1p3p/pPn2p2/P1P1nB2/8/2N2PPP/R4RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4932,6 +5442,7 @@
    "fenshotReading": "rn1qk2r/pp3pp1/2p1p3/2bpP3/5Pp1/3B2n1/PPPP2PN/RNBQ1R1K",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4943,6 +5454,7 @@
    "fenshotReading": "8/8/1P4p1/K2k3p/2r5/P7/8/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4954,6 +5466,7 @@
    "fenshotReading": "6kn/1p3qp1/5p2/6Pp/5K1P/8/R1R5/3B4",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4965,6 +5478,7 @@
    "fenshotReading": "2rk4/5Rn1/4P3/6N1/B2N3B/3R3q/3K1b1r/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4976,6 +5490,7 @@
    "fenshotReading": "1r1q1r1k/ppp3pp/2n5/5p2/2RP4/1Q2PN2/P4PPP/5RK1",
    "fenshotWarned": true,
    "outcome": "exact-warned",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4987,6 +5502,7 @@
    "fenshotReading": "1k5r/1pq3p1/P7/4R1p1/np4P1/4PPQP/1P6/6K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -4998,6 +5514,7 @@
    "fenshotReading": "4rrk1/p1p3pp/bpn1pb2/6N1/8/2NP4/PPP2PPP/R1B2K1R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -5009,6 +5526,7 @@
    "fenshotReading": "r1b1kb1r/ppp1qp1p/2n5/3pn1p1/3N4/7P/PPPQ1PP1/RNB1KB1R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -5020,6 +5538,7 @@
    "fenshotReading": "8/3p4/2pkp3/1b6/4K3/3r4/8/R7",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -5031,6 +5550,7 @@
    "fenshotReading": "rnbqkbnr/ppp2p1p/8/3p2p1/4Pp1P/5N2/PPPP2P1/RNBQKB1R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -5042,6 +5562,7 @@
    "fenshotReading": "rnbqkb1r/ppp2ppp/3p4/8/8/2P2N2/PPP2PPP/R1BQKB1R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -5053,6 +5574,7 @@
    "fenshotReading": "2r2rk1/p4pbp/1p2p1p1/8/PP1P4/1Bq2Q2/5PPP/3RR1K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -5064,6 +5586,7 @@
    "fenshotReading": "rnbqkbnr/8/8/pppppppp/PPPPPPPP/8/8/RNBQKBNR",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -5075,6 +5598,7 @@
    "fenshotReading": "8/8/8/1p6/1P6/8/P2K4/1k6",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -5086,6 +5610,7 @@
    "fenshotReading": "2k2b1r/2p3pp/p4p2/1p3n2/4r1P1/PqNK1N2/6P1/R1B1Q2R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -5097,6 +5622,7 @@
    "fenshotReading": "1R6/1pp2rpk/p2n3p/4Q3/4P3/P1N4P/1PP2qPK/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -5108,6 +5634,7 @@
    "fenshotReading": "8/3p4/p3p3/8/3Pk3/2K1P3/4QPq1/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -5119,6 +5646,7 @@
    "fenshotReading": "2rq1rk1/pp1b1p1p/5bp1/n2pN3/1Q1P1B2/3B4/PP3PPP/R3R1K1",
    "fenshotWarned": true,
    "outcome": "exact-warned",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -5127,9 +5655,12 @@
    "sha256": "f6dee1a0c73aae851d73f4b7be093afcb625cfe5fd59d6234aa83a390a3d2466",
    "independentReading": "2kr3r/pppq1pp1/2nb1n1p/3pp3/P7/1P1P1NPP/2PBPPB1/R2QK2R",
    "independentSource": "chessvision-ai-bot comment 19rkt1ubtxjwh",
-   "fenshotReading": "8/8/8/8/2N5/8/8/8",
+   "fenshotReading": "6P1/8/8/2R5/2N5/8/8/8",
    "fenshotWarned": true,
    "outcome": "wrong-warned",
+   "agree": false,
+   "judged": "not fairly readable",
+   "why": "too poor to read",
    "spotChecked": false
   },
   {
@@ -5141,6 +5672,7 @@
    "fenshotReading": "4r1k1/pp1b1r1p/2p3pb/8/2B5/1QP2qP1/PP1N3P/2KR3R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -5152,6 +5684,7 @@
    "fenshotReading": "5rr1/1b6/p2p1n1k/2p1p2p/1pP1Pp1P/1P1P1Pp1/1P4P1/RN3NRK",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -5163,6 +5696,7 @@
    "fenshotReading": "rnbqkb1r/ppp1n2p/5Np1/3pp1NQ/2B5/8/PPPP1PPP/R1B1K2R",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -5174,6 +5708,7 @@
    "fenshotReading": "7B/6P1/8/K7/2q5/8/8/k7",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": true
   },
   {
@@ -5185,6 +5720,7 @@
    "fenshotReading": "r1b2rk1/p4ppp/1p5b/1RpBp1q1/4P3/3P1Q1P/P1P2PP1/5RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -5196,6 +5732,7 @@
    "fenshotReading": "r7/P4k2/R3p3/4K1p1/6P1/8/8/8",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -5207,6 +5744,7 @@
    "fenshotReading": "6k1/pp3pp1/2p3rp/3pP3/3P3q/4QPrP/PP2R1PK/4R3",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -5218,6 +5756,7 @@
    "fenshotReading": "8/4R3/8/8/PP6/2Q3P1/k4PK1/3Q4",
    "fenshotWarned": true,
    "outcome": "exact-warned",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -5229,6 +5768,7 @@
    "fenshotReading": "3r1k1r/p5pp/5p2/1NQ3q1/1nP5/1P1B4/1P5P/1K1R1R2",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -5240,6 +5780,9 @@
    "fenshotReading": "8/8/8/8/8/8/8/5r2",
    "fenshotWarned": true,
    "outcome": "wrong-warned",
+   "agree": false,
+   "judged": "not fairly readable",
+   "why": "too poor to read",
    "spotChecked": false
   },
   {
@@ -5248,9 +5791,12 @@
    "sha256": "56574b551b395a291bb0a47164354d30259ca887819d46e3f9f8a23ca1bf3e7e",
    "independentReading": "r1b3k1/p1B3pp/2p5/8/4r3/8/PPP2RPP/R5K1",
    "independentSource": "chessvision-ai-bot comment niricc4",
-   "fenshotReading": "5N2/2QQQNPN/3Q1K1N/8/1NPPKPKP/1NR1K1N1/1P3PNB/2NP1P1P",
+   "fenshotReading": "P4NP1/8/P3KRB1/3P2K1/4PNR1/3NN3/3R1P2/8",
    "fenshotWarned": true,
    "outcome": "wrong-warned",
+   "agree": false,
+   "judged": "not fairly readable",
+   "why": "text or a window over the board",
    "spotChecked": false
   },
   {
@@ -5261,7 +5807,9 @@
    "independentSource": "chessvision-ai-bot comment n62kli2",
    "fenshotReading": "1r1r4/4kppp/3pbn2/1p2p3/4P3/2N2P2/PP1RB1PP/2KR4",
    "fenshotWarned": false,
-   "outcome": "wrong-silent",
+   "outcome": "exact",
+   "agree": false,
+   "judged": "fenshot right",
    "spotChecked": false
   },
   {
@@ -5272,7 +5820,9 @@
    "independentSource": "chessvision-ai-bot comment mc4y8oa",
    "fenshotReading": "r3kb1r/pp3ppp/2q1p3/3pPn2/3P4/4BQ1P/PP3PP1/RN3RK1",
    "fenshotWarned": false,
-   "outcome": "wrong-silent",
+   "outcome": "exact",
+   "agree": false,
+   "judged": "fenshot right",
    "spotChecked": false
   },
   {
@@ -5284,6 +5834,7 @@
    "fenshotReading": "rn3r1k/2qbbppp/3ppn2/p5B1/1p2PN1Q/1B3N2/PPP2PPP/3R1RK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -5295,6 +5846,7 @@
    "fenshotReading": "r4rk1/2qn1pbp/p2N2p1/1p1pP3/P1p5/2P2NB1/1P2QPPP/R5K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": true
   },
   {
@@ -5305,7 +5857,9 @@
    "independentSource": "chessvision-ai-bot comment j17uzn8",
    "fenshotReading": "r1bnk1r1/pp1n3p/2pPp3/2q2ppP/8/4R2Q/P2B1N2/3R1BK1",
    "fenshotWarned": false,
-   "outcome": "wrong-silent",
+   "outcome": "exact",
+   "agree": false,
+   "judged": "fenshot right",
    "spotChecked": false
   },
   {
@@ -5317,6 +5871,7 @@
    "fenshotReading": "2Q3bb/R4rkp/4n1p1/1p1pPp2/1P3P2/2P3P1/1KP4P/5qBB",
    "fenshotWarned": true,
    "outcome": "exact-warned",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -5328,6 +5883,7 @@
    "fenshotReading": "r5k1/p4ppp/2P2r2/4b3/7q/P1n1PQ1P/1BB2PP1/1R1R2K1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -5339,6 +5895,7 @@
    "fenshotReading": "5r1k/pppbrBpp/1q1b1N2/7Q/3p1P1P/P5P1/1PP5/2KRR3",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -5350,6 +5907,7 @@
    "fenshotReading": "rnbnk1r1/pp1p1p1p/2p1p1p1/8/4Pq1P/2N1R3/P2B2B1/3R2KQ",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -5361,6 +5919,9 @@
    "fenshotReading": "4rr2/qppbnpkp/p4np1/3Pp3/2P5/1PN1P1P1/P2Q3P/3RKRNB",
    "fenshotWarned": false,
    "outcome": "wrong-silent",
+   "agree": false,
+   "judged": "not fairly readable",
+   "why": "several boards or a board that is not 8 by 8",
    "spotChecked": false
   },
   {
@@ -5372,6 +5933,7 @@
    "fenshotReading": "6k1/4b1p1/2q2p1p/r2n4/8/5QB1/5PPP/4RBK1",
    "fenshotWarned": false,
    "outcome": "exact",
+   "agree": true,
    "spotChecked": false
   },
   {
@@ -5380,9 +5942,12 @@
    "sha256": "ee4fc676517314916efb65d10d4b9fa0d9aba3be05b13a2139f01528853b7e55",
    "independentReading": "r2qk2r/3nn3/p3p2p/1p2Pbp1/3P4/R4N2/1P2BPPP/2BQ1RK1",
    "independentSource": "chessvision-ai-bot comment fifj9n2",
-   "fenshotReading": "RP2NR2/5BBP/4KQ2/2B5/4K3/K3q3/8/R7",
+   "fenshotReading": "8/1B2R3/4B3/1N3P2/4KK2/K3K3/5N2/K5K1",
    "fenshotWarned": true,
    "outcome": "wrong-warned",
+   "agree": false,
+   "judged": "not fairly readable",
+   "why": "text or a window over the board",
    "spotChecked": false
   }
  ]
